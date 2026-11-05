@@ -1,0 +1,15 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# P0.3 independent nuclei evaluation stack. Keep this out of the serving venv.
+# Python 3.11; install with:
+#   uv venv --python 3.11 ~/.venvs/he-dapi-eval
+#   uv pip install --python ~/.venvs/he-dapi-eval/bin/python -r requirements-eval.txt
+numpy==1.26.4
+tensorflow-cpu==2.18.1
+stardist==0.9.2
+csbdeep==0.8.2
+h5py==3.16.0
+scikit-image==0.26.0
+scipy==1.17.1
+pyyaml==6.0.3
+torch==2.15.0+cpu

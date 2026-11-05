@@ -42,6 +42,9 @@ training:
   num_workers: 2
   lr: 0.00003
   beta1: 0.5
+  scheduler: none
+  seed: 42
+  selection_top_k: 5
   mixed_precision: false
   precision: fp32
   dists_on_cpu: false

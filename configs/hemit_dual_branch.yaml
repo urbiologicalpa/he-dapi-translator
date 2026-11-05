@@ -41,6 +41,11 @@ training:
   lr: 0.0002
   beta1: 0.5
   scheduler: linear_decay  # after 100 epochs decay
+  scheduler_start_epoch: 100
+  scheduler_end_epoch: 200
+  scheduler_end_lr: 0.0
+  seed: 42
+  selection_top_k: 5
   mixed_precision: false  # was true but CPU has no AMP -> overhead + fallback to fp32; disable for stability
   precision: fp32
   dists_on_cpu: false  # disable VGG DISTS on CPU (400MB) -> fallback L1, else OOM

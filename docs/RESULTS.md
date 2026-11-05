@@ -26,6 +26,10 @@
   paired U-Net remains the reverse default; see `selection_reverse.md`.
 - Paper targets are listed below for orientation; they are **not** results from
   this repository.
+- Quick UAT on 2026-11-03 used external/schematic examples, not HEMIT: forward
+  remains the limiting direction and needs object-aware improvement. See
+  [`MODEL_IMPROVEMENT_WORKPLAN.md`](MODEL_IMPROVEMENT_WORKPLAN.md). This UAT is
+  usability evidence, not a quantitative result or test945 access.
 
 ## Why the old metrics are invalid for DAPI
 
@@ -80,6 +84,101 @@ Protocol notes from the paper/reference implementation:
 | 1024px U-Net, `ch0` | panCK (`ch0`) | panCK ablation; not DAPI | Full 630 val / 945 test: SSIM 0.670 / 0.725, Pearson 0.255 / 0.611, PSNR 28.77 / 26.60 dB, Dice 0.104 / 0.449 |
 | Corrected dual-branch | DAPI (`ch2`) | Not implemented | — |
 | Reverse 1024, `ch0` | H&E from panCK | panCK→H&E ablation; not DAPI | 20 epochs @512 + 2×500 @1024; full 630/945 eval; not released |
+
+## M2 manifest-pinned val630 validation (2026-11-02)
+
+Both deployed artifacts were evaluated sequentially on CPU at their manifest
+`patch_size=512`, using all 630 validation rows and 10,000 source-prefix cluster
+bootstrap resamples (seed 20261102). Each JSONL has 630 rows across 10 source
+prefixes. **These are source-prefix CIs, not patient-level CIs.** Test945 was not
+read. Summaries: `docs/m2_{he2dapi,dapi2he}_val630.json`; per-image metrics:
+`docs/m2_{he2dapi,dapi2he}_val630_per_image.jsonl`.
+
+| Direction / artifact | Metric | Mean | 95% source-prefix CI |
+|---|---|---:|---:|
+| H&E→DAPI, legacy epoch200 | L1 ↓ | 0.02523 | 0.02382–0.02670 |
+| | PSNR dB | 29.23 | 28.90–29.54 |
+| | SSIM | 0.7389 | 0.7261–0.7510 |
+| | Pearson | 0.5072 | 0.4611–0.5553 |
+| | pixel Dice @0.1 | 0.1526 | 0.1395–0.1674 |
+| DAPI→H&E-like, Stage2.5b epoch20 | L1 ↓ | 0.10536 | 0.09677–0.11371 |
+| | PSNR dB | 17.60 | 16.93–18.31 |
+| | SSIM | 0.4672 | 0.4278–0.5078 |
+| | Pearson | 0.6906 | 0.6463–0.7356 |
+
+The forward aggregates reproduce the historical val630 baseline. Reverse val50
+and val630 are different subsets and must not be compared as if identical. The
+full-set reverse SSIM remains weak; retain the experimental **H&E-like
+visualization** label and do not promote it. Pixel Dice is not object-level
+nuclear utility. M2 still requires object-level forward evaluation, blinded
+reverse hallucination review, and representative patch UAT before test945 or a
+release decision.
+
+## M2 object-level nuclei proxy + blinded GT review (2026-11-02)
+
+Added by **DeepSeek** because the completed val630 pixel metrics did not answer
+whether translated DAPI preserves nuclei, and no ground-truth review artifact
+existed. This is a **proxy**, not a validated pathology detector or AR-09
+clinical evidence. The frozen Otsu+watershed segmenter is applied identically to
+real and predicted DAPI; objects are matched one-to-one by Hungarian assignment
+at IoU >= 0.5. Scope is val630 only; test945 was not read.
+
+| Metric | Mean | 95% source-prefix CI |
+|---|---:|---:|
+| Object precision | 0.0646 | 0.0501–0.0791 |
+| Object recall | 0.0640 | 0.0512–0.0767 |
+| Object F1 | 0.0636 | 0.0499–0.0772 |
+| Count absolute error | 30.47 | 24.35–37.70 |
+| Count relative error | 0.1967 | 0.1310–0.2756 |
+
+Micro object F1 is 0.0615. Mean GT count is 226.1 vs predicted 214.0 (total
+142,455 vs 134,797), and per-image count-density Pearson is **0.929**. Thus
+cell-density patterns are preserved, but strict nucleus-level overlap is poor:
+translated DAPI is blurred/expanded relative to real DAPI.
+
+The object check also catches failures hidden by pixel means: 25/630 patches have
+F1 0; seven predict <=2 objects despite 8–353 GT objects. Several of these have
+high pixel SSIM (e.g. index 29: SSIM 0.9046, GT 7 vs pred 16), because blank or
+near-blank predictions match a low-signal background. Pixel metrics alone are
+therefore insufficient.
+
+**Blinded GT review packs:** `docs/review_m2/{he2dapi,dapi2he}/` each contain 16
+evenly sampled val cases, individual `cases/case_XX.png`, and a contact sheet
+showing `Input | A | B`. A/B order is shuffled independently per case; the
+separate `key.json` must not be opened before scoring. Real HEMIT DAPI/H&E is
+ground truth; the other panel is synthetic. Pathologist scoring is still
+required. Artifacts: `docs/m2_he2dapi_nuclear_object_val630.json` and
+`_per_image.jsonl`.
+
+## Quick patch UAT (2026-11-03)
+
+**Added by DeepSeek because the user completed the representative patch UAT and
+the result changes the model-improvement priority.** This was a quick visual
+check through the production-built UI, not a protocol-controlled benchmark.
+Outputs are `data/test/synthetic_he2dapi.png` and
+`data/test/synthetic_dapi2he.png`.
+
+- **Inputs:** `data/examples/he_example.png` is an external maxpmx H&E example,
+  not HEMIT; `data/examples/dapi_example.png` is schematic/sparse with much
+  higher contrast than HEMIT DAPI. Both are OOD relative to the training data.
+- **User assessment:** DAPI→H&E is recognizable and promising but needs
+  improvement; H&E→DAPI needs substantially more work.
+- **Observed artifacts:** forward output is very dark/low-contrast with faint,
+  blobby nuclei; reverse output is noisy and over-saturated with limited eosin
+  and tissue architecture.
+- **Measured ranges (8-bit):** synthetic forward mean 4.30 / p99 25 versus HEMIT
+  DAPI example mean 13.36 / p99 37; synthetic reverse mean 133.53 / p99 249
+  versus input DAPI mean 24.79. These support the usability concern but are not
+  DAPI accuracy measurements because no aligned ground truth exists for the
+  external inputs.
+- **Validity:** not test945, not FID/LPIPS, not a pathologist score, and not a
+  model promotion. The known val630 object F1 of 0.0636 independently shows a
+  genuine nucleus-instance problem, so the forward concern is not only OOD input.
+
+The improvement plan is
+[`MODEL_IMPROVEMENT_WORKPLAN.md`](MODEL_IMPROVEMENT_WORKPLAN.md). Its first
+phase repairs UAT inputs/display, RGB-DAPI preprocessing, evaluator calibration,
+true-SSIM/schedule correctness, and checkpoint ranking before any new GPU spend.
 
 ## Legacy 512 DAPI re-verification (2026-10-23)
 
@@ -371,3 +470,201 @@ texture for pixel fidelity. **Legacy 512 remains the forward DAPI default**;
 the 1024 fine-tune is not a replacement. Next forward work must preserve Dice
 (e.g. stronger nuclei loss, from-scratch 1024 training), not just L1/SSIM.
 JSON: `docs/metrics_legacy512_at1024_val50_local.json`.
+
+## Stage 2.5c — soft-Dice forward probe (2026-10-27)
+
+Kaggle T4, 4 epochs at 1024, seed legacy epoch 200, soft-threshold nuclei Dice
+weight 10. All four checkpoints were evaluated locally on the same first 50 val
+crops with hard-threshold Dice; FID/LPIPS were not computed because no epoch met
+the biological eligibility gate.
+
+| Epoch | L1 ↓ | SSIM ↑ | PSNR ↑ | Pearson ↑ | Hard Dice ↑ | Selection |
+|---:|---:|---:|---:|---:|---:|---|
+| 1 | 0.0279 | 0.7439 | 28.49 | **0.5883** | **0.4242** | **biological-best trade-off** |
+| 2 | 0.0261 | **0.7517** | 28.66 | 0.5814 | 0.3724 | composite-best (L1+SSIM) |
+| 3 | 0.0260 | 0.7454 | 28.71 | 0.5807 | 0.3978 | — |
+| 4 | **0.0259** | 0.7455 | **28.73** | 0.5866 | 0.4133 | — |
+| Legacy @1024 | 0.0289 | 0.6562 | 28.25 | 0.5846 | **0.4315** | incumbent |
+| Stage 2.5b @1024 | **0.0237** | **0.7771** | **28.86** | 0.5851 | 0.2018 | pixel-fidelity alternative |
+
+**Decision: no extension, no promotion.** Soft Dice recovers most of the lost
+thresholded Dice (0.2018→0.4242 at epoch 1), but no epoch reaches legacy 0.4315.
+The L1+SSIM best-checkpoint rule misses the biological-best epoch, confirming
+that checkpoint selection must include the intended biological utility. Pixel
+metrics also regress from Stage 2.5b. Keep legacy as forward default.
+
+Caveat: the subsequent code review found discriminator-gradient contamination in
+the paired trainer (`src/models/train_paired.py:110-161`). These are useful
+empirical results, not a clean optimizer/architecture ablation. Fix and test that
+issue before any new paired run. JSONs: `docs/metrics_stage25c_epoch{1,2,3,4}_val50.json`.
+
+## U-001 — shared-trunk warm-start pilot (2026-10-28)
+
+One generator (6,179,524 parameters) with a shared morphology trunk and
+direction-specific stems, heads, and BatchNorm, initialized by merging the
+legacy-200 forward teacher and the Stage2.5b-20 reverse teacher. T4, 512px, two
+epochs, batch 2 × accumulation 4, lr 3e-5, GAN 1 / L1 100 / SSIM 10, no nuclei
+term. The discriminator-gradient and accumulation-tail fixes were covered by
+regression tests (61 passed, 1 skipped, 3 deselected).
+
+| Model | Direction | L1 ↓ | SSIM ↑ | PSNR ↑ | Pearson ↑ | Dice ↑ |
+|---|---|---:|---:|---:|---:|---:|
+| Separate teacher | H&E→DAPI (512) | **0.0221** | **0.7662** | **29.52** | **0.5323** | **0.1638** |
+| U-001 best ep1 | H&E→DAPI (512) | 0.0236 | 0.7560 | 28.89 | 0.4709 | **0.0603** |
+| Separate teacher | DAPI→H&E (512) | **0.1451** | **0.5131** | **15.89** | **0.6505** | — |
+| U-001 best ep1 | DAPI→H&E (512) | 0.1549 | 0.4478 | 15.29 | 0.6338 | — |
+
+**Decision: reject this merged-initialization path; keep separate models.** The
+forward Dice collapse (0.1638→0.0603) and reverse SSIM drop (0.5131→0.4478) fail
+the pre-registered non-inferiority gates. Epoch 2 worsened forward Dice to
+0.0388 and reverse SSIM to 0.4281. This is not a valid from-scratch test of
+U-001: averaging independently trained trunks already damaged both directions
+(initial forward Dice 0.2696, reverse SSIM 0.1255) and pixel-only adaptation
+could not recover them. Do not spend FID/LPIPS or extend this run.
+
+Checkpoint: `checkpoint_best.pt` SHA `231325f7…9b0e`. JSONs:
+`docs/metrics_u001_best_he2dapi_512_val50.json`,
+`docs/metrics_u001_best_dapi2he_512_val50.json`;
+reverse teacher comparator:
+`docs/metrics_stage25b_reverse_best_512_val50.json`.
+
+## Phase 0 input/display correctness (2026-11-03, no GPU)
+
+The quick UAT exposed a preprocessing/display confound independent of model
+quality. Fixed in the working tree:
+
+- **RGB DAPI now uses the blue channel**, matching HEMIT `mihc[...,2]`; the old
+  Rec.601 luma conversion mapped pure blue 255 to ~29. Grayscale DAPI is passed
+  through unchanged (`src/models/infer.py:to_dapi_uint8`).
+- **Raw output is preserved.** The API still returns the raw DAPI PNG. The UI
+  provides a 0.5–99.5 percentile preview with a raw toggle and always downloads
+  the raw file, so a correctly sparse/dark DAPI is not mistaken for an empty
+  output.
+- **Parity evidence:** fast grayscale/RGB channel tests and a real H5 →
+  grayscale PNG → backend decode → channel-extraction test pass; the targeted
+  suite passed 11 tests (1 slow deselected) plus the real-artifact slow test.
+  Frontend production build passed.
+- **Normalization contract:** training uses raw RGB H&E `/127.5 - 1` and
+  `mihc[...,2]` DAPI `/255 * 2 - 1`; no Macenko step is active in the paired
+  configs. The manifest's stale reverse “luma” string was corrected to
+  `mihc[...,2]`.
+- **Same-patch evidence:** val `he[0]` + pinned epoch200 gives raw DAPI mean
+  6.17/255, p99 26, max 43; the 0.5–99.5 preview window is levels 1–29.
+  Artifacts: `data/test/p0_2_hemit_raw_dapi.png`,
+  `data/test/p0_2_hemit_preview_dapi.png`, metadata
+  `docs/p0_2_dapi_display.json`.
+
+This does not change model quality and is not a new model result. It proves the
+dark raw output is a display/normalization issue rather than an empty
+prediction.
+
+## Phase 0 independent nuclei evaluator (2026-11-04, no GPU)
+
+Added an isolated Python 3.11 evaluation environment pinned by
+`requirements-eval.txt` (`stardist 0.9.2`, `csbdeep 0.8.2`,
+`tensorflow-cpu 2.18.1`, `torch 2.15.0+cpu`). The serving venv is unchanged.
+`src/models/eval_nuclear.py` now supports Otsu or StarDist, source-stratified
+sampling, split/merge, centroid error/shift, 10 px location F1, blank-output and
+registration flags, plus reverse nuclear-location/saturation/hallucination
+metrics.
+
+Source-stratified val sample: every 10th patch, 63 patches, all 10 source
+groups, no test945.
+
+| Direction | Metric | Value (source-prefix 95% CI) |
+|---|---|---|
+| H&E→DAPI | IoU F1 | 0.0728 (0.0573–0.0893) |
+| H&E→DAPI | 10 px location F1 | 0.2418 (0.2133–0.2721) |
+| H&E→DAPI | count error | 26.2% (20.9–33.9%) |
+| H&E→DAPI | count-density Pearson | 0.877 |
+| H&E→DAPI | split / merge rate | 6.1% / 9.3% |
+| H&E→DAPI | matched centroid error | 4.37 px |
+| DAPI→H&E-like | location F1 | 0.4815 (0.4256–0.5355) |
+| DAPI→H&E-like | location precision / recall | 0.962 / 0.329 |
+| DAPI→H&E-like | median matched centroid distance | 1.64 px |
+| DAPI→H&E-like | blank output / counterfactual pass | 0% / 7 of 7 |
+
+Interpretation: forward count density is broadly right, but nuclei are largely
+mislocalized or wrongly shaped at the object level. Reverse finds a conservative
+subset of nuclei with high precision and tight alignment but low recall; the
+StarDist H&E detector visibly misses nuclei, so reverse recall is a lower bound.
+Artifacts: `docs/p0_3_stardist_he2dapi_val63.json`,
+`docs/p0_3_stardist_dapi2he_val63.json`, and
+`docs/review_p0_3_detectors/contact_sheet.png` (manual scoring pending). This is
+screening evidence, not AR-09/clinical validation.
+
+## Phase 0 training-correctness repair (2026-11-04, no GPU)
+
+- **True SSIM:** `SSIMLoss` is now a local differentiable Gaussian-window SSIM
+  (window 11, sigma 1.5, data range 1.0) instead of the kornia-or-L1/cosine
+  fallback. It matches `skimage` with Gaussian weights/sample-covariance off in
+  tests and fails closed on shape, size, or non-finite input.
+- **LR schedule:** `lr_for_epoch()` consumes `scheduler` from the training
+  config (`none`, `linear_decay`, `cosine`). The actual per-epoch LR is applied
+  to both optimizers, stored in the checkpoint, and written to
+  `val_history.jsonl`. The dual-branch schedule now declares start/end 100/200;
+  the quality config explicitly declares `scheduler: none`.
+- **Selection:** validation writes `val_history.jsonl`; training writes
+  `selection_shortlist.json` containing the top-k pixel-score candidates and
+  status `PIXEL_SHORTLIST_NOT_FINAL`. Final selection still requires P0.3 object
+  re-ranking; `checkpoint_best.pt` is not a release decision.
+- **Provenance:** checkpoints now record seed, config SHA-256, data file
+  identity/hash (or a documented size limit), git revision, SSIM backend, and
+  detector version.
+- **Smoke:** 20 steps/epoch, 2 epochs, 256 px, ngf 16, seed 7, CPU: exit 0, LR
+  decayed `1e-4` to `0`, 2 val history rows, 2-candidate shortlist. Fast suite:
+  87 passed, 1 skipped, 4 deselected.
+- `--max-steps` smoke runs no longer create `logs/train_done.flag`, so partial
+  runs cannot look complete to cron/keepalive.
+
+## P0.5 — zero-GPU candidate re-rank (2026-11-04)
+
+Val63 at native 1024, source-stratified, StarDist 2D_versatile_fluo/HE,
+bootstrap 2000. The 512 protocol was not used for this comparison because
+several 1024-trained candidates produced dim outputs that triggered a StarDist
+Clipper abort; P0.3 512 numbers remain a separate baseline. Checkpoints not in
+the manifest are recorded as `UNMANIFESTED_OR_MISMATCH`.
+
+Forward (IoU micro F1 / location F1 / count error / density r):
+
+| Candidate | micro F1 | location F1 | count err | density r |
+|---|---:|---:|---:|---:|
+| legacy e200 | **0.1328** | 0.2710 | **0.268** | **0.787** |
+| legacy e169 | **0.1348** | 0.2767 | 0.428 | 0.655 |
+| Stage2.5b best | 0.1018 | 0.2368 | 0.380 | 0.608 |
+| Stage2.5c e1 | 0.1102 | 0.2872 | 0.400 | 0.754 |
+| Stage2.5c e2 | 0.1072 | 0.2884 | 0.440 | 0.772 |
+| Stage2.5c e3 | 0.1153 | **0.3147** | 0.511 | 0.775 |
+| Stage2.5c e4 | 0.1159 | 0.3052 | 0.499 | 0.758 |
+
+Reverse (location F1 / precision / recall / median centroid distance / GT-H&E F1
+/ counterfactual):
+
+| Candidate | loc F1 | prec | rec | cdist px | GT-H&E F1 | counterfactual |
+|---|---:|---:|---:|---:|---:|---:|
+| Stage2.5b e20 | **0.5196** | 0.9920 | **0.3584** | **1.50** | **0.5716** | **7/7** |
+| Stage2.5 baseline | 0.2961 | 0.9963 | 0.1803 | 3.04 | 0.4768 | 1/7 |
+| ch2-1024 | 0.2692 | 0.9944 | 0.1621 | 2.69 | 0.4250 | 0/7 |
+
+**Decision:** keep legacy epoch200 forward and Stage2.5b epoch20 reverse. No
+better existing artifact was recovered. Stage2.5c's location-F1 gain does not
+compensate for its IoU/count regression. Artifacts: `docs/p0_5/`.
+
+## P0.6 — bidirectional failure map (2026-11-04)
+
+Script `scripts/analyze_p0_6.py`; outputs `docs/p0_6/`. In-domain val63 only;
+OOD is not scored because the only external data is the non-HEMIT quick UAT.
+Nucleus size is a DAPI-Otsu foreground/count proxy, not a measured area.
+
+- Forward: 0 dark/blank, 0 registration, 0 merge flags at the 0.15 threshold,
+  1 possible background-invention flag. F1/count error are worst in low-density
+  patches (`0.081`/`0.511`) and low-H&E-intensity patches (`0.071`/`0.530`);
+  high density raises F1 (`0.166`) but also merges (`0.101` merge rate). Atlas
+  shows over-prediction in a sparse/stromal field and merged dense nuclei.
+- Reverse: 0 displacement >5 px, 0 saturation >=1%, 0 blank, 0 GT-H&E-invention
+  flags at the `<0.3` screen. Location F1 is worst with high density (`0.443`,
+  cdist `1.75 px`) and low H&E intensity (`0.435`, cdist `1.83 px`). Atlas shows
+  under-detected synthetic nuclei and a saturated white-field artifact for
+  manual review.
+- These are screening flags, not AR-09/clinical evidence. Manual atlas scoring
+  remains the Phase 0 human gate.

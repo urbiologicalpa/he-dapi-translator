@@ -1,0 +1,21 @@
+{
+  "checkpoint": "/home/bikash/kaggle_out_u001/checkpoints/u001/checkpoint_best.pt",
+  "file_epoch": 1,
+  "split": "val",
+  "direction": "he2dapi",
+  "resolution": 512,
+  "n": 50,
+  "train_G_loss": 4.1892,
+  "val_L1": 0.0236,
+  "val_PSNR_dB": 28.89,
+  "val_SSIM": 0.756,
+  "val_Pearson": 0.4709,
+  "val_SSIM_loss_proxy": 0.196,
+  "val_Dice_thresh01": 0.0603,
+  "val_D_loss": 0.744,
+  "val_FID": null,
+  "val_LPIPS": null,
+  "metric_n": 50,
+  "note": "SSIM/Pearson are per-image skimage/numpy; Dice thresh 0.1; D-loss ~0.69=balanced",
+  "evaluated": "2026-10-28T03:54:35.722115+00:00"
+}

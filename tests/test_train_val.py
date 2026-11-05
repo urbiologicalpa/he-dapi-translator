@@ -1,7 +1,8 @@
+import pytest
 import torch
 import torch.nn as nn
 
-from src.models.train_paired import validate
+from src.models.train_paired import lr_for_epoch, validate
 
 
 class TinyGenerator(nn.Module):
@@ -26,6 +27,27 @@ def test_validate_reports_metrics():
 class ConstantGenerator(nn.Module):
     def forward(self, x):
         return torch.full_like(x[:, :1], 0.5)
+
+
+def test_linear_decay_scheduler_is_consumed_and_recorded():
+    cfg = {
+        "scheduler": "linear_decay",
+        "scheduler_start_epoch": 10,
+        "scheduler_end_epoch": 20,
+        "scheduler_end_lr": 0.0,
+    }
+    assert lr_for_epoch(1e-4, cfg, 0, 20) == pytest.approx(1e-4)
+    assert lr_for_epoch(1e-4, cfg, 10, 20) == pytest.approx(1e-4)
+    assert lr_for_epoch(1e-4, cfg, 15, 20) == pytest.approx(
+        1e-4 * (1 - 5 / 9)
+    )
+    assert lr_for_epoch(1e-4, cfg, 19, 20) == pytest.approx(0.0)
+
+
+def test_constant_schedule_and_unknown_name_fail_closed():
+    assert lr_for_epoch(2e-4, {"scheduler": "none"}, 50, 100) == 2e-4
+    with pytest.raises(ValueError, match="unknown scheduler"):
+        lr_for_epoch(2e-4, {"scheduler": "magic"}, 0, 10)
 
 
 def test_validate_uses_real_ssim_not_ssim_loss():

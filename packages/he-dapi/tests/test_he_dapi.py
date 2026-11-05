@@ -53,3 +53,12 @@ def test_cli_info(capsys):
     out = capsys.readouterr().out
     assert "he-dapi" in out
     assert "he2dapi" in out
+
+
+def test_published_weights_are_sha_pinned():
+    from he_dapi import WEIGHT_FILES, WEIGHT_SHA256
+
+    assert WEIGHT_FILES["he2dapi"] == "he2dapi_unet_epoch200.pt"
+    assert WEIGHT_SHA256["he2dapi"] == (
+        "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a"
+    )

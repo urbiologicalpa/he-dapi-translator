@@ -1,27 +1,89 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
 import CompareSlider from './components/CompareSlider.jsx'
 
-const WsiViewer = lazy(() => import('./components/WsiViewer.jsx'))
-
 const API_BASE = import.meta.env.VITE_API_BASE || ''
-const WSI_RE = /\.(svs|ome\.tiff?|tiff?)$/i
+const DAPI_WINDOW = [0.5, 99.5]
+
+function percentileFromHistogram(histogram, count, percentile) {
+  const target = Math.max(1, Math.round((percentile / 100) * count))
+  let seen = 0
+  for (let value = 0; value < histogram.length; value += 1) {
+    seen += histogram[value]
+    if (seen >= target) return value
+  }
+  return histogram.length - 1
+}
+
+async function makeDapiPreview(blob) {
+  const bitmap = await createImageBitmap(blob)
+  const canvas = document.createElement('canvas')
+  canvas.width = bitmap.width
+  canvas.height = bitmap.height
+  const context = canvas.getContext('2d', { willReadFrequently: true })
+  context.drawImage(bitmap, 0, 0)
+  bitmap.close()
+
+  const image = context.getImageData(0, 0, canvas.width, canvas.height)
+  const histogram = new Uint32Array(256)
+  let total = 0
+  for (let i = 0; i < image.data.length; i += 4) {
+    const value = image.data[i]
+    histogram[value] += 1
+    total += value
+  }
+  const count = image.data.length / 4
+  const low = percentileFromHistogram(histogram, count, DAPI_WINDOW[0])
+  const high = Math.max(low + 1, percentileFromHistogram(histogram, count, DAPI_WINDOW[1]))
+  const scale = 255 / (high - low)
+  for (let i = 0; i < image.data.length; i += 4) {
+    const value = Math.round((image.data[i] - low) * scale)
+    const display = Math.max(0, Math.min(255, value))
+    image.data[i] = display
+    image.data[i + 1] = display
+    image.data[i + 2] = display
+  }
+  context.putImageData(image, 0, 0)
+  const url = await new Promise((resolve, reject) => {
+    canvas.toBlob((next) => (next ? resolve(URL.createObjectURL(next)) : reject(new Error('Preview failed'))), 'image/png')
+  })
+  return {
+    url,
+    stats: {
+      mean: total / count,
+      low,
+      high,
+      p99: percentileFromHistogram(histogram, count, 99),
+    },
+  }
+}
 
 export default function App() {
   const [file, setFile] = useState(null)
   const [direction, setDirection] = useState('he2dapi')
   const [originalUrl, setOriginalUrl] = useState(null)
   const [resultUrl, setResultUrl] = useState(null)
+  const [rawResultUrl, setRawResultUrl] = useState(null)
+  const [previewResultUrl, setPreviewResultUrl] = useState(null)
+  const [resultStats, setResultStats] = useState(null)
+  const [resultDirection, setResultDirection] = useState(null)
+  const [displayMode, setDisplayMode] = useState('window')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [viewerOpen, setViewerOpen] = useState(false)
   const [health, setHealth] = useState(null)
   const urls = useRef([])
+  const resultUrls = useRef([])
+
+  const revokeResults = useCallback(() => {
+    resultUrls.current.forEach((u) => URL.revokeObjectURL(u))
+    resultUrls.current = []
+  }, [])
 
   const revokeAll = useCallback(() => {
     urls.current.forEach((u) => URL.revokeObjectURL(u))
     urls.current = []
-  }, [])
+    revokeResults()
+  }, [revokeResults])
 
   useEffect(() => {
     fetch(`${API_BASE}/health`)
@@ -38,6 +100,10 @@ export default function App() {
       revokeAll()
       setFile(f)
       setResultUrl(null)
+      setRawResultUrl(null)
+      setPreviewResultUrl(null)
+      setResultStats(null)
+      setResultDirection(null)
       setError(null)
       const src = URL.createObjectURL(f)
       urls.current.push(src)
@@ -49,12 +115,11 @@ export default function App() {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     multiple: false,
-    maxSize: 500 * 1024 * 1024,
+    maxSize: 64 * 1024 * 1024,
     accept: {
       'image/png': ['.png'],
       'image/jpeg': ['.jpg', '.jpeg'],
-      'image/tiff': ['.tif', '.tiff', '.ome.tif', '.ome.tiff'],
-      'application/octet-stream': ['.svs'],
+      'image/tiff': ['.tif', '.tiff'],
     },
   })
 
@@ -62,7 +127,13 @@ export default function App() {
     if (!file || loading) return
     setLoading(true)
     setError(null)
-    const endpoint = WSI_RE.test(file.name) ? '/translate/wsi' : '/translate'
+    revokeResults()
+    setResultUrl(null)
+    setRawResultUrl(null)
+    setPreviewResultUrl(null)
+    setResultStats(null)
+    setResultDirection(null)
+    const endpoint = '/translate'
     const body = new FormData()
     body.append('file', file)
     try {
@@ -80,9 +151,23 @@ export default function App() {
         throw new Error(detail)
       }
       const blob = await res.blob()
-      const out = URL.createObjectURL(blob)
-      urls.current.push(out)
-      setResultUrl(out)
+      const raw = URL.createObjectURL(blob)
+      resultUrls.current.push(raw)
+      setRawResultUrl(raw)
+      setResultUrl(raw)
+      setResultDirection(direction)
+      setDisplayMode('window')
+      if (direction === 'he2dapi') {
+        try {
+          const preview = await makeDapiPreview(blob)
+          resultUrls.current.push(preview.url)
+          setPreviewResultUrl(preview.url)
+          setResultUrl(preview.url)
+          setResultStats(preview.stats)
+        } catch {
+          setPreviewResultUrl(null)
+        }
+      }
     } catch (e) {
       setError(e.message || 'Translation failed')
     } finally {
@@ -95,8 +180,16 @@ export default function App() {
     setFile(null)
     setOriginalUrl(null)
     setResultUrl(null)
+    setRawResultUrl(null)
+    setPreviewResultUrl(null)
+    setResultStats(null)
+    setResultDirection(null)
     setError(null)
   }
+
+  const isDapiResult = resultDirection === 'he2dapi'
+  const visibleResultUrl = isDapiResult && displayMode === 'raw' ? rawResultUrl : resultUrl
+  const downloadUrl = rawResultUrl || resultUrl
 
   return (
     <div className="app">
@@ -126,7 +219,7 @@ export default function App() {
               </button>
             </div>
             <span className="hint">
-              patch: PNG/JPG/TIFF · whole slide: SVS/OME-TIFF · max 500 MB upload
+              patch only: PNG/JPG/TIFF · max 64 MB / 16 MP · whole-slide inference unavailable
             </span>
           </div>
 
@@ -156,12 +249,9 @@ export default function App() {
               Clear
             </button>
             {resultUrl && (
-              <>
-                <a className="button" href={resultUrl} download={`synthetic_${direction}.png`}>
-                  Download PNG
-                </a>
-                <button onClick={() => setViewerOpen(true)}>Open WSI viewer</button>
-              </>
+              <a className="button" href={downloadUrl} download={`synthetic_${resultDirection}.png`}>
+                {isDapiResult ? 'Download raw DAPI PNG' : 'Download PNG'}
+              </a>
             )}
           </div>
 
@@ -172,12 +262,42 @@ export default function App() {
           <section className="panel result">
             <div className="result-head">
               <h2>Result</h2>
-              <span className="badge warn">SYNTHETIC</span>
+              <div className="result-tools">
+                {isDapiResult && previewResultUrl && (
+                  <div className="segmented compact" role="group" aria-label="DAPI display window">
+                    <button
+                      className={displayMode === 'window' ? 'active' : ''}
+                      onClick={() => {
+                        setDisplayMode('window')
+                        setResultUrl(previewResultUrl)
+                      }}
+                    >
+                      Auto window
+                    </button>
+                    <button
+                      className={displayMode === 'raw' ? 'active' : ''}
+                      onClick={() => {
+                        setDisplayMode('raw')
+                        setResultUrl(rawResultUrl)
+                      }}
+                    >
+                      Raw
+                    </button>
+                  </div>
+                )}
+                <span className="badge warn">SYNTHETIC</span>
+              </div>
             </div>
-            <CompareSlider before={originalUrl} after={resultUrl} />
+            <CompareSlider before={originalUrl} after={visibleResultUrl} />
+            {isDapiResult && resultStats && (
+              <p className="hint">
+                Raw DAPI mean {resultStats.mean.toFixed(1)}/255, p99 {resultStats.p99}/255. Preview
+                uses a {resultStats.low}–{resultStats.high} percentile window; the download is raw.
+              </p>
+            )}
             <p className="disclaimer">
-              Predicted {direction === 'he2dapi' ? 'DAPI' : 'H&amp;E'} is synthetic and must not be
-              used for clinical diagnosis.
+              Predicted {resultDirection === 'he2dapi' ? 'DAPI' : 'H&amp;E'} is synthetic and must
+              not be used for clinical diagnosis.
             </p>
           </section>
         )}
@@ -186,19 +306,15 @@ export default function App() {
           <h2>System</h2>
           <p>
             {health
-              ? `backend online · ${(health.models || []).join(', ')}`
+              ? `backend ${health.status} · ${Object.entries(health.models || {})
+                  .map(([name, model]) => `${name}:${model.ready ? 'ready' : 'unavailable'}`)
+                  .join(' · ')}`
               : 'backend offline (start it with `uvicorn src.backend.main:app --port 8000`)'}
           </p>
         </section>
       </main>
 
-      <footer>H&amp;E ↔ DAPI · Pix2Pix + CycleGAN · CPU-friendly tiled inference</footer>
-
-      {viewerOpen && resultUrl && (
-        <Suspense fallback={null}>
-          <WsiViewer src={resultUrl} onClose={() => setViewerOpen(false)} />
-        </Suspense>
-      )}
+      <footer>H&amp;E ↔ DAPI · research patch inference · not for diagnosis</footer>
     </div>
   )
 }

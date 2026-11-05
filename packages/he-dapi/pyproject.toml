@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "he-dapi"
-version = "0.1.1"
+version = "0.1.2"
 description = "H&E <-> DAPI virtual staining: inference library + CLI (early/alpha)"
 readme = "README.md"
 requires-python = ">=3.10"

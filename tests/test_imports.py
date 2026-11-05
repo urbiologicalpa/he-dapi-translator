@@ -35,9 +35,7 @@ def test_tiling_merge():
 
 def test_infer_patch(tmp_path):
     import numpy as np
-    from PIL import Image
     from src.models.infer import run_torch_model
     tile = np.random.randint(0,255,(64,64,3),dtype=np.uint8)
-    # Don't require torch - fallback dummy should work
-    res = run_torch_model(tile, "he2dapi")
+    res = run_torch_model(tile, "he2dapi", dummy=True)
     assert res.shape in [(64,64),(64,64,1),(64,64,3)]

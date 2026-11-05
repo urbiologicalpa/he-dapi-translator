@@ -89,10 +89,12 @@ Each file contains:
 |---|---|---|
 | `he` | `(N, 1024, 1024, 3)` uint8 | H&E, optionally Macenko-normalized |
 | `mihc` | `(N, 1024, 1024, 3)` uint8 | raw mIHC channels |
-| `dapi` | `(N, 1024, 1024)` uint8 | `mihc[..., 0]` |
+| `dapi` | `(N, 1024, 1024)` uint8 | `mihc[..., 2]` |
 
 Attributes include `patch_size`, `num_pairs`, `source`, `channel_order`,
-`dapi_channel=0`, `macenko`, and `macenko_reference`.
+`dapi_channel=2`, `macenko`, and `macenko_reference`. The current builder writes
+this corrected cache; older 1024 H5 files have a stale ch0 cache, so the loader
+always prefers raw `mihc[...,2]`.
 
 Expected storage with gzip level 4 is about **10.4 GB total** (~7.3 GB train,
 ~1.2 GB val, ~1.85 GB test). This fits a Kaggle dataset while remaining
@@ -105,8 +107,8 @@ python - <<'PY'
 import h5py
 with h5py.File("data/processed/hemit_val_1024.h5", "r") as f:
     print(f.attrs["channel_order"], f.attrs["dapi_channel"])
-    assert (f["dapi"][0] == f["mihc"][0, ..., 0]).all()
-    assert not (f["dapi"][0] == f["mihc"][0, ..., 2]).all()
+    assert (f["dapi"][0] == f["mihc"][0, ..., 2]).all()
+    assert f.attrs["dapi_channel"] == 2
 print("DAPI channel OK")
 PY
 ```

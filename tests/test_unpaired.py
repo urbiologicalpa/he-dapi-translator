@@ -9,7 +9,7 @@ from src.models.train_unpaired import ResnetGenerator
 
 
 def test_resnet_generator_shape_and_range():
-    G = ResnetGenerator(in_ch=1, out_ch=3, ngf=8, n_blocks=1).eval()
+    G = ResnetGenerator(in_ch=1, out_ch=3).eval()
     with torch.no_grad():
         out = G(torch.randn(1, 1, 32, 32) * 10)
     assert out.shape == (1, 3, 32, 32)
@@ -37,7 +37,7 @@ def test_unpaired_h5_only_dataset(tmp_path: Path):
 def test_reverse_infer_loads_cyclegan_checkpoint(tmp_path: Path):
     from src.models.infer import run_torch_model
 
-    G = ResnetGenerator(in_ch=1, out_ch=3, ngf=8, n_blocks=1).eval()
+    G = ResnetGenerator(in_ch=1, out_ch=3).eval()
     ckpt = tmp_path / "cyclegan.pt"
     torch.save({"G": G.state_dict()}, ckpt)
     tile = np.random.default_rng(0).integers(0, 255, (32, 32), dtype=np.uint8)

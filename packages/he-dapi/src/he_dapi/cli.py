@@ -21,12 +21,13 @@ def _cmd_translate(args) -> int:
 
 def _cmd_info(_args) -> int:
     from . import __version__
-    from .model import HF_REPO_ID, WEIGHT_FILES
+    from .model import HF_REPO_ID, WEIGHT_FILES, WEIGHT_SHA256
 
     print(f"he-dapi {__version__}")
     print(f"weights repo: https://huggingface.co/{HF_REPO_ID}")
     for direction, filename in WEIGHT_FILES.items():
         print(f"  {direction:<8} -> {filename}")
+        print(f"  {'sha256':<8}    {WEIGHT_SHA256[direction]}")
     return 0
 
 

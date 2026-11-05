@@ -1,19 +1,19 @@
 {
   "project": "he-dapi-translator",
-  "updated": "2026-10-27T13:44:00Z",
-  "status": "STAGE25C_FORWARD_SOFT_DICE_RUNNING; REVERSE_DIMINISHING_RETURNS",
-  "overall_percent": 56,
+  "updated": "2026-11-04T05:44:37Z",
+  "status": "M1_REAL_ARTIFACT_GATE_PASSED; M2_VAL630_COMPLETE; M2_BIOLOGICAL_PROXY_COMPLETE; QUICK_UAT_COMPLETE; BIDIRECTIONAL_WORKPLAN_ACTIVE; PHASE0_P0.2_COMPLETE_NO_ACTIVE_TRAINING",
+  "overall_percent": 62,
   "machine": {
     "cpu": "Intel i5-10210U 8vCPU 4c/8t",
     "ram_gb": 3.7,
     "swap_gb": 1.0,
     "gpu": null,
     "kaggle_gpu": "2x Tesla T4 15.64GB (verified 2026-10-20)",
-    "disk_free_gb": 34.0,
+    "disk_free_gb": 30.9,
     "budget_per_process_gb": 1.5,
     "spike_threshold_mb": 500,
     "wsi_canvas_budget_mb": 512,
-    "disk_note": "Windows C: 34002MB free at 2026-10-27 13:44 UTC; preflight SAFE. Preflight gates launches/pulls at 8192MB.",
+    "disk_note": "Windows C: 24643MB free at 2026-10-27 18:50 UTC; preflight SAFE. Preflight gates launches/pulls at 8192MB.",
     "ext4_vhdx_gb": 155.4,
     "ext4_vhdx_note": "155.4GiB logical; the vhdx file still reports ~156GB allocated and has not been compacted. Deleting inside WSL does not shrink it; compaction needs a Windows shutdown + diskpart/Optimize-VHD."
   },
@@ -96,9 +96,10 @@
       "L1": 0.0221,
       "json": "docs/metrics_dapi_512_legacy_val50.json",
       "h5_target": "dapi == mihc[...,2] (array-equal, train+val, verified 2026-10-23)",
-      "hf_file": "urbiologicalpa/he-dapi-translator/he2dapi_unet_epoch169.pt",
-      "hf_sha256": "c87751bbcdf2e80c43a691e4d576f0ece73cdc3b1414acd789a1d9b96ae2afdc",
-      "hf_tensor_match": "46/46 generator tensors equal to checkpoint_epoch169.pt[\"G\"]",
+      "hf_file": "urbiologicalpa/he-dapi-translator/he2dapi_unet_epoch200.pt",
+      "hf_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "hf_tensor_match": "46/46 generator tensors equal to generator_last.pt / checkpoint_epoch200.pt[\"G\"]",
+      "hf_commit": "30f820b58367a6eec1dcab1464bb106dac3dc57c",
       "status": "verified",
       "epoch169": {
         "json": "docs/metrics_dapi_512_legacy_epoch169_val50.json",
@@ -111,10 +112,11 @@
         "note": "HF published generator; 50 val crops, 512px"
       },
       "artifact_alignment": {
-        "status": "mismatch",
-        "hf": "epoch169 (c87751...)",
-        "api_docker_local": "epoch200 generator_last.pt (849697...)",
-        "action": "publish epoch200 and update WEIGHT_FILES, or pin epoch169 everywhere, before v0.2.0"
+        "status": "resolved_source",
+        "hf": "epoch200 (849697...), published 2026-10-28 commit 30f820b5",
+        "api_docker_local": "epoch200 generator_last.pt (849697...), manifest-pinned",
+        "package_source": "he-dapi 0.1.2 pins epoch200 SHA and verifies Hub downloads",
+        "remaining": "PyPI 0.1.2 republish; PyPI 0.1.1 still serves epoch169"
       }
     }
   },
@@ -158,7 +160,7 @@
         "data/processed/hemit_{train,val,test}_256.h5 (derived)",
         "Kaggle T4 verified"
       ],
-      "optimization": "Paired U-Net selected; Stage 2.5 reverse complete; Stage 2.5b forward long run launched 2026-10-24 03:10 UTC"
+      "optimization": "Paired U-Net selected; Stage 2.5/2.5b/2.5c and U-001 closed. Bidirectional workplan: forward object fidelity (Tranche A), reverse information/rendering (Tranche B), shared architecture only after both pass. No training while quota exhausted."
     },
     {
       "id": 3,
@@ -176,14 +178,14 @@
     {
       "id": 4,
       "name": "Validation",
-      "status": "PARTIAL",
-      "percent": 35,
+      "status": "IN_PROGRESS",
+      "percent": 60,
       "artifacts": [
         "docs/RESULTS.md",
         "docs/ABLATION_PANCK.md",
         "docs/metrics_panck_512.json"
       ],
-      "optimization": "full 630 val + 945 test; no 30-image claims"
+      "optimization": "Selected-artifact val630 + source-prefix CIs and object proxy complete; quick patch UAT OOD. Bidirectional Phase 0 repairs evaluator/input; release requires independent forward and reverse gates. test945 reserved."
     },
     {
       "id": 5,
@@ -199,13 +201,29 @@
     }
   ],
   "next_actions": [
-    "Forward Stage 2.5c soft-Dice probe RUNNING: evaluate hard Dice/FID/LPIPS after 4 epochs; require Dice > 0.2018 without material L1/SSIM collapse before extending",
+    "QUICK M2 PATCH UAT COMPLETE 2026-11-03; server stopped. User: DAPI->H&E promising but improvable; H&E->DAPI needs substantially more work. Inputs were external/schematic (maxpmx/OOD), not HEMIT, so this is usability evidence only. Outputs data/test/synthetic_{he2dapi,dapi2he}.png; no test945.",
+    "DeepSeek 2026-11-04: P0.3 IMPLEMENTED, manual detector review pending. StarDist val63 across all 10 sources: forward IoU F1 0.0728, location F1 0.2418, count error 26.2%; reverse location F1 0.4815, precision 0.9618, recall 0.3294, median centroid distance 1.64px, blank-input counterfactual 7/7 pass. Review sheet docs/review_p0_3_detectors/contact_sheet.png. No training/test945.",
+    "DeepSeek 2026-11-04: P0.4 COMPLETE for train_paired.py. Local true SSIM replaces the kornia/L1-cosine fallback and matches skimage in tests; scheduler now consumed and actual LR recorded; seed/config/data/code provenance stored; val_history + top-k selection_shortlist written with status PIXEL_SHORTLIST_NOT_FINAL (object re-rank required). 20-step CPU smoke passed; 87 fast tests passed. No training/test945.",
+    "DeepSeek 2026-11-04: P0.5/P0.6 COMPLETE. Val63/1024 re-rank found no better existing artifact: keep legacy e200 forward (micro F1 0.1328, count err 0.268, density r 0.787) and Stage2.5b e20 reverse (location F1 0.5196, cdist 1.50px, counterfactual 7/7); Stage2.5c e3 location F1 0.3147 but worse IoU/count. Failure maps/atlases in docs/p0_6: forward errors concentrate in low density/H&E intensity; reverse in high density/low intensity; no dark/blank/registration/merge flags at thresholds, one forward background-invention flag. OOD unscored; manual atlas review remains the Phase 0 human gate.",
+    "DeepSeek 2026-11-04: Phase 0 human-gate packets ready: docs/review_p0_3_detectors/scoring_sheet.csv (48 panel rows) and docs/p0_6/manual_review_sheet.csv (8 worst-case rows), plus README instructions. No scores entered; Phase 0 exit remains blocked on human adjudication and the OOD decision.",
+    "DeepSeek 2026-11-04: OPERATIONAL: logs/train_done.flag is the cron guard and must not be deleted; deleting it triggers boot_launch.sh to relaunch train_paired. At 07:10/16:15 this caused a no-op resume at epoch200 (zero epochs) that re-saved generator_last.pt with unchanged SHA 849697d7... and recreated the flag. No weight change, no GPU. Leave flag in place.",
+    "DeepSeek 2026-11-04: BIDIRECTIONAL REFRAME. Current stage is Phase 0 (P0.3-P0.6 complete; manual review pending), no GPU. USP = one validated bidirectional workflow, two direction-specific generators, independent gates. Forward is the quantitative anchor; reverse is first-class Phase 2 and must stay labeled H&E-like. A shared architecture is only an optional post-gate efficiency test.",
+    "DeepSeek 2026-11-04: optimized Phase 0 launch order: P0.3 freeze/validate nuclei detector + reverse metrics (implemented; manual review pending) -> P0.4 true SSIM/scheduler/selection correctness -> P0.5 zero-GPU re-rank both directions -> P0.6 bidirectional failure map. Then Tranche A forward F1 (6-8 T4h), Tranche B reverse R1/R2 (8-12 T4h), Tranche C bidirectional coverage, Tranche D optional shared architecture. Quota exhausted; no training.",
+    "Forward H&E->DAPI is the quantitative anchor: object F1 0.0636 with count-density r=0.929 means nucleus instance fidelity is the blocker. Do not spend quota on global soft Dice, CycleGAN, native-1x diffusion, large Swin/ViT, or another merged warm start.",
+    "Reverse is first-class but gate-limited: test DAPI-only vs DAPI+panCK information ceiling, then conservative rendering; add hallucination counterfactuals and abstention. A forward pass alone cannot authorize a bidirectional release.",
+    "M2 val630 COMPLETE 2026-11-02 06:46 UTC: both selected checkpoints, 630 rows/10 source groups each. Forward SSIM 0.7389 (CI 0.7261-0.7510), L1 0.02523, Pearson 0.5072, Dice 0.1526; reverse SSIM 0.4672 (CI 0.4278-0.5078), L1 0.10536, Pearson 0.6906. Test945 untouched.",
+    "M2 biological proxy + blinded GT review COMPLETE 2026-11-02 07:41 UTC (DeepSeek): forward val630 Otsu+watershed object F1 0.0636 (CI 0.0499-0.0772), count-density r=0.929, mean counts 226.1 vs 214.0; 7 patches predict <=2 objects. 16-case blinded A/B packs ready in docs/review_m2/. Proxy-only, not clinical AR-09; pathologist scoring pending.",
+    "After blinded review: pathologist scoring and representative patch UAT; test945 only after M2 passes. No further GPU training unless these gates identify model quality as the blocker.",
+    "M1 real both-direction artifact/signature gate PASSED; 66 non-slow tests passed. Remaining M1 work: exact SHA propagation/UI/package/container UAT and PyPI 0.1.2 republish (ask first).",
+    "P0 patch LANDED (uncommitted): fail-closed SHA-verified model manifest, model-ID/SHA headers, 64MB/16MP streamed uploads, one inference worker, /translate/wsi disabled (501), ragged/small tiling fixed. HF epoch200 published 2026-10-28 (commit 30f820b5, SHA 849697d7); remaining AR-03 gap is PyPI 0.1.2 republish (ask first).",
+    "Architecture review AR-01..AR-12 proposed: M0 correctness freeze -> M1 patch MVP -> M2 val630 biological/product UAT (docs/ARCHITECTURE_REVIEW.md)",
+    "U-001 warm-start REJECTED: forward Dice 0.0603 vs teacher 0.1638, reverse SSIM 0.4478 vs 0.5131; keep separate models, no extension/FID spend (docs/RESULTS.md)",
+    "Forward Stage 2.5c COMPLETE + EVALUATED: Dice by epoch 0.4242/0.3724/0.3978/0.4133; none reaches legacy 0.4315, no extension or FID/LPIPS spend; legacy remains default",
     "Reverse: stop extending; keep epoch 20 as perceptual default (FID/LPIPS/SSIM/Pearson) and epoch 22 as L1/PSNR alternative",
     "Forward: legacy 512 remains default (best FID 129.99 + Dice 0.4315 at 1024) until the Dice probe passes",
-    "Run full val 630 + test 945 with bootstrap CIs on the selected forward/reverse checkpoints",
-    "Upload hemit_test_1024.h5 to Kaggle before the release test gate",
-    "Pathologist qualitative review of reverse outputs (SSIM ~0.51 / PSNR ~15.9 is still weak)",
-    "Host: compact WSL ext4.vhdx from Windows (requires wsl --shutdown) to reclaim ~50GB on C:; C: now 37GB free after cache cleanup",
+    "Upload hemit_test_1024.h5 to Kaggle before the M3 release test gate",
+    "Pathologist qualitative review of reverse outputs (SSIM ~0.467 / PSNR ~17.6 is still weak)",
+    "Host: compact WSL ext4.vhdx from Windows (requires wsl --shutdown) to reclaim ~50GB on C:",
     "Align HF/API/Docker checkpoint SHA before v0.2.0; ask before publishing",
     "Rotate exposed Kaggle token"
   ],
@@ -301,6 +319,42 @@
     {
       "date": "2026-10-27",
       "note": "Resumed the quota-interrupted forward Dice work. Fixed NucleiDiceLoss with a differentiable soft prediction mask, retained hard-threshold Dice for comparable eval, and added regression tests (48 passed, 3 deselected). Uploaded code bundle SHA 53c273e5... and launched bikasash/he-dapi-paired-stage25c-forward-dice v1 at 13:44 UTC (4 epochs, soft Dice weight 10); RUNNING with correct config/seed confirmed. Monitor PID 9831; preflight SAFE, C: 34.0GB."
+    },
+    {
+      "date": "2026-10-27",
+      "note": "Stage2.5c COMPLETE 16:00 UTC and all checkpoints pulled. All-epoch eval COMPLETE: hard Dice 0.4242/0.3724/0.3978/0.4133; no epoch passed legacy 0.4315, no extension or FID spend. Repo-wide review plus multi-agent model research documented AR-01..AR-12 and U-001 shared-trunk candidate (~6.180M vs 12.341M separate parameters), with literature, equations, compute accounting and falsification gates. D-gradient and accumulation-tail fixes are prerequisites. Corrected DATA/README ch2 examples."
+    },
+    {
+      "date": "2026-10-28",
+      "note": "Implemented/tested U-001 (6,179,524 params), fixed AR-01 discriminator contamination and accumulation tails; 61 passed, 1 skipped, 3 deselected. Ran 2-epoch 512px warm-start T4 pilot. REJECTED: best ep1 fwd Dice 0.0603 vs teacher 0.1638, rev SSIM 0.4478 vs 0.5131; ep2 worse. Merged independent trunks caused initial damage (fwd Dice 0.2696, rev SSIM 0.1255) and pixel-only fine-tuning could not recover. Keep separate models; no FID/extension. Added unified eval/inference support, U-001 metrics JSONs, and reverse teacher-at-512 comparator."
+    },
+    {
+      "date": "2026-10-28",
+      "note": "P0 product-correctness patch landed uncommitted: added resources/models/manifest.json with pinned SHA-256 for legacy forward epoch200 and selected reverse Stage2.5b epoch20; backend resolves and verifies both, fails closed (503), and returns X-Model-Id/X-Model-SHA256. Uploads stream with 64MB/16MP hard limits; inference runs in one worker thread; /translate/wsi returns 501 and UI WSI claims/viewer removed. Fixed tiled inference for ragged and sub-tile images with edge clipping and rounded blending; 65 passed, 1 skipped, 3 deselected. HF epoch200 was then published (commit 30f820b5) and package source bumped to 0.1.2 with SHA-pinned Hub downloads; PyPI 0.1.2 republish is the remaining AR-03 gap."
+    },
+    {
+      "date": "2026-11-02",
+      "note": "No active training after reboot; host preflight SAFE. Closed the M1 real both-direction artifact/signature gate with pinned SHA, real HEMIT patch inference, output contract and synthetic/model headers. Added fail-closed manifest-aware eval, per-image provenance/metrics, deterministic source-prefix cluster bootstrap CIs and regression tests (60 non-slow + 1 artifact slow passed; 2-image eval smoke passed). Launched M2 sequential CPU val630 forward/reverse at 06:16 UTC, launcher PID 4038, logs/m2_val630.log; test945 untouched."
+    },
+    {
+      "date": "2026-11-02",
+      "note": "M2 val630 completed both directions (06:46 UTC). DeepSeek reconciled stale RUNNING docs, verified GT dapi==mihc[...,2], and completed the object-level nuclei proxy + blinded GT review packs at 07:41 UTC. Object F1 0.0636, count-density r=0.929; 7 patches predict <=2 objects. Added shared generator loader/custom bootstrap metrics, eval_nuclear.py, and tests (66 passed). Proxy-only: no test945, training, or promotion."
+    },
+    {
+      "date": "2026-11-03",
+      "note": "Post-reboot crash report reviewed; previous shutdown was orderly and preflight SAFE (C: 32.6GB, SwapFree 1024MB). Tracker selected representative patch UAT, not more training. Built the production frontend and launched the UI/API at http://localhost:8000/ (PID 1955, logs/m2_patch_uat.log); /health, /models, and UI HTTP 200 verified with both pinned model SHAs. Human UAT and blinded pathologist scoring remain pending; test945 untouched."
+    },
+    {
+      "date": "2026-11-03",
+      "note": "Quick UAT completed and server stopped: user found DAPI->H&E promising but improvable and H&E->DAPI substantially weaker. DeepSeek audit found the UAT inputs were external/schematic OOD, but val630 object F1 0.0636 confirms a real nucleus-instance problem. DeepSeek added docs/MODEL_IMPROVEMENT_WORKPLAN.md with a no-GPU Phase 0 (UAT input/display parity, RGB-DAPI luma fix, independent detector/evaluator repair, true-SSIM and LR-scheduler correctness, checkpoint re-ranking) and one capped 6-8 T4-hour instance-aware forward experiment after quota reset. No training/test945 accessed; reverse remains assistive only."
+    },
+    {
+      "date": "2026-11-03",
+      "note": "DeepSeek Phase 0 P0.2 complete: replaced Rec.601 luma with blue-channel DAPI extraction (grayscale preserved); UI 0.5-99.5 percentile preview with raw toggle/download while API remains raw; corrected manifest reverse preprocessing to mihc[...,2]. Same-patch val artifact raw mean 6.17/p99 26/max 43, window 1-29. Added fast grayscale/RGB/API parity tests and real-H5 parity. 78 tests passed, 1 skipped, 4 deselected; real-artifact slow test and frontend build passed. No training, Kaggle, test945, or promotion."
+    },
+    {
+      "date": "2026-11-04",
+      "note": "DeepSeek bidirectional reframe: product USP is one validated H&E<->DAPI workflow with two direction-specific generators and independent gates, not a forward-only model with a reverse demo. Reverse promoted to Phase 2 ahead of forward coverage; DAPI-only vs DAPI+panCK and hallucination controls are first-class. Added reverse metrics and a bidirectional release gate; optional shared architecture deferred until both directions pass. Current stage remains Phase 0, P0.2 complete, P0.3 next. No training launched."
     }
   ],
   "stage25": {
@@ -410,8 +464,8 @@
     }
   },
   "kaggle": {
-    "checked_utc": "2026-10-24T03:10:00Z",
-    "dapi_job": "stage25b_forward_running; stage25_eval_running",
+    "checked_utc": "2026-11-03T05:51:49Z",
+    "dapi_job": "none; quota exhausted; Stage 2.5b forward/reverse complete",
     "reason": "R-007 completed 12:13 UTC (10/10 epochs, exit 0) but has no valid FID/LPIPS and a Tanh/[0,1] mismatch; paired U-Net selected; no more CycleGAN GPU spend",
     "gpu_remaining_hours": "fresh weekly quota after 2026-10-24T00:00:00Z reset (expect ~30h)",
     "quota_refresh": "2026-10-24T00:00:00",
@@ -559,25 +613,26 @@
     },
     "stage25_eval": {
       "kernel": "bikasash/he-dapi-paired-stage25-eval",
-      "status": "running",
+      "status": "cancelled_after_fid_lpips_weight_download_hang; local eval used",
       "scope": "val 630 + FID/LPIPS 50; test skipped"
     },
     "stage25b_forward": {
       "kernel": "bikasash/he-dapi-paired-stage25b-forward",
-      "status": "running",
+      "status": "COMPLETE",
       "epochs": 20,
-      "expected_hours": 10.0
+      "expected_hours": 10.0,
+      "completed_utc": "2026-10-24T13:12:00Z"
     }
   },
   "host_safety": {
-    "checked_utc": "2026-10-24T03:06:27Z",
+    "checked_utc": "2026-11-03T05:04:03Z",
     "status": "GREEN",
-    "c_free_mb": 12884,
+    "c_free_mb": 32556,
     "incident_utc": "2026-10-23T09:30:01Z",
     "cause": "Windows C: full; WSL ext4.vhdx cannot grow; ENOSPC/0-byte artifact and host-side VM termination",
     "guard": "scripts/crash_guard.sh",
     "guard_cron": "@reboot --boot-check; */5 --sample",
-    "preflight": "SAFE (C: 12884MB >= 8192MB, SwapFree 1023MB; 1 known 0-byte warning)",
+    "preflight": "SAFE post-reboot/pre-UAT (C: 32556MB >= 8192MB, SwapFree 1024MB; 1 unrelated truncated historical checkpoint warning)",
     "hard_rule": "no training launch and no Kaggle output pull until --preflight exits 0",
     "resolution_utc": "2026-10-23T10:37:00Z",
     "reclaimed_gb": {
@@ -940,7 +995,7 @@
     "best_composite": "epoch 22"
   },
   "stage25c_forward_dice": {
-    "status": "RUNNING",
+    "status": "COMPLETE_EVALUATED_NO_EXTENSION",
     "kernel": "bikasash/he-dapi-paired-stage25c-forward-dice",
     "kernel_version": 1,
     "launched_utc": "2026-10-27T13:44:00Z",
@@ -969,6 +1024,279 @@
     "monitor_log": "logs/kaggle_stage25c_forward_dice_monitor.log",
     "tests": "48 passed, 3 deselected",
     "preflight": "SAFE; C: 34002MB; SwapFree 1024MB",
-    "gate": "hard Dice > Stage 2.5b 0.2018 without material L1/SSIM collapse; then FID/LPIPS and full-split validation"
+    "completed_utc": "2026-10-27T16:00:58Z",
+    "output_pulled": true,
+    "epochs_completed": 4,
+    "composite_best_epoch": 2,
+    "composite_best_val": {
+      "L1": 0.0261,
+      "SSIM": 0.7517,
+      "PSNR": 28.66,
+      "score": 0.0882,
+      "n": 50
+    },
+    "offline_eval_status": "COMPLETE",
+    "offline_eval_log": "logs/stage25c_eval_all.log",
+    "eval_epochs": [
+      {
+        "epoch": 1,
+        "Dice": 0.4242,
+        "L1": 0.0279,
+        "SSIM": 0.7439,
+        "PSNR": 28.49,
+        "Pearson": 0.5883,
+        "json": "docs/metrics_stage25c_epoch1_val50.json"
+      },
+      {
+        "epoch": 2,
+        "Dice": 0.3724,
+        "L1": 0.0261,
+        "SSIM": 0.7517,
+        "PSNR": 28.66,
+        "Pearson": 0.5814,
+        "json": "docs/metrics_stage25c_epoch2_val50.json"
+      },
+      {
+        "epoch": 3,
+        "Dice": 0.3978,
+        "L1": 0.026,
+        "SSIM": 0.7454,
+        "PSNR": 28.71,
+        "Pearson": 0.5807,
+        "json": "docs/metrics_stage25c_epoch3_val50.json"
+      },
+      {
+        "epoch": 4,
+        "Dice": 0.4133,
+        "L1": 0.0259,
+        "SSIM": 0.7455,
+        "PSNR": 28.73,
+        "Pearson": 0.5866,
+        "json": "docs/metrics_stage25c_epoch4_val50.json"
+      }
+    ],
+    "biological_best_epoch": 1,
+    "verdict": "soft Dice recovered 0.2018 -> 0.4242 but no epoch reached legacy 0.4315; composite selection missed biological best; no extension/FID spend; legacy remains default",
+    "gate": "closed: no epoch met hard Dice >= 0.4315; optimizer fix required before any further paired run"
+  },
+  "architecture_review": {
+    "date": "2026-10-27",
+    "status": "PROPOSED",
+    "document": "docs/ARCHITECTURE_REVIEW.md",
+    "actions": "AR-01..AR-12",
+    "priority": "optimizer correctness, fail-closed inference, manifest parity, truthful patch MVP, biological validation",
+    "documentation_fixes": "DATA.md and README ch2 metadata/assertions corrected; canonical PLAN refresh pending"
+  },
+  "u001": {
+    "status": "WARMSTART_REJECTED",
+    "document": "docs/MODEL_RESEARCH.md",
+    "kernel": "bikasash/he-dapi-u001-shared-trunk-pilot",
+    "launched_utc": "2026-10-28T02:49:46Z",
+    "monitor_pid": 24414,
+    "monitor_log": "logs/kaggle_u001_monitor.log",
+    "output": "/home/bikash/kaggle_out_u001",
+    "code_dataset": "bikasash/he-dapi-code-u001",
+    "code_bundle_sha256": "c46c8b3bb54ab850fa10b5dece638e11116d012c33a59b5e563fd537ec1fc377",
+    "forward_seed_sha256": "6789d7d244cc6ac93dffd98a30ed2c17498aa7ee6081560dedac5173b44042aa",
+    "reverse_seed_sha256": "652438e1906a61994c1af8db5e8f0932b91184f2722deacdf1c751fd360fd108",
+    "hypothesis": "one shared-morphology trunk with H&E/DAPI stems, heads and direction-specific normalization preserves both directions with lower storage",
+    "parameters_unified": 6179524,
+    "parameters_separate": 12341252,
+    "parameter_reduction_percent": 49.9,
+    "recipe": "2 epochs, 512px, batch2 x accum4, lr3e-5, GAN1/L1-100/SSIM-10; warm-start merged shared convs, per-direction BN/stems/heads",
+    "initial_val": {
+      "he2dapi": {
+        "L1": 0.0325,
+        "SSIM": 0.5323,
+        "PSNR": 27.73,
+        "Dice": 0.2696
+      },
+      "dapi2he": {
+        "L1": 0.3446,
+        "SSIM": 0.1255,
+        "PSNR": 8.23
+      }
+    },
+    "epoch1_val": {
+      "he2dapi": {
+        "L1": 0.0236,
+        "SSIM": 0.756,
+        "Dice": 0.0603
+      },
+      "dapi2he": {
+        "L1": 0.1549,
+        "SSIM": 0.4478
+      },
+      "combined_score": 0.1887
+    },
+    "epoch2_val": {
+      "he2dapi": {
+        "L1": 0.0235,
+        "SSIM": 0.7647,
+        "Dice": 0.0388
+      },
+      "dapi2he": {
+        "L1": 0.1664,
+        "SSIM": 0.4281
+      },
+      "combined_score": 0.1958
+    },
+    "teacher_512": {
+      "he2dapi": {
+        "L1": 0.0221,
+        "SSIM": 0.7662,
+        "PSNR": 29.52,
+        "Pearson": 0.5323,
+        "Dice": 0.1638
+      },
+      "dapi2he": {
+        "L1": 0.1451,
+        "SSIM": 0.5131,
+        "PSNR": 15.89,
+        "Pearson": 0.6505
+      }
+    },
+    "selected_checkpoint_sha256": "231325f7172378aa8d68f50526b3cf8a87cbfaad179f8f63165629132ffe9b0e",
+    "verdict": "REJECTED: forward Dice collapsed 0.1638 -> 0.0603; reverse SSIM 0.5131 -> 0.4478; epoch2 worsened. Merged independently trained trunks already damaged both directions, and pixel-only adaptation could not recover. Not a from-scratch U-001 test.",
+    "correctness": "frozen-D, accumulation-tail, fail-closed inference, tiling, and manifest tests; 65 passed, 1 skipped, 3 deselected",
+    "first_ablation": "separate U-Nets vs U-001; 512px; paired losses; no cycle/Swin/diffusion; equal directional exposures and wall-clock",
+    "prerequisites": [
+      "read epoch1/2 val; reject if merge damage does not recover",
+      "do not spend on FID/LPIPS or extension before the recovery gate"
+    ]
+  },
+  "m2_biological_proxy": {
+    "status": "COMPLETE",
+    "launched_utc": "2026-11-02T07:15:12Z",
+    "log": "logs/m2_biological_proxy.log",
+    "pid_file": "logs/m2_biological_proxy.pid",
+    "exit_file": "logs/m2_biological_proxy.exit",
+    "scope": "forward val630 object proxy; 16-case blinded A/B review per direction",
+    "detector": "otsu_watershed_proxy_v1 (proxy only; not clinical validation)",
+    "outputs": [
+      "docs/m2_he2dapi_nuclear_object_val630.json",
+      "docs/m2_he2dapi_nuclear_object_val630_per_image.jsonl",
+      "docs/review_m2/he2dapi/",
+      "docs/review_m2/dapi2he/"
+    ],
+    "test945_accessed": false,
+    "launcher_pid": 7788,
+    "evaluator_pid": 7797,
+    "completed_utc": "2026-11-02T07:41:10Z",
+    "exit_code": 0,
+    "object_F1": 0.0636,
+    "object_F1_ci95": [
+      0.0499,
+      0.0772
+    ],
+    "mean_gt_count": 226.1,
+    "mean_pred_count": 214.0,
+    "count_density_pearson": 0.9293,
+    "low_prediction_patches": 7,
+    "clinical_gate": "NOT_PASSED_PROXY_ONLY"
+  },
+  "m2_patch_uat": {
+    "status": "QUICK_UAT_COMPLETE_SERVER_STOPPED",
+    "launched_utc": "2026-11-03T05:10:00Z",
+    "completed_utc": "2026-11-03T05:30:00Z",
+    "url": "http://localhost:8000/",
+    "pid": 1955,
+    "pid_file": "logs/m2_patch_uat.pid",
+    "log": "logs/m2_patch_uat.log",
+    "frontend": "src/frontend/dist (production build succeeded)",
+    "manifest_sha256": "b0c30d8961ab15064a85a7956a7af5d11d6625d6f0b0c457e7416db490a52915",
+    "startup_checks": "health ready for both models; model SHAs match; /models and UI HTTP 200",
+    "user_feedback": "DAPI->H&E promising but needs improvement; H&E->DAPI needs substantially more work",
+    "inputs": "external maxpmx H&E example and schematic DAPI example; both OOD relative to HEMIT",
+    "outputs": [
+      "data/test/synthetic_he2dapi.png",
+      "data/test/synthetic_dapi2he.png"
+    ],
+    "observed_8bit_ranges": {
+      "synthetic_forward_mean_p99": [4.3, 25.0],
+      "real_hemit_dapi_example_mean_p99": [13.36, 37.0],
+      "synthetic_reverse_mean_p99": [133.53, 249.0],
+      "input_example_dapi_mean_p99": [24.79, 225.0]
+    },
+    "validity": "Usability evidence only; not HEMIT, not test945, not FID/LPIPS or pathologist scoring. val630 object F1 0.0636 independently confirms a real nucleus-instance problem.",
+    "training_launched": false,
+    "test945_accessed": false,
+    "stop_command": "kill \"$(cat logs/m2_patch_uat.pid)\"",
+    "server_stopped": true
+  },
+  "model_improvement_workplan": {
+    "status": "PHASE0_P0.3_P0.6_COMPLETE_MANUAL_REVIEW_PENDING_NO_TRAINING_QUOTA_EXHAUSTED",
+    "added_by": "DeepSeek",
+    "added_utc": "2026-11-03T05:51:49Z",
+    "reframed_utc": "2026-11-04T05:44:37Z",
+    "document": "docs/MODEL_IMPROVEMENT_WORKPLAN.md",
+    "usp": "One validated bidirectional H&E<->DAPI workflow with two direction-specific generators and independent trust gates: nucleus-faithful forward, H&E-like reverse with hallucination controls, CPU-first and abstaining. Not a shared-network or first-bidirectional claim.",
+    "current_stage": "Phase 0 no-GPU; P0.3-P0.6 complete with manual detector/atlas review pending; no GPU launch before Phase 0 exit",
+    "forward_priority_reason": "Object F1 0.0636 with count-density r 0.929 shows nucleus instance fidelity is the bottleneck, not coarse density or FID alone.",
+    "optimized_launch_order": [
+      "P0.3 freeze/validate independent nuclei detector and reverse metrics",
+      "P0.4 true SSIM, LR scheduler, object-aware selection, CPU smoke",
+      "P0.5 zero-GPU re-rank both directions",
+      "P0.6 bidirectional failure map and go/no-go report",
+      "Tranche A forward F1 6-8 T4h",
+      "Tranche B reverse R1/R2 8-12 T4h",
+      "Tranche C bidirectional coverage/robustness",
+      "Tranche D optional matched shared architecture after both directions pass"
+    ],
+    "phase_0_no_gpu": [
+      "In-domain HEMIT UAT versus OOD abstention cases; record hashes and model SHA",
+      "Separate raw DAPI output from documented display window",
+      "Fix RGB DAPI channel handling; do not use Rec.601 luma for DAPI",
+      "Calibrate object evaluation with an independent learned nuclei detector and manual subset",
+      "Guarantee true differentiable SSIM on Kaggle and implement the declared LR schedule",
+      "Make checkpoint selection object-aware and re-rank existing checkpoints on val only",
+      "Audit registration and failure strata before paid training"
+    ],
+    "phase_0_progress": {
+      "P0.2": "COMPLETE 2026-11-03 06:08 UTC: RGB DAPI uses blue channel via src/models/infer.py:to_dapi_uint8; grayscale preserved; raw API output unchanged; UI 0.5-99.5 percentile preview with raw toggle/download. Manifest reverse preprocessing corrected from luma to mihc[...,2]. Same-patch val artifact raw mean 6.17/p99 26/max 43, window 1-29. 78 tests passed, 1 skipped, 4 deselected; real-artifact slow test and frontend build passed.",
+      "P0.3": "IMPLEMENTED 2026-11-04: isolated Python 3.11 env pinned by requirements-eval.txt (stardist 0.9.2, csbdeep 0.8.2, tensorflow-cpu 2.18.1, torch 2.15.0+cpu). eval_nuclear supports otsu/stardist, split/merge, centroid shift, 10px location F1, blank/registration flags, source-stratified sampling, reverse location/saturation/blank-input hallucination metrics. val63 every 10th patch across all 10 sources: forward IoU F1 0.0728 (0.0573-0.0893), location F1 0.2418, count error 26.2%, split/merge 6.1/9.3%; reverse location F1 0.4815 (0.4256-0.5355), precision 0.9618, recall 0.3294, median centroid distance 1.64px, counterfactual 7/7 pass. Manual detector review sheet docs/review_p0_3_detectors/contact_sheet.png PENDING; StarDist H&E detector visibly misses nuclei.",
+      "P0.4": "COMPLETE 2026-11-04 for train_paired.py: local Gaussian-window differentiable SSIM (matches skimage; fails closed), consumed linear_decay/cosine/constant LR schedule with actual lr recorded, seed + config/data/code provenance in checkpoints, val_history.jsonl, and selection_shortlist.json (top-k pixel shortlist status PIXEL_SHORTLIST_NOT_FINAL requiring P0.3 object re-rank). 20-step CPU smoke at 256px/ngf16/seed7 exited 0 with LR 1e-4->0 and 2 shortlist candidates; 87 fast tests passed, 1 skipped, 4 deselected. --max-steps no longer writes train_done.flag.",
+      "P0.5": "COMPLETE 2026-11-04 no-GPU. Val63/1024 StarDist, bootstrap 2000, all candidates allow-unmanifested with recorded status. Forward: legacy e200 remains best balanced (micro F1 0.1328, location F1 0.2710, count error 0.268, density r 0.787); e169 micro F1 0.1348 but count error 0.428/density r 0.655; Stage2.5c e3 location F1 0.3147 but micro F1 0.1153/count error 0.511; Stage2.5b 0.1018/0.2368/0.380/0.608. Reverse: Stage2.5b e20 best (location F1 0.5196, precision 0.9920, recall 0.3584, cdist 1.50px, GT-H&E F1 0.5716, counterfactual 7/7) vs Stage2.5 baseline 0.2961 and ch2 0.2692. Keep defaults. Artifacts docs/p0_5/.",
+      "P0.6": "COMPLETE 2026-11-04 for in-domain val63. scripts/analyze_p0_6.py writes docs/p0_6/ failure maps, atlases, and case PNGs. Forward flags: 0 dark/blank, 0 registration, 0 merge >=0.15, 1 background-invention; low density (F1 0.081/count err 0.511) and low H&E intensity (0.071/0.530) worst. Reverse flags: 0 displacement >5px, 0 saturation >=1%, 0 blank, 0 GT-H&E-invention <0.3; high density (location F1 0.443/cdist 1.75px) and low intensity (0.435/1.83px) worst. OOD not scored; manual atlas review remains."
+    },
+    "phase_1_capped_gpu": {
+      "name": "F1 forward quantitative anchor",
+      "seed": "legacy forward epoch200 SHA 849697d7...f8891a",
+      "arms": "A control with true SSIM/scheduler; B same plus training-only nuclear foreground/centre/boundary supervision",
+      "epochs": "4 first, extend to 8 only on clear object gain",
+      "budget_t4_hours": "6-8",
+      "primary_gate": "independent object F1 >=25% relative improvement over matched control, hard Dice non-inferior, count-density r >=0.90, no blank-patch increase, UAT improvement",
+      "launch_condition": "quota reset plus Phase 0 exit plus explicit approval; forward pass alone does not authorize bidirectional release"
+    },
+    "phase_2_reverse": {
+      "name": "R1/R2 reverse fidelity and information ceiling",
+      "priority": "first-class bidirectional pillar, after Tranche A",
+      "arms": "DAPI-only vs DAPI+panCK; optional CD3; deterministic recolouring and sham controls",
+      "budget_t4_hours": "8-12",
+      "primary_gate": "nuclear preservation, morphology review, no hallucination/saturation increase; DAPI+panCK only as optional enhanced mode",
+      "failure_rule": "keep forward-only or mark reverse unavailable; never claim recovered H&E"
+    },
+    "phase_3_coverage": {
+      "name": "F2/F3 bidirectional coverage and robustness",
+      "work": "aligned random 512 crops from native 1024, acquisition/stain augmentation, reverse failure checks",
+      "budget_t4_hours": "8-12",
+      "entry_condition": "forward and reverse directional gates pass"
+    },
+    "phase_4_optional_architecture": {
+      "name": "F4 optional matched shared bidirectional architecture",
+      "rule": "only after both separate directions pass; compact shared encoder with direction-specific stems/heads or FiLM versus matched separate U-Nets",
+      "success": "non-inferior both directions plus CPU memory/latency or sample-efficiency gain",
+      "do_not_repeat": "failed merged initialization"
+    },
+    "do_not_spend": [
+      "unchanged long fine-tune",
+      "CycleGAN or unpaired default",
+      "diffusion at native 1x resolution",
+      "large Swin/ViT or foundation backbone",
+      "another merged bidirectional warm start",
+      "FID-only tuning"
+    ],
+    "training_launched": false,
+    "test945_accessed": false
   }
 }

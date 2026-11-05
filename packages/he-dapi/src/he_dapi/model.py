@@ -15,8 +15,12 @@ HF_REPO_ID = "urbiologicalpa/he-dapi-translator"
 
 # direction -> weight filename in the Hugging Face model repo
 WEIGHT_FILES = {
-    "he2dapi": "he2dapi_unet_epoch169.pt",
+    "he2dapi": "he2dapi_unet_epoch200.pt",
     # "dapi2he": "dapi2he_cyclegan_G.pt",  # added when unpaired training completes
+}
+
+WEIGHT_SHA256 = {
+    "he2dapi": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
 }
 
 INPUT_CHANNELS = {"he2dapi": 3, "dapi2he": 1}
@@ -75,15 +79,33 @@ def resolve_weights(direction: str = "he2dapi", weights: str | os.PathLike | Non
     return Path(hf_hub_download(repo_id=HF_REPO_ID, filename=filename))
 
 
+def _sha256(path: Path) -> str:
+    import hashlib
+
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def load_generator(
     direction: str = "he2dapi",
     weights: str | os.PathLike | None = None,
     device: str = "cpu",
     ngf: int = 64,
 ) -> nn.Module:
-    """Build the generator for ``direction`` and load its published weights."""
+    """Build the generator for ``direction`` and load its published weights.
+
+    Default Hub weights are pinned by SHA-256; a mismatch fails closed.
+    Explicit local ``weights`` are verified only for file existence.
+    """
     model = build_model(direction, ngf=ngf)
-    state = torch.load(resolve_weights(direction, weights), map_location=device)
+    path = resolve_weights(direction, weights)
+    expected = WEIGHT_SHA256.get(direction)
+    if weights is None and expected and _sha256(path) != expected:
+        raise ValueError(f"SHA-256 mismatch for {direction} weights: {path}")
+    state = torch.load(path, map_location=device)
     if isinstance(state, dict) and direction == "he2dapi" and "G" in state:
         state = state["G"]
     model.load_state_dict(state)

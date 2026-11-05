@@ -1,0 +1,89 @@
+{
+  "checkpoint": "resources/models/checkpoints/he2dapi/generator_last.pt",
+  "checkpoint_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+  "file_epoch": 0,
+  "split": "val",
+  "direction": "he2dapi",
+  "resolution": 512,
+  "n": 630,
+  "h5": "data/processed/hemit_val_512.h5",
+  "h5_sha256": "b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201",
+  "git_revision": "4311c60bf0480cecd3c829317d2173cacc637376",
+  "train_G_loss": 0.0,
+  "val_L1": 0.0252,
+  "val_PSNR_dB": 29.23,
+  "val_SSIM": 0.7389,
+  "val_Pearson": 0.5072,
+  "val_SSIM_loss_proxy": 0.1497,
+  "val_Dice_thresh01": 0.1526,
+  "val_D_loss": null,
+  "val_FID": null,
+  "val_LPIPS": null,
+  "metric_n": 50,
+  "per_image_out": "docs/m2_he2dapi_val630_per_image.jsonl",
+  "note": "SSIM/Pearson are per-image skimage/numpy; Dice thresh 0.1; D-loss is null for generator-only checkpoints",
+  "evaluated": "2026-11-02T06:31:19.530605+00:00",
+  "model_id": "he2dapi-unet-legacy512-epoch200",
+  "revision": "epoch200",
+  "architecture": "unet-ngf64",
+  "preprocessing": "RGB uint8 / 127.5 - 1",
+  "target_channel": "mihc[...,2] (DAPI)",
+  "quality_status": "research-alpha forward default; 1024 val50 Dice 0.4315, FID 129.99",
+  "manifest": "resources/models/manifest.json",
+  "provenance": {
+    "root": "data/raw/hemit/extracted",
+    "source_groups": 10,
+    "scope": "sorted source filenames; source prefixes are not verified patient IDs"
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261102,
+    "group": "source",
+    "groups": 10,
+    "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+    "metrics": {
+      "L1": {
+        "mean": 0.0252301773189434,
+        "ci95": [
+          0.023822371312583395,
+          0.026699698390420672
+        ],
+        "bootstrap_sd": 0.0007381364382147411
+      },
+      "PSNR_dB": {
+        "mean": 29.226977688166333,
+        "ci95": [
+          28.89991162538415,
+          29.536319197544884
+        ],
+        "bootstrap_sd": 0.16182217047267208
+      },
+      "SSIM": {
+        "mean": 0.7388742878968175,
+        "ci95": [
+          0.7261142795003375,
+          0.751034093910449
+        ],
+        "bootstrap_sd": 0.0064323916963161115
+      },
+      "Pearson": {
+        "mean": 0.5072244602317568,
+        "ci95": [
+          0.46105306254878947,
+          0.5552835061376077
+        ],
+        "bootstrap_sd": 0.024244170075794002
+      },
+      "Dice_thresh01": {
+        "mean": 0.15259146907972912,
+        "ci95": [
+          0.13948639078982294,
+          0.16738802744519143
+        ],
+        "bootstrap_sd": 0.007167736289397579
+      }
+    }
+  },
+  "label": "m2-he2dapi-legacy512-epoch200",
+  "target": "DAPI ch2"
+}

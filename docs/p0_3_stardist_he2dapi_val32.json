@@ -1,0 +1,164 @@
+{
+  "gate_status": "PROXY_ONLY_NOT_ACCEPTED_AS_AR-09",
+  "direction": "he2dapi",
+  "split": "val",
+  "n": 32,
+  "h5": "data/processed/hemit_val_512.h5",
+  "h5_sha256": "b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201",
+  "checkpoint": "resources/models/checkpoints/he2dapi/generator_last.pt",
+  "git_revision": "4311c60bf0480cecd3c829317d2173cacc637376",
+  "detector": {
+    "name": "stardist_2D_versatile_fluo",
+    "status": "INDEPENDENT_PRETRAINED_PROXY_MANUAL_REVIEW_PENDING",
+    "package": "stardist==0.9.2 / csbdeep==0.8.2 / tensorflow-cpu==2.18.1",
+    "parameters": {
+      "model": "2D_versatile_fluo",
+      "normalization": "csbdeep normalize(..., 1, 99.8)",
+      "prob_thresh": "model default (unless overridden)",
+      "nms_thresh": "model default (unless overridden)",
+      "n_tiles": "(1, 1) for grayscale DAPI"
+    },
+    "matching": "one-to-one Hungarian assignment, IoU >= 0.5",
+    "input": "raw uint8 DAPI (mihc[...,2]); identical detector on GT and prediction",
+    "limitations": "Pretrained fluorescence nuclei model. It is independent of the trained translator, but it is not a pathology-validated detector and does not satisfy AR-09 until the manual review subset is scored."
+  },
+  "aggregate": {
+    "total_gt_objects": 5038,
+    "total_pred_objects": 4575,
+    "mean_gt_count": 157.4375,
+    "mean_pred_count": 142.96875,
+    "mean_precision": 0.10731480932595591,
+    "mean_recall": 0.09855907403649075,
+    "mean_F1": 0.10128580422500802,
+    "micro_precision": 0.11912568306010929,
+    "micro_recall": 0.10817784835252084,
+    "micro_F1": 0.11338812025382294,
+    "mean_count_abs_error": 30.21875,
+    "mean_count_error": 0.24257722855055097,
+    "count_density_pearson": 0.8792716741485819,
+    "mean_split_rate": 0.04835792688976347,
+    "mean_merge_rate": 0.07552641230964906,
+    "mean_location_precision": 0.28294223282563113,
+    "mean_location_recall": 0.2581399223155705,
+    "mean_location_F1": 0.2655237044495286,
+    "mean_location_median_centroid_distance_px": 5.977643514207956,
+    "mean_centroid_error_px": 4.200998101788523,
+    "median_centroid_error_px": 4.13147302034381,
+    "mean_abs_centroid_shift_px": 1.9770868401442754,
+    "blank_output_rate": 0.0,
+    "registration_flag_rate": 0.0,
+    "mean_pred_p99": 25.34375
+  },
+  "by_group": [
+    {
+      "group_id": "[12146,53552]",
+      "n": 32,
+      "mean_gt_count": 157.4375,
+      "mean_pred_count": 142.96875,
+      "mean_F1": 0.10128580422500802,
+      "mean_count_abs_error": 30.21875
+    }
+  ],
+  "by_source": [
+    {
+      "group_id": "[12146,53552]",
+      "n": 32,
+      "mean_gt_count": 157.4375,
+      "mean_pred_count": 142.96875,
+      "mean_F1": 0.10128580422500802,
+      "mean_count_abs_error": 30.21875
+    }
+  ],
+  "per_image_out": "docs/p0_3_stardist_he2dapi_val32_per_image.jsonl",
+  "evaluated": "2026-11-04T06:30:05.880887+00:00",
+  "interpretation": "Screening proxy: object F1/count agreement between translated and real DAPI. Not a clinical or release gate; test945 untouched.",
+  "model_id": "he2dapi-unet-legacy512-epoch200",
+  "revision": "epoch200",
+  "architecture": "unet-ngf64",
+  "preprocessing": "RGB uint8 / 127.5 - 1",
+  "target_channel": "mihc[...,2] (DAPI)",
+  "quality_status": "research-alpha forward default; 1024 val50 Dice 0.4315, FID 129.99",
+  "manifest": "resources/models/manifest.json",
+  "checkpoint_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 20261102,
+    "group": "source",
+    "groups": 1,
+    "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+    "metrics": {
+      "precision": {
+        "mean": 0.10731480932595591,
+        "ci95": [
+          0.10731480932595591,
+          0.10731480932595591
+        ],
+        "bootstrap_sd": 2.77694638204588e-17
+      },
+      "recall": {
+        "mean": 0.09855907403649075,
+        "ci95": [
+          0.09855907403649075,
+          0.09855907403649075
+        ],
+        "bootstrap_sd": 0.0
+      },
+      "F1": {
+        "mean": 0.10128580422500802,
+        "ci95": [
+          0.10128580422500802,
+          0.10128580422500802
+        ],
+        "bootstrap_sd": 1.38847319102294e-17
+      },
+      "count_abs_error": {
+        "mean": 30.21875,
+        "ci95": [
+          30.21875,
+          30.21875
+        ],
+        "bootstrap_sd": 0.0
+      },
+      "count_error": {
+        "mean": 0.24257722855055097,
+        "ci95": [
+          0.24257722855055097,
+          0.24257722855055097
+        ],
+        "bootstrap_sd": 1.3884731910229398e-16
+      },
+      "mean_centroid_error_px": {
+        "mean": 4.200998101788523,
+        "ci95": [
+          4.200998101788523,
+          4.200998101788523
+        ],
+        "bootstrap_sd": 1.777245684509363e-15
+      },
+      "split_rate": {
+        "mean": 0.04835792688976347,
+        "ci95": [
+          0.04835792688976347,
+          0.04835792688976347
+        ],
+        "bootstrap_sd": 0.0
+      },
+      "merge_rate": {
+        "mean": 0.07552641230964906,
+        "ci95": [
+          0.07552641230964906,
+          0.07552641230964906
+        ],
+        "bootstrap_sd": 0.0
+      },
+      "location_F1": {
+        "mean": 0.2655237044495286,
+        "ci95": [
+          0.2655237044495286,
+          0.2655237044495286
+        ],
+        "bootstrap_sd": 5.55389276409176e-17
+      }
+    }
+  }
+}

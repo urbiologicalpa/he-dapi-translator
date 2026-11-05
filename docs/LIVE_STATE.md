@@ -366,33 +366,238 @@ model on val FID/LPIPS, without colour collapse.
   FID/LPIPS); the two runs use separate kernels. Monitor quota; total expected
   spend ≈ 10.5 GPU-h of the fresh weekly allowance.
 
+## 0.8 M2 val630 validation — COMPLETE 2026-11-02 06:46 UTC
+
+**Decision:** the next stage is product validation, not more GPU training. M1's
+real-artifact signature gate passed on both manifest-pinned directions: actual
+SHA-256, real HEMIT patch inference, output shape/mode, model ID/SHA headers, and
+synthetic warning. The evaluator now fails closed on missing data/SHA mismatches,
+writes per-image metrics/provenance, and computes deterministic source-prefix
+cluster bootstrap CIs. Tests: **60 passed, 4 deselected**, plus **1 real-artifact
+slow test passed**; two-image end-to-end eval smoke passed.
+
+**Completion:** both directions exited normally; launcher 4038 and eval children
+have exited. Both JSONL files contain exactly 630 rows / 10 source groups.
+Forward: L1 0.02523, PSNR 29.23, SSIM 0.7389 (CI 0.7261–0.7510), Pearson
+0.5072, pixel Dice 0.1526. Reverse: L1 0.10536, PSNR 17.60, SSIM 0.4672
+(CI 0.4278–0.5078), Pearson 0.6906. Full CIs are in the output JSON and
+`RESULTS.md`. No eval process remains; post-run preflight SAFE at 06:47 UTC
+(C: 26.4GB, SwapFree 1023MB). **M2 quantitative val metric collection is done;
+M2 biological review/UAT is not.**
+
+- **Scope:** forward then reverse, sequential on CPU, **val630 only**. No test945,
+  FID/LPIPS, training, Kaggle output pull, or model promotion.
+- **Models:** forward `he2dapi/generator_last.pt` SHA-256
+  `849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a`;
+  reverse `dapi2he/generator_epoch20.pt` SHA-256
+  `8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c`.
+- **Inputs:** `data/processed/hemit_val_512.h5`, 630 rows, SHA-256
+  `b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201`;
+  sorted filenames from `data/raw/hemit/extracted/val/{input,label}`. CIs are
+  **source-prefix cluster bootstrap**, not patient-level.
+- **Code/config identity:** `src/models/eval_offline.py` SHA-256
+  `cb3511473a71e09c33acdde60c59a248693ab3f9b0536228709b8d715b475057`;
+  `resources/models/manifest.json` SHA-256
+  `b0c30d8961ab15064a85a7956a7af5d11d6625d6f0b0c457e7416db490a52915`.
+  Bootstrap 10,000 resamples, seed `20261102`, patch 512, OMP/MKL 4 threads.
+- **Log/PID:** `logs/m2_val630.log`, launcher/session PID **4038** in
+  `logs/m2_val630.pid`; first child evaluator PID 4047. Preflight SAFE at 06:16
+  (C: 21.8GB, SwapFree 1023MB; only the known optional zero-byte warning).
+  Expected tens of minutes per direction; stop on OOM,
+  SwapFree <300MB, or no progress for 20 minutes.
+- **Outputs:** `docs/m2_{he2dapi,dapi2he}_val630.json` and
+  `docs/m2_{he2dapi,dapi2he}_val630_per_image.jsonl`.
+- **Launch/resume command from repo root** (resume reruns both read-only val
+  directions and overwrites only their own M2 outputs):
+  ```bash
+  setsid nohup bash -lc '
+    set -e
+    echo $$ > logs/m2_val630.pid
+    export PYTHONPATH=/home/bikash/he-dapi-translator
+    export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+    .venv/bin/python -u -m src.models.eval_offline \
+      --manifest resources/models/manifest.json \
+      --checkpoint resources/models/checkpoints/he2dapi/generator_last.pt \
+      --direction he2dapi --split val --h5 data/processed/hemit_val_512.h5 \
+      --patch-size 512 --num 630 --provenance-root data/raw/hemit/extracted \
+      --per-image-out docs/m2_he2dapi_val630_per_image.jsonl \
+      --bootstrap 10000 --bootstrap-seed 20261102 --bootstrap-group source \
+      --label m2-he2dapi-legacy512-epoch200 --target "DAPI ch2" \
+      --out docs/m2_he2dapi_val630.json
+    .venv/bin/python -u -m src.models.eval_offline \
+      --manifest resources/models/manifest.json \
+      --checkpoint resources/models/checkpoints/dapi2he/generator_epoch20.pt \
+      --direction dapi2he --split val --h5 data/processed/hemit_val_512.h5 \
+      --patch-size 512 --num 630 --provenance-root data/raw/hemit/extracted \
+      --per-image-out docs/m2_dapi2he_val630_per_image.jsonl \
+      --bootstrap 10000 --bootstrap-seed 20261102 --bootstrap-group source \
+      --label m2-dapi2he-stage25b-epoch20 --target "H&E-like visualization" \
+      --out docs/m2_dapi2he_val630.json
+  ' >> logs/m2_val630.log 2>&1 < /dev/null &
+  ```
+
+## 0.9 M2 biological proxy + blinded GT review — COMPLETE 2026-11-02 07:41 UTC
+
+**Completion (DeepSeek):** exit `0`; evaluator PID 7797 exited. Forward object
+proxy completed 630 rows / 10 source groups and both blinded review packs have
+16 cases each. Strict object F1 is **0.0636** (95% source-prefix CI
+0.0499–0.0772), while count density correlation is **0.929** and mean counts are
+close (GT 226.1 vs pred 214.0). The proxy does **not** pass a clinical utility
+gate: translated DAPI preserves cell-density patterns but not nucleus-level
+boundaries. Seven patches had <=2 predicted objects; several also had high pixel
+SSIM, showing why object metrics were needed. No test945, training, or promotion.
+Post-run preflight `SAFE` (C: ~22GB, SwapFree ~1.0GB).
+
+**Why:** M2 val630 pixel metrics are complete, but object-level nuclear utility
+and a blinded ground-truth review pack did not exist. No validated nuclei
+detector is installed (`cellpose`/`stardist` absent), so this run uses a frozen
+classical Otsu+watershed detector as an explicit **proxy only**. It does not
+satisfy AR-09 or establish clinical utility.
+
+**DeepSeek changes (reason):**
+- `src/models/eval_nuclear.py` — new val-only object-level proxy and blinded
+  A/B review-pack builder; needed to launch the next M2 gate without test945 or
+  retraining. Detector is identical on GT and prediction; matching is
+  one-to-one Hungarian at IoU >= 0.5.
+- `src/models/eval_offline.py` — shared frozen-generator loader and
+  caller-selected bootstrap metrics; needed so object metrics reuse the same
+  10-source-prefix deterministic CIs instead of duplicating/altering the
+  protocol.
+- `tests/test_eval_nuclear.py` — regression tests for segmentation, object
+  matching, 0–1 output scaling, blind determinism, and custom bootstrap.
+- Documentation/tracker edits below are by **DeepSeek** to remove the stale
+  `M2_VAL630_RUNNING` state and record the actual completed metrics/reasons.
+
+**Verified GT:** `dapi == mihc[...,2]` on val samples; 630 rows, 512px, HEMIT;
+DAPI uint8 range 1–98. Worst forward pixel L1 is index 190 (`0.048231`); best is
+`0.002898`. Review cases are sampled evenly across all 630 rows.
+
+**Scope:** forward object metrics on all val630; blinded review packs (16 cases
+each direction) from the same val H5. **No test945, no training, no Kaggle, no
+model promotion.** Review sheets show `Input | A | B`; A/B order is shuffled
+per case and the separate `key.json` must not be opened before scoring.
+
+**Artifacts:**
+- `docs/m2_he2dapi_nuclear_object_val630.json`
+- `docs/m2_he2dapi_nuclear_object_val630_per_image.jsonl`
+- `docs/review_m2/{he2dapi,dapi2he}/contact_sheet.png`
+- `docs/review_m2/{he2dapi,dapi2he}/cases/case_XX.png`
+- `docs/review_m2/{he2dapi,dapi2he}/key.json`
+
+**Identity:** manifest SHA-256
+`b0c30d8961ab15064a85a7956a7af5d11d6625d6f0b0c457e7416db490a52915`;
+val H5 SHA-256
+`b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201`;
+`src/models/eval_nuclear.py` SHA-256
+`fc48ec81bb022847543e042752ab079a0fe31ede75198145d92105a1fcbda432`;
+forward checkpoint SHA-256 `849697d7…f8891a`; reverse `8d275c83…7dff802c`.
+Tests: **66 passed, 4 deselected**; preflight `SAFE` at 07:15 UTC (C: 22.0GB,
+SwapFree 1021MB; only the known unrelated truncated historical checkpoint).
+
+**Log/PID:** launcher/session PID **7788** in `logs/m2_biological_proxy.pid`;
+evaluator child PID **7797** ran 07:15–07:41 UTC and exited. Log
+`logs/m2_biological_proxy.log`; exit `0` in `logs/m2_biological_proxy.exit`.
+Runtime 26 min CPU; post-run preflight `SAFE`.
+
+**Launch/resume command from repo root** (read-only; reruns overwrite only these
+M2 proxy/review outputs):
+```bash
+setsid nohup bash -lc '
+  set -e
+  echo $$ > logs/m2_biological_proxy.pid
+  export PYTHONPATH=/home/bikash/he-dapi-translator
+  export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+  .venv/bin/python -u -m src.models.eval_nuclear \
+    --mode both --num 630 \
+    --manifest resources/models/manifest.json \
+    --checkpoint resources/models/checkpoints/he2dapi/generator_last.pt \
+    --reverse-checkpoint resources/models/checkpoints/dapi2he/generator_epoch20.pt \
+    --h5 data/processed/hemit_val_512.h5 \
+    --provenance-root data/raw/hemit/extracted \
+    --per-image-out docs/m2_he2dapi_nuclear_object_val630_per_image.jsonl \
+    --bootstrap 10000 --bootstrap-seed 20261102 \
+    --out docs/m2_he2dapi_nuclear_object_val630.json \
+    --review-dir docs/review_m2 --review-n 16 --review-seed 20261102
+  echo $? > logs/m2_biological_proxy.exit
+' >> logs/m2_biological_proxy.log 2>&1 < /dev/null &
+```
+
+## 0.10 M2 representative patch UAT — QUICK UAT COMPLETE; SERVER STOPPED 2026-11-03 05:30 UTC
+
+**Next job selected from the tracker:** serve the production-built patch UI/API for
+representative user UAT. Pathologist scoring of the blinded A/B packs remains a
+human gate. **No training, test945 access, Kaggle job, output pull, or model
+promotion is justified or launched.** The frontend production build completed
+successfully before this record was written.
+
+- **Session/PID:** session `m2_patch_uat`; server PID **1955**, recorded in
+  `logs/m2_patch_uat.pid`.
+- **Log:** `logs/m2_patch_uat.log`.
+- **Code/config identity:** git `4311c60` plus the existing uncommitted working
+  tree; manifest SHA-256
+  `b0c30d8961ab15064a85a7956a7af5d11d6625d6f0b0c457e7416db490a52915`;
+  built UI `src/frontend/dist/`.
+- **Launch/resume command from repo root:**
+  ```bash
+  setsid nohup bash -lc '
+    echo $$ > logs/m2_patch_uat.pid
+    export PYTHONPATH=/home/bikash/he-dapi-translator
+    export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+    exec .venv/bin/uvicorn src.backend.main:app --host 0.0.0.0 --port 8000
+  ' >> logs/m2_patch_uat.log 2>&1 < /dev/null &
+  ```
+- **UAT URL:** `http://localhost:8000/`; API checks: `/health` and `/models`.
+- **Stop command:** `kill "$(cat logs/m2_patch_uat.pid)"` after UAT, or on
+  OOM/resource pressure. Resume with the launch command above.
+- **Startup verification:** PID 1955 listened on port 8000; `/health` returned
+  `ready:true` for both pinned models with matching SHAs, `/models` returned 200,
+  and the built UI returned HTTP 200.
+- **Quick-UAT outcome (user, 2026-11-03):** the example H&E and DAPI images were
+  translated through the UI. User feedback: DAPI→H&E is promising but needs
+  improvement; H&E→DAPI needs substantially more work. Outputs are
+  `data/test/synthetic_{he2dapi,dapi2he}.png`. These are example-image/OOD UAT
+  artifacts, **not HEMIT test945 or quantitative validation**. Server PID 1955
+  was stopped cleanly at 05:30 UTC after the session.
+- **Follow-up:** the improvement R&D and staged gates are in
+  [`MODEL_IMPROVEMENT_WORKPLAN.md`](MODEL_IMPROVEMENT_WORKPLAN.md). GPU quota is
+  exhausted; Phase 0 is CPU/no-GPU work. Do not launch training until Phase 0
+  exits and quota is available.
+
 ## 1. Current stage
 
-| Item | State (verified 2026-10-27 13:45 UTC) |
+| Item | State (verified 2026-11-04 06:15 UTC) |
 |---|---|
-| Roadmap phase | **Phase 2 — Modeling** |
-| Sub-stage | **2.5/2.5b COMPLETE; 2.5c forward soft-Dice probe RUNNING (4 ep)** |
-| Primary compute | **Kaggle T4 — `bikasash/he-dapi-paired-stage25c-forward-dice`** |
-| Primary run status | Pushed 2026-10-27 13:44 UTC; correct config/seed confirmed in live log |
-| **Primary run validity** | ch2 DAPI; differentiable training Dice, hard eval Dice; val-only probe |
-| Local CPU run | **STOPPED**; WSL protected (see §3) |
-| Host safety | **GREEN — C: 34.0 GB free; preflight SAFE at 13:44 UTC** |
-| Next stage | Evaluate Dice/FID/LPIPS → full 630/945 + CIs on selected checkpoints |
+| Roadmap phase | **M1 real-artifact gate PASSED → M2 UAT done; Phase 0 no-GPU repair active** |
+| Sub-stage | **P0.3 evaluator implemented; P0.4–P0.6 complete; manual detector review is the remaining Phase 0 human gate** |
+| Primary compute | **None; UAT server PID 1955 stopped; no training/Kaggle process** |
+| Primary run status | M2 val630/object proxy/quick UAT **COMPLETE**; P0.3 val63 StarDist baseline **COMPLETE** |
+| **Primary run validity** | OOD UAT inputs; val630 Otsu F1 0.0636; StarDist val63 IoU F1 0.0728 but location F1 0.2418 and count error 26.2%. Reverse location F1 0.4815, recall 32.9%, counterfactual 7/7. No test945 access |
+| Local CPU training | **STOPPED**; no training or Kaggle job launched; quota exhausted |
+| Host safety | **GREEN — C: 27.7 GB free; SwapFree 1022 MB; preflight SAFE (1 corrupt-artifact warning) at 2026-11-04 05:49 UTC** |
+| Next gate | Manual detector/atlas scoring (P0.3 + P0.6) → Phase 0 exit. Then Tranche A forward and Tranche B reverse only after new quota approval |
 
 **No release: corrected baselines are undertrained; no model promotion.**
 **Do not restart the local CPU run while swap free is below ~300MB.**
 
 ---
 
-## 2. What is running / not running now (verified 2026-10-27 13:45 UTC)
+## 2. What is running / not running now (verified 2026-11-03 05:50 UTC)
 
 ### Running
-- **Kaggle `bikasash/he-dapi-paired-stage25c-forward-dice`:** 4-epoch 1024
-  H&E→DAPI soft-Dice probe from the legacy 512 epoch-200 seed. See the latest
-  section at the end of this file for the exact launch/resume contract.
-- **Local monitor PID `9831`:** polls every 5 minutes and performs a filtered
-  output pull only after `crash_guard --preflight` is SAFE.
-- **No local training.** No other Kaggle training/eval run is active.
+- **No Kaggle training/eval, no local training, and no UAT server.** U-001
+  completed and its filtered output was pulled; monitor PID `24414` exited. The
+  patch-UAT server PID 1955 was stopped at 05:30 UTC after the quick session.
+- **DeepSeek 2026-11-03:** quota is exhausted; the next work is the no-GPU Phase
+  0 in `MODEL_IMPROVEMENT_WORKPLAN.md`, not a training launch.
+- **Decision:** reject merged warm start. U-001 remains untested from scratch;
+  do not launch another arm without a new explicit budget decision.
+- **P0 patch landed (uncommitted):** backend fails closed on missing/SHA-mismatched
+  weights, resolves both directions from `resources/models/manifest.json`,
+  returns model ID/SHA headers, streams uploads with 64MB/16MP limits, and runs
+  inference in one worker thread. `/translate/wsi` now returns 501 and the web
+  UI no longer claims WSI. Ragged/small-image tiling and merge clipping fixed.
+  HF epoch200 published 2026-10-28 (commit `30f820b5…`, SHA `849697d7…`), and
+  package source 0.1.2 pins it. Remaining AR-03 gap: PyPI 0.1.2 republish.
 
 ### Stage 2.5 / 2.5b status
 - **Stage 2.5 reverse:** COMPLETE (4/4 epochs). Output pulled to
@@ -782,7 +987,7 @@ swap pressure; do not start it on a box with full swap.
   `checkpoint_best.pt` with `--epochs 30` using the runner args in
   `scripts/kaggle/train_dapi_1024.py`.
 
-## Stage 2.5c forward soft-Dice probe — LAUNCHED 2026-10-27 13:44 UTC
+## Stage 2.5c forward soft-Dice probe — COMPLETE 2026-10-27 16:00 UTC
 - **Kernel:** `bikasash/he-dapi-paired-stage25c-forward-dice` (private, T4,
   internet off); staged at `/home/bikash/kaggle_stage/stage25c_forward_dice/`.
 - **Purpose:** resume the interrupted 2026-10-26 forward work. The old hard
@@ -824,6 +1029,128 @@ swap pressure; do not start it on a box with full swap.
 - **Stop/rules:** stop on OOM, CUDA failure, no epoch progress, or quota stop;
   per-epoch checkpoints preserve partial work. Resume by attaching the quality
   output checkpoint as an input dataset and re-pushing with 4 total epochs.
-- **Gate:** hard Dice must recover above Stage 2.5b's 0.2018 without material
-  L1/SSIM collapse before any longer run. Then evaluate FID/LPIPS and proceed to
-  full val 630 + test 945 with bootstrap CIs; no promotion from this probe.
+- **Gate:** revised by the architecture review: compare every epoch with legacy
+  at 1024; hard Dice should recover to at least 0.4315 with pre-registered
+  non-inferiority, not merely exceed 0.2018. No promotion from this probe.
+- **Completion:** Kaggle COMPLETE at 16:00:58 UTC; monitor PID 9831 exited after
+  a preflight-safe filtered pull. All four epoch checkpoints and best/last are in
+  `/home/bikash/kaggle_out_stage25c_forward_dice/checkpoints/dapi_quality/`.
+  Composite-best is epoch 2 (training val L1 0.0261, SSIM 0.7517, PSNR 28.66,
+  score 0.0882); epochs 3–4 did not improve the composite.
+- **Offline evaluation:** COMPLETE for all four epochs (val-50 hard Dice, L1,
+  SSIM, PSNR, Pearson; log `logs/stage25c_eval_all.log`). Dice by epoch:
+  **0.4242 / 0.3724 / 0.3978 / 0.4133**. Epoch 1 is biological-best but remains
+  below legacy 0.4315; composite-best epoch 2 misses the biological goal. See
+  `docs/RESULTS.md` and `docs/metrics_stage25c_epoch{1,2,3,4}_val50.json`.
+  **Decision: no extension, no FID/LPIPS spend, legacy remains default.**
+  U-001 was subsequently run as a warm-start screen and rejected (see current
+  run section above); no further GPU run is active.
+- **Checkpoint SHA-256:** epoch1 `a7da1f58…2a65`, epoch2 `3efa1c83…92e5ca`,
+  epoch3 `9dcf0d7c…b52e`, epoch4 `e2bc1208…9b74`, best `ad8a7bb7…9f56b`,
+  last `d77289e9…3ff51`.
+- **Post-run architecture review:** `docs/ARCHITECTURE_REVIEW.md` and
+  `docs/MODEL_RESEARCH.md`. Before any further paired GPU training, fix the
+  discriminator-gradient contamination and accumulation-tail correctness
+  (AR-01 fixed and tested). U-001 was launched as a merged warm-start screen,
+  failed, and is closed; separate models remain the default.
+- `2026-11-03 05:10 UTC` — Built the production frontend and launched the
+  representative patch UAT UI/API on port 8000 (PID 1955, log
+  `logs/m2_patch_uat.log`). Health, model SHA, `/models`, and UI returned 200.
+  No training or test945 access.
+- `2026-11-03 05:30 UTC` — User completed the quick UAT and PID 1955 was stopped.
+  User feedback: DAPI→H&E promising but improvable; H&E→DAPI needs substantially
+  more work. Inputs were external/schematic OOD, not HEMIT; outputs are
+  `data/test/synthetic_{he2dapi,dapi2he}.png`.
+- `2026-11-03 05:52 UTC` — **DeepSeek** added the post-UAT model deep-research
+  plan `docs/MODEL_IMPROVEMENT_WORKPLAN.md` and synchronized PLAN/TRACKER/
+  progress/RESULTS/MODEL_RESEARCH. Reason: the forward bottleneck is nucleus
+  instance fidelity, and the audit found no-GPU correctness gaps (OOD UAT
+  inputs, missing true-SSIM backend, missing LR scheduler, RGB-DAPI luma,
+  object-insensitive selection) that must be closed before a paid experiment.
+  No training was launched; quota is exhausted.
+- `2026-11-03 06:08 UTC` — **DeepSeek** completed Phase 0 P0.2/no-GPU. Fixed RGB
+  DAPI preprocessing to use the blue channel instead of Rec.601 luma and kept
+  grayscale parity; added a separate 0.5–99.5 percentile DAPI preview in the UI
+  while preserving raw download. Corrected the manifest's stale reverse “luma”
+  preprocessing string to `mihc[...,2]`. Same-patch val artifact: raw mean
+  6.17/255, p99 26, max 43, window levels 1–29, proving dark≠empty. Tests: 78
+  passed, 1 skipped, 4 deselected; real-artifact slow test passed; frontend
+  production build passed. No training, Kaggle, test945, or model promotion.
+- `2026-11-04 05:44 UTC` — **DeepSeek** reframed the workplan around the actual
+  bidirectional USP: one validated H&E↔DAPI workflow, two direction-specific
+  generators, independent gates. Reverse moved to Phase 2 ahead of forward
+  coverage; a matched shared-architecture test is deferred until both directions
+  pass. Added reverse metrics/hallucination gates and a bidirectional release
+  gate. Current stage remains Phase 0, P0.2 complete; P0.3 is next. No training
+  launched.
+- `2026-11-04 06:15 UTC` — **DeepSeek** implemented P0.3 without touching the
+  serving venv. Created isolated `~/.venvs/he-dapi-eval` (Python 3.11) pinned by
+  `requirements-eval.txt` (`stardist 0.9.2`, `csbdeep 0.8.2`,
+  `tensorflow-cpu 2.18.1`, `torch 2.15.0+cpu`). `eval_nuclear.py` now supports
+  StarDist DAPI/H&E, split/merge, centroid error/shift, 10 px location F1,
+  blank/registration flags, reverse location/saturation/hallucination metrics,
+  and source-stratified sampling. Source-stratified val63 (every 10th patch, all
+  10 sources): forward IoU F1 0.0728 (CI 0.0573–0.0893), location F1 0.2418,
+  count error 26.2%, split/merge 6.1%/9.3%; reverse location F1 0.4815
+  (0.4256–0.5355), precision 0.9618, recall 0.3294, median centroid distance
+  1.64 px, blank inputs 7/7 passed. Generated
+  `docs/review_p0_3_detectors/contact_sheet.png`; manual detector scoring is
+  pending because the StarDist H&E model visibly misses nuclei. No training,
+  Kaggle, test945, or promotion. Preflight SAFE at 05:49 UTC (C: 27.7 GB free,
+  SwapFree 1022 MB); one known corrupt `kaggle_ch2_output` checkpoint warning.
+- `2026-11-04 07:10 UTC` — **DeepSeek** completed P0.4 for `train_paired.py`.
+  Replaced the missing-kornia L1/cosine SSIM proxy with a local Gaussian-window
+  differentiable SSIM that matches skimage in tests and fails closed. Added
+  per-epoch `linear_decay`/cosine/constant LR resolution, seeded training,
+  config/data/code provenance in checkpoints, `val_history.jsonl`, and
+  `selection_shortlist.json` with status `PIXEL_SHORTLIST_NOT_FINAL` (top-k
+  pixel shortlist still requires P0.3 object re-rank). 20-step CPU smoke at
+  256 px/ngf16/seed7 exited 0; LR decayed 1e-4→0; shortlist had 2 candidates.
+  Fast suite 87 passed, 1 skipped, 4 deselected. `--max-steps` no longer writes
+  `logs/train_done.flag`. No training/Kaggle/test945/promotion.
+- `2026-11-04 13:55 UTC` — **DeepSeek** launched P0.5 candidate re-rank in the
+  background, **no training/GPU/test945**. PID `43353`, script
+  `/tmp/p0_5_candidates.sh`, runner log `logs/p0_5/runner.log`, status
+  `docs/p0_5/status.txt`, per-candidate logs `logs/p0_5/*.log`. All candidates
+  use the common val63 protocol at native 1024 (`sample_stride 10`), StarDist
+  `2D_versatile_fluo` for forward, StarDist `2D_versatile_he` for reverse,
+  bootstrap 2000. Candidate list: forward legacy epoch169/200 (epoch200 complete),
+  Stage2.5b best, Stage2.5c epochs 1–4; reverse Stage2.5b epoch20, Stage2.5
+  baseline, and corrected ch2-1024. `--allow-unmanifested` records
+  `UNMANIFESTED_OR_MISMATCH` rather than failing closed. Preflight SAFE; C:
+  23.6 GB free, SwapFree 442 MB, MemAvailable 2273 MB. The 512 protocol is not
+  used for candidate comparison because dim 1024-trained outputs triggered a
+  StarDist Clipper abort; the P0.3 512 numbers remain the separate baseline.
+  Resume/monitor: `bash /tmp/p0_5_candidates.sh` is idempotent (skips completed
+  JSONs); inspect `docs/p0_5/status.txt`.
+- `2026-11-04 15:29 UTC` — **P0.5 COMPLETE**; runner exited 0. No candidate beats
+  the defaults. Forward val63/1024: legacy e200 `0.1328` micro-F1, `0.2710`
+  location F1, `0.268` count error, `0.787` density r; e169 `0.1348/0.2767/0.428/
+  0.655`; Stage2.5c e3 best location `0.3147` but IoU `0.1153`, count error
+  `0.511`; Stage2.5b `0.1018/0.2368/0.380/0.608`. **Keep legacy e200 forward.**
+  Reverse: Stage2.5b e20 location F1 `0.5196`, precision `0.9920`, recall
+  `0.3584`, median shift `1.50 px`, GT-H&E F1 `0.5716`, counterfactual `7/7`;
+  Stage2.5 baseline `0.2961` and ch2 `0.2692`. **Keep Stage2.5b e20 reverse.**
+  Artifacts `docs/p0_5/`; 10/10 candidate JSONs.
+- `2026-11-04 15:35 UTC` — **P0.6 COMPLETE** for in-domain val63. Script
+  `scripts/analyze_p0_6.py`; outputs `docs/p0_6/` (failure maps, atlases,
+  8 case PNGs). Forward: 0 dark/blank, 0 registration, 0 merge flags at 0.15,
+  1 possible background-invention; low density/H&E intensity drive count error
+  (`0.511`/`0.530`). Reverse: 0 displacement >5 px, 0 saturation >=1%, 0 blank,
+  0 GT-H&E-invention flag; high density and low H&E intensity are worst
+  (location F1 `0.443`/`0.435`). OOD is not scored (only non-HEMIT quick UAT
+  exists) and remains a documented gap. Manual adjudication of the atlases is
+  still required. Fast suite 87 passed, 1 skipped, 4 deselected. No
+  training/GPU/test945/promotion.
+- `2026-11-04 15:40 UTC` — Added the Phase 0 human-gate packets:
+  `docs/review_p0_3_detectors/scoring_sheet.csv` (48 panel rows) and
+  `docs/p0_6/manual_review_sheet.csv` (8 worst-case rows), with short READMEs.
+  These are scoring templates only; no scores have been entered. Phase 0 exit
+  remains blocked on human adjudication and the OOD decision.
+- `2026-11-04 16:15 UTC` — **Operational note:** `logs/train_done.flag` is a
+  live cron guard, not scratch state. Deleting it makes `logs/boot_launch.sh`
+  relaunch `train_paired` on the next 5-minute tick. At 07:10 and 16:15 this
+  caused a no-op resume from epoch200 (`start_epoch=200`, `epochs=200`, zero
+  epochs); it re-saved `generator_last.pt` with the **same** manifest SHA
+  `849697d7…` and recreated the flag. No weights changed, no GPU. Leave the flag
+  in place while the run is finished; its content is authoritative.

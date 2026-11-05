@@ -1,0 +1,16 @@
+{
+  "input": "data/processed/hemit_val_512.h5 he[0] (val, not test945)",
+  "input_sha256": "ab286665900fb8b2a5c4b6ab1ef0efc645cc4d69906fbcde2b46c536e9e60474",
+  "model": "resources/models/checkpoints/he2dapi/generator_last.pt",
+  "model_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+  "raw_png": "data/test/p0_2_hemit_raw_dapi.png",
+  "raw_png_sha256": "156d8a01216e50b241984bf66112ed0c53f4d02576a05fe7e6e9effd974a5b0e",
+  "preview_png": "data/test/p0_2_hemit_preview_dapi.png",
+  "preview_png_sha256": "14b8b523c490570759595ee268773f31775564168ce4d1cf0bc1ef3b1125a5a3",
+  "raw_mean": 6.1711,
+  "raw_p99": 26,
+  "raw_max": 43,
+  "window_percentiles": [0.5, 99.5],
+  "window_levels": [1.0, 29.0],
+  "display_only": true
+}

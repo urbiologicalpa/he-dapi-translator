@@ -221,6 +221,18 @@ button.primary:hover:not(:disabled) {
   margin: 0;
 }
 
+.result-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.segmented.compact button {
+  padding: 5px 9px;
+  font-size: 0.76rem;
+}
+
 .compare {
   display: grid;
   gap: 10px;

@@ -1,0 +1,145 @@
+{
+  "direction": "he2dapi",
+  "seed": 20261102,
+  "warning": "Reviewer must not open this key until scoring is complete. Ground truth is real HEMIT label; prediction is synthetic.",
+  "identity": {
+    "model_id": "he2dapi-unet-legacy512-epoch200",
+    "revision": "epoch200",
+    "architecture": "unet-ngf64",
+    "preprocessing": "RGB uint8 / 127.5 - 1",
+    "target_channel": "mihc[...,2] (DAPI)",
+    "quality_status": "research-alpha forward default; 1024 val50 Dice 0.4315, FID 129.99",
+    "manifest": "resources/models/manifest.json",
+    "checkpoint_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a"
+  },
+  "cases": [
+    {
+      "case": 1,
+      "index": 0,
+      "source_file": "[12146,53552]_patch_0_0.tif",
+      "group_id": "[12146,53552]",
+      "A": "ground_truth",
+      "B": "prediction"
+    },
+    {
+      "case": 2,
+      "index": 42,
+      "source_file": "[12146,53552]_patch_4_6.tif",
+      "group_id": "[12146,53552]",
+      "A": "prediction",
+      "B": "ground_truth"
+    },
+    {
+      "case": 3,
+      "index": 84,
+      "source_file": "[15379,50610]_patch_2_3.tif",
+      "group_id": "[15379,50610]",
+      "A": "ground_truth",
+      "B": "prediction"
+    },
+    {
+      "case": 4,
+      "index": 126,
+      "source_file": "[15407,49420]_patch_0_0.tif",
+      "group_id": "[15407,49420]",
+      "A": "ground_truth",
+      "B": "prediction"
+    },
+    {
+      "case": 5,
+      "index": 168,
+      "source_file": "[15407,49420]_patch_4_6.tif",
+      "group_id": "[15407,49420]",
+      "A": "prediction",
+      "B": "ground_truth"
+    },
+    {
+      "case": 6,
+      "index": 210,
+      "source_file": "[16374,46927]_patch_2_3.tif",
+      "group_id": "[16374,46927]",
+      "A": "prediction",
+      "B": "ground_truth"
+    },
+    {
+      "case": 7,
+      "index": 252,
+      "source_file": "[16589,45753]_patch_0_0.tif",
+      "group_id": "[16589,45753]",
+      "A": "prediction",
+      "B": "ground_truth"
+    },
+    {
+      "case": 8,
+      "index": 294,
+      "source_file": "[16589,45753]_patch_4_6.tif",
+      "group_id": "[16589,45753]",
+      "A": "ground_truth",
+      "B": "prediction"
+    },
+    {
+      "case": 9,
+      "index": 335,
+      "source_file": "[16770,48227]_patch_2_2.tif",
+      "group_id": "[16770,48227]",
+      "A": "ground_truth",
+      "B": "prediction"
+    },
+    {
+      "case": 10,
+      "index": 377,
+      "source_file": "[16770,48227]_patch_6_8.tif",
+      "group_id": "[16770,48227]",
+      "A": "ground_truth",
+      "B": "prediction"
+    },
+    {
+      "case": 11,
+      "index": 419,
+      "source_file": "[17118,50662]_patch_4_5.tif",
+      "group_id": "[17118,50662]",
+      "A": "prediction",
+      "B": "ground_truth"
+    },
+    {
+      "case": 12,
+      "index": 461,
+      "source_file": "[17177,49472]_patch_2_2.tif",
+      "group_id": "[17177,49472]",
+      "A": "prediction",
+      "B": "ground_truth"
+    },
+    {
+      "case": 13,
+      "index": 503,
+      "source_file": "[17177,49472]_patch_6_8.tif",
+      "group_id": "[17177,49472]",
+      "A": "ground_truth",
+      "B": "prediction"
+    },
+    {
+      "case": 14,
+      "index": 545,
+      "source_file": "[17681,52463]_patch_4_5.tif",
+      "group_id": "[17681,52463]",
+      "A": "prediction",
+      "B": "ground_truth"
+    },
+    {
+      "case": 15,
+      "index": 587,
+      "source_file": "[17780,53623]_patch_2_2.tif",
+      "group_id": "[17780,53623]",
+      "A": "prediction",
+      "B": "ground_truth"
+    },
+    {
+      "case": 16,
+      "index": 629,
+      "source_file": "[17780,53623]_patch_6_8.tif",
+      "group_id": "[17780,53623]",
+      "A": "prediction",
+      "B": "ground_truth"
+    }
+  ]
+}

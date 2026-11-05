@@ -1,0 +1,195 @@
+{
+  "gate_status": "REVERSE_PROXY_ONLY_NOT_ACCEPTED_AS_RELEASE",
+  "direction": "dapi2he",
+  "split": "val",
+  "n": 63,
+  "requested_num": 630,
+  "sample_stride": 10,
+  "h5": "data/processed/hemit_val_512.h5",
+  "h5_sha256": "b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201",
+  "checkpoint": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+  "git_revision": "4311c60bf0480cecd3c829317d2173cacc637376",
+  "input_detector": {
+    "name": "stardist_2D_versatile_fluo",
+    "status": "INDEPENDENT_PRETRAINED_PROXY_MANUAL_REVIEW_PENDING",
+    "package": "stardist==0.9.2 / csbdeep==0.8.2 / tensorflow-cpu==2.18.1",
+    "parameters": {
+      "model": "2D_versatile_fluo",
+      "normalization": "csbdeep normalize(..., 1, 99.8)",
+      "prob_thresh": "model default (unless overridden)",
+      "nms_thresh": "model default (unless overridden)",
+      "n_tiles": "(1, 1) for grayscale DAPI"
+    },
+    "matching": "one-to-one Hungarian assignment, IoU >= 0.5",
+    "input": "raw uint8 DAPI (mihc[...,2]); identical detector on GT and prediction",
+    "limitations": "Pretrained fluorescence nuclei model. It is independent of the trained translator, but it is not a pathology-validated detector and does not satisfy AR-09 until the manual review subset is scored."
+  },
+  "he_detector": {
+    "name": "stardist_2D_versatile_he",
+    "status": "INDEPENDENT_PRETRAINED_HE_PROXY_MANUAL_REVIEW_PENDING",
+    "package": "stardist==0.9.2 / csbdeep==0.8.2 / tensorflow-cpu==2.18.1",
+    "parameters": {
+      "model": "2D_versatile_he",
+      "normalization": "csbdeep normalize(..., 1, 99.8) per RGB channel",
+      "matching": "Hungarian centroid matching, max distance 20 px"
+    },
+    "input": "RGB H&E or synthetic H&E-like prediction",
+    "limitations": "Pretrained H&E nuclei model used only for reverse nuclear-location preservation screening; it is not a clinical detector."
+  },
+  "matching": {
+    "method": "Hungarian centroid matching",
+    "max_distance_px": 20.0
+  },
+  "aggregate": {
+    "total_input_nuclei": 12614,
+    "total_pred_he_nuclei": 4111,
+    "mean_input_nuclei": 200.22222222222223,
+    "mean_pred_he_nuclei": 65.25396825396825,
+    "mean_location_precision": 0.9617970763079793,
+    "mean_location_recall": 0.32938074877903056,
+    "mean_location_F1": 0.48152678804786697,
+    "micro_location_precision": 0.9922160058379956,
+    "micro_location_recall": 0.3233708577770731,
+    "micro_location_F1": 0.48777279521674144,
+    "mean_median_centroid_distance_px": 1.6357833736491965,
+    "mean_gt_he_location_F1": 0.4664916466539952,
+    "mean_p99": 230.984126984127,
+    "mean_saturated_fraction": 0.00016919897977637238,
+    "mean_black_fraction": 0.0,
+    "blank_output_rate": 0.0,
+    "counterfactual_n": 7,
+    "counterfactual_pass_rate": 1.0
+  },
+  "by_source": [
+    {
+      "group_id": "[12146,53552]",
+      "n": 7,
+      "mean_location_F1": 0.5329590949972701,
+      "mean_saturated_fraction": 0.00079345703125,
+      "blank_output_rate": 0.0
+    },
+    {
+      "group_id": "[15379,50610]",
+      "n": 6,
+      "mean_location_F1": 0.35735411210628304,
+      "mean_saturated_fraction": 0.00046836005316840275,
+      "blank_output_rate": 0.0
+    },
+    {
+      "group_id": "[15407,49420]",
+      "n": 6,
+      "mean_location_F1": 0.5995043075606795,
+      "mean_saturated_fraction": 2.09808349609375e-05,
+      "blank_output_rate": 0.0
+    },
+    {
+      "group_id": "[16374,46927]",
+      "n": 7,
+      "mean_location_F1": 0.3352154776632453,
+      "mean_saturated_fraction": 0.0,
+      "blank_output_rate": 0.0
+    },
+    {
+      "group_id": "[16589,45753]",
+      "n": 6,
+      "mean_location_F1": 0.441523210618553,
+      "mean_saturated_fraction": 0.00012673272026909722,
+      "blank_output_rate": 0.0
+    },
+    {
+      "group_id": "[16770,48227]",
+      "n": 6,
+      "mean_location_F1": 0.5982156494697389,
+      "mean_saturated_fraction": 0.00012609693739149306,
+      "blank_output_rate": 0.0
+    },
+    {
+      "group_id": "[17118,50662]",
+      "n": 7,
+      "mean_location_F1": 0.5004523752092631,
+      "mean_saturated_fraction": 1.5258789062499998e-05,
+      "blank_output_rate": 0.0
+    },
+    {
+      "group_id": "[17177,49472]",
+      "n": 6,
+      "mean_location_F1": 0.5707771246530191,
+      "mean_saturated_fraction": 0.0,
+      "blank_output_rate": 0.0
+    },
+    {
+      "group_id": "[17681,52463]",
+      "n": 6,
+      "mean_location_F1": 0.4523181014094066,
+      "mean_saturated_fraction": 8.477105034722222e-07,
+      "blank_output_rate": 0.0
+    },
+    {
+      "group_id": "[17780,53623]",
+      "n": 6,
+      "mean_location_F1": 0.43960732950351583,
+      "mean_saturated_fraction": 9.006924099392361e-05,
+      "blank_output_rate": 0.0
+    }
+  ],
+  "per_image_out": "docs/p0_3_stardist_dapi2he_val63_per_image.jsonl",
+  "evaluated": "2026-11-04T06:51:59.397966+00:00",
+  "interpretation": "Reverse screening proxy: DAPI-to-H&E-like nuclei location, saturation/blank rate, and blank-input hallucination control. Not a clinical or release gate; test945 untouched.",
+  "model_id": "dapi2he-unet-stage25b-epoch20",
+  "revision": "epoch20",
+  "architecture": "unet-ngf64",
+  "preprocessing": "DAPI mihc[...,2] uint8 / 255 * 2 - 1 (grayscale preserved; RGB uses blue channel)",
+  "target_channel": "H&E-like visualization (not recovered ground truth)",
+  "quality_status": "experimental; 512 val50 SSIM 0.5131, PSNR 15.89; blinded review pending",
+  "manifest": "resources/models/manifest.json",
+  "checkpoint_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261102,
+    "group": "source",
+    "groups": 10,
+    "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+    "metrics": {
+      "location_precision": {
+        "mean": 0.9617970763079793,
+        "ci95": [
+          0.8969443279592233,
+          0.9949323877266223
+        ],
+        "bootstrap_sd": 0.030116587140272332
+      },
+      "location_recall": {
+        "mean": 0.32938074877903056,
+        "ci95": [
+          0.2847784901036196,
+          0.374026005479695
+        ],
+        "bootstrap_sd": 0.02322167275950068
+      },
+      "location_F1": {
+        "mean": 0.48152678804786697,
+        "ci95": [
+          0.42556050001450535,
+          0.5355390521327534
+        ],
+        "bootstrap_sd": 0.02852864308800618
+      },
+      "median_centroid_distance_px": {
+        "mean": 1.6357833736491965,
+        "ci95": [
+          1.474069313893629,
+          1.8213304591756683
+        ],
+        "bootstrap_sd": 0.08787570954214839
+      },
+      "saturated_fraction": {
+        "mean": 0.00016919897977637238,
+        "ci95": [
+          3.311922548340225e-05,
+          0.0003396854605726016
+        ],
+        "bootstrap_sd": 8.092895883185867e-05
+      }
+    }
+  }
+}

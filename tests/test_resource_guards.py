@@ -117,3 +117,26 @@ if __name__=="__main__":
             fail+=1
     print(f"\n{ok} passed, {fail} failed out of {len(tests)}")
     exit(1 if fail else 0)
+
+
+def test_tiling_ragged_and_small_images():
+    import numpy as np
+    from src.utils.tiling import TiledInference, _tile_starts
+
+    assert _tile_starts(100, 512, 256) == [0]
+    assert _tile_starts(512, 512, 256) == [0]
+    assert _tile_starts(513, 512, 256) == [0, 1]
+    assert _tile_starts(1000, 512, 256) == [0, 256, 488]
+
+    for h, w in [(100, 130), (513, 700), (700, 513), (1000, 999), (1024, 1024)]:
+        img = np.random.default_rng(h + w).integers(0, 255, (h, w, 3), dtype=np.uint8)
+        tiler = TiledInference(tile_size=512, stride=256)
+        covered = np.zeros((h, w), dtype=np.uint8)
+        for (y, x), tile in tiler.extract_tiles(img):
+            assert tile.shape == (512, 512, 3)
+            y1, x1 = min(y + 512, h), min(x + 512, w)
+            covered[y:y1, x:x1] += 1
+        assert covered.min() >= 1
+        out = tiler.infer_image(img, lambda t: (255 - t).astype(np.uint8))
+        assert out.shape == (h, w, 3)
+        assert np.array_equal(out, 255 - img)

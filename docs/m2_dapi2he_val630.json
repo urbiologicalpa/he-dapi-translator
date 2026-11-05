@@ -1,0 +1,81 @@
+{
+  "checkpoint": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+  "checkpoint_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+  "file_epoch": 0,
+  "split": "val",
+  "direction": "dapi2he",
+  "resolution": 512,
+  "n": 630,
+  "h5": "data/processed/hemit_val_512.h5",
+  "h5_sha256": "b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201",
+  "git_revision": "4311c60bf0480cecd3c829317d2173cacc637376",
+  "train_G_loss": 0.0,
+  "val_L1": 0.1054,
+  "val_PSNR_dB": 17.6,
+  "val_SSIM": 0.4672,
+  "val_Pearson": 0.6906,
+  "val_SSIM_loss_proxy": 0.0296,
+  "val_Dice_thresh01": null,
+  "val_D_loss": null,
+  "val_FID": null,
+  "val_LPIPS": null,
+  "metric_n": 50,
+  "per_image_out": "docs/m2_dapi2he_val630_per_image.jsonl",
+  "note": "SSIM/Pearson are per-image skimage/numpy; Dice thresh 0.1; D-loss is null for generator-only checkpoints",
+  "evaluated": "2026-11-02T06:46:33.717887+00:00",
+  "model_id": "dapi2he-unet-stage25b-epoch20",
+  "revision": "epoch20",
+  "architecture": "unet-ngf64",
+  "preprocessing": "luma uint8 / 255 * 2 - 1",
+  "target_channel": "H&E-like visualization (not recovered ground truth)",
+  "quality_status": "experimental; 512 val50 SSIM 0.5131, PSNR 15.89; blinded review pending",
+  "manifest": "resources/models/manifest.json",
+  "provenance": {
+    "root": "data/raw/hemit/extracted",
+    "source_groups": 10,
+    "scope": "sorted source filenames; source prefixes are not verified patient IDs"
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261102,
+    "group": "source",
+    "groups": 10,
+    "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+    "metrics": {
+      "L1": {
+        "mean": 0.10536139618664507,
+        "ci95": [
+          0.09677435949370856,
+          0.11371035254723023
+        ],
+        "bootstrap_sd": 0.004317138231200294
+      },
+      "PSNR_dB": {
+        "mean": 17.60097876097759,
+        "ci95": [
+          16.92879567286793,
+          18.308472132531605
+        ],
+        "bootstrap_sd": 0.3538142272575729
+      },
+      "SSIM": {
+        "mean": 0.4671747078261678,
+        "ci95": [
+          0.4278324142098427,
+          0.5077610056108188
+        ],
+        "bootstrap_sd": 0.020593051533616454
+      },
+      "Pearson": {
+        "mean": 0.6905547352314174,
+        "ci95": [
+          0.6463180175029591,
+          0.7356009301662256
+        ],
+        "bootstrap_sd": 0.02284749763583259
+      }
+    }
+  },
+  "label": "m2-dapi2he-stage25b-epoch20",
+  "target": "H&E-like visualization"
+}

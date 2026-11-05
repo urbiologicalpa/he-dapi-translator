@@ -1,0 +1,9 @@
+direction,case,label,index,group_id,nuclear_fidelity_1to5,artifact_severity_1to5,hallucination_1to5,display_issue_yes_no,notes
+he2dapi,1,worst_count_error,270,"[16589,45753]",,,,,
+he2dapi,2,worst_merge,290,"[16589,45753]",,,,,
+he2dapi,3,worst_F1,120,"[15379,50610]",,,,,
+he2dapi,4,worst_shift,320,"[16770,48227]",,,,,
+dapi2he,1,worst_location_F1,200,"[16374,46927]",,,,,
+dapi2he,2,worst_centroid_distance,190,"[16374,46927]",,,,,
+dapi2he,3,most_saturated,10,"[12146,53552]",,,,,
+dapi2he,4,worst_GT_HE_F1,180,"[15407,49420]",,,,,

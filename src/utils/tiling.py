@@ -31,6 +31,39 @@ def _gaussian_weights(tile_size: int, sigma: float = 0.5) -> np.ndarray:
     w = w / w.max()
     return w.astype(np.float32)
 
+
+def _tile_starts(length: int, tile: int, stride: int) -> list[int]:
+    """Full-tile origins covering ``[0, length)`` exactly once per axis."""
+    if length <= tile:
+        return [0]
+    starts = list(range(0, length - tile + 1, stride))
+    if starts[-1] != length - tile:
+        starts.append(length - tile)
+    return starts
+
+
+def _pad_to_tile(tile: np.ndarray, tile_size: int) -> np.ndarray:
+    h, w = tile.shape[:2]
+    if h == tile_size and w == tile_size:
+        return tile
+    pad = ((0, tile_size - h), (0, tile_size - w))
+    if tile.ndim == 3:
+        pad += ((0, 0),)
+    return np.pad(tile, pad, mode="edge")
+
+
+def _coerce_channels(tile: np.ndarray, channels: int) -> np.ndarray:
+    if tile.ndim == 2:
+        tile = tile[..., None]
+    if tile.shape[2] == channels:
+        return tile
+    if tile.shape[2] == 1 and channels == 3:
+        return np.repeat(tile, 3, axis=2)
+    if tile.shape[2] == 3 and channels == 1:
+        return tile[..., :1]
+    raise ValueError(f"cannot map tile with {tile.shape[2]} channels to {channels}")
+
+
 class TiledInference:
     def __init__(self, tile_size: int = 512, stride: int = 256, blend: str = "gaussian"):
         assert tile_size % stride == 0 or stride == tile_size, "stride should divide tile_size for clean tiling"
@@ -44,21 +77,12 @@ class TiledInference:
             self.weights = np.ones((tile_size, tile_size), dtype=np.float32)
 
     def extract_tiles(self, image: np.ndarray):
-        """Yield (y,x, tile) for HWC image"""
-        h,w = image.shape[:2]
-        for y in range(0, h - self.tile_size + 1, self.stride):
-            for x in range(0, w - self.tile_size + 1, self.stride):
-                yield (y,x), image[y:y+self.tile_size, x:x+self.tile_size]
-        # Handle edge tiles if not divisible
-        if h % self.stride != 0 or w % self.stride != 0:
-            # Add final row/col
-            y = h - self.tile_size
-            for x in range(0, w - self.tile_size + 1, self.stride):
-                yield (y,x), image[y:y+self.tile_size, x:x+self.tile_size]
-            x = w - self.tile_size
-            for y in range(0, h - self.tile_size + 1, self.stride):
-                if y == h - self.tile_size: continue  # already yielded
-                yield (y,x), image[y:y+self.tile_size, x:x+self.tile_size]
+        """Yield ``((y, x), tile)`` covering the image, padding small inputs."""
+        h, w = image.shape[:2]
+        for y in _tile_starts(h, self.tile_size, self.stride):
+            for x in _tile_starts(w, self.tile_size, self.stride):
+                tile = image[y:y + self.tile_size, x:x + self.tile_size]
+                yield (y, x), _pad_to_tile(tile, self.tile_size)
 
     def merge_tiles(self, tiles_with_coords, output_shape: Tuple[int,int,int]) -> np.ndarray:
         """Blend tiles back to canvas. tiles_with_coords: list of ((y,x), tile)
@@ -72,15 +96,18 @@ class TiledInference:
         weight_map = np.zeros((h,w), dtype=np.float32)
         for (y,x), tile in tiles_with_coords:
             # tile: HxWxC float or uint8
-            tile_f = tile.astype(np.float32) if tile.dtype!=np.float32 else tile
-            # Expand weights to CxHxW if needed
-            w2d = self.weights
-            canvas[y:y+self.tile_size, x:x+self.tile_size] += tile_f * w2d[..., None]
-            weight_map[y:y+self.tile_size, x:x+self.tile_size] += w2d
+            tile_f = _coerce_channels(tile.astype(np.float32) if tile.dtype!=np.float32 else tile, c)
+            y1, x1 = min(y+self.tile_size, h), min(x+self.tile_size, w)
+            th, tw = y1-y, x1-x
+            if th <= 0 or tw <= 0:
+                continue
+            w2d = self.weights[:th, :tw]
+            canvas[y:y1, x:x1] += tile_f[:th, :tw] * w2d[..., None]
+            weight_map[y:y1, x:x1] += w2d
         # Normalize
         weight_map = np.maximum(weight_map, 1e-6)
         canvas = canvas / weight_map[..., None]
-        return np.clip(canvas, 0, 255).astype(np.uint8)
+        return np.rint(np.clip(canvas, 0, 255)).astype(np.uint8)
 
     def merge_tiles_streaming(self, tiles_with_coords_iter, output_shape: Tuple[int,int,int], out_path: Optional[str] = None, chunk_rows: int = 1024) -> Optional[np.ndarray]:
         """
@@ -115,20 +142,14 @@ class TiledInference:
             canvas[:] = 0
             weight_map[:] = 0
             for (y,x), tile in tiles_with_coords_iter:
-                tile_f = tile.astype(np.float32) if tile.dtype!=np.float32 else tile
-                if tile_f.ndim==2:
-                    tile_f = tile_f[...,None]
-                # handle channel mismatch (DAPI 1ch vs HE 3ch): broadcast weight
-                if tile_f.shape[2] != c:
-                    # if tile is 1ch but canvas 3ch, repeat
-                    if tile_f.shape[2]==1 and c==3:
-                        tile_f = np.repeat(tile_f, 3, axis=2)
-                    elif tile_f.shape[2]==3 and c==1:
-                        tile_f = tile_f[...,0:1]
-                w2d = self.weights
-                # need ensure tile_f shape matches w2d
-                canvas[y:y+self.tile_size, x:x+self.tile_size] += tile_f * w2d[..., None]
-                weight_map[y:y+self.tile_size, x:x+self.tile_size] += w2d
+                tile_f = _coerce_channels(tile.astype(np.float32) if tile.dtype!=np.float32 else tile, c)
+                y1, x1 = min(y+self.tile_size, h), min(x+self.tile_size, w)
+                th, tw = y1-y, x1-x
+                if th <= 0 or tw <= 0:
+                    continue
+                w2d = self.weights[:th, :tw]
+                canvas[y:y1, x:x1] += tile_f[:th, :tw] * w2d[..., None]
+                weight_map[y:y1, x:x1] += w2d
                 del tile_f
             # Normalize bands and write to tiff
             weight_map_safe = np.maximum(weight_map, 1e-6)
@@ -141,7 +162,7 @@ class TiledInference:
                 for y0 in range(0, h, chunk_rows):
                     y1 = min(y0+chunk_rows, h)
                     band = canvas[y0:y1] / weight_map_safe[y0:y1, :, None]
-                    final[y0:y1] = np.clip(band, 0, 255).astype(np.uint8)
+                    final[y0:y1] = np.rint(np.clip(band, 0, 255)).astype(np.uint8)
                     del band
                 # Now write final memmap to tiff (tifffile can handle memmap)
                 if final.shape[2]==1:
@@ -166,20 +187,17 @@ class TiledInference:
             canvas = np.zeros((h,w,c), dtype=np.float32)
             weight_map = np.zeros((h,w), dtype=np.float32)
             for (y,x), tile in tiles_with_coords_iter:
-                tile_f = tile.astype(np.float32) if tile.dtype!=np.float32 else tile
-                if tile_f.ndim==2: tile_f = tile_f[...,None]
-                w2d = self.weights
-                # handle channel mismatch
-                if tile_f.shape[2] != c:
-                    if tile_f.shape[2]==1 and c==3:
-                        tile_f = np.repeat(tile_f,3,axis=2)
-                    elif tile_f.shape[2]==3 and c==1:
-                        tile_f = tile_f[...,0:1]
-                canvas[y:y+self.tile_size, x:x+self.tile_size] += tile_f * w2d[..., None]
-                weight_map[y:y+self.tile_size, x:x+self.tile_size] += w2d
+                tile_f = _coerce_channels(tile.astype(np.float32) if tile.dtype!=np.float32 else tile, c)
+                y1, x1 = min(y+self.tile_size, h), min(x+self.tile_size, w)
+                th, tw = y1-y, x1-x
+                if th <= 0 or tw <= 0:
+                    continue
+                w2d = self.weights[:th, :tw]
+                canvas[y:y1, x:x1] += tile_f[:th, :tw] * w2d[..., None]
+                weight_map[y:y1, x:x1] += w2d
             weight_map = np.maximum(weight_map, 1e-6)
             canvas = canvas / weight_map[..., None]
-            return np.clip(canvas,0,255).astype(np.uint8)
+            return np.rint(np.clip(canvas, 0, 255)).astype(np.uint8)
 
     def infer_image(self, image: np.ndarray, model_fn: Callable[[np.ndarray], np.ndarray], out_path: Optional[str] = None) -> np.ndarray:
         """
@@ -198,14 +216,11 @@ class TiledInference:
             ram = get_ram_state()
             avail_mb = ram["avail_mb"]
         except: avail_mb = 1500
-        # probe one tile
-        y0,x0 = 0,0
-        probe_tile = image[y0:y0+self.tile_size, x0:x0+self.tile_size]
-        if probe_tile.shape[0]!=self.tile_size or probe_tile.shape[1]!=self.tile_size:
-            # pad probe
-            import PIL.Image as PILImage
-            probe_tile = np.zeros((self.tile_size,self.tile_size,c_in), dtype=np.uint8)
-            probe_tile[:image.shape[0], :image.shape[1]] = image[:self.tile_size,:self.tile_size] if image.ndim==3 else image[:self.tile_size,:self.tile_size,None]
+        # probe one tile (pads images smaller than the tile)
+        try:
+            _, probe_tile = next(iter(self.extract_tiles(image)))
+        except StopIteration:
+            probe_tile = np.zeros((self.tile_size, self.tile_size, c_in), dtype=np.uint8)
         probe_out = model_fn(probe_tile)
         if probe_out.ndim==2: probe_out = probe_out[...,None]
         out_c = probe_out.shape[2]

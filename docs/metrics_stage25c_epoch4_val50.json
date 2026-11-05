@@ -1,0 +1,23 @@
+{
+  "checkpoint": "/home/bikash/kaggle_out_stage25c_forward_dice/checkpoints/dapi_quality/checkpoint_epoch4.pt",
+  "file_epoch": 4,
+  "split": "val",
+  "direction": "he2dapi",
+  "resolution": 1024,
+  "n": 50,
+  "train_G_loss": 7.8693,
+  "val_L1": 0.0259,
+  "val_PSNR_dB": 28.73,
+  "val_SSIM": 0.7455,
+  "val_Pearson": 0.5866,
+  "val_SSIM_loss_proxy": 0.1842,
+  "val_Dice_thresh01": 0.4133,
+  "val_D_loss": 0.7046,
+  "val_FID": null,
+  "val_LPIPS": null,
+  "metric_n": 50,
+  "note": "SSIM/Pearson are per-image skimage/numpy; Dice thresh 0.1; D-loss ~0.69=balanced",
+  "evaluated": "2026-10-27T19:15:56.766031+00:00",
+  "label": "stage25c-epoch4",
+  "target": "DAPI ch2"
+}

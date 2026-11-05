@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-10-28",
+  "models": {
+    "he2dapi": {
+      "model_id": "he2dapi-unet-legacy512-epoch200",
+      "architecture": "unet-ngf64",
+      "revision": "epoch200",
+      "checkpoint": "resources/models/checkpoints/he2dapi/generator_last.pt",
+      "sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "patch_size": 512,
+      "training_resolution": 512,
+      "preprocessing": "RGB uint8 / 127.5 - 1",
+      "target_channel": "mihc[...,2] (DAPI)",
+      "quality_status": "research-alpha forward default; 1024 val50 Dice 0.4315, FID 129.99"
+    },
+    "dapi2he": {
+      "model_id": "dapi2he-unet-stage25b-epoch20",
+      "architecture": "unet-ngf64",
+      "revision": "epoch20",
+      "checkpoint": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+      "sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "patch_size": 512,
+      "training_resolution": 1024,
+      "preprocessing": "DAPI mihc[...,2] uint8 / 255 * 2 - 1 (grayscale preserved; RGB uses blue channel)",
+      "target_channel": "H&E-like visualization (not recovered ground truth)",
+      "quality_status": "experimental; 512 val50 SSIM 0.5131, PSNR 15.89; blinded review pending"
+    }
+  }
+}

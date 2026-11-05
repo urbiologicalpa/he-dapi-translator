@@ -8,16 +8,96 @@ Run:
   python src/models/train_paired.py --config configs/hemit_dual_branch.yaml
 """
 import argparse
+import hashlib
+import json
 import math
+import random
+import subprocess
 import time
+from contextlib import contextmanager
 import yaml
 from pathlib import Path
+import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
 from .datasets import PairedHEMITDataset
 from .losses import SSIMLoss, DISTSLoss, NucleiDiceLoss, ColorStatsLoss, GradientLoss
+
+
+def _sha256_file(path: str | Path, chunk: int = 1 << 20) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for block in iter(lambda: handle.read(chunk), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _file_identity(path: str | Path, hash_limit: int = 1 << 30) -> dict:
+    target = Path(path)
+    if not target.exists():
+        return {"path": str(target), "exists": False}
+    stat = target.stat()
+    identity = {
+        "path": str(target),
+        "exists": True,
+        "size_bytes": int(stat.st_size),
+        "mtime_ns": int(stat.st_mtime_ns),
+    }
+    if stat.st_size <= hash_limit:
+        identity["sha256"] = _sha256_file(target)
+    else:
+        identity["sha256"] = None
+        identity["sha256_skipped"] = f"file>{hash_limit}bytes"
+    return identity
+
+
+def _git_revision() -> str | None:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except Exception:
+        return None
+
+
+def _seed_everything(seed: int) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+def lr_for_epoch(base_lr: float, train_cfg: dict, epoch: int,
+                 epochs: int) -> float:
+    """Resolve the declared per-epoch LR schedule (epoch is 0-based).
+
+    ``linear_decay`` keeps the base LR until ``scheduler_start_epoch`` then
+    decays linearly to ``scheduler_end_lr`` by ``scheduler_end_epoch``. The
+    default start is the halfway epoch, which preserves the declared
+    ``linear_decay`` intent without silently ignoring it.
+    """
+    name = str(train_cfg.get("scheduler", "none") or "none").lower()
+    if name in {"none", "off", "constant"}:
+        return float(base_lr)
+    if name in {"linear_decay", "linear"}:
+        start = int(train_cfg.get("scheduler_start_epoch", epochs // 2))
+        end = int(train_cfg.get("scheduler_end_epoch", epochs - 1))
+        end = min(end, max(start, epochs - 1))
+        end_lr = float(train_cfg.get("scheduler_end_lr", 0.0))
+        if epoch < start:
+            return float(base_lr)
+        if end <= start:
+            return end_lr
+        fraction = min(1.0, (epoch - start) / float(end - start))
+        return float(base_lr + (end_lr - base_lr) * fraction)
+    if name == "cosine":
+        end_lr = float(train_cfg.get("scheduler_end_lr", 0.0))
+        fraction = min(1.0, max(0.0, epoch / float(max(1, epochs - 1))))
+        return float(end_lr + (base_lr - end_lr) * 0.5 * (1 + math.cos(math.pi * fraction)))
+    raise ValueError(f"unknown scheduler: {name}")
 
 # --- Generator / Discriminator (lightweight stubs, replace with real arch) ---
 class UNetGenerator(nn.Module):
@@ -60,6 +140,28 @@ class PatchGANDiscriminator(nn.Module):
         )
     def forward(self,x): return self.net(x)
 
+def _scale_grads(module, count):
+    """Average accumulated gradients by the number of contributing microbatches."""
+    if count <= 1:
+        return
+    for p in module.parameters():
+        if p.grad is not None:
+            p.grad.div_(count)
+
+
+@contextmanager
+def frozen(module):
+    """Temporarily disable gradients without changing train/eval mode."""
+    flags = [p.requires_grad for p in module.parameters()]
+    for p in module.parameters():
+        p.requires_grad_(False)
+    try:
+        yield
+    finally:
+        for p, flag in zip(module.parameters(), flags):
+            p.requires_grad_(flag)
+
+
 def prepare_pair(batch, direction="he2dapi"):
     """Return (generator_input, discriminator_source, target).
 
@@ -87,6 +189,8 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
     color_accum = 0.0
     grad_accum_loss = 0.0
     seen = 0
+    pending_d = 0
+    pending_g = 0
     optimG.zero_grad(); optimD.zero_grad()
     for step, batch in enumerate(loader):
         if max_steps is not None and step >= max_steps:
@@ -117,12 +221,14 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
             loss_D_real = nn.BCEWithLogitsLoss()(pred_real, torch.ones_like(pred_real))
             loss_D_fake = nn.BCEWithLogitsLoss()(pred_fake, torch.zeros_like(pred_fake))
             loss_D = (loss_D_real + loss_D_fake)*0.5
-            d_loss_snapshot = loss_D.item()  # logging only, before grad_accum scaling
-            loss_D = loss_D / grad_accum
+            d_loss_snapshot = loss_D.item()  # logging only, before accumulation
             loss_D.backward()
-            if (step+1) % grad_accum == 0:
+            pending_d += 1
+            if pending_d == grad_accum:
+                _scale_grads(D, pending_d)
                 optimD.step()
                 optimD.zero_grad()
+                pending_d = 0
         except RuntimeError as e:
             if "out of memory" in str(e).lower():
                 print(f"[OOM] D step OOM at batch {step}: {e} -> skip + gc")
@@ -132,34 +238,38 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
                 continue
             else: raise
 
-        # Train G
+        # Train G. Freeze D so its accumulated gradients cannot be contaminated
+        # by the generator adversarial backward pass.
         try:
             fake_pair_g = torch.cat([src01, fake],1)
-            pred_fake_g = D(fake_pair_g)
-            loss_G_gan = nn.BCEWithLogitsLoss()(pred_fake_g, torch.ones_like(pred_fake_g))
-            loss_G_l1 = nn.L1Loss()(fake, target)
-            # DISTS is heavy on CPU (VGG 400MB) -> skip if dists_on_cpu false or monitor pressure
-            loss_G_ssim = losses["ssim"](fake, target) if "ssim" in losses and losses["ssim"] is not None else 0
-            loss_G_dists = 0
-            if "dists" in losses and losses["dists"] is not None:
-                # only compute DISTS if not low RAM
-                if monitor is None or monitor.ensure_headroom(600):
-                    loss_G_dists = losses["dists"](fake, target)
-                else:
-                    loss_G_dists = 0
-            loss_G_nuclei = losses["nuclei"](fake, target) if "nuclei" in losses and losses["nuclei"] is not None else 0
-            loss_G_color = losses["color"](fake, target) if "color" in losses else 0
-            loss_G_grad = losses["grad"](fake, target) if "grad" in losses else 0
-            loss_G = (weights["gan"]*loss_G_gan + weights["l1"]*loss_G_l1 +
-                      weights["ssim"]*loss_G_ssim + weights["dists"]*loss_G_dists +
-                      weights["nuclei"]*loss_G_nuclei + weights["color"]*loss_G_color +
-                      weights["grad"]*loss_G_grad)
-            loss_G = loss_G / grad_accum
-            loss_G.backward()
-            if (step+1) % grad_accum == 0:
+            with frozen(D):
+                pred_fake_g = D(fake_pair_g)
+                loss_G_gan = nn.BCEWithLogitsLoss()(pred_fake_g, torch.ones_like(pred_fake_g))
+                loss_G_l1 = nn.L1Loss()(fake, target)
+                # DISTS is heavy on CPU (VGG 400MB) -> skip if dists_on_cpu false or monitor pressure
+                loss_G_ssim = losses["ssim"](fake, target) if "ssim" in losses and losses["ssim"] is not None else 0
+                loss_G_dists = 0
+                if "dists" in losses and losses["dists"] is not None:
+                    # only compute DISTS if not low RAM
+                    if monitor is None or monitor.ensure_headroom(600):
+                        loss_G_dists = losses["dists"](fake, target)
+                    else:
+                        loss_G_dists = 0
+                loss_G_nuclei = losses["nuclei"](fake, target) if "nuclei" in losses and losses["nuclei"] is not None else 0
+                loss_G_color = losses["color"](fake, target) if "color" in losses else 0
+                loss_G_grad = losses["grad"](fake, target) if "grad" in losses else 0
+                loss_G = (weights["gan"]*loss_G_gan + weights["l1"]*loss_G_l1 +
+                          weights["ssim"]*loss_G_ssim + weights["dists"]*loss_G_dists +
+                          weights["nuclei"]*loss_G_nuclei + weights["color"]*loss_G_color +
+                          weights["grad"]*loss_G_grad)
+                loss_G.backward()
+            pending_g += 1
+            if pending_g == grad_accum:
+                _scale_grads(G, pending_g)
                 optimG.step()
                 optimG.zero_grad()
-            g_loss_accum += loss_G.item() * grad_accum
+                pending_g = 0
+            g_loss_accum += loss_G.item()
             d_loss_accum += d_loss_snapshot
             # component snapshots (raw, unweighted — multiply by weights at print time if needed)
             try:
@@ -193,6 +303,7 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
                 import gc; gc.collect()
                 if torch.cuda.is_available(): torch.cuda.empty_cache()
                 optimG.zero_grad()
+                pending_g = 0
                 continue
             else: raise
         # periodic monitor + gc
@@ -201,9 +312,13 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
             import gc; gc.collect()
         # free per step
         del he, dapi, src, src01, target, fake
-    # flush remaining grads
-    if seen % grad_accum != 0:
+    # Flush nonempty tails with their actual group size, not the full
+    # accumulation factor. This keeps a short final group correctly scaled.
+    if pending_g:
+        _scale_grads(G, pending_g)
         optimG.step(); optimG.zero_grad()
+    if pending_d:
+        _scale_grads(D, pending_d)
         optimD.step(); optimD.zero_grad()
     denom = max(1, seen)
     return {
@@ -218,25 +333,28 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
     }
 
 
-def validate(G, loader, device, direction):
+def validate(G, loader, device, direction, include_dice=False):
     """Fixed-subset validation. Lower score is better (L1 + 0.25*(1-SSIM)).
 
     SSIM is measured with skimage (same definition as eval_offline), NOT with
     ``SSIMLoss``. ``SSIMLoss`` returns 1-SSIM (or a cosine proxy when kornia is
     absent), so using it here inverted the best-checkpoint selection.
+
+    ``include_dice`` reports the historical hard-threshold forward nuclei Dice.
     """
     from skimage.metrics import structural_similarity
 
     G.eval()
     l1_fn = nn.L1Loss()
-    l1_sum = ssim_sum = psnr_sum = 0.0
+    dice_fn = NucleiDiceLoss(thresh=0.1, soft=False) if include_dice else None
+    l1_sum = ssim_sum = psnr_sum = dice_sum = 0.0
     n = 0
     with torch.no_grad():
         for batch in loader:
             he = batch["he"].to(device)
             dapi = batch["dapi"].to(device)
             src, _, target = prepare_pair({"he": he, "dapi": dapi}, direction)
-            fake = G(src)
+            fake = G(src, direction) if getattr(G, "is_unified", False) else G(src)
             l1 = l1_fn(fake, target)
             mse = torch.mean((fake - target) ** 2).item()
             fake_np = fake[0].detach().cpu().numpy()
@@ -248,18 +366,23 @@ def validate(G, loader, device, direction):
             l1_sum += l1.item()
             ssim_sum += ssim
             psnr_sum += 10.0 * math.log10(1.0 / max(mse, 1e-12))
+            if dice_fn is not None and direction == "he2dapi":
+                dice_sum += 1.0 - dice_fn(fake, target).item()
             n += 1
     G.train()
     n = max(1, n)
     l1 = l1_sum / n
     ssim = ssim_sum / n
-    return {
+    result = {
         "l1": l1,
         "ssim": ssim,
         "psnr": psnr_sum / n,
         "score": l1 + 0.25 * (1.0 - ssim),
         "n": n,
     }
+    if dice_fn is not None and direction == "he2dapi":
+        result["dice"] = dice_sum / n
+    return result
 
 
 def main():
@@ -280,6 +403,7 @@ def main():
     ap.add_argument("--val-h5", type=str, default=None, help="validation HDF5 (enables best-checkpoint selection)")
     ap.add_argument("--val-num", type=int, default=None, help="number of fixed validation crops")
     ap.add_argument("--val-every", type=int, default=None, help="validate every N epochs")
+    ap.add_argument("--seed", type=int, default=None, help="override training.seed")
     args = ap.parse_args()
 
     # Resource monitor early
@@ -298,6 +422,11 @@ def main():
 
     data_cfg = cfg.get("data", {})
     train_cfg = cfg.get("training", {})
+    seed = int(args.seed if args.seed is not None else train_cfg.get("seed", 42))
+    _seed_everything(seed)
+    config_identity = _file_identity(args.config)
+    code_revision = _git_revision()
+    print(f"[SEED] {seed} | code {code_revision or 'unknown'} | config {config_identity.get('sha256', 'n/a')[:12]}")
     model_cfg = cfg.get("model", {})
     loss_cfg = model_cfg.get("loss", {})
     if args.h5:
@@ -332,6 +461,9 @@ def main():
                 print(f"[FALLBACK] {h5_path} not found -> using {fallback}")
                 h5_path = fallback
                 break
+    data_identity = _file_identity(h5_path)
+    print(f"[DATA] {h5_path} size={data_identity.get('size_bytes')} "
+          f"sha256={str(data_identity.get('sha256'))[:12]}")
     indices = None
     if args.dummy:
         indices = range(4)
@@ -384,8 +516,9 @@ def main():
     in_ch, out_ch = (3, 1) if direction == "he2dapi" else (1, 3)
     G = UNetGenerator(in_ch=in_ch, out_ch=out_ch, ngf=model_cfg.get("generator",{}).get("ngf",64)).to(device)
     D = PatchGANDiscriminator(in_ch=4).to(device)
-    optimG = torch.optim.Adam(G.parameters(), lr=train_cfg.get("lr",2e-4), betas=(0.5,0.999))
-    optimD = torch.optim.Adam(D.parameters(), lr=train_cfg.get("lr",2e-4), betas=(0.5,0.999))
+    base_lr = float(train_cfg.get("lr", 2e-4))
+    optimG = torch.optim.Adam(G.parameters(), lr=base_lr, betas=(0.5,0.999))
+    optimD = torch.optim.Adam(D.parameters(), lr=base_lr, betas=(0.5,0.999))
     # Losses - DISTS only when weighted; GPU is always allowed, CPU needs opt-in.
     use_dists = loss_cfg.get("dists_weight", 0.0) > 0 and (
         torch.cuda.is_available() or (train_cfg.get("dists_on_cpu", False) and args.optimize_for != "lowram")
@@ -473,6 +606,8 @@ def main():
     print(f"[TRAIN] epochs {epochs} batch {loader_batch} grad_accum {grad_accum} effective {loader_batch*grad_accum} | oom_guard {oom_guard} | device {device}")
     best_score = float("inf")
     best_path = None
+    val_history_path = ckpt_dir / "val_history.jsonl"
+    selection_top_k = max(1, int(train_cfg.get("selection_top_k", 5)))
     existing_best = ckpt_dir / "checkpoint_best.pt"
     if existing_best.exists():
         try:
@@ -485,6 +620,9 @@ def main():
             print(f"[BEST WARN] Could not read {existing_best}: {e}")
     for epoch in range(start_epoch, epochs):
         if mon: mon.check(f"train:epoch{epoch+1}:start")
+        current_lr = lr_for_epoch(base_lr, train_cfg, epoch, epochs)
+        for group in optimG.param_groups + optimD.param_groups:
+            group["lr"] = current_lr
         loss = train_one_epoch(G,D,loader,optimG,optimD,device,losses,weights, grad_accum=grad_accum, oom_guard=oom_guard, monitor=mon, max_steps=args.max_steps, direction=direction)
         # new dict form (g/d/components) — keep ckpt["loss"] as G for history continuity
         if isinstance(loss, dict):
@@ -500,6 +638,14 @@ def main():
             val_metrics = validate(G, val_loader, device, direction)
             print(f"[VAL] Epoch {epoch+1} L1 {val_metrics['l1']:.4f} SSIM {val_metrics['ssim']:.4f} "
                   f"PSNR {val_metrics['psnr']:.2f} score {val_metrics['score']:.4f} n {val_metrics['n']}")
+            history = {
+                "epoch": epoch + 1,
+                "lr": current_lr,
+                **val_metrics,
+                "checkpoint": str(ckpt_dir / f"checkpoint_epoch{epoch+1}.pt"),
+            }
+            with val_history_path.open("a") as handle:
+                handle.write(json.dumps(history) + "\n")
 
         ckpt = {
             "epoch": epoch,
@@ -511,7 +657,16 @@ def main():
             "loss_detail": loss if isinstance(loss, dict) else {"g": g_loss},
             "val": val_metrics,
             "val_score": val_metrics["score"] if val_metrics else None,
+            "lr": current_lr,
+            "seed": seed,
             "config": cfg,
+            "selection_rule": "two_stage_topk_pixel_then_object_rerank",
+            "selection_status": "PIXEL_BEST_NOT_FINAL",
+            "config_identity": config_identity,
+            "data_identity": data_identity,
+            "code_revision": code_revision,
+            "ssim_backend": "local_gaussian_11_sigma1.5",
+            "detector_version": "P0.3 stardist_2D_versatile_fluo/2D_versatile_he",
         }
         # Save resumable checkpoint every save_every + always keep last
         if (epoch+1) % save_every == 0 or (epoch+1) == epochs:
@@ -533,6 +688,37 @@ def main():
             torch.save(G.state_dict(), ckpt_dir / "generator_best.pt")
             print(f"[BEST] Epoch {epoch+1} score {best_score:.4f} -> {best_path} + generator_best.pt")
 
+    if val_history_path.exists():
+        rows = [
+            json.loads(line)
+            for line in val_history_path.read_text().splitlines()
+            if line.strip()
+        ]
+        candidates = [
+            row for row in sorted(rows, key=lambda item: item["score"])
+            if Path(row["checkpoint"]).exists()
+        ][:selection_top_k]
+        selection = {
+            "rule": (
+                "Pre-registered two-stage selection: shortlist top-k by pixel "
+                "val_score, then re-rank with the P0.3 independent object "
+                "evaluator. checkpoint_best.pt is not a final model decision."
+            ),
+            "status": "PIXEL_SHORTLIST_NOT_FINAL",
+            "top_k": selection_top_k,
+            "validated_epochs": len(rows),
+            "candidates": candidates,
+            "final_selection_command": (
+                "PYTHONPATH=. ~/.venvs/he-dapi-eval/bin/python -m "
+                "src.models.eval_nuclear --mode object --detector stardist "
+                "--checkpoint <checkpoint> --out <json>"
+            ),
+        }
+        selection_path = ckpt_dir / "selection_shortlist.json"
+        selection_path.write_text(json.dumps(selection, indent=2) + "\n")
+        print(f"[SELECTION] Pixel shortlist -> {selection_path} "
+              f"(object re-rank required; {len(candidates)} candidates)")
+
     # Save final generator only (for inference) + keep last
     ckpt_path = ckpt_dir / "generator_last.pt"
     torch.save(G.state_dict(), ckpt_path)
@@ -550,8 +736,9 @@ def main():
         except Exception as e:
             print(f"[ONNX] Export failed: {e}")
 
-    # completion flag: tells cron/keepalive not to relaunch a finished run
-    if not args.dummy:
+    # completion flag: tells cron/keepalive not to relaunch a finished run.
+    # A --max-steps run is a smoke/partial run and must not look complete.
+    if not args.dummy and args.max_steps is None:
         flag = Path("logs/train_done.flag")
         flag.parent.mkdir(parents=True, exist_ok=True)
         flag.write_text(f"finished {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} epochs={epochs}\n")

@@ -7,26 +7,71 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 class SSIMLoss(nn.Module):
-    """SSIM loss: 1 - SSIM (uses kornia if available, else simple MSE proxy)
-    NOTE 2026-10-03: kornia NOT installed on 3.7GB box -> fallback L1*0.1+cosine is used.
-    Offline PSNR/L1 are primary until kornia added on bigger machine. Do NOT install mid-train.
-    """
-    def __init__(self, window_size=11):
-        super().__init__()
-        self.window_size = window_size
-        self._kornia = None
-        try:
-            import kornia
-            self._kornia = kornia.losses.SSIMLoss(window_size=window_size)
-        except ImportError:
-            pass
+    """Differentiable structural similarity loss (1 - SSIM).
 
-    def forward(self, pred, target):
-        if self._kornia:
-            return self._kornia(pred, target)
-        # Fallback: 1 - normalized cross-correlation proxy
-        # Simple: L1 in normalized space
-        return F.l1_loss(pred, target) * 0.1 + (1 - F.cosine_similarity(pred.flatten(1), target.flatten(1), dim=1).mean())
+    DeepSeek 2026-11-04: the previous fallback was an L1/cosine proxy, so the
+    ``ssim_weight`` did not apply SSIM at all when kornia was absent. This is a
+    local Gaussian-window implementation with no optional dependency; it fails
+    closed on non-finite input or images smaller than the window.
+    """
+
+    def __init__(self, window_size: int = 11, sigma: float = 1.5,
+                 data_range: float = 1.0):
+        super().__init__()
+        if window_size < 1 or window_size % 2 == 0:
+            raise ValueError("window_size must be a positive odd integer")
+        if sigma <= 0:
+            raise ValueError("sigma must be positive")
+        if data_range <= 0:
+            raise ValueError("data_range must be positive")
+        self.window_size = int(window_size)
+        self.sigma = float(sigma)
+        self.data_range = float(data_range)
+        coords = torch.arange(self.window_size, dtype=torch.float32)
+        coords = coords - self.window_size // 2
+        gaussian = torch.exp(-(coords ** 2) / (2.0 * self.sigma ** 2))
+        gaussian = gaussian / gaussian.sum()
+        kernel = torch.outer(gaussian, gaussian)
+        self.register_buffer("kernel", kernel.view(1, 1, *kernel.shape))
+
+    def _window(self, tensor: torch.Tensor) -> torch.Tensor:
+        channels = tensor.shape[1]
+        return self.kernel.to(device=tensor.device, dtype=tensor.dtype).repeat(
+            channels, 1, 1, 1
+        )
+
+    def forward(self, pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        if pred.shape != target.shape:
+            raise ValueError(f"SSIM shape mismatch: {pred.shape} vs {target.shape}")
+        if pred.ndim != 4:
+            raise ValueError(f"SSIM expects BxCxHxW, got {pred.shape}")
+        if pred.shape[-2] < self.window_size or pred.shape[-1] < self.window_size:
+            raise ValueError(
+                f"SSIM input {pred.shape[-2:]} smaller than window "
+                f"{self.window_size}"
+            )
+        if not torch.isfinite(pred).all() or not torch.isfinite(target).all():
+            raise ValueError("SSIM input contains non-finite values")
+        pred = pred.float()
+        target = target.float()
+        kernel = self._window(pred)
+        conv = lambda value: F.conv2d(value, kernel, groups=pred.shape[1])
+        mu_pred = conv(pred)
+        mu_target = conv(target)
+        sigma_pred = conv(pred * pred) - mu_pred * mu_pred
+        sigma_target = conv(target * target) - mu_target * mu_target
+        sigma_cross = conv(pred * target) - mu_pred * mu_target
+        sigma_pred = sigma_pred.clamp_min(0)
+        sigma_target = sigma_target.clamp_min(0)
+        c1 = (0.01 * self.data_range) ** 2
+        c2 = (0.03 * self.data_range) ** 2
+        numerator = (2 * mu_pred * mu_target + c1) * (2 * sigma_cross + c2)
+        denominator = (
+            (mu_pred * mu_pred + mu_target * mu_target + c1)
+            * (sigma_pred + sigma_target + c2)
+        )
+        ssim_map = numerator / denominator
+        return 1.0 - ssim_map.mean()
 
 class DISTSLoss(nn.Module):
     """

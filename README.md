@@ -18,8 +18,8 @@
 [![research use only](https://img.shields.io/badge/use-research%20only-critical)](#limitations)
 
 Product scaffold for a **bidirectional H&E ↔ DAPI virtual staining tool**: one
-plugin/API/UI where a user can drop either modality and request the other, on
-patches or whole-slide images.
+plugin/API/UI where a user can drop either modality and request the other on
+whole pathology patches. Whole-slide inference is deferred.
 
 **The bidirectional product is not available yet.** The best forward DAPI model
 is the legacy 512px H&E→DAPI checkpoint; it is internal and not release quality.
@@ -58,7 +58,7 @@ the unified workflow, not another one-way H&E → DAPI paper reproduction.
 | Area | State | Notes |
 |---|---|---|
 | Bidirectional plugin / one workflow | **Not available** | Direction router exists, but neither direction has release-quality weights; the product claim waits on those |
-| H&E → DAPI (legacy 512) | **Real baseline / internal** | 200 epochs, full 630/945 eval; provenance verified (H5 `ch2` + HF SHA); HF epoch169 vs local/API epoch200 must be aligned before v0.2.0 |
+| H&E → DAPI (legacy 512) | **Real baseline / internal** | 200 epochs, full 630/945 eval; epoch200 now published to HF and pinned in API/package source; PyPI 0.1.2 republish pending |
 | H&E → panCK ablation | **Complete / archived** | 1024 `ch0`; 20@512 + 1k@1024; full 630/945 eval; not DAPI |
 | DAPI → H&E (corrected `ch2`) | **Valid baseline / not release quality** | `dapi2he_ch2_1024`; 256px val50 FID 285.29 / LPIPS 0.5129; 1024px FID 282.92 |
 | Corrected 1024 DAPI forward | **Valid baseline / undertrained** | `he2dapi_ch2_1024`; 1024px val50 FID 215.38 / SSIM 0.7733; not release quality |
@@ -66,7 +66,7 @@ the unified workflow, not another one-way H&E → DAPI paper reproduction.
 | Dual-branch Swin + FMF | **Not implemented** | `train_paired.py` currently builds the U-Net baseline |
 | Data pipeline | **Implemented** | HEMIT 5,292 pairs; 256 H5 rebuilt on `dapi=mihc[...,2]`; loader prefers `mihc[...,2]` |
 | Patch inference | **Implemented** | PyTorch + tiled 512px inference on CPU |
-| WSI inference | **Experimental** | Tiled/streaming path exists; not validated at scale |
+| WSI inference | **Not implemented (web)** | `/translate/wsi` returns 501; CLI streaming reader remains experimental and is not a product path |
 | Backend / frontend | **Alpha** | FastAPI + React drag-and-drop UI; Docker staging build |
 | PyPI packages | **Alpha** | `he-dapi` / `napari-he-dapi`; legacy 512 DAPI weights, HF SHA verified |
 
@@ -83,7 +83,7 @@ Hardware context:
 One-way H&E → DAPI is already published (HEMIT, mSIGHT, and related work). A
 plain forward U-Net is a **baseline**, not the product differentiator. The gap is
 a single tool that accepts either modality, routes to the right model, and
-supports patch + WSI workflows with honest confidence/limitations.
+supports a bounded patch workflow with honest confidence/limitations; WSI is deferred.
 
 That is the product thesis. The current repo is the first stage of it: fix the
 data, establish a reproducible forward baseline, then train the reverse
@@ -116,11 +116,12 @@ direction, and only then expose both directions as one bidirectional plugin.
 - Streaming HDF5 builders that avoid loading the full dataset into RAM.
 - Correct HEMIT channel handling: **ch0 = panCK, ch1 = CD3, ch2 = DAPI**.
 - Optional Macenko H&E normalization at pack time.
-- 512px tiled inference with overlap averaging, plus an experimental streaming
-  WSI path.
+- 512px tiled patch inference with overlap averaging for larger still images.
+- A CLI-only experimental WSI streaming path; the web/API WSI route is disabled.
 - Resumable, atomic checkpoints for long CPU runs.
-- FastAPI backend (`/health`, `/models`, `/translate`, `/translate/wsi`),
-  React UI, and Docker staging build.
+- FastAPI backend (`/health`, `/models`, `/translate`), SHA-verified model
+  manifest, bounded patch uploads, React UI, and Docker staging build.
+  `/translate/wsi` returns 501 until a real worker exists.
 
 ### Not implemented or not validated
 
@@ -167,7 +168,7 @@ uv run --extra data python -m scripts.data.pack_hemit_1024 \
 ```
 
 This writes `data/processed/hemit_{train,val,test}_1024.h5` with `he`, `mihc`,
-and `dapi` arrays plus metadata (`dapi_channel=0`, `channel_order`, Macenko
+and `dapi` arrays plus metadata (`dapi_channel=2`, `channel_order`, Macenko
 settings). See [`docs/DATA.md`](docs/DATA.md) for details and storage estimates.
 
 Dataset license: **CC BY 4.0** (HEMIT). Code license: **MIT**. Attribution is
@@ -226,10 +227,10 @@ he-dapi info
 he-dapi translate -i he.png -o out.png -d he2dapi
 ```
 
-> The published `he-dapi` package resolves to the legacy 512 H&E→DAPI
-> checkpoint. Provenance is verified (H5 target is `mihc[...,2]`; HF SHA matches
-> local epoch169), but it remains an internal research model, not a validated
-> DAPI product. A v0.2.0 package will align the public/API/Docker checkpoint SHA.
+> `he-dapi` 0.1.2 source resolves the legacy 512 epoch200 H&E→DAPI checkpoint,
+> pinned by SHA-256. Epoch200 is published on HF and used by the API/Docker
+> manifest; PyPI 0.1.2 is pending. It remains an internal research model, not a
+> validated DAPI product.
 
 ## Training
 
@@ -258,9 +259,12 @@ The corrected Kaggle run trained both directions on `mihc[...,2]` (DAPI):
 
 Both are valid but undertrained and **not release quality**. The unpaired
 CycleGAN R-007 was invalid for selection (no FID/LPIPS; Tanh/[0,1] mismatch),
-so the paired U-Net remains default. Next: Stage 2.5 paired quality pass
-(longer 1024, val-based selection; **prepared, awaiting the 2026-10-24 quota
-reset**), then full 630/945 + CIs.
+so the paired U-Net remains default. Stage 2.5/2.5b quality runs and the Stage
+2.5c soft-Dice probe are complete. The U-001 shared-trunk warm-start pilot was
+also completed and rejected (forward Dice 0.0603, reverse SSIM 0.4478), so
+separate directional models remain in use. See `docs/TRACKER.md` and
+`docs/ARCHITECTURE_REVIEW.md` for current validation and product gates. Full
+630/945 + CIs remain required before a release claim.
 
 ## Inference
 
@@ -274,7 +278,7 @@ PYTHONPATH=. python src/models/infer.py \
   --out /tmp/synthetic.png
 ```
 
-WSI (experimental):
+WSI CLI (experimental, not exposed by the web API):
 
 ```bash
 PYTHONPATH=. python src/models/infer.py \
@@ -283,10 +287,10 @@ PYTHONPATH=. python src/models/infer.py \
   --out /tmp/wsi_synthetic.tiff
 ```
 
-The current H&E→DAPI checkpoint is the legacy 512 model. A corrected
-DAPI→H&E U-Net is available at
-`resources/models/checkpoints/dapi2he_ch2_1024/generator_last.pt` and is served
-by the API, but it is undertrained, not release quality, and not yet in the
+The current H&E→DAPI checkpoint is the legacy 512 model. The selected
+DAPI→H&E Stage2.5b epoch20 checkpoint is
+`resources/models/checkpoints/dapi2he/generator_epoch20.pt` and is resolved by
+the API manifest, but it is undertrained, not release quality, and not yet in the
 PyPI packages:
 
 ```bash

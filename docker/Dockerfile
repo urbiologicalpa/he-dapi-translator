@@ -13,7 +13,7 @@ RUN npm run build
 # 2) Backend runtime
 FROM python:3.10-slim
 LABEL org.opencontainers.image.title="he-dapi-translator" \
-      org.opencontainers.image.description="Bidirectional H&E<->DAPI virtual staining (Pix2Pix + CycleGAN), patch + WSI" \
+      org.opencontainers.image.description="Research H&E<->DAPI virtual staining, bounded patch inference (WSI disabled)" \
       org.opencontainers.image.source="https://github.com/urbiologicalpa/he-dapi-translator" \
       org.opencontainers.image.licenses="MIT"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

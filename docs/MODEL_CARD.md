@@ -23,6 +23,7 @@
 | 1024 `ch0` internal run | H&E → panCK (ablation; invalid for DAPI) |
 | Corrected 1024 `ch2` forward | `resources/models/checkpoints/he2dapi_ch2_1024/` — valid but undertrained |
 | Corrected 1024 `ch2` reverse | `resources/models/checkpoints/dapi2he_ch2_1024/` — first valid DAPI→H&E, not release quality |
+| Selected reverse candidate | Stage2.5b epoch20 at `resources/models/checkpoints/dapi2he/generator_epoch20.pt`, resolved by `resources/models/manifest.json` |
 | Reverse architecture | Paired U-Net selected; R-007 CycleGAN invalid for selection (no FID/LPIPS; Tanh/[0,1] mismatch) |
 | Generator | U-Net, 3 → 1, `ngf=64` |
 | Discriminator | PatchGAN |
@@ -32,9 +33,9 @@
 | Legacy training resolution | 512 px |
 | 1024 ablation resolution | 512 px pretrain + 1024 px fine-tune |
 | Framework | PyTorch |
-| Public weights | `he2dapi_unet_epoch169.pt` (HF), SHA-256 `c87751…e2afdc`, 46/46 generator tensors exactly equal to local `checkpoint_epoch169.pt["G"]` |
+| Public weights | `he2dapi_unet_epoch200.pt` (HF, published 2026-10-28), SHA-256 `849697d7…f8891a`; epoch169 remains available as `he2dapi_unet_epoch169.pt` |
 | Internal panCK ablation | `resources/models/checkpoints/he2dapi_dapi_1024/checkpoint_last.pt` — **panCK, not DAPI** |
-| Package weights | Legacy 512 H&E→DAPI; checkpoint/HF match verified; demo/API SHA manifest still pending |
+| Package weights | `he-dapi`/`napari-he-dapi` 0.1.2 source pins epoch200 SHA and verifies Hub downloads; PyPI 0.1.2 publish pending (PyPI 0.1.1 still epoch169) |
 
 ## Intended use
 
@@ -81,23 +82,38 @@ provenance verified 2026-10-23 (HF SHA `c87751…e2afdc`).
 | val (first 50, epoch200) | 50 | 0.766 | 0.532 | 29.52 | **146.27** | **0.2468** | 0.0221 |
 | val (first 50, epoch169 = HF) | 50 | 0.798 | 0.500 | 29.85 | 161.91 | 0.2745 | 0.0210 |
 
-**Artifact alignment (release blocker):** the published HF generator is
-epoch169 (`docs/metrics_dapi_512_legacy_epoch169_val50.json`), while the
-API/Docker local fallback prefers `generator_last.pt` (epoch200). Epoch200 is
-better on FID/LPIPS/L1; epoch169 is better on SSIM/PSNR. Standardize one SHA
-across HF, API, UI, Docker, and packages before v0.2.0 (recommended: publish
-epoch200 and update `WEIGHT_FILES`).
+**Artifact alignment resolved 2026-10-28:** epoch200 is now published to HF
+(commit `30f820b5…3dc57c`) with SHA-256 `849697d7…f8891a`. API/UI/Docker and
+package source resolve epoch200; epoch169 remains as a historical alternative
+(`docs/metrics_dapi_512_legacy_epoch169_val50.json`). PyPI 0.1.2 still needs to
+be published before the installed-package path is aligned.
 
-**Package smoke check (2026-10-23):** `he_dapi.translate` loaded the HF
-generator and ran `hemit_val_512.h5["he"][0]` on CPU; output was 512×512 uint8,
-range 1–41, mean 7.81 (real DAPI mean 9.30), SHA-256
-`a614e882…4704f08`. This verifies the published artifact loads and is
-deterministic; it is not a quality claim.
+**Package smoke check (2026-10-28):** downloaded `he2dapi_unet_epoch200.pt`
+from HF, verified SHA-256 `849697d7…f8891a`, loaded it through `he_dapi`
+0.1.2 source, and ran a 96×128 CPU patch successfully. This verifies the
+published artifact and download contract, not quality.
 
-**Reverse API smoke check (2026-10-23):** the backend now serves the corrected
-`dapi2he_ch2_1024/generator_last.pt` (SHA-256 `1e9bbf2b…9689bc2`) instead of the
-invalid aborted `dapi2he/cyclegan_G_last.pt`. A 512×512 val DAPI crop produced
-a 512×512×3 H&E output (mean 181.59, SHA-256 `c201b78e…87db6ce`).
+### Selected manifest artifacts — full val630 (2026-11-02)
+
+DeepSeek updated this section after M2 completed, because the prior card still
+described the full-set evaluation as pending. Both models were evaluated
+val-only at 512px with 10,000 source-prefix cluster bootstrap resamples. These
+are **not patient-level CIs**; test945 was not read.
+
+| Direction | n | PSNR (dB) | SSIM | Pearson | L1 ↓ | pixel Dice |
+|---|---:|---:|---:|---:|---:|---:|
+| H&E→DAPI, legacy epoch200 | 630 | 29.23 | 0.7389 | 0.5072 | 0.02523 | 0.1526 |
+| DAPI→H&E-like, Stage 2.5b epoch20 | 630 | 17.60 | 0.4672 | 0.6906 | 0.10536 | — |
+
+Forward SSIM CI `0.7261–0.7510`; reverse SSIM CI `0.4278–0.5078`. Pixel Dice is
+not object-level nuclear utility. Full details: `docs/RESULTS.md`,
+`docs/m2_{he2dapi,dapi2he}_val630.json`.
+
+**Selected reverse artifact (updated by DeepSeek 2026-11-02):** the manifest
+now pins `resources/models/checkpoints/dapi2he/generator_epoch20.pt` (SHA-256
+`8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c`), replacing
+the older `dapi2he_ch2_1024/generator_last.pt` smoke reference. This is the
+experimental Stage 2.5b perceptual default, not release quality.
 
 ### Corrected 1024 `ch2` baselines — 50 val crops (2026-10-23)
 
@@ -140,25 +156,45 @@ card.
 
 ## Limitations and failure modes
 
-- **DAPI→H&E is not release quality.** A corrected `ch2` reverse checkpoint
-  exists, but val SSIM 0.489 / PSNR 15.42 indicates blur and colour/contrast
-  mismatch. The older panCK `ch0` reverse checkpoint is not DAPI→H&E.
-- **Corrected 1024 DAPI is undertrained.** The `ch2` forward model has only
+- **DAPI→H&E is not release quality.** The selected Stage 2.5b epoch20
+  checkpoint scores val630 SSIM 0.4672 / PSNR 17.60, indicating blur and
+  colour/contrast mismatch. The older panCK `ch0` reverse checkpoint is not
+  DAPI→H&E.
+- **Corrected 1024 DAPI is undertrained.** The `ch2` 1024 forward model has only
   500 native-resolution fine-tune steps and does not beat legacy 512 on
-  FID/LPIPS/PSNR/L1. Full 630/945 evaluation is still pending.
+  FID/LPIPS/PSNR/L1. The selected legacy 512 forward has full val630 metrics;
+  its test945 and the 1024 model's full-set evaluation remain pending.
 - **Provenance.** Verified 2026-10-23: legacy 512 H5 `dapi` exactly equals
-  `mihc[...,2]`; the HF generator matches local epoch169 tensor-for-tensor.
-  The demo/API still need the same SHA recorded in their manifests.
+  `mihc[...,2]`. Epoch200 is now the canonical HF/API artifact and its SHA is
+  pinned in both the backend manifest and package source; PyPI republish is
+  pending.
 - **Domain shift.** HEMIT is a specific same-slide mIHC dataset; generalization
   is unknown.
+- **Object-level utility is not established.** The 2026-11-02 Otsu+watershed
+  proxy found mean nuclei F1 0.0636 despite count-density r=0.929; translated
+  DAPI preserves density but not nucleus boundaries. It is not a validated
+  pathology detector or a clinical pass. Pathologist scoring of the blinded A/B
+  review packs is still required.
+- **Quick UAT is not a benchmark.** The 2026-11-03 UAT used external/schematic
+  examples rather than HEMIT. It confirmed a usability concern—forward output was
+  dark/blobby, reverse output noisy/over-saturated—but cannot quantify DAPI
+  accuracy. The corrective plan is
+  [`MODEL_IMPROVEMENT_WORKPLAN.md`](MODEL_IMPROVEMENT_WORKPLAN.md).
+- **Training-loss caveat.** The local environment lacks `kornia`; the SSIM term
+  falls back to an L1/cosine proxy, and the configured LR decay is not applied
+  by the current trainer. Do not claim true-SSIM training or a decayed schedule
+  until the Phase 0 correctness gate passes.
 - **Alignment.** The paired setup assumes aligned H&E/mIHC patches. Misalignment
   is a known failure mode in virtual staining.
-- **Resolution.** The legacy model is 512px; WSI-scale morphology is not
-  validated.
+- **Resolution.** The legacy model is 512px; web WSI inference is disabled
+  (501) pending a separately resourced worker.
 - **Architecture.** The code currently uses a U-Net baseline, not the
   dual-branch Swin/FMF architecture described in the HEMIT paper.
-- **DAPI dynamic range.** DAPI is sparse and low-contrast (mean ~11/255,
-  p99 ~51); normalization choices materially affect training and display.
+- **DAPI dynamic range and input contract.** DAPI is sparse and low-contrast.
+  Grayscale is preserved; RGB DAPI uses channel 2 (blue), matching HEMIT
+  `mihc[...,2]`, not Rec.601 luma. A correctly dark raw output (val example:
+  mean 6.17/255, p99 26) needs a display window; the UI preview uses 0.5–99.5
+  percentiles while downloads remain raw. See `docs/p0_2_dapi_display.json`.
 - **Stain variability.** Macenko normalization is optional and scanner/stain
   variation can change outputs.
 - **Deployment.** Full 1024px inference is not expected to fit comfortably in

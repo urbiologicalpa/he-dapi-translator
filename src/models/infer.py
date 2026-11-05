@@ -57,6 +57,27 @@ def save_image(arr: np.ndarray, path: str):
         Image.fromarray(arr).save(path)
     print(f"[SAVE] {path} shape {arr.shape}")
 
+def to_dapi_uint8(image: np.ndarray) -> np.ndarray:
+    """Convert a grayscale or RGB DAPI upload to the trained single channel.
+
+    HEMIT stores DAPI in RGB channel 2 (blue). Converting RGB DAPI with Rec.601
+    luma mixes in the other stain channels and systematically darkens a pure
+    blue nucleus. Grayscale inputs are passed through unchanged.
+    """
+    arr = np.asarray(image)
+    if arr.ndim == 2:
+        out = arr
+    elif arr.ndim == 3 and arr.shape[2] == 1:
+        out = arr[..., 0]
+    elif arr.ndim == 3 and arr.shape[2] >= 3:
+        out = arr[..., 2]
+    else:
+        raise ValueError(f"DAPI image must be HxW, HxWx1, or HxWx3+, got {arr.shape}")
+    if out.dtype != np.uint8:
+        out = np.clip(out, 0, 255).astype(np.uint8)
+    return np.ascontiguousarray(out)
+
+
 def detect_direction(image: np.ndarray, threshold: float = 0.06) -> str:
     """Route an image to he2dapi or dapi2he from its colour content.
 
@@ -86,84 +107,81 @@ def resolve_direction(direction: str, image: np.ndarray) -> str:
 
 
 def run_torch_model(tile: np.ndarray, direction: str, checkpoint: str = None, dummy: bool = False) -> np.ndarray:
-    """Run PyTorch generator on single tile (HWC uint8) -> synthetic HWC uint8. Falls back to dummy invert."""
+    """Run a PyTorch generator on one HWC uint8 tile.
+
+    Missing or invalid weights fail closed. ``dummy=True`` is an explicit
+    test-only smoke path and must never be reachable from product routes.
+    """
     if dummy:
         return _dummy_transform(tile, direction)
+    if not checkpoint:
+        raise ValueError("checkpoint is required (dummy=True is test-only)")
+    checkpoint = Path(checkpoint)
+    if not checkpoint.is_file():
+        raise FileNotFoundError(f"checkpoint not found: {checkpoint}")
 
-    try:
-        import torch
-        from src.models.train_paired import UNetGenerator
-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        # Choose generator based on direction
-        if direction=="he2dapi":
-            G = UNetGenerator(in_ch=3, out_ch=1).to(device)
-            if checkpoint and Path(checkpoint).exists():
-                G.load_state_dict(torch.load(checkpoint, map_location=device))
-            G.eval()
-            # Preprocess HE [0,255] -> [-1,1]
-            inp = torch.from_numpy(tile).permute(2,0,1).float().unsqueeze(0).to(device) / 127.5 - 1
+    import torch
+    from src.models.train_paired import UNetGenerator
+    from src.models.unified import UnifiedUNetGenerator
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    ckpt = torch.load(checkpoint, map_location=device)
+    state = ckpt.get("G", ckpt.get("generator", ckpt)) if isinstance(ckpt, dict) else ckpt
+    if not isinstance(state, dict) or not state:
+        raise ValueError(f"checkpoint has no generator state: {checkpoint}")
+    is_unified = (
+        isinstance(ckpt, dict) and ckpt.get("model_type") == "u001"
+    ) or any(str(k).startswith("enc1_he.") for k in state)
+
+    if is_unified:
+        G = UnifiedUNetGenerator().to(device)
+        G.load_state_dict(state)
+        G.eval()
+        if direction == "he2dapi":
+            inp = torch.from_numpy(tile).permute(2, 0, 1).float().unsqueeze(0).to(device) / 127.5 - 1
             with torch.no_grad():
-                out = G(inp)  # Bx1xHxW [0,1]
-            out_np = (out[0,0].cpu().numpy()*255).astype(np.uint8)
-            # Return grayscale DAPI, expand to HWC for consistency? Keep HxW
-            return out_np
-        else:  # dapi2he
-            state = None
-            if checkpoint and Path(checkpoint).exists():
-                ckpt = torch.load(checkpoint, map_location=device)
-                state = ckpt.get("G", ckpt.get("generator", ckpt))
-            if state is not None and any(k.startswith("net.") for k in state):
-                from src.models.train_unpaired import ResnetGenerator
-                G = ResnetGenerator(in_ch=1, out_ch=3).to(device)
-            else:
-                G = UNetGenerator(in_ch=1, out_ch=3).to(device)
-            if state is not None:
-                G.load_state_dict(state)
-            G.eval()
-            # DAPI: tile may be RGB HE fake -> need grayscale
-            if tile.ndim==3 and tile.shape[2]==3:
-                # Input is DAPI grayscale but stored as RGB? Convert
-                dapi_gray = np.dot(tile[...,:3], [0.2989,0.5870,0.1140]).astype(np.uint8)
-            else:
-                dapi_gray = tile if tile.ndim==2 else tile[:,:,0]
-            inp = torch.from_numpy(dapi_gray).unsqueeze(0).unsqueeze(0).float().to(device)/255.0
-            inp = inp * 2 - 1
-            with torch.no_grad():
-                out = G(inp)  # Bx3xHxW [0,1]
-            out_np = (out[0].permute(1,2,0).cpu().numpy()*255).astype(np.uint8)
-            return out_np
-    except Exception as e:
-        print(f"[WARN] Torch model failed ({e}), using dummy transform")
-        # Dummy: invert / colormap
-        if direction=="he2dapi":
-            # Fake DAPI: grayscale + nuclei enhance (simple luminance)
-            if tile.ndim==3:
-                gray = np.dot(tile[...,:3],[0.2989,0.5870,0.1140])
-            else:
-                gray = tile
-            # Enhance nuclei-like: threshold blue channel if exists
-            return (255 - gray).astype(np.uint8)
-        else:
-            # Fake H&E: colorize DAPI
-            gray = tile if tile.ndim==2 else tile[:,:,0]
-            # Simple H&E pink/purple colormap
-            he = np.stack([gray, (gray*0.6).astype(np.uint8), (gray*0.8).astype(np.uint8)], axis=-1)
-            # Add eosin-like pink
-            he[:,:,0] = np.clip(he[:,:,0]*1.2,0,255).astype(np.uint8)
-            return he
+                out = G(inp, direction)
+            return (out[0, 0].cpu().numpy() * 255).astype(np.uint8)
+
+        dapi_gray = to_dapi_uint8(tile)
+        inp = torch.from_numpy(dapi_gray).unsqueeze(0).unsqueeze(0).float().to(device) / 255.0
+        with torch.no_grad():
+            out = G(inp * 2 - 1, direction)
+        return (out[0].permute(1, 2, 0).cpu().numpy() * 255).astype(np.uint8)
+
+    if direction == "he2dapi":
+        if any(str(k).startswith("net.") for k in state):
+            raise ValueError("checkpoint is not a paired U-Net")
+        G = UNetGenerator(in_ch=3, out_ch=1).to(device)
+        G.load_state_dict(state)
+        G.eval()
+        inp = torch.from_numpy(tile).permute(2, 0, 1).float().unsqueeze(0).to(device) / 127.5 - 1
+        with torch.no_grad():
+            out = G(inp)
+        return (out[0, 0].cpu().numpy() * 255).astype(np.uint8)
+
+    if any(str(k).startswith("net.") for k in state):
+        from src.models.train_unpaired import ResnetGenerator
+        G = ResnetGenerator(in_ch=1, out_ch=3).to(device)
+    else:
+        G = UNetGenerator(in_ch=1, out_ch=3).to(device)
+    G.load_state_dict(state)
+    G.eval()
+    dapi_gray = to_dapi_uint8(tile)
+    inp = torch.from_numpy(dapi_gray).unsqueeze(0).unsqueeze(0).float().to(device) / 255.0
+    with torch.no_grad():
+        out = G(inp * 2 - 1)
+    return (out[0].permute(1, 2, 0).cpu().numpy() * 255).astype(np.uint8)
 
 def run_onnx(tile: np.ndarray, onnx_path: str) -> np.ndarray:
-    try:
-        import onnxruntime as ort
-        sess = ort.InferenceSession(onnx_path, providers=["CPUExecutionProvider"])
-        # Assume input name "he", shape Bx3xHxW
-        inp = tile.transpose(2,0,1)[None].astype(np.float32) / 127.5 - 1
-        out = sess.run(None, {sess.get_inputs()[0].name: inp})[0]  # Bx1xHxW [0,1]
-        out_np = (out[0,0]*255).astype(np.uint8)
-        return out_np
-    except Exception as e:
-        print(f"[ONNX] failed {e}, fallback to torch")
-        return run_torch_model(tile, "he2dapi")
+    """Run an ONNX H&E→DAPI model; never fall back to a different artifact."""
+    if not Path(onnx_path).is_file():
+        raise FileNotFoundError(f"ONNX model not found: {onnx_path}")
+    import onnxruntime as ort
+    sess = ort.InferenceSession(onnx_path, providers=["CPUExecutionProvider"])
+    inp = tile.transpose(2, 0, 1)[None].astype(np.float32) / 127.5 - 1
+    out = sess.run(None, {sess.get_inputs()[0].name: inp})[0]
+    return (out[0, 0] * 255).astype(np.uint8)
 
 def _dummy_transform(tile: np.ndarray, direction: str) -> np.ndarray:
     """Lightweight CPU-only transformation for inference smoke tests."""
@@ -176,7 +194,7 @@ def _dummy_transform(tile: np.ndarray, direction: str) -> np.ndarray:
             gray = tile
         return (255 - gray).astype(np.uint8)
 
-    gray = tile if tile.ndim == 2 else tile[..., 0]
+    gray = to_dapi_uint8(tile)
     return np.stack(
         [
             gray,
@@ -263,7 +281,7 @@ def infer_wsi_streaming(wsi_path: str, direction: str, out_path: str, checkpoint
     Keeps RAM <512MB even for 40k×40k.
     """
     from src.utils.wsi_loader import WSILoader
-    from src.utils.tiling import TiledInference
+    from src.utils.tiling import TiledInference, _pad_to_tile, _tile_starts
     from src.utils.resource_monitor import ResourceMonitor
     mon = ResourceMonitor(budget_gb=1.5, log_path="wiki/07-inference/profile_wsi.json")
     mon.check(f"wsi_stream:{direction}:start")
@@ -276,61 +294,19 @@ def infer_wsi_streaming(wsi_path: str, direction: str, out_path: str, checkpoint
     # Determine output channels
     out_c = 1 if direction=="he2dapi" else 3
     out_shape = (h,w,out_c)
-    # Build generator of ((y,x), synthetic)
-    def tile_gen():
-        for (y,x), tile in tiler.extract_tiles: pass
-        # Actually need to iterate over coordinates and fetch via loader.read_region
-        # Use tiler's coordinate logic but fetch on demand
-        # We'll enumerate y,x ourselves to use loader
-        for y in range(0, h - tile_size + 1, stride):
-            for x in range(0, w - tile_size + 1, stride):
+    def tiles():
+        for y in _tile_starts(h, tile_size, stride):
+            for x in _tile_starts(w, tile_size, stride):
                 tile = loader.read_region(x, y, level=0, size=(tile_size, tile_size))
-                synth = run_torch_model(tile, direction, checkpoint)
-                if synth.ndim==2: synth = synth[...,None]
-                yield (y,x), synth
-        # edge tiles
-        if h % stride !=0 or w % stride !=0:
-            y = h - tile_size
-            for x in range(0, w - tile_size +1, stride):
-                tile = loader.read_region(x, y, level=0, size=(tile_size,tile_size))
-                synth = run_torch_model(tile, direction, checkpoint)
-                if synth.ndim==2: synth = synth[...,None]
-                yield (y,x), synth
-            x = w - tile_size
-            for y in range(0, h - tile_size+1, stride):
-                if y==h-tile_size: continue
-                tile = loader.read_region(x, y, level=0, size=(tile_size,tile_size))
-                synth = run_torch_model(tile, direction, checkpoint)
-                if synth.ndim==2: synth = synth[...,None]
-                yield (y,x), synth
-        if mon and y%1024==0:
-            mon.check(f"wsi_stream:y{y}")
-    # For demo WSI where tiler.extract_tiles expects image, we instead use our gen above
-    # Use tiler streaming merge directly
-    # Need to recreate gen that yields correctly
-    def gen2():
-        for y in range(0, h - tile_size + 1, stride):
-            for x in range(0, w - tile_size + 1, stride):
-                tile = loader.read_region(x, y, level=0, size=(tile_size,tile_size))
-                synth = run_torch_model(tile, direction, checkpoint)
-                if synth.ndim==2: synth = synth[...,None]
-                yield (y,x), synth
-        # edges
-        if h % stride !=0 or w % stride !=0:
-            y = h - tile_size
-            for x in range(0, w - tile_size +1, stride):
-                tile = loader.read_region(x, y, level=0, size=(tile_size,tile_size))
-                synth = run_torch_model(tile, direction, checkpoint)
-                if synth.ndim==2: synth = synth[...,None]
-                yield (y,x), synth
-            x = w - tile_size
-            for y in range(0, h - tile_size+1, stride):
-                if y==h-tile_size: continue
-                tile = loader.read_region(x, y, level=0, size=(tile_size,tile_size))
-                synth = run_torch_model(tile, direction, checkpoint)
-                if synth.ndim==2: synth = synth[...,None]
-                yield (y,x), synth
-    tiler.merge_tiles_streaming(gen2(), out_shape, out_path=out_path)
+                tile = _pad_to_tile(tile, tile_size)
+                synthetic = run_torch_model(tile, direction, checkpoint)
+                if synthetic.ndim == 2:
+                    synthetic = synthetic[..., None]
+                yield (y, x), synthetic
+            if mon and y % 1024 == 0:
+                mon.check(f"wsi_stream:y{y}")
+
+    tiler.merge_tiles_streaming(tiles(), out_shape, out_path=out_path)
     loader.close()
     mon.check(f"wsi_stream:{direction}:end")
     print(f"[WSI DONE] -> {out_path}")

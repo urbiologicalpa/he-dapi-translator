@@ -392,6 +392,11 @@ consequences. Add new entries; do not rewrite history.
 
 ## 8. Next actions (in order)
 
+> **DeepSeek update 2026-11-02:** stale statuses below were corrected after the
+> selected-artifact val630 and object-proxy runs completed; the reason is to keep
+> the canonical plan from implying training/evaluation is still pending when it
+> is not. Val630 is not a release gate and test945 remains reserved.
+
 1. ~~**Recover host disk first.**~~ Done 2026-10-23 10:37 UTC; C: ~9.9 GB
    free at 12:20 UTC (pagefile-dependent), preflight `SAFE`; see
    `LIVE_STATE.md` §0.4.
@@ -402,19 +407,33 @@ consequences. Add new entries; do not rewrite history.
    `docs/selection_reverse.md` records R-007 as invalid and selects the paired
    reverse `dapi2he_ch2_1024` baseline for Stage 2.5. No bootstrap CI is
    possible without valid R-007 metrics.
-4. **Stage 2.5 is running** (pushed 12:56 UTC): `train_paired.py` now does
-   fixed-subset validation and best-checkpoint selection; eval requests
-   FID/LPIPS. Let the first attempt save epoch checkpoints, then after the
-   2026-10-24 00:00 UTC reset pull the output, create a resume dataset, and
-   re-push `bikasash/he-dapi-paired-stage25-reverse`; then the eval kernel. Do
-   not start CUT or another CycleGAN run by default.
-5. Align the public/API/Docker checkpoint SHA before v0.2.0: the HF/package
-   artifact is epoch169, while the API/Docker local fallback is epoch200.
-   Recommended: publish epoch200 (`/home/bikash/hf_stage/epoch200/`) and update
-   `WEIGHT_FILES`, with user approval. Until then, do not claim one model.
-6. Update README status table (direction router and CycleGAN are implemented;
-   public weights are the legacy 512 DAPI model; no bidirectional/release claim
-   until v0.2.0) before any new claim.
-7. Full 630/945 + CIs and SHA manifests are required for the v0.2.0 gate; the
-   50-crop selection is not a release claim.
+4. ~~**Stage 2.5 / 2.5b / 2.5c**~~ Complete; U-001 rejected. Do not start CUT or
+   another CycleGAN by default. The selected reverse remains an experimental
+   H&E-like visualization, not recovered ground truth.
+5. ~~**Align public/API/Docker checkpoint SHA**~~ HF epoch200 published
+   (`30f820b5…`, SHA `849697d7…`); API/UI/Docker/package source pin it. Remaining
+   gap: PyPI 0.1.2 republish, with user approval.
+6. Update README status table before any new claim; keep the legacy 512 DAPI
+   forward and experimental reverse labelling truthful.
+7. ~~**Selected-artifact val630 + source-prefix CIs**~~ Complete 2026-11-02.
+   Object nuclei proxy + blinded GT review packs also complete (proxy-only, F1
+   0.0636, density r=0.929). Test945, pathologist scoring, and representative
+   patch UAT remain required for the v0.2.0 gate; val630 is not a release claim.
 8. Rotate the Kaggle token that was exposed during auth debugging.
+9. Score the blinded A/B packs in `docs/review_m2/` and complete patch UAT
+   before any test945 read or promotion decision.
+10. **DeepSeek 2026-11-03/04:** quick patch UAT is complete but used
+    external/schematic images; it is not a HEMIT benchmark. The product thesis is
+    **bidirectional virtual staining**; forward H&E→DAPI is the quantitative
+    anchor, reverse DAPI→H&E is first-class but gate-limited and must stay labeled
+    H&E-like.
+11. **DeepSeek 2026-11-04:** follow
+    [`MODEL_IMPROVEMENT_WORKPLAN.md`](MODEL_IMPROVEMENT_WORKPLAN.md). P0.2 is
+    complete, P0.3 is implemented (manual detector review pending), P0.4 is
+    complete for `train_paired.py`, and P0.5–P0.6 are complete. No existing
+    candidate beats legacy epoch200 forward or Stage2.5b epoch20 reverse at the
+    common val63/1024 object protocol. The failure atlas is `docs/p0_6/`; manual
+    detector scoring is the remaining Phase 0 human gate. Then Tranche A forward
+    F1, Tranche B reverse R1/R2, Tranche C bidirectional coverage, and only then
+    an optional matched shared-architecture test. Quota is exhausted; do not
+    launch any training until Phase 0 exits and new quota approval exists.

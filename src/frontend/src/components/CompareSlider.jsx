@@ -44,7 +44,7 @@ export default function CompareSlider({ before, after }) {
         />
       )}
       {beforeBroken && (
-        <p className="hint">Input preview unavailable in-browser (whole-slide); showing output only.</p>
+        <p className="hint">Input preview unavailable in-browser; showing output only.</p>
       )}
     </div>
   )

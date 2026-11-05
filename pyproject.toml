@@ -35,6 +35,7 @@ managed = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "packages/he-dapi/tests", "packages/napari-he-dapi/tests"]
+pythonpath = ["packages/he-dapi/src", "packages/napari-he-dapi/src"]
 # Keep the default run inside the 3.7GB box's memory budget. Training smoke
 # tests are opt-in: `pytest -m slow` (the last -m wins over this default).
 addopts = "-m 'not slow'"
