@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-11-18T03:56:07.058338+00:00",
+  "command": "/home/bikash/.venvs/he-dapi-eval/bin/python /home/bikash/he-dapi-translator/scripts/data/make_he_nuclei_masks.py --src data/processed/hemit_val_registered_512.h5 --out data/processed/hemit_val_registered_he_nuclei_512.h5 --patch 512 --prob-thresh 0.05 --expected-rows 630 --manifest-out docs/research/artifacts/hemit_val_registered_he_nuclei_512.manifest.json --start 0",
+  "source_path": "data/processed/hemit_val_registered_512.h5",
+  "source_sha256": "1718863ed52357b020056b7bbb061b50fd6a3d95f687a83bdea82a5518a27d56",
+  "output_path": "data/processed/hemit_val_registered_he_nuclei_512.h5",
+  "output_sha256": "b918c7052ccc9aa22bbbba0178a1248055aad9f1b5f1360add5bfe8252df4399",
+  "expected_rows": 630,
+  "source_rows": 630,
+  "actual_rows": 630,
+  "patch": 512,
+  "prob_thresh": 0.05,
+  "detector": "stardist_2D_versatile_he",
+  "non_empty": 630,
+  "non_empty_rate": 1.0,
+  "failed_indices": [],
+  "empty_indices": []
+}

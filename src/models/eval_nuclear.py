@@ -179,15 +179,59 @@ def segment_nuclei_stardist(dapi: np.ndarray,
     return labels.astype(np.int32)
 
 
+def safe_segment_nuclei_he(he: np.ndarray,
+                           prob_thresh: float | None = None,
+                           nms_thresh: float | None = None) -> np.ndarray:
+    """StarDist HE segmentation that cannot abort on degenerate flat outputs.
+
+    StarDist's polygon clipper aborts the process (C++ ``ClipperLib`` exception)
+    on near-uniform or fully saturated images. A blank/degenerate prediction has
+    no nuclei, so return an empty label map instead of calling the detector.
+    """
+    arr = np.asarray(he)
+    if arr.size == 0:
+        return np.zeros(arr.shape[:2], dtype=np.int32)
+    stats = _he_foreground_stats(arr)
+    if stats["std"] < 2.0 or stats["saturated_fraction"] > 0.95:
+        return np.zeros(arr.shape[:2], dtype=np.int32)
+    return segment_nuclei_he(arr, prob_thresh=prob_thresh, nms_thresh=nms_thresh)
+
+
+def safe_segment_nuclei_stardist(dapi: np.ndarray,
+                                 prob_thresh: float | None = None,
+                                 nms_thresh: float | None = None) -> np.ndarray:
+    """StarDist DAPI segmentation that cannot abort on a degenerate flat output.
+
+    A collapsed generator can emit a near-uniform field; StarDist's polygon
+    clipper then aborts the process instead of raising a catchable exception.
+    Such a field has no nuclei, so return an empty label map.
+    """
+    arr = np.asarray(dapi)
+    if arr.size == 0:
+        return np.zeros(arr.shape[:2], dtype=np.int32)
+    if float(np.nanstd(arr.astype(np.float32))) < 1.0:
+        return np.zeros(arr.shape[:2], dtype=np.int32)
+    return segment_nuclei_stardist(arr, prob_thresh=prob_thresh,
+                                   nms_thresh=nms_thresh)
+
+
 def segment_nuclei_he(he: np.ndarray,
                       prob_thresh: float | None = None,
                       nms_thresh: float | None = None) -> np.ndarray:
     """Independent pretrained StarDist H&E nuclei segmentation."""
-    from csbdeep.utils import normalize
-
     arr = np.asarray(he)
     if arr.ndim != 3 or arr.shape[2] < 3:
         raise ValueError(f"H&E must be HxWx3, got {arr.shape}")
+    flat = np.nan_to_num(
+        arr[..., :3].astype(np.float32), nan=0.0, posinf=255.0, neginf=0.0
+    )
+    lo = float(np.percentile(flat, 1))
+    hi = float(np.percentile(flat, 99.8))
+    if not np.isfinite(lo) or not np.isfinite(hi) or (hi - lo) < 1.0:
+        return np.zeros(arr.shape[:2], dtype=np.int32)
+
+    from csbdeep.utils import normalize
+
     model = _load_stardist("2D_versatile_he")
     kwargs = {}
     if prob_thresh is not None:
@@ -195,7 +239,7 @@ def segment_nuclei_he(he: np.ndarray,
     if nms_thresh is not None:
         kwargs["nms_thresh"] = float(nms_thresh)
     labels, _ = model.predict_instances(
-        normalize(arr[..., :3].astype(np.float32), 1, 99.8),
+        np.clip(normalize(flat, 1, 99.8), 0.0, 1.0),
         n_tiles=(1, 1, 1),
         **kwargs,
     )
@@ -304,7 +348,8 @@ def _match_objects(gt_labels: np.ndarray, pred_labels: np.ndarray,
 
 
 def _predict(he: np.ndarray, dapi: np.ndarray, direction: str,
-             generator, is_unified: bool) -> np.ndarray:
+             generator, is_unified: bool,
+             source_extra: list[np.ndarray] | None = None) -> np.ndarray:
     import torch
 
     if direction == "he2dapi":
@@ -313,7 +358,14 @@ def _predict(he: np.ndarray, dapi: np.ndarray, direction: str,
             out = generator(src, direction) if is_unified else generator(src)
         arr = (out[0, 0].cpu().numpy() * 255).clip(0, 255)
         return arr.astype(np.uint8)
-    src = torch.from_numpy(dapi).float().unsqueeze(0).unsqueeze(0) / 127.5 - 1
+    if source_extra:
+        src_arr = np.stack([dapi, *source_extra], axis=0)
+    else:
+        src_arr = dapi
+    src_t = torch.from_numpy(np.ascontiguousarray(src_arr)).float()
+    if src_t.ndim == 2:
+        src_t = src_t.unsqueeze(0)
+    src = src_t.unsqueeze(0) / 127.5 - 1
     with torch.no_grad():
         out = generator(src, direction) if is_unified else generator(src)
     arr = (out[0].permute(1, 2, 0).cpu().numpy() * 255).clip(0, 255)
@@ -352,7 +404,8 @@ def evaluate_object_utility(checkpoint: str, manifest: str, h5_path: str,
             if detector == "otsu":
                 return segment_nuclei(image)
             if detector == "stardist":
-                return segment_nuclei_stardist(image, prob_thresh, nms_thresh)
+                return safe_segment_nuclei_stardist(
+                    image, prob_thresh, nms_thresh)
             raise ValueError(f"unknown nuclei detector: {detector}")
     rows: list[dict] = []
     sink = None
@@ -599,7 +652,9 @@ def evaluate_reverse_utility(checkpoint: str, manifest: str, h5_path: str,
                              max_distance: float = 20.0,
                              counterfactual_stride: int = 0,
                              sample_stride: int = 1,
-                             allow_unmanifested: bool = False) -> dict:
+                             allow_unmanifested: bool = False,
+                             source_extra_channels: list[int] | None = None,
+                             source_extra_shift: int = 0) -> dict:
     """Reverse screening: nuclear location, saturation/blank rate, hallucination."""
     _validate_h5(h5_path, num)
     if sample_stride < 1:
@@ -626,14 +681,27 @@ def evaluate_reverse_utility(checkpoint: str, manifest: str, h5_path: str,
         with h5py.File(h5_path, "r") as handle:
             for position, index in enumerate(indices):
                 he = handle["he"][index]
-                dapi = handle["mihc"][index, ..., 2]
-                pred_he = _predict(he, dapi, "dapi2he", generator, is_unified)
+                mihc = handle["mihc"][index]
+                dapi = mihc[..., 2]
+                if source_extra_channels and source_extra_shift:
+                    n_total = handle["mihc"].shape[0]
+                    mihc_extra = handle["mihc"][(index + source_extra_shift) % n_total]
+                else:
+                    mihc_extra = mihc
+                extras = (
+                    [mihc_extra[..., int(c)] for c in source_extra_channels]
+                    if source_extra_channels else None
+                )
+                pred_he = _predict(
+                    he, dapi, "dapi2he", generator, is_unified,
+                    source_extra=extras,
+                )
                 input_labels = (
                     segment_nuclei(dapi) if input_detector == "otsu"
                     else segment_nuclei_stardist(dapi)
                 )
-                pred_he_labels = segment_nuclei_he(pred_he)
-                gt_he_labels = segment_nuclei_he(he)
+                pred_he_labels = safe_segment_nuclei_he(pred_he)
+                gt_he_labels = safe_segment_nuclei_he(he)
                 location = _match_centroids(
                     input_labels, pred_he_labels, max_distance
                 )
@@ -656,9 +724,15 @@ def evaluate_reverse_utility(checkpoint: str, manifest: str, h5_path: str,
                 }
                 if counterfactual_stride and position % counterfactual_stride == 0:
                     blank = np.zeros_like(dapi)
-                    blank_he = _predict(he, blank, "dapi2he", generator, is_unified)
+                    blank_extras = (
+                        [np.zeros_like(e) for e in extras] if extras else None
+                    )
+                    blank_he = _predict(
+                        he, blank, "dapi2he", generator, is_unified,
+                        source_extra=blank_extras,
+                    )
                     blank_stats = _he_foreground_stats(blank_he)
-                    blank_nuclei = int(np.max(segment_nuclei_he(blank_he)))
+                    blank_nuclei = int(np.max(safe_segment_nuclei_he(blank_he)))
                     row.update({
                         "counterfactual_tested": True,
                         "counterfactual_std": blank_stats["std"],
@@ -711,6 +785,8 @@ def evaluate_reverse_utility(checkpoint: str, manifest: str, h5_path: str,
         "checkpoint": str(checkpoint),
         "git_revision": _git_revision(),
         "input_detector": detector_metadata(input_detector),
+        "source_extra_channels": source_extra_channels,
+        "source_extra_shift": source_extra_shift,
         "he_detector": STARDIST_HE_DETECTOR,
         "matching": {
             "method": "Hungarian centroid matching",
@@ -1047,6 +1123,11 @@ def main():
                     default="stardist_he")
     ap.add_argument("--max-centroid-distance", type=float, default=20.0)
     ap.add_argument("--counterfactual-stride", type=int, default=0)
+    ap.add_argument("--source-extra-channels", type=str, default=None,
+                    help="comma-separated H5 mihc channels fed to a dapi2he "
+                         "model with extra inputs (e.g. 0 for panCK)")
+    ap.add_argument("--source-extra-shift", type=int, default=0,
+                    help="read extra channels from index+shift (sham control)")
     ap.add_argument(
         "--allow-unmanifested",
         action="store_true",
@@ -1091,6 +1172,11 @@ def main():
             args.reverse_input_detector, args.he_detector,
             args.max_centroid_distance, args.counterfactual_stride,
             args.sample_stride, allow_unmanifested=args.allow_unmanifested,
+            source_extra_channels=(
+                [int(c) for c in args.source_extra_channels.split(",") if c.strip()]
+                if args.source_extra_channels else None
+            ),
+            source_extra_shift=args.source_extra_shift,
         )
         out = Path(args.reverse_out)
         out.parent.mkdir(parents=True, exist_ok=True)

@@ -23,6 +23,83 @@ try:
 except ImportError:
     h5py = None
 
+try:
+    from scipy import ndimage as ndi
+    from skimage.feature import peak_local_max
+    from skimage.filters import threshold_otsu
+except ImportError:
+    ndi = None
+    peak_local_max = None
+    threshold_otsu = None
+
+
+def nuclei_aux_targets(dapi, centre_sigma: float = 2.5,
+                       peak_min_distance: int = 3,
+                       fg_thresh: float | None = None):
+    """Build training-only nucleus targets from a real DAPI patch.
+
+    Returns ``(foreground, centre_heatmap, boundary)`` as float32 arrays in
+    ``[0, 1]`` with the same HxW shape as the input. The centre map is a Gaussian
+    at each distance-transform peak (so merged nuclei can yield >1 centre); the
+    boundary is a 1px morphological ring dilated by one pixel. These targets are
+    used only by the auxiliary training head and are never required at inference.
+    """
+    if ndi is None or peak_local_max is None:
+        raise RuntimeError("scipy/skimage are required for aux targets")
+    arr = np.asarray(dapi)
+    if arr.ndim == 3:
+        arr = arr[..., 0]
+    arr = arr.astype(np.float32)
+    if arr.max() > 1.0:
+        arr = arr / 255.0
+    if fg_thresh is None:
+        try:
+            thr = float(threshold_otsu(arr))
+        except Exception:
+            thr = float(arr.mean() + arr.std())
+        if not np.isfinite(thr) or thr <= 0:
+            thr = float(arr.mean() + 0.5 * arr.std())
+    else:
+        thr = float(fg_thresh)
+    fg = arr > thr
+    if fg.any():
+        fg = ndi.binary_opening(fg, structure=np.ones((2, 2), dtype=bool))
+    dist = ndi.distance_transform_edt(fg) if fg.any() else np.zeros_like(arr)
+
+    centre = np.zeros_like(arr, dtype=np.float32)
+    if fg.any():
+        try:
+            peaks = peak_local_max(
+                dist,
+                min_distance=max(1, int(peak_min_distance)),
+                threshold_abs=1.0,
+                exclude_border=False,
+            )
+        except Exception:
+            peaks = np.empty((0, 2), dtype=int)
+        sigma = max(0.5, float(centre_sigma))
+        radius = max(1, int(round(3 * sigma)))
+        yy, xx = np.mgrid[-radius:radius + 1, -radius:radius + 1]
+        gaussian = np.exp(-(xx ** 2 + yy ** 2) / (2 * sigma ** 2)).astype(np.float32)
+        for y, x in peaks:
+            y0 = max(0, int(y) - radius)
+            y1 = min(arr.shape[0], int(y) + radius + 1)
+            x0 = max(0, int(x) - radius)
+            x1 = min(arr.shape[1], int(x) + radius + 1)
+            gy0 = y0 - (int(y) - radius)
+            gx0 = x0 - (int(x) - radius)
+            centre[y0:y1, x0:x1] = np.maximum(
+                centre[y0:y1, x0:x1],
+                gaussian[gy0:gy0 + (y1 - y0), gx0:gx0 + (x1 - x0)],
+            )
+
+    boundary = np.zeros_like(arr, dtype=np.float32)
+    if fg.any():
+        eroded = ndi.binary_erosion(fg, iterations=1)
+        boundary = ndi.binary_dilation(fg & ~eroded, iterations=1).astype(np.float32)
+    return fg.astype(np.float32), centre, boundary
+
+
 class PairedHEMITDataset(Dataset):
     """
     Paired H&E <-> DAPI dataset. OPTIMIZED for 3.7GB RAM CPU box.
@@ -32,18 +109,39 @@ class PairedHEMITDataset(Dataset):
     - Supports subsampling via indices attr for low-RAM debug
     Sources: HDF5 (from prepare_patches.py) or directory with paired files.
     Returns: dict {he: Tensor CxHxW float [-1,1], dapi: Tensor 1xHxW float [0,1], name}
+    With ``he_nuclei_as_input`` the HE tensor is 4xHxW (RGB + prior, prior in [-1,1]).
     """
     def __init__(self, h5_path: str = None, root_dir: str = None, split: str = "train",
                  patch_size: int = 512, stain_norm: str = "none", augment: bool = True,
-                 augmentation: dict = None, max_cache_mb: int = 4, indices=None):
+                 augmentation: dict = None, max_cache_mb: int = 4, indices=None,
+                 aux_targets: bool = False, aux_centre_sigma: float = 2.5,
+                 aux_peak_min_distance: int = 3, aux_fg_thresh: float | None = None,
+                 he_nuclei_h5: str | None = None,
+                 he_nuclei_as_input: bool = False,
+                 source_extra_channels: list[int] | None = None,
+                 source_extra_shift: int = 0):
         self.patch_size = patch_size
         self.augment = augment
         self.augmentation = augmentation or {}
         self.stain_norm = stain_norm
+        self.aux_targets = bool(aux_targets)
+        self.aux_centre_sigma = float(aux_centre_sigma)
+        self.aux_peak_min_distance = int(aux_peak_min_distance)
+        self.aux_fg_thresh = aux_fg_thresh
         self.h5_path = h5_path
+        self.he_nuclei_h5 = he_nuclei_h5
+        self.he_nuclei_as_input = bool(he_nuclei_as_input)
+        self.source_extra_channels = (
+            [int(c) for c in source_extra_channels]
+            if source_extra_channels else None
+        )
+        self.source_extra_shift = int(source_extra_shift or 0)
+        self._h5_total = None
         self.root_dir = Path(root_dir) if root_dir else None
         self._h5 = None
         self._h5_path = None
+        self._he_nuclei_h5 = None
+        self._he_nuclei_path = he_nuclei_h5
         self._files = []  # fallback
         self._normalizer = None
         self.max_cache_mb = max_cache_mb
@@ -62,6 +160,7 @@ class PairedHEMITDataset(Dataset):
                 # use SWMR + chunk cache + no single-writer lock, safe for num_workers>0
                 with h5py.File(h5_path,"r", libver="latest", swmr=True, rdcc_nbytes=max_cache_mb*1024*1024, rdcc_nslots=10007) as f:
                     n_total = f["he"].shape[0]
+                    self._h5_total = int(n_total)
                     self.n = len(indices) if indices is not None else n_total
                     # verify patch_size matches file
                     file_patch = f.attrs.get("patch_size", patch_size)
@@ -90,6 +189,8 @@ class PairedHEMITDataset(Dataset):
             self._h5_path = None
             self._files = []
 
+        self._validate_he_nuclei_input()
+
         # Augmentation pipeline (optional, needs albumentations)
         self._alb = None
         if augment:
@@ -111,9 +212,43 @@ class PairedHEMITDataset(Dataset):
                 if affine:
                     params = dict(affine) if isinstance(affine, dict) else {}
                     transforms.append(A.Affine(**params, p=aug.get("affine_p", 0.3)))
-                self._alb = A.Compose(transforms) if transforms else None
+                targets = {"he_nuclei": "mask"}
+                for i in range(len(self.source_extra_channels or [])):
+                    targets[f"source_extra_{i}"] = "mask"
+                self._alb = A.Compose(
+                    transforms, additional_targets=targets
+                ) if transforms else None
             except ImportError:
                 self._alb = None
+
+    def _validate_he_nuclei_input(self):
+        """Fail closed when the prior is requested as an input but cannot be used."""
+        if not self.he_nuclei_as_input:
+            return
+        if not self._he_nuclei_path:
+            raise RuntimeError("he_nuclei_as_input requires he_nuclei_h5")
+        if not Path(self._he_nuclei_path).exists():
+            raise RuntimeError(
+                f"he_nuclei_as_input requested but prior H5 is missing: "
+                f"{self._he_nuclei_path}"
+            )
+        if self._h5_path is None or not h5py:
+            raise RuntimeError(
+                "he_nuclei_as_input requires paired HDF5 data (not directory "
+                "or synthetic fallback)"
+            )
+        with h5py.File(self._he_nuclei_path, "r") as prior:
+            if "he_nuclei" not in prior:
+                raise RuntimeError(
+                    f"he_nuclei_as_input requested but {self._he_nuclei_path} "
+                    "has no 'he_nuclei' dataset"
+                )
+            prior_rows = int(prior["he_nuclei"].shape[0])
+        if self._h5_total is None or prior_rows != int(self._h5_total):
+            raise RuntimeError(
+                "he_nuclei row mismatch: prior has "
+                f"{prior_rows} rows, paired H5 has {self._h5_total}"
+            )
 
     def _get_h5(self):
         """Lazy per-worker open, handles fork. Call inside __getitem__."""
@@ -125,10 +260,21 @@ class PairedHEMITDataset(Dataset):
                 self._h5 = h5py.File(self._h5_path, "r")
         return self._h5
 
+    def _get_he_nuclei_h5(self):
+        if (self._he_nuclei_h5 is None and self._he_nuclei_path
+                and h5py and Path(self._he_nuclei_path).exists()):
+            self._he_nuclei_h5 = h5py.File(
+                self._he_nuclei_path, "r", libver="latest", swmr=True,
+                rdcc_nbytes=self.max_cache_mb*1024*1024, rdcc_nslots=10007,
+            )
+        return self._he_nuclei_h5
+
     def __del__(self):
         try:
             if self._h5 is not None:
                 self._h5.close()
+            if self._he_nuclei_h5 is not None:
+                self._he_nuclei_h5.close()
         except Exception:
             pass
 
@@ -137,13 +283,18 @@ class PairedHEMITDataset(Dataset):
     def __getitem__(self, idx):
         # map subset indices
         real_idx = self.indices[idx] if self.indices is not None else idx
+        extras = []
+        crop_box = None
+        he_source_shape = None
         # Load HE/DAPI as uint8 HWC
         if self._h5_path and Path(self._h5_path).exists() and h5py:
             h5f = self._get_h5()
             he = h5f["he"][real_idx]  # HxWx3 uint8
+            he_source_shape = tuple(he.shape[:2])
             # HEMIT raw RGB storage: ch0=panCK (red), ch1=CD3 (green),
             # ch2=DAPI (blue). Prefer mihc[...,2] over the stored `dapi`
             # cache, because pre-audit 1024 H5 files cached the wrong ch0.
+            mihc = None
             if "mihc" in h5f:
                 mihc = h5f["mihc"][real_idx]
                 dapi = mihc[...,2] if mihc.ndim==3 else mihc
@@ -153,17 +304,37 @@ class PairedHEMITDataset(Dataset):
                 dapi = h5f["he"][real_idx][...,0]  # fallback
             if dapi.ndim==3:
                 dapi = dapi[...,0]  # take first channel
+            extras = []
+            if self.source_extra_channels:
+                if mihc is None or mihc.ndim != 3:
+                    raise RuntimeError(
+                        "source_extra_channels requires an H5 'mihc' dataset "
+                        f"with shape HxWxC (got {None if mihc is None else mihc.shape})"
+                    )
+                if self.source_extra_shift:
+                    total = self._h5_total or mihc.shape[0]
+                    src_idx = (real_idx + self.source_extra_shift) % total
+                    extra_src = h5f["mihc"][src_idx]
+                else:
+                    extra_src = mihc
+                for ch in self.source_extra_channels:
+                    extras.append(extra_src[..., ch])
             if he.shape[0] != self.patch_size or he.shape[1] != self.patch_size:
                 h, w = he.shape[:2]
                 if h >= self.patch_size and w >= self.patch_size:
                     y0 = (h - self.patch_size) // 2
                     x0 = (w - self.patch_size) // 2
+                    crop_box = (y0, x0)
                     he = he[y0:y0+self.patch_size, x0:x0+self.patch_size]
                     dapi = dapi[y0:y0+self.patch_size, x0:x0+self.patch_size]
+                    extras = [e[y0:y0+self.patch_size, x0:x0+self.patch_size]
+                              for e in extras]
                 elif Image is not None:
                     size = (self.patch_size, self.patch_size)
                     he = np.array(Image.fromarray(he).resize(size))
                     dapi = np.array(Image.fromarray(dapi).resize(size))
+                    extras = [np.array(Image.fromarray(e).resize(size))
+                              for e in extras]
         elif self._files:
             # Directory mode: heuristic pairing or single file
             p = self._files[idx % len(self._files)]
@@ -184,6 +355,61 @@ class PairedHEMITDataset(Dataset):
             he = rng.integers(0,255,(self.patch_size,self.patch_size,3),dtype=np.uint8)
             dapi = rng.integers(0,255,(self.patch_size,self.patch_size),dtype=np.uint8)
 
+        if self.source_extra_channels and not extras:
+            raise RuntimeError(
+                "source_extra_channels requested but no 'mihc' channels were "
+                "loaded; refusing to train on a silently missing input channel"
+            )
+
+        # Optional H&E-nuclei prior (precomputed at the same center crop).
+        he_nuclei = None
+        if self._he_nuclei_path:
+            h5n = self._get_he_nuclei_h5()
+            if h5n is not None and "he_nuclei" in h5n:
+                he_nuclei = h5n["he_nuclei"][real_idx]
+                if he_nuclei.ndim == 3:
+                    he_nuclei = he_nuclei[..., 0]
+                if self.he_nuclei_as_input:
+                    if (he_nuclei.shape[0] != self.patch_size
+                            or he_nuclei.shape[1] != self.patch_size):
+                        if (crop_box is not None and he_source_shape is not None
+                                and tuple(he_nuclei.shape[:2]) == he_source_shape):
+                            y0, x0 = crop_box
+                            he_nuclei = he_nuclei[
+                                y0:y0+self.patch_size, x0:x0+self.patch_size]
+                        else:
+                            raise RuntimeError(
+                                "he_nuclei_as_input shape mismatch: prior "
+                                f"{tuple(he_nuclei.shape[:2])} cannot be aligned "
+                                f"to {self.patch_size}px source {he_source_shape}"
+                            )
+                elif he_nuclei.shape[0] != self.patch_size or he_nuclei.shape[1] != self.patch_size:
+                    h, w = he_nuclei.shape[:2]
+                    if h >= self.patch_size and w >= self.patch_size:
+                        y0 = (h - self.patch_size) // 2
+                        x0 = (w - self.patch_size) // 2
+                        he_nuclei = he_nuclei[y0:y0+self.patch_size, x0:x0+self.patch_size]
+                    elif Image is not None:
+                        he_nuclei = np.array(Image.fromarray(he_nuclei).resize(
+                            (self.patch_size, self.patch_size)))
+                he_nuclei = he_nuclei.astype(np.float32)
+                if he_nuclei.max() > 1.0:
+                    he_nuclei = he_nuclei / 255.0
+                if self.he_nuclei_as_input and (
+                        he_nuclei.shape[0] != self.patch_size
+                        or he_nuclei.shape[1] != self.patch_size):
+                    raise RuntimeError(
+                        "he_nuclei_as_input prior shape mismatch after crop: "
+                        f"{tuple(he_nuclei.shape[:2])} != "
+                        f"({self.patch_size}, {self.patch_size})"
+                    )
+
+        if self.he_nuclei_as_input and he_nuclei is None:
+            raise RuntimeError(
+                "he_nuclei_as_input requested but no prior was loaded; "
+                "refusing to silently substitute zeros"
+            )
+
         # Stain norm (HE only)
         if self._normalizer is not None:
             try:
@@ -191,23 +417,75 @@ class PairedHEMITDataset(Dataset):
             except Exception:
                 pass
 
-        # Augment (apply same transform to both)
+        # Augment (apply same transform to HE, DAPI, and optional nuclei prior)
         if self._alb and he.shape[:2]==dapi.shape[:2]:
             try:
                 # albumentations needs paired transform: use same for both
-                transformed = self._alb(image=he, mask=dapi)
+                kwargs = {"image": he, "mask": dapi}
+                if he_nuclei is not None:
+                    kwargs["he_nuclei"] = he_nuclei
+                for i, extra in enumerate(extras):
+                    kwargs[f"source_extra_{i}"] = extra
+                transformed = self._alb(**kwargs)
                 he = transformed["image"]
                 dapi = transformed["mask"]
+                if he_nuclei is not None:
+                    he_nuclei = transformed["he_nuclei"]
+                extras = [transformed[f"source_extra_{i}"]
+                          for i in range(len(extras))]
             except Exception:
                 pass
+
+        if self.he_nuclei_as_input and he_nuclei.shape[:2] != he.shape[:2]:
+            raise RuntimeError(
+                "he_nuclei_as_input shape mismatch after augmentation: "
+                f"prior {tuple(he_nuclei.shape[:2])} != HE {tuple(he.shape[:2])}"
+            )
+
+        # Training-only instance targets (forward direction). Never required at
+        # inference; kept in the batch so the aux head can consume them.
+        aux = {}
+        if self.aux_targets:
+            fg, centre, boundary = nuclei_aux_targets(
+                dapi,
+                centre_sigma=self.aux_centre_sigma,
+                peak_min_distance=self.aux_peak_min_distance,
+                fg_thresh=self.aux_fg_thresh,
+            )
+            aux = {"fg": fg, "centre": centre, "boundary": boundary}
 
         # To tensor: HE [-1,1], DAPI [0,1]
         if torch is None:
             # Return numpy arrays if torch not installed (for lightweight testing)
-            return {"he": he, "dapi": dapi, "name": f"pair_{idx}"}
-        he_t = torch.from_numpy(he).permute(2,0,1).float() / 127.5 - 1.0  # 3xHxW
+            he_out = (
+                np.concatenate([he, he_nuclei[..., None]], axis=2)
+                if self.he_nuclei_as_input else he
+            )
+            out = {"he": he_out, "dapi": dapi, "name": f"pair_{idx}"}
+            out.update(aux)
+            if he_nuclei is not None:
+                out["he_nuclei"] = he_nuclei
+            if extras:
+                out["source_extra"] = np.stack(extras, axis=0)
+            return out
+        he_rgb = torch.from_numpy(np.ascontiguousarray(he)).permute(2,0,1).float() / 127.5 - 1.0
+        if self.he_nuclei_as_input:
+            prior_in = (torch.from_numpy(np.ascontiguousarray(he_nuclei))
+                        .unsqueeze(0).float() * 2.0 - 1.0)
+            he_t = torch.cat([he_rgb, prior_in], dim=0)  # 4xHxW
+        else:
+            he_t = he_rgb  # 3xHxW
         dapi_t = torch.from_numpy(dapi).unsqueeze(0).float() / 255.0  # 1xHxW
-        return {"he": he_t, "dapi": dapi_t, "name": f"pair_{idx}"}
+        out = {"he": he_t, "dapi": dapi_t, "name": f"pair_{idx}"}
+        for key, value in aux.items():
+            out[key] = torch.from_numpy(value).unsqueeze(0).float()
+        if he_nuclei is not None:
+            out["he_nuclei"] = torch.from_numpy(he_nuclei).unsqueeze(0).float()
+        if extras:
+            out["source_extra"] = torch.from_numpy(
+                np.stack(extras, axis=0)
+            ).float() / 255.0
+        return out
 
 
 class UnpairedDataset(Dataset):

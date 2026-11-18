@@ -1,8 +1,8 @@
 {
   "project": "he-dapi-translator",
-  "updated": "2026-11-04T05:44:37Z",
-  "status": "M1_REAL_ARTIFACT_GATE_PASSED; M2_VAL630_COMPLETE; M2_BIOLOGICAL_PROXY_COMPLETE; QUICK_UAT_COMPLETE; BIDIRECTIONAL_WORKPLAN_ACTIVE; PHASE0_P0.2_COMPLETE_NO_ACTIVE_TRAINING",
-  "overall_percent": 62,
+  "updated": "2026-11-18T03:45:00Z",
+  "status": "M1_REAL_ARTIFACT_GATE_PASSED; M2_VAL630_COMPLETE; M2_BIOLOGICAL_PROXY_COMPLETE; QUICK_UAT_COMPLETE; BIDIRECTIONAL_WORKPLAN_ACTIVE; PHASE0_P0.1_COMPLETE; EVALUATOR_AGREEMENT_COMPLETE; PHASE0_HUMAN_GATE_PENDING; ARM_B_IMPLEMENTED_CPU_SMOKED; TRANCHE_A_COMPLETE_GATE_FAILED_DO_NOT_PROMOTE; TRANCHE_A2_HE_PRIOR_COMPLETE_GATE_FAILED_DO_NOT_PROMOTE; A2B_COMPLETE_EVAL_DONE_GATE_FAILED_DO_NOT_PROMOTE; TRANCHE_B_R1_COMPLETE_NO_PANCK_GAIN_DO_NOT_PROMOTE; NO_ACTIVE_TRAINING; TRANCHE_A3_COMPLETE_DO_NOT_PROMOTE; MAXPMX_OOD_SCREEN_COMPLETE_DOMAIN_SHIFT; F1_SCHEDULE_DO_NOT_PROMOTE; REGISTERED_VAL_E12_F1_0.3011_PROXY_ONLY; STAGE3_BLUEPRINT_PROPOSED; M0_CONTROL_MATRIX_COMPLETE_ALL_EXPERIMENTAL_DO_NOT_PROMOTE; M1_PRIOR_H5_NEEDS_REBUILD; REVIEW_PROTOCOL_DRAFT_NO_READERS; AGENT_OS_ACTIVE; M0_HARNESS_READY_H2_RESOLVED_LOCAL_CPU; REGISTERED_PRIORS_COMPLETE_M1_SMOKE_PASSED_H3_PENDING; M1_IMPLEMENTED_NOT_LAUNCHED; REVIEW_PROTOCOL_V1_DRAFT; STAGE3_ACTIVE",
+  "overall_percent": 64,
   "machine": {
     "cpu": "Intel i5-10210U 8vCPU 4c/8t",
     "ram_gb": 3.7,
@@ -201,31 +201,12 @@
     }
   ],
   "next_actions": [
-    "QUICK M2 PATCH UAT COMPLETE 2026-11-03; server stopped. User: DAPI->H&E promising but improvable; H&E->DAPI needs substantially more work. Inputs were external/schematic (maxpmx/OOD), not HEMIT, so this is usability evidence only. Outputs data/test/synthetic_{he2dapi,dapi2he}.png; no test945.",
-    "DeepSeek 2026-11-04: P0.3 IMPLEMENTED, manual detector review pending. StarDist val63 across all 10 sources: forward IoU F1 0.0728, location F1 0.2418, count error 26.2%; reverse location F1 0.4815, precision 0.9618, recall 0.3294, median centroid distance 1.64px, blank-input counterfactual 7/7 pass. Review sheet docs/review_p0_3_detectors/contact_sheet.png. No training/test945.",
-    "DeepSeek 2026-11-04: P0.4 COMPLETE for train_paired.py. Local true SSIM replaces the kornia/L1-cosine fallback and matches skimage in tests; scheduler now consumed and actual LR recorded; seed/config/data/code provenance stored; val_history + top-k selection_shortlist written with status PIXEL_SHORTLIST_NOT_FINAL (object re-rank required). 20-step CPU smoke passed; 87 fast tests passed. No training/test945.",
-    "DeepSeek 2026-11-04: P0.5/P0.6 COMPLETE. Val63/1024 re-rank found no better existing artifact: keep legacy e200 forward (micro F1 0.1328, count err 0.268, density r 0.787) and Stage2.5b e20 reverse (location F1 0.5196, cdist 1.50px, counterfactual 7/7); Stage2.5c e3 location F1 0.3147 but worse IoU/count. Failure maps/atlases in docs/p0_6: forward errors concentrate in low density/H&E intensity; reverse in high density/low intensity; no dark/blank/registration/merge flags at thresholds, one forward background-invention flag. OOD unscored; manual atlas review remains the Phase 0 human gate.",
-    "DeepSeek 2026-11-04: Phase 0 human-gate packets ready: docs/review_p0_3_detectors/scoring_sheet.csv (48 panel rows) and docs/p0_6/manual_review_sheet.csv (8 worst-case rows), plus README instructions. No scores entered; Phase 0 exit remains blocked on human adjudication and the OOD decision.",
-    "DeepSeek 2026-11-04: OPERATIONAL: logs/train_done.flag is the cron guard and must not be deleted; deleting it triggers boot_launch.sh to relaunch train_paired. At 07:10/16:15 this caused a no-op resume at epoch200 (zero epochs) that re-saved generator_last.pt with unchanged SHA 849697d7... and recreated the flag. No weight change, no GPU. Leave flag in place.",
-    "DeepSeek 2026-11-04: BIDIRECTIONAL REFRAME. Current stage is Phase 0 (P0.3-P0.6 complete; manual review pending), no GPU. USP = one validated bidirectional workflow, two direction-specific generators, independent gates. Forward is the quantitative anchor; reverse is first-class Phase 2 and must stay labeled H&E-like. A shared architecture is only an optional post-gate efficiency test.",
-    "DeepSeek 2026-11-04: optimized Phase 0 launch order: P0.3 freeze/validate nuclei detector + reverse metrics (implemented; manual review pending) -> P0.4 true SSIM/scheduler/selection correctness -> P0.5 zero-GPU re-rank both directions -> P0.6 bidirectional failure map. Then Tranche A forward F1 (6-8 T4h), Tranche B reverse R1/R2 (8-12 T4h), Tranche C bidirectional coverage, Tranche D optional shared architecture. Quota exhausted; no training.",
-    "Forward H&E->DAPI is the quantitative anchor: object F1 0.0636 with count-density r=0.929 means nucleus instance fidelity is the blocker. Do not spend quota on global soft Dice, CycleGAN, native-1x diffusion, large Swin/ViT, or another merged warm start.",
-    "Reverse is first-class but gate-limited: test DAPI-only vs DAPI+panCK information ceiling, then conservative rendering; add hallucination counterfactuals and abstention. A forward pass alone cannot authorize a bidirectional release.",
-    "M2 val630 COMPLETE 2026-11-02 06:46 UTC: both selected checkpoints, 630 rows/10 source groups each. Forward SSIM 0.7389 (CI 0.7261-0.7510), L1 0.02523, Pearson 0.5072, Dice 0.1526; reverse SSIM 0.4672 (CI 0.4278-0.5078), L1 0.10536, Pearson 0.6906. Test945 untouched.",
-    "M2 biological proxy + blinded GT review COMPLETE 2026-11-02 07:41 UTC (DeepSeek): forward val630 Otsu+watershed object F1 0.0636 (CI 0.0499-0.0772), count-density r=0.929, mean counts 226.1 vs 214.0; 7 patches predict <=2 objects. 16-case blinded A/B packs ready in docs/review_m2/. Proxy-only, not clinical AR-09; pathologist scoring pending.",
-    "After blinded review: pathologist scoring and representative patch UAT; test945 only after M2 passes. No further GPU training unless these gates identify model quality as the blocker.",
-    "M1 real both-direction artifact/signature gate PASSED; 66 non-slow tests passed. Remaining M1 work: exact SHA propagation/UI/package/container UAT and PyPI 0.1.2 republish (ask first).",
-    "P0 patch LANDED (uncommitted): fail-closed SHA-verified model manifest, model-ID/SHA headers, 64MB/16MP streamed uploads, one inference worker, /translate/wsi disabled (501), ragged/small tiling fixed. HF epoch200 published 2026-10-28 (commit 30f820b5, SHA 849697d7); remaining AR-03 gap is PyPI 0.1.2 republish (ask first).",
-    "Architecture review AR-01..AR-12 proposed: M0 correctness freeze -> M1 patch MVP -> M2 val630 biological/product UAT (docs/ARCHITECTURE_REVIEW.md)",
-    "U-001 warm-start REJECTED: forward Dice 0.0603 vs teacher 0.1638, reverse SSIM 0.4478 vs 0.5131; keep separate models, no extension/FID spend (docs/RESULTS.md)",
-    "Forward Stage 2.5c COMPLETE + EVALUATED: Dice by epoch 0.4242/0.3724/0.3978/0.4133; none reaches legacy 0.4315, no extension or FID/LPIPS spend; legacy remains default",
-    "Reverse: stop extending; keep epoch 20 as perceptual default (FID/LPIPS/SSIM/Pearson) and epoch 22 as L1/PSNR alternative",
-    "Forward: legacy 512 remains default (best FID 129.99 + Dice 0.4315 at 1024) until the Dice probe passes",
-    "Upload hemit_test_1024.h5 to Kaggle before the M3 release test gate",
-    "Pathologist qualitative review of reverse outputs (SSIM ~0.467 / PSNR ~17.6 is still weak)",
-    "Host: compact WSL ext4.vhdx from Windows (requires wsl --shutdown) to reclaim ~50GB on C:",
-    "Align HF/API/Docker checkpoint SHA before v0.2.0; ask before publishing",
-    "Rotate exposed Kaggle token"
+    "2026-11-18T03:45:00Z: M0 control matrix COMPLETE on matched registered val1024/StarDist. legacy 0.2605, F1 e12 0.3011, 2.5b 0.1863; gate v2 target 0.3256; both experimental DO_NOT_PROMOTE. e12 is +15.6% F1 over legacy, not +94% (the old number was e12 registered vs e12 misregistered); count/split/merge regress. Registered prior build RUNNING on CPU (PID 19965, val first then train, ~4h, log logs/registered_he_prior/runner.log). NEXT: verify val prior at 630 rows, then train 3591; then prepare M1 Kaggle bundle and request H3; keep H1 protocol and H6 commit pending.",
+    "2026-11-17T13:20:00Z: Sprint 1 agent orchestration COMPLETE (no launch). Program OS: 9 role agents, orchestration skill, docs/program/*, scripts/program/pm.py, ledger tests (6). Deliverables PREPARED: S1-002 M0 control matrix harness (scripts/eval_control_matrix.sh, docs/M0_CONTROL_MATRIX_LAUNCH.md; gate v2 SHA-256 15497d67aaf61d6e96f301cb27592eaf9af519fb897cbf087fb9052662ba2702; legacy/F1/2.5b checkpoints pinned) BLOCKED_ON_H2; S1-003 registered prior builder extended (scripts/data/make_he_nuclei_masks.py --expected-rows/--manifest-out/--verify-only, build_registered_he_prior.sh; 7 tests; old prior 3717 != 3591 rejected; Kaggle build pending, no local StarDist/TF); S1-004 M1 soft-prior 4-channel input implemented (he_nuclei_as_input, configs/hemit_dapi_softprior_512.yaml, scripts/kaggle/train_softprior_512.py, docs/SP1_LAUNCH.md; 6 tests) BLOCKED_ON_PRIOR_AND_H3; S1-005 review protocol v1 DRAFT (P0_CHECKLIST.md, PILOT_PACK_PLAN.md, dry-run complete, 16 harness tests, no sign-offs). Full fast suite 131 passed / 4 deselected; preflight SAFE (C: 25.7GB, swap 1024MB). No GPU, no training, no Kaggle push, no commit. Three human gates: H1 protocol approval, H2 approve Kaggle CPU M0 eval, H3 approve M1 launch. No metric claimed.",
+    "2026-11-17T12:35:00Z: Stage 3 blueprint proposed at docs/STAGE_3_BLUEPRINT.md (no launch). Host SAFE (C: 25.7GB, swap 1024MB, mem 2.57GB); fast suite 112 passed/4 deselected; no active training. Two gaps found: (1) +94.3% registered-val gain is single-arm \u2014 legacy e200 and Stage 2.5b e17 must be re-scored on the same registered val 1024/StarDist protocol and gate v2 re-frozen against the new legacy control before training (M0, 0 GPU); (2) hemit_train_he_nuclei_512.h5 was built from unregistered train (3717 rows) but registered train is 3591 (2 corrupt groups dropped, 12 corrected) \u2014 rebuild hemit_train_registered_he_nuclei_512.h5 with a 1:1 row assertion. Then M1 soft-prior (<=3 T4h), M2 only if partial; stage GPU budget <=9 T4h, one run at a time. Track P: protocol still DRAFT, no readers; approve before pilot. test945 sealed. New docs/CLAIMS.md C0-C5. 14 modified + 6 untracked files remain uncommitted; user approval pending.",
+    "2026-11-14T16:55:00Z: data-vs-training audit + registered-val re-eval COMPLETE. Val GT was systematically misregistered (raw 1024 median 8.3px, 93% >2px; test 0.1px). Built per-patch registered H5: val 512 sha256 1718863e..., val 1024 sha256 2f339c4c..., train 512 sha256 f78d9a2f... (3717->3591; dropped 2 corrupt groups). Residual val shift median 0.20px (was 3.46/2.21px). Same e12 checkpoint: Otsu micro F1 0.1117->0.2008; StarDist micro F1 0.1550->0.3011 (+94.3%), density 0.8706, count 0.3164, split 0.0776, merge 0.0802, p99 39.35. F1/p99 PASS; density/count/split/merge narrowly FAIL. Data repair validated; remaining gap object-level (overprediction/boundary). Artifact docs/research/artifacts/e12_registered_val1024_stardist.json. No test945, no promote. Next: choose object-level refinement (M2 boundary/merge or count calibration) vs human review.",
+    "2026-11-13T10:15:00Z: F1 and maxpmx OOD complete; no active jobs. Results: F1 e12 micro F1 .1550, count .271 PASS, density .872 FAIL, split .097/merge .092 FAIL -> DO_NOT_PROMOTE; OOD F1 .0256 vs legacy .0478. Next: pre-register object-separation/merge-control experiment (DAPI-derived centre/boundary or resolution/post-processing), not another schedule extension. Preprint/DOCX updated.",
+    "2026-11-13T10:11:00Z: maxpmx OOD check for F1 e12: micro F1 0.0256 vs legacy 0.0478, count error 0.989, pred count 113.8 vs GT 201.6. HEMIT gain does not transfer; maxpmx remains OOD-only. Preprint updated with F1 and OOD results; DOCX regenerated."
   ],
   "daily_log": [
     {
@@ -355,6 +336,76 @@
     {
       "date": "2026-11-04",
       "note": "DeepSeek bidirectional reframe: product USP is one validated H&E<->DAPI workflow with two direction-specific generators and independent gates, not a forward-only model with a reverse demo. Reverse promoted to Phase 2 ahead of forward coverage; DAPI-only vs DAPI+panCK and hallucination controls are first-class. Added reverse metrics and a bidirectional release gate; optional shared architecture deferred until both directions pass. Current stage remains Phase 0, P0.2 complete, P0.3 next. No training launched."
+    },
+    {
+      "utc": "2026-11-09T07:03:26.678951Z",
+      "by": "OpenCode",
+      "note": "P0.1 in-domain HEMIT UAT complete with SHA-verified checkpoints (docs/p0_1_in_domain_uat.json); evaluator-trust check complete: Otsu vs StarDist on real DAPI val63 count r=0.940, 10px location F1=0.733 (docs/p0_3_detector_agreement_val63.json); confirmed epoch200 checkpoint file and generator_last.pt have identical G tensors. No training, no test945, no promotion."
+    },
+    {
+      "utc": "2026-11-09T07:30:49Z",
+      "by": "OpenCode",
+      "note": "Arm B no-GPU implementation complete: training-only fg/centre/boundary targets in datasets.py; AuxNucleiHead/InstanceNucleiLoss in losses.py; train_paired.py supports --init-from and aux-head/optimH checkpointing. Added tests/test_instance_losses.py (3 tests); fast suite 81 passed, 4 deselected. 2-epoch CPU smoke at 256/ngf16 passed (instance loss 2.4578->2.4357, ONNX export OK); init_from loads 46/46 tensors. Prepared configs/hemit_dapi_{control,instance}_512.yaml, scripts/kaggle/train_tranche_a.py, docs/TRANCHE_A_LAUNCH.md. NOT pushed; awaiting Phase 0 human sign-off and explicit GPU approval. No training, no test945."
+    },
+    {
+      "utc": "2026-11-09T08:13:00Z",
+      "by": "OpenCode",
+      "note": "Tranche A launched on user instruction (explicit override; Phase 0 human scoring still unrecorded). Preflight SAFE 08:06 UTC. Uploaded code dataset bikasash/he-dapi-code-tranche-a (code_bundle SHA256 f1a5f2ea...38802b6), pushed kernel bikasash/he-dapi-tranche-a-instance-512 v1 (T4, private, internet off; control then instance, 4 epochs each). Outputs /kaggle/working/checkpoints/he2dapi_{control,instance}_512. Monitor PID 8336, logs/kaggle_tranche_a_monitor.log. No test945."
+    },
+    {
+      "utc": "2026-11-09T09:01:00Z",
+      "by": "OpenCode",
+      "note": "Tranche A v1 failed at seed discovery (08:58 UTC): the legacy seed dataset exposes checkpoint_last.pt, not checkpoint_epoch200.pt. Fixed scripts/kaggle/train_tranche_a.py to accept checkpoint_last.pt and prefer the legacy path; rebuilt code bundle SHA256 a40a5eba...c66184b6, uploaded dataset version 2, pushed kernel v2 at 09:01 UTC. Kernel RUNNING; monitor PID 9923. No test945."
+    },
+    {
+      "utc": "2026-11-09T15:34:00Z",
+      "by": "OpenCode",
+      "note": "Tranche A COMPLETE 14:06 UTC (both arms, 4 epochs, ~54 min). Gate FAIL => DO_NOT_PROMOTE. Val63/1024 StarDist 2D_versatile_fluo, bootstrap 2000: legacy e200 micro F1 0.1328, loc F1 0.2710, count err 0.268, density r 0.787; control best 0.1225/0.2608/0.303/0.713; instance 0.1333/0.2795/0.401/0.720. Arm B beat control (+8.8% F1) but only +0.4% vs legacy (target +25%) and failed count guardrails; CIs overlap. Artifacts docs/tranche_a/ (results.json + per-candidate JSON/jsonl); generators in /home/bikash/kaggle_out_tranche_a/checkpoints. No test945; stop GPU spend on this recipe."
+    },
+    {
+      "utc": "2026-11-11T09:20:00Z",
+      "by": "OpenCode",
+      "note": "2026-11-11: TRANCHE A2 H&E-NUCLEI PRIOR COMPLETE \u2014 GATE FAIL, DO_NOT_PROMOTE. Kernel bikasash/he-dapi-heprior-512 (4 epochs, ~30 min) finished 09:10 UTC. H&E StarDist prior is strong in isolation (val63/1024 F1 0.2013, count err 0.150, density r 0.967 at prob 0.05), but the legacy generator did not absorb it: best e3 micro F1 0.1390 vs legacy 0.1328 (+4.7%, target +25%), count err 0.2795 vs 0.268, density r 0.777 vs 0.787; e1 0.1385/0.365; e2 0.1302/0.381; e4 0.1235/0.398. Prior loss rose 0.7426->0.7586 across epochs; pixel SSIM improved to 0.7818 (e3) without object gain. Mask alignment spot-checked (foreground H&E darker 25/25). Artifacts docs/heprior/ (results.json + per-epoch JSON/jsonl); checkpoints /home/bikash/kaggle_out_heprior/checkpoints/he2dapi_heprior_512. No test945. Stop this recipe; next GPU step needs a user decision (stronger prior arm vs reverse Tranche B / Phase 0)."
+    },
+    {
+      "utc": "2026-11-11T15:20:00Z",
+      "by": "OpenCode",
+      "note": "2026-11-11T15:20:00Z: User selected A2b (stronger H&E prior). Staged configs/hemit_dapi_heprior20_512.yaml (he_nuclei_weight 20, new checkpoint dir), scripts/kaggle/train_heprior20_512.py, code dataset v4 (bundle SHA256 e5b1f071...81acf2), kernel bikasash/he-dapi-heprior20-512. CPU 2-step smoke passed (he_nuclei 0.7885, G loss ~19). NOT pushed: crash_guard preflight BLOCKED at 15:17 UTC on SwapFree 193MB < 300MB (C: 17.7GB, MemAvailable 2.0GB, other gates OK). No passwordless sudo; need sudo swapoff -a && sudo swapon -a or WSL reboot. No test945."
+    },
+    {
+      "utc": "2026-11-11T15:25:00Z",
+      "by": "OpenCode",
+      "note": "2026-11-11T15:25:00Z: A2b pushed after host swap restored (sudo swapon /dev/sdc; preflight SAFE, SwapFree 1024MB). Kernel bikasash/he-dapi-heprior20-512 v1, 4 epochs, he_nuclei_weight 20, seed legacy e200, code bundle v4 e5b1f071...81acf2. Output /kaggle/working/checkpoints/he2dapi_heprior20_512. No test945. Monitor next; stop if prior loss does not fall."
+    },
+    {
+      "utc": "2026-11-12T03:15:00Z",
+      "by": "OpenCode",
+      "note": "2026-11-12T03:15:00Z: A2b training COMPLETE on Kaggle (~2026-11-11T15:33Z); no local training was lost in the 20:01->03:10 WSL reboot. he_nuclei fell 0.3821->0.2692->0.2557->0.2486 (A2 rose 0.7426->0.7586), so weight 20 did distill the prior. Pixel val e3 best (L1 0.1543/SSIM 0.6119/PSNR 12.38, score 0.2514), e4 regressed (0.1715/0.5742/11.66). Preflight SAFE (C: 27.7GB, SwapFree 1024MB). Pulled filtered output and launched object eval val63/1024 (PID 1857, scripts/eval_heprior20_epochs.sh, logs/heprior20_eval/, docs/heprior20/). Gate: F1 >=0.166 and count err <=0.268 vs legacy 0.1328/0.268. No test945."
+    },
+    {
+      "utc": "2026-11-12T03:55:00Z",
+      "by": "OpenCode",
+      "note": "2026-11-12T03:55:00Z: A2b object eval COMPLETE \u2014 GATE FAIL, DO_NOT_PROMOTE. Best e4 micro F1 0.1251 (CI 0.0794-0.1586) vs legacy 0.1328 and target 0.166; e1-e3 0.0993/0.1087/0.1139. Count error 0.195-0.251 (better than 0.268), density r 0.891-0.935 (better than 0.787), location F1 0.3405-0.3814 (better than 0.2710), but merge rate 0.112-0.122 (worse than 0.093). Prior loss fell 0.3821->0.2486. Artifacts docs/heprior20/. Stop this recipe; next path needs user choice. No test945."
+    },
+    {
+      "date": "2026-11-13",
+      "note": "maxpmx OOD screen: legacy forward micro F1 0.0478/loc 0.1925/count err 2.378/p99 16.7 on 419 val patches (Otsu), confirming domain shift; maxpmx split/provenance caveats documented in docs/MAXPMX_AUDIT.md. F1 16-epoch cosine schedule experiment prepared but not launched because host SwapFree 159MB < 300MB; no GPU/test945/promotion."
+    },
+    {
+      "date": "2026-11-13",
+      "note": "F1 16-epoch cosine schedule-length run launched 07:02 UTC after host swap cleared; kernel bikasash/he-dapi-f1-schedule16-512 v1 RUNNING; monitor PID 60220. No test945."
+    },
+    {
+      "date": "2026-11-13",
+      "note": "F1 16-epoch schedule test completed: best e12 F1 0.1550, count 0.271, density .872, split .097, merge .092 -> DO_NOT_PROMOTE. Longer schedule helps but not enough; e16 regressed."
+    },
+    {
+      "date": "2026-11-17",
+      "note": "Stage 3 blueprint proposed (no launch): docs/STAGE_3_BLUEPRINT.md. Host preflight SAFE (C: 25.7GB, swap 1024MB, mem 2.57GB); no active training; 112 tests pass. M0 first: re-score legacy e200 + Stage 2.5b e17 on registered val 1024/StarDist and hash gate v2 against legacy-on-registered-val. M1 prior H5 must be rebuilt from registered train (3717 vs 3591 rows). Stage GPU budget <=9 T4h. Track P protocol still DRAFT, no readers. test945 sealed. Adds docs/CLAIMS.md C0-C5."
+    },
+    {
+      "date": "2026-11-18",
+      "note": "M0 COMPLETE: legacy 0.2605 / e12 0.3011 / 2.5b 0.1863 on registered val1024 StarDist; gate v2 target 0.3256; DO_NOT_PROMOTE both experimental models; e12 +15.6% F1 vs legacy on matched protocol. Registered val+train H&E-nuclei prior build launched locally on CPU (PID 19965, eval venv, val first, ~4h ETA); no GPU/Kaggle/test945/commit."
     }
   ],
   "stage25": {
@@ -1213,10 +1264,22 @@
       "data/test/synthetic_dapi2he.png"
     ],
     "observed_8bit_ranges": {
-      "synthetic_forward_mean_p99": [4.3, 25.0],
-      "real_hemit_dapi_example_mean_p99": [13.36, 37.0],
-      "synthetic_reverse_mean_p99": [133.53, 249.0],
-      "input_example_dapi_mean_p99": [24.79, 225.0]
+      "synthetic_forward_mean_p99": [
+        4.3,
+        25.0
+      ],
+      "real_hemit_dapi_example_mean_p99": [
+        13.36,
+        37.0
+      ],
+      "synthetic_reverse_mean_p99": [
+        133.53,
+        249.0
+      ],
+      "input_example_dapi_mean_p99": [
+        24.79,
+        225.0
+      ]
     },
     "validity": "Usability evidence only; not HEMIT, not test945, not FID/LPIPS or pathologist scoring. val630 object F1 0.0636 independently confirms a real nucleus-instance problem.",
     "training_launched": false,
@@ -1225,13 +1288,13 @@
     "server_stopped": true
   },
   "model_improvement_workplan": {
-    "status": "PHASE0_P0.3_P0.6_COMPLETE_MANUAL_REVIEW_PENDING_NO_TRAINING_QUOTA_EXHAUSTED",
+    "status": "PHASE0_P0.1_P0.6_COMPLETE_AUTOMATED; HUMAN_SIGN-OFF_PENDING; TRANCHE_A_AND_A2_FAILED; NO_ACTIVE_TRAINING",
     "added_by": "DeepSeek",
     "added_utc": "2026-11-03T05:51:49Z",
     "reframed_utc": "2026-11-04T05:44:37Z",
     "document": "docs/MODEL_IMPROVEMENT_WORKPLAN.md",
     "usp": "One validated bidirectional H&E<->DAPI workflow with two direction-specific generators and independent trust gates: nucleus-faithful forward, H&E-like reverse with hallucination controls, CPU-first and abstaining. Not a shared-network or first-bidirectional claim.",
-    "current_stage": "Phase 0 no-GPU; P0.3-P0.6 complete with manual detector/atlas review pending; no GPU launch before Phase 0 exit",
+    "current_stage": "Phase 0 automated items complete with manual detector/atlas review pending; Tranche A (instance-aware) and Tranche A2 (H&E-nuclei prior distillation) both ran and failed the forward object gate; legacy e200 remains default. No active training; next GPU step needs user decision (stronger prior arm vs reverse Tranche B / Phase 0).",
     "forward_priority_reason": "Object F1 0.0636 with count-density r 0.929 shows nucleus instance fidelity is the bottleneck, not coarse density or FID alone.",
     "optimized_launch_order": [
       "P0.3 freeze/validate independent nuclei detector and reverse metrics",
@@ -1257,7 +1320,10 @@
       "P0.3": "IMPLEMENTED 2026-11-04: isolated Python 3.11 env pinned by requirements-eval.txt (stardist 0.9.2, csbdeep 0.8.2, tensorflow-cpu 2.18.1, torch 2.15.0+cpu). eval_nuclear supports otsu/stardist, split/merge, centroid shift, 10px location F1, blank/registration flags, source-stratified sampling, reverse location/saturation/blank-input hallucination metrics. val63 every 10th patch across all 10 sources: forward IoU F1 0.0728 (0.0573-0.0893), location F1 0.2418, count error 26.2%, split/merge 6.1/9.3%; reverse location F1 0.4815 (0.4256-0.5355), precision 0.9618, recall 0.3294, median centroid distance 1.64px, counterfactual 7/7 pass. Manual detector review sheet docs/review_p0_3_detectors/contact_sheet.png PENDING; StarDist H&E detector visibly misses nuclei.",
       "P0.4": "COMPLETE 2026-11-04 for train_paired.py: local Gaussian-window differentiable SSIM (matches skimage; fails closed), consumed linear_decay/cosine/constant LR schedule with actual lr recorded, seed + config/data/code provenance in checkpoints, val_history.jsonl, and selection_shortlist.json (top-k pixel shortlist status PIXEL_SHORTLIST_NOT_FINAL requiring P0.3 object re-rank). 20-step CPU smoke at 256px/ngf16/seed7 exited 0 with LR 1e-4->0 and 2 shortlist candidates; 87 fast tests passed, 1 skipped, 4 deselected. --max-steps no longer writes train_done.flag.",
       "P0.5": "COMPLETE 2026-11-04 no-GPU. Val63/1024 StarDist, bootstrap 2000, all candidates allow-unmanifested with recorded status. Forward: legacy e200 remains best balanced (micro F1 0.1328, location F1 0.2710, count error 0.268, density r 0.787); e169 micro F1 0.1348 but count error 0.428/density r 0.655; Stage2.5c e3 location F1 0.3147 but micro F1 0.1153/count error 0.511; Stage2.5b 0.1018/0.2368/0.380/0.608. Reverse: Stage2.5b e20 best (location F1 0.5196, precision 0.9920, recall 0.3584, cdist 1.50px, GT-H&E F1 0.5716, counterfactual 7/7) vs Stage2.5 baseline 0.2961 and ch2 0.2692. Keep defaults. Artifacts docs/p0_5/.",
-      "P0.6": "COMPLETE 2026-11-04 for in-domain val63. scripts/analyze_p0_6.py writes docs/p0_6/ failure maps, atlases, and case PNGs. Forward flags: 0 dark/blank, 0 registration, 0 merge >=0.15, 1 background-invention; low density (F1 0.081/count err 0.511) and low H&E intensity (0.071/0.530) worst. Reverse flags: 0 displacement >5px, 0 saturation >=1%, 0 blank, 0 GT-H&E-invention <0.3; high density (location F1 0.443/cdist 1.75px) and low intensity (0.435/1.83px) worst. OOD not scored; manual atlas review remains."
+      "P0.6": "COMPLETE 2026-11-04 for in-domain val63. scripts/analyze_p0_6.py writes docs/p0_6/ failure maps, atlases, and case PNGs. Forward flags: 0 dark/blank, 0 registration, 0 merge >=0.15, 1 background-invention; low density (F1 0.081/count err 0.511) and low H&E intensity (0.071/0.530) worst. Reverse flags: 0 displacement >5px, 0 saturation >=1%, 0 blank, 0 GT-H&E-invention <0.3; high density (location F1 0.443/cdist 1.75px) and low intensity (0.435/1.83px) worst. OOD not scored; manual atlas review remains.",
+      "P0.1": "COMPLETE 2026-11-09 no-GPU. In-domain HEMIT UAT ran both manifest checkpoints with SHA verification: hemit_he_example.png -> data/test/p0_1_hemit_he2dapi.png (mean 10.87/p99 28, expected raw-DAPI darkness); hemit_dapi_ch2_example.png -> data/test/p0_1_hemit_dapi2he.png (mean 148.6/p99 242). Record docs/p0_1_in_domain_uat.json. OOD quick UAT remains separate; not test945/clinical.",
+      "detector_agreement": "COMPLETE 2026-11-09 no-GPU. Real DAPI val63 stride 10: Otsu vs StarDist mean counts 199.7 vs 200.2, count Pearson 0.940, mean 10px location F1 0.733 (prec 0.769/rec 0.717), median abs count diff 23. Detector disagreement alone cannot explain forward object F1 ~0.13. docs/p0_3_detector_agreement_val63.json; supports but does not replace the human scoring sheet.",
+      "provenance_note": "checkpoint_epoch200.pt (file SHA 6789d7d2) and generator_last.pt (manifest SHA 849697d7) have identical 46/46 G tensors; P0.5 UNMANIFESTED_OR_MISMATCH is a container/file-identity gap, not a different model."
     },
     "phase_1_capped_gpu": {
       "name": "F1 forward quantitative anchor",
@@ -1298,5 +1364,95 @@
     ],
     "training_launched": false,
     "test945_accessed": false
+  },
+  "stage3_m0": {
+    "status": "COMPLETE",
+    "protocol": "registered val1024 StarDist 2D_versatile_fluo, 63 patches, grouped bootstrap 2000",
+    "legacy_e200": {
+      "micro_f1": 0.2604664866191996,
+      "location_f1": 0.36603772725707295,
+      "count_error": 0.29508981293601894,
+      "density_r": 0.7905199550742749,
+      "split": 0.06395197481358746,
+      "merge": 0.06273756187006314,
+      "p99": 40.77777777777778,
+      "blank": 0
+    },
+    "f1_e12": {
+      "micro_f1": 0.3010597392853793,
+      "location_f1": 0.4379105783429555,
+      "count_error": 0.3164389026635633,
+      "density_r": 0.870594177825922,
+      "split": 0.07763208013907018,
+      "merge": 0.08020815196078758,
+      "p99": 39.34920634920635,
+      "blank": 0
+    },
+    "stage25b_e17": {
+      "micro_f1": 0.18631361893199203,
+      "location_f1": 0.30052583633013497,
+      "count_error": 0.4149886556738001,
+      "density_r": 0.6113176465792458,
+      "split": 0.07984044111874827,
+      "merge": 0.06953100855863294,
+      "p99": 28.650793650793652,
+      "blank": 0
+    },
+    "gate_v2_target_f1": 0.3255831082749995,
+    "gate_v2_sha256": "15497d67aaf61d6e96f301cb27592eaf9af519fb897cbf087fb9052662ba2702",
+    "verdict": "DO_NOT_PROMOTE e12 and 2.5b; legacy remains control",
+    "artifact": "docs/research/CONTROL_MATRIX.md",
+    "summary_sha256": "f473dd0340b3514b7e790724a32e176c00d137b09aed9c19d03a57fb73e9a658"
+  },
+  "registered_prior_build": {
+    "status": "COMPLETE",
+    "pid": 53784,
+    "order": "val then train",
+    "expected_rows": {
+      "val": 630,
+      "train": 3591
+    },
+    "log": "logs/registered_he_prior/runner.log",
+    "outputs": [
+      "data/processed/hemit_val_registered_he_nuclei_512.h5",
+      "data/processed/hemit_train_registered_he_nuclei_512.h5"
+    ],
+    "measured_s_per_patch": 3.6,
+    "eta_hours": 4,
+    "preflight": "SAFE",
+    "val": {
+      "status": "VERIFIED",
+      "rows": 630,
+      "non_empty": 630,
+      "sha256": "b918c7052ccc9aa22bbbba0178a1248055aad9f1b5f1360add5bfe8252df4399",
+      "manifest_sha256": "47e07f286a0f61f41be775a31113e49992e5751dbc66d78ac311dc3a44fcbb3d"
+    },
+    "train": {
+      "status": "COMPLETE",
+      "rows": 3591,
+      "non_empty": 3522,
+      "non_empty_rate": 0.9807852965747702,
+      "empty_rows": 69,
+      "failed": 0,
+      "sha256": "1e7ff194f5580d5bfec2f92f524742f9ad3eb65c456b08531eb5fd1346e8a53b",
+      "manifest": "docs/research/artifacts/hemit_train_registered_he_nuclei_512.manifest.json"
+    },
+    "incident": {
+      "utc": "2026-11-18T04:12Z",
+      "row": 799,
+      "cause": "StarDist Clipper abort on near-blank H&E (zero percentile contrast)",
+      "fix": "safe_segment_nuclei_he; percentile guard; flush-before-progress",
+      "crash_report": "logs/crash_reports/crash_20261118T042824Z.md"
+    },
+    "finished_utc": "2026-11-18T05:17:00Z"
+  },
+  "stage3_m1": {
+    "status": "READY_NOT_LAUNCHED",
+    "gate_v2_target_f1": 0.3255831082749995,
+    "smoke": "PASSED CPU 1 step real data 2026-11-18T05:22Z",
+    "code_bundle_sha256": "e8822ea6ecf4f6e3bb23c9cdd693c9f0c8c3d6094114e3d8be97acdc2211c18b",
+    "config_sha256": "cd78afe83d5a637aa933f82310504d2d10e1e745ee85362e3327e77e6b102bb9",
+    "seed_sha256": "6789d7d244cc6ac93dffd98a30ed2c17498aa7ee6081560dedac5173b44042aa",
+    "blocked_on": "H3"
   }
 }

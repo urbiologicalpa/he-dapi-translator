@@ -30,11 +30,16 @@ shared network and not a “first bidirectional” claim. Reverse is now a requi
 release pillar, but a failed reverse gate blocks the bidirectional claim rather
 than being hidden by forward progress.
 
-### Current stage (2026-11-04)
+### Current stage (2026-11-09)
 
-- **Program stage:** Phase 0 — correctness and diagnosis; **no GPU work active**.
-- **P0.1:** partial. OOD quick UAT is done; in-domain HEMIT UAT and recorded
-  input/model hashes remain.
+- **Program stage:** Phase 0 — automated items complete; **human sign-off pending;
+  no GPU work active**.
+- **P0.1:** complete (2026-11-09). In-domain HEMIT UAT ran both manifest
+  checkpoints with file/model SHA verification, preprocessing, and output stats:
+  `hemit_he_example.png` → `data/test/p0_1_hemit_he2dapi.png` (forward, mean
+  10.87/p99 28), `hemit_dapi_ch2_example.png` →
+  `data/test/p0_1_hemit_dapi2he.png` (reverse, mean 148.6/p99 242). Record:
+  `docs/p0_1_in_domain_uat.json`. OOD quick UAT remains separate; not test945.
 - **P0.2:** complete. Blue-channel DAPI, grayscale parity, raw-vs-window display,
   manifest normalization, same-patch artifact, tests, and frontend build.
 - **P0.3:** implemented. StarDist evaluator, split/merge/centroid/location
@@ -46,8 +51,31 @@ than being hidden by forward progress.
 - **P0.5–P0.6:** complete (2026-11-04, no GPU). No legacy candidate beats the
   current defaults at the common 1024 val63 protocol. Failure map and atlas are
   in `docs/p0_6/`. Manual detector scoring remains the Phase 0 human gate.
-- **Phase 1+:** not started. Quota is exhausted; Phase 0 exit is mandatory before
-  Tranche A.
+- **Tranche A result (2026-11-09):** **FAILED the gate; do not promote.**
+  Arm A/control and Arm B/instance both ran 4 epochs (kernel v2, ~54 min) from
+  the legacy e200 generator. Val63/1024 StarDist: legacy e200 micro F1 0.1328 /
+  count err 0.268 / density r 0.787; control 0.1225 / 0.303 / 0.713; instance
+  0.1333 / 0.401 / 0.720. Arm B beat control on F1 (+8.8% relative) but only
+  +0.4% vs legacy (target +25%) and failed the count guardrails (r < 0.90;
+  count error worse). Bootstrap CIs overlap. Artifacts `docs/tranche_a/`.
+  Stop GPU spend; a different forward strategy or data-side fix is needed
+  before another paid run. Arms remain implemented
+  (`PairedHEMITDataset` aux targets, `AuxNucleiHead`, `InstanceNucleiLoss`,
+  `--init-from`); tests `81 passed, 4 deselected`.
+- **Tranche A2 H&E-nuclei prior (2026-11-11): FAILED the gate; do not promote.**
+  Independent StarDist H&E at 0.05 is a strong prior (val63/1024 F1 0.2013,
+  count err 0.150, density r 0.967), but distilling it into the legacy forward
+  generator for 4 epochs did not transfer. Best epoch e3: F1 **0.1390**, count
+  err 0.2795, density r 0.777 vs legacy 0.1328 / 0.268 / 0.787; +4.7% F1
+  (target +25%), no density pass, CIs overlap. The prior loss rose
+  0.7426→0.7586, so the objective was not being fitted; pixel SSIM improved
+  (0.7818) without object gain. Mask alignment spot-checked (foreground H&E
+  darker, 25/25). Artifacts `docs/heprior/`; no test945.
+  Stop this recipe; next GPU step needs a user decision (stronger prior arm vs
+  pivot to reverse/Phase 0).
+- **Phase 1+:** Tranche A and A2 screens complete and negative; Phase 1 anchor
+  not achieved. Phase 0 human sign-off still pending. No further GPU work
+  without a user decision.
 
 **DeepSeek — 2026-11-03:** This structure was chosen because the quick UAT and
 the val630 object result point to two different problems—OOD/presentation versus
@@ -426,12 +454,17 @@ not a fabricated stratum. Nucleus size uses a DAPI-Otsu foreground/count proxy.
 proven preprocessing parity, and no known training-code confound. No GPU launch
 before this gate.
 
-**Status 2026-11-04:** automated gate items are complete (P0.1–P0.6; 87 fast
-tests). The human items remain: score
-`docs/review_p0_3_detectors/scoring_sheet.csv` against `contact_sheet.png`, score
-`docs/p0_6/manual_review_sheet.csv` against the two atlases, and decide whether
-the absent HEMIT-external OOD set blocks exit or is accepted as a documented
-limitation. Do not launch training on automated results alone.
+**Status 2026-11-09:** automated gate items are complete (P0.1–P0.6; 87 fast
+tests). The evaluator was additionally checked on real DAPI val63: Otsu vs
+StarDist count Pearson **0.940**, mean 10 px location F1 **0.733**, mean counts
+199.7 vs 200.2 (`docs/p0_3_detector_agreement_val63.json`). Because the two
+independent detectors agree, the forward object F1 ≈ 0.13 is a genuine model
+mislocalization/shape failure, not only an evaluator ceiling. The human items
+remain: score `docs/review_p0_3_detectors/scoring_sheet.csv` against
+`contact_sheet.png`, score `docs/p0_6/manual_review_sheet.csv` against the two
+atlases, and decide whether the absent HEMIT-external OOD set blocks exit or is
+accepted as a documented limitation. Do not launch training on automated
+results alone.
 
 **Optimized next-stage launch order (no GPU):**
 
@@ -443,8 +476,12 @@ limitation. Do not launch training on automated results alone.
    Complete: no candidate beats the defaults.
 4. ~~P0.6 bidirectional failure atlas and go/no-go report.~~ Complete for
    in-domain val63; OOD and manual adjudication remain.
-5. Tranche A forward launch package: fixed seed SHA, config/data hashes, 20-step
-   smoke first, then 4 epochs; no test945; stop rules armed.
+5. ~~Tranche A forward launch package: fixed seed SHA, config/data hashes,
+   20-step smoke first, then 4 epochs; no test945; stop rules armed.~~
+   **Ran 2026-11-09 (user-authorized): gate FAIL, DO_NOT_PROMOTE.** Both arms
+   completed 4 epochs in ~54 min. Instance micro F1 0.1333 vs legacy 0.1328
+   (target 0.166) and count guardrails failed. See `docs/tranche_a/results.json`.
+   No further GPU spend on this recipe; next step requires a user decision.
 
 This order is deliberate: each step either removes a confound or can recover an
 existing artifact, so no quota is spent before the measurement system is stable.
@@ -625,6 +662,21 @@ with the purpose stated:
     shared model is a legitimate long-term efficiency hypothesis, but only a
     matched, non-inferiority-gated test after both separate directions pass can
     justify it; the failed merged initialization is not repeated.
+
+## 10.1 Addendum — F1 schedule-length result (2026-11-13)
+
+The 16-epoch cosine continuation (A3 prior-10 + instance-5, only the schedule
+changed) completed on Kaggle T4 and was evaluated on val63/1024. It peaked at
+**epoch 12**: micro F1 **0.1550** (+16.7% over legacy 0.1328), location F1
+0.312, count error **0.271** (passes ≤0.30), density r **0.872** (fails ≥0.90),
+split/merge **0.097/0.092** (worse than legacy 0.074/0.076), p99 39.3. Epoch 16
+regressed to 0.1496. Decision: **DO_NOT_PROMOTE**. The four-epoch screen was
+under-trained for strict F1, but longer training alone shifts errors toward
+splits/merges and does not meet the gate. On maxpmx OOD the e12 checkpoint
+falls to micro F1 0.0256 (legacy 0.0478), so the HEMIT gain does not transfer.
+Artifacts: `docs/f1_schedule16/`, `docs/maxpmx/f1_e12_forward_val_otsu.json`.
+Next technical direction: object separation/merge control and source-grouped
+external validation, not another schedule extension.
 
 ## 11. References
 

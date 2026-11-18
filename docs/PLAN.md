@@ -358,6 +358,8 @@ consequences. Add new entries; do not rewrite history.
 | R-005 | 2026-10-22 14:25 | Kaggle T4 | CycleGAN HEMIT (stale bundle) | **INVALID, cancelled** | `LIVE_STATE.md` §4 |
 | R-006 | 2026-10-22 17:20 | Kaggle T4 | CycleGAN HEMIT 256 | **COMPLETE 18:55 UTC; INVALID target (ch0 panCK)** | `bikasash/he-dapi-cyclegan-hemit-dapi2he-256`; 10 epochs, exit 0; metrics not usable for DAPI |
 | R-007 | 2026-10-23 10:38 UTC | Kaggle T4 | CycleGAN HEMIT **ch2** 256 fairness run | **COMPLETE 12:13 UTC; INVALID for selection** | kernel `bikasash/he-dapi-cyclegan-ch2-256-r-007`; 10/10 epochs, exit 0; no FID/LPIPS (kernel omitted `--metrics`), Tanh/[0,1] mismatch; `LIVE_STATE.md` §0.5 |
+| R-008 | 2026-11-17 14:10 UTC | local CPU (eval venv) | M0 matched control matrix: legacy e200 + F1 e12 + Stage 2.5b e17 on registered val1024 / 63 patches | **COMPLETE; all experimental models DO_NOT_PROMOTE** | `docs/research/CONTROL_MATRIX.md`, `docs/research/control_matrix/*.json`; legacy 0.2605, e12 0.3011, 2.5b 0.1863; gate v2 target 0.3256; checkpoints pinned `6789d7d2…` / `5f416f64…` / `3850b8ba…`; gate v2 SHA-256 `15497d67…` |
+| R-009 | 2026-11-17 | Kaggle T4 (not run) | M1 soft H&E-nuclei prior as 4th input channel (one variable vs F1) | **PREPARED / BLOCKED_ON_PRIOR_AND_H3** — val prior verified; train prior running | `docs/SP1_LAUNCH.md` (config/bundle/seed SHAs), `configs/hemit_dapi_softprior_512.yaml`, `scripts/kaggle/train_softprior_512.py`; gate v2 target 0.3256, SHA-256 `15497d67…` |
 
 ---
 

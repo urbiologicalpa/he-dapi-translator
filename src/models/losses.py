@@ -159,3 +159,117 @@ class GradientLoss(nn.Module):
         dy = F.l1_loss(pred[:, :, 1:, :] - pred[:, :, :-1, :],
                        target[:, :, 1:, :] - target[:, :, :-1, :])
         return dx + dy
+
+
+class AuxNucleiHead(nn.Module):
+    """Train-only head that predicts nucleus foreground/centre/boundary logits.
+
+    It is applied to the generated DAPI patch and discarded at inference, so the
+    shipped generator architecture and checkpoint keys are unchanged.
+    """
+
+    def __init__(self, in_ch: int = 1, hidden: int = 16):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Conv2d(in_ch, hidden, 3, padding=1), nn.ReLU(inplace=True),
+            nn.Conv2d(hidden, hidden, 3, padding=1), nn.ReLU(inplace=True),
+            nn.Conv2d(hidden, 3, 1),
+        )
+
+    def forward(self, x):
+        out = self.net(x)
+        return out[:, 0:1], out[:, 1:2], out[:, 2:3]
+
+
+class InstanceNucleiLoss(nn.Module):
+    """Instance-aware auxiliary supervision for H&E -> DAPI.
+
+    Foreground and boundary use BCE + soft Dice; the centre heatmap uses a
+    positive-weighted focal BCE because it is sparse. Targets come from
+    ``datasets.nuclei_aux_targets`` and are detached.
+    """
+
+    def __init__(self, fg_weight: float = 1.0, centre_weight: float = 1.0,
+                 boundary_weight: float = 0.5, gamma: float = 2.0,
+                 pos_weight: float = 4.0, smooth: float = 1e-5):
+        super().__init__()
+        self.fg_weight = float(fg_weight)
+        self.centre_weight = float(centre_weight)
+        self.boundary_weight = float(boundary_weight)
+        self.gamma = float(gamma)
+        self.pos_weight = float(pos_weight)
+        self.smooth = float(smooth)
+
+    def _dice(self, prob: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        dims = (1, 2, 3)
+        intersection = (prob * target).sum(dim=dims)
+        union = prob.sum(dim=dims) + target.sum(dim=dims)
+        return 1.0 - ((2.0 * intersection + self.smooth) /
+                      (union + self.smooth)).mean()
+
+    def _focal_bce(self, logit: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        bce = F.binary_cross_entropy_with_logits(logit, target, reduction="none")
+        prob = torch.sigmoid(logit)
+        pt = prob * target + (1.0 - prob) * (1.0 - target)
+        focal = (1.0 - pt).clamp_min(0.0) ** self.gamma
+        weight = 1.0 + self.pos_weight * target
+        return (bce * focal * weight).mean()
+
+    def forward(self, fg_logit, centre_logit, boundary_logit, aux: dict):
+        fg = aux["fg"].float()
+        centre = aux["centre"].float()
+        boundary = aux["boundary"].float()
+        fg_loss = (F.binary_cross_entropy_with_logits(fg_logit, fg) +
+                   self._dice(torch.sigmoid(fg_logit), fg))
+        centre_loss = self._focal_bce(centre_logit, centre)
+        boundary_loss = (F.binary_cross_entropy_with_logits(boundary_logit, boundary) +
+                         self._dice(torch.sigmoid(boundary_logit), boundary))
+        return (self.fg_weight * fg_loss +
+                self.centre_weight * centre_loss +
+                self.boundary_weight * boundary_loss)
+
+
+class HENucleiPriorLoss(nn.Module):
+    """Distill the H&E StarDist nuclei prior into the generated DAPI.
+
+    The forward generator over-predicts nuclei in lower-density regions.  The
+    H&E input has a stronger, count-calibrated nuclei prior (StarDist
+    ``2D_versatile_he`` at a low threshold).  This loss uses a Tversky index
+    with a higher false-positive weight plus a background-suppression term, so
+    the generator is pushed to put DAPI signal at H&E nuclei and keep it dark
+    elsewhere.  The prior is training-only; inference stays 3-channel H&E -> DAPI.
+    """
+
+    def __init__(self, alpha: float = 0.7, beta: float = 0.3,
+                 bg_weight: float = 1.0, dilate: int = 5,
+                 smooth: float = 1e-5):
+        super().__init__()
+        self.alpha = float(alpha)
+        self.beta = float(beta)
+        self.bg_weight = float(bg_weight)
+        self.dilate = int(dilate)
+        self.smooth = float(smooth)
+
+    def forward(self, pred: torch.Tensor, prior: torch.Tensor) -> torch.Tensor:
+        p = pred.clamp(0.0, 1.0)
+        m = prior.float()
+        if m.dim() == 3:
+            m = m.unsqueeze(1)
+        dims = (1, 2, 3)
+        valid = m.sum(dim=dims) > 0
+        if not bool(valid.any()):
+            return torch.zeros((), device=p.device, dtype=p.dtype)
+        tp = (p * m).sum(dim=dims)
+        fp = (p * (1.0 - m)).sum(dim=dims)
+        fn = ((1.0 - p) * m).sum(dim=dims)
+        tversky = (tp + self.smooth) / (
+            tp + self.alpha * fp + self.beta * fn + self.smooth
+        )
+        tversky_loss = (1.0 - tversky)[valid].mean()
+        if self.bg_weight > 0 and self.dilate > 0:
+            k = 2 * self.dilate + 1
+            dilated = F.max_pool2d(m, kernel_size=k, stride=1, padding=self.dilate)
+            bg = (p * (1.0 - dilated)).mean(dim=dims)[valid].mean()
+        else:
+            bg = torch.zeros((), device=p.device, dtype=p.dtype)
+        return tversky_loss + self.bg_weight * bg

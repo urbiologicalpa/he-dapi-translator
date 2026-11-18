@@ -23,7 +23,10 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 
 from .datasets import PairedHEMITDataset
-from .losses import SSIMLoss, DISTSLoss, NucleiDiceLoss, ColorStatsLoss, GradientLoss
+from .losses import (
+    SSIMLoss, DISTSLoss, NucleiDiceLoss, ColorStatsLoss, GradientLoss,
+    AuxNucleiHead, InstanceNucleiLoss, HENucleiPriorLoss,
+)
 
 
 def _sha256_file(path: str | Path, chunk: int = 1 << 20) -> str:
@@ -173,12 +176,19 @@ def prepare_pair(batch, direction="he2dapi"):
     if direction == "he2dapi":
         return he, (he + 1) / 2, dapi
     if direction == "dapi2he":
-        return dapi * 2 - 1, dapi, (he + 1) / 2
+        extra = batch.get("source_extra")
+        if extra is not None:
+            source01 = torch.cat([dapi, extra.to(dapi.device)], dim=1)
+        else:
+            source01 = dapi
+        return source01 * 2 - 1, source01, (he + 1) / 2
     raise ValueError(f"unknown direction: {direction}")
 
 
-def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_accum=1, oom_guard=False, monitor=None, max_steps=None, direction="he2dapi"):
+def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_accum=1, oom_guard=False, monitor=None, max_steps=None, direction="he2dapi", aux_head=None, optimH=None):
     G.train(); D.train()
+    if aux_head is not None:
+        aux_head.train()
     g_loss_accum = 0
     d_loss_accum = 0
     # logging-only component means (no math change, just .item() snapshots)
@@ -186,19 +196,33 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
     l1_accum = 0.0
     ssim_accum = 0.0
     nuclei_accum = 0.0
+    instance_accum = 0.0
+    he_nuclei_accum = 0.0
     color_accum = 0.0
     grad_accum_loss = 0.0
     seen = 0
     pending_d = 0
     pending_g = 0
     optimG.zero_grad(); optimD.zero_grad()
+    if optimH is not None:
+        optimH.zero_grad()
     for step, batch in enumerate(loader):
         if max_steps is not None and step >= max_steps:
             break
         try:
             he = batch["he"].to(device)    # Bx3xHxW in [-1,1]
             dapi = batch["dapi"].to(device) # Bx1xHxW in [0,1]
-            src, src01, target = prepare_pair({"he": he, "dapi": dapi}, direction)
+            pair = {"he": he, "dapi": dapi}
+            if "source_extra" in batch:
+                pair["source_extra"] = batch["source_extra"].to(device)
+            src, src01, target = prepare_pair(pair, direction)
+            aux_targets = {}
+            if aux_head is not None:
+                for key in ("fg", "centre", "boundary"):
+                    if key in batch:
+                        aux_targets[key] = batch[key].to(device)
+            if "he_nuclei" in batch and "he_nuclei" in losses:
+                aux_targets["he_nuclei"] = batch["he_nuclei"].to(device)
         except Exception as e:
             print(f"[OOM] batch to device failed {e}, skipping batch")
             if monitor and not monitor.ensure_headroom(500):
@@ -258,16 +282,29 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
                 loss_G_nuclei = losses["nuclei"](fake, target) if "nuclei" in losses and losses["nuclei"] is not None else 0
                 loss_G_color = losses["color"](fake, target) if "color" in losses else 0
                 loss_G_grad = losses["grad"](fake, target) if "grad" in losses else 0
+                loss_G_instance = 0
+                if aux_head is not None and aux_targets and "instance" in losses:
+                    fg_logit, centre_logit, boundary_logit = aux_head(fake)
+                    loss_G_instance = losses["instance"](
+                        fg_logit, centre_logit, boundary_logit, aux_targets)
+                loss_G_he = 0
+                if "he_nuclei" in losses and "he_nuclei" in aux_targets:
+                    loss_G_he = losses["he_nuclei"](fake, aux_targets["he_nuclei"])
                 loss_G = (weights["gan"]*loss_G_gan + weights["l1"]*loss_G_l1 +
                           weights["ssim"]*loss_G_ssim + weights["dists"]*loss_G_dists +
                           weights["nuclei"]*loss_G_nuclei + weights["color"]*loss_G_color +
-                          weights["grad"]*loss_G_grad)
+                          weights["grad"]*loss_G_grad + weights["instance"]*loss_G_instance +
+                          weights["he_nuclei"]*loss_G_he)
                 loss_G.backward()
             pending_g += 1
             if pending_g == grad_accum:
                 _scale_grads(G, pending_g)
                 optimG.step()
                 optimG.zero_grad()
+                if aux_head is not None and optimH is not None:
+                    _scale_grads(aux_head, pending_g)
+                    optimH.step()
+                    optimH.zero_grad()
                 pending_g = 0
             g_loss_accum += loss_G.item()
             d_loss_accum += d_loss_snapshot
@@ -289,6 +326,14 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
             except Exception:
                 pass
             try:
+                instance_accum += float(loss_G_instance.item() if hasattr(loss_G_instance, "item") else loss_G_instance)
+            except Exception:
+                pass
+            try:
+                he_nuclei_accum += float(loss_G_he.item() if hasattr(loss_G_he, "item") else loss_G_he)
+            except Exception:
+                pass
+            try:
                 color_accum += float(loss_G_color.item() if hasattr(loss_G_color, "item") else loss_G_color)
             except Exception:
                 pass
@@ -303,6 +348,8 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
                 import gc; gc.collect()
                 if torch.cuda.is_available(): torch.cuda.empty_cache()
                 optimG.zero_grad()
+                if optimH is not None:
+                    optimH.zero_grad()
                 pending_g = 0
                 continue
             else: raise
@@ -311,12 +358,15 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
             monitor.check(f"train:step{step+1}")
             import gc; gc.collect()
         # free per step
-        del he, dapi, src, src01, target, fake
+        del he, dapi, src, src01, target, fake, aux_targets
     # Flush nonempty tails with their actual group size, not the full
     # accumulation factor. This keeps a short final group correctly scaled.
     if pending_g:
         _scale_grads(G, pending_g)
         optimG.step(); optimG.zero_grad()
+        if aux_head is not None and optimH is not None:
+            _scale_grads(aux_head, pending_g)
+            optimH.step(); optimH.zero_grad()
     if pending_d:
         _scale_grads(D, pending_d)
         optimD.step(); optimD.zero_grad()
@@ -328,6 +378,8 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
         "l1": l1_accum / denom,
         "ssim": ssim_accum / denom,
         "nuclei": nuclei_accum / denom,
+        "instance": instance_accum / denom,
+        "he_nuclei": he_nuclei_accum / denom,
         "color": color_accum / denom,
         "grad": grad_accum_loss / denom,
     }
@@ -353,7 +405,10 @@ def validate(G, loader, device, direction, include_dice=False):
         for batch in loader:
             he = batch["he"].to(device)
             dapi = batch["dapi"].to(device)
-            src, _, target = prepare_pair({"he": he, "dapi": dapi}, direction)
+            pair = {"he": he, "dapi": dapi}
+            if "source_extra" in batch:
+                pair["source_extra"] = batch["source_extra"].to(device)
+            src, _, target = prepare_pair(pair, direction)
             fake = G(src, direction) if getattr(G, "is_unified", False) else G(src)
             l1 = l1_fn(fake, target)
             mse = torch.mean((fake - target) ** 2).item()
@@ -404,6 +459,13 @@ def main():
     ap.add_argument("--val-num", type=int, default=None, help="number of fixed validation crops")
     ap.add_argument("--val-every", type=int, default=None, help="validate every N epochs")
     ap.add_argument("--seed", type=int, default=None, help="override training.seed")
+    ap.add_argument("--init-from", type=str, default=None,
+                    help="load generator weights only (fresh optimizer/D); e.g. legacy epoch200")
+    ap.add_argument("--source-extra-channels", type=str, default=None,
+                    help="comma-separated H5 mihc channels concatenated to the "
+                         "dapi2he source (e.g. 0 for panCK)")
+    ap.add_argument("--source-extra-shift", type=int, default=None,
+                    help="read extra channels from index+shift (sham control)")
     args = ap.parse_args()
 
     # Resource monitor early
@@ -437,7 +499,35 @@ def main():
     if direction not in {"he2dapi", "dapi2he"}:
         raise SystemExit(f"unknown direction: {direction}")
     cfg.setdefault("data", {})["direction"] = direction
-    print(f"[DIRECTION] {direction}")
+    if args.source_extra_channels is not None:
+        raw = args.source_extra_channels.strip()
+        data_cfg["source_extra_channels"] = (
+            [int(c) for c in raw.split(",") if c.strip() != ""] if raw else []
+        )
+    if args.source_extra_shift is not None:
+        data_cfg["source_extra_shift"] = int(args.source_extra_shift)
+    extra_channels = data_cfg.get("source_extra_channels") or []
+    he_nuclei_as_input = bool(data_cfg.get("he_nuclei_as_input", False))
+    if extra_channels and direction != "dapi2he":
+        raise SystemExit("source_extra_channels is only supported for dapi2he")
+    if extra_channels and float(loss_cfg.get("he_nuclei_weight", 0.0) or 0.0) > 0:
+        raise SystemExit("source_extra_channels is not supported with he_nuclei prior")
+    if extra_channels and he_nuclei_as_input:
+        raise SystemExit("source_extra_channels is not supported with he_nuclei_as_input")
+    if he_nuclei_as_input and direction != "he2dapi":
+        raise SystemExit("he_nuclei_as_input is only supported for he2dapi")
+    use_instance = (
+        float(loss_cfg.get("instance_aux_weight", 0.0) or 0.0) > 0
+        and direction == "he2dapi"
+    )
+    aux_targets = bool(data_cfg.get("aux_targets", False)) and use_instance
+    use_he_nuclei = (
+        float(loss_cfg.get("he_nuclei_weight", 0.0) or 0.0) > 0
+        and direction == "he2dapi"
+    )
+    print(f"[DIRECTION] {direction} | instance_aux={use_instance} "
+          f"aux_targets={aux_targets} he_nuclei_prior={use_he_nuclei} "
+          f"he_nuclei_as_input={he_nuclei_as_input}")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"[DEVICE] {device} (optimize_for={args.optimize_for})")
@@ -482,7 +572,15 @@ def main():
                             augment=data_cfg.get("augment", True),
                             augmentation=data_cfg.get("augmentation"),
                             indices=indices,
-                            max_cache_mb=train_cfg.get("max_cache_mb",4))
+                            max_cache_mb=train_cfg.get("max_cache_mb",4),
+                            aux_targets=aux_targets,
+                            aux_centre_sigma=data_cfg.get("aux_centre_sigma",2.5),
+                            aux_peak_min_distance=data_cfg.get("aux_peak_min_distance",3),
+                            aux_fg_thresh=data_cfg.get("aux_fg_thresh"),
+                            he_nuclei_h5=data_cfg.get("he_nuclei_h5"),
+                            he_nuclei_as_input=he_nuclei_as_input,
+                            source_extra_channels=extra_channels or None,
+                            source_extra_shift=int(data_cfg.get("source_extra_shift", 0) or 0))
     loader_batch = args.batch_size or train_cfg.get("batch_size",2)
     if args.dummy:
         loader_batch = 1  # keep the smoke test inside the 3GB address-space cap
@@ -503,22 +601,46 @@ def main():
         if not Path(val_h5).exists():
             print(f"[VAL WARN] {val_h5} not found -> best-checkpoint selection disabled")
         else:
+            val_prior_h5 = data_cfg.get("he_nuclei_val_h5")
+            if he_nuclei_as_input and not val_prior_h5:
+                raise SystemExit(
+                    "he_nuclei_as_input requires data.he_nuclei_val_h5 for validation"
+                )
             val_ds = PairedHEMITDataset(h5_path=val_h5, root_dir=root_dir,
                                         patch_size=data_cfg.get("patch_size",512),
                                         stain_norm=data_cfg.get("stain_norm","none"),
                                         augment=False,
                                         indices=range(val_num),
-                                        max_cache_mb=min(int(train_cfg.get("max_cache_mb",4)), 16))
+                                        max_cache_mb=min(int(train_cfg.get("max_cache_mb",4)), 16),
+                                        he_nuclei_h5=val_prior_h5,
+                                        he_nuclei_as_input=he_nuclei_as_input,
+                                        source_extra_channels=extra_channels or None,
+                                        source_extra_shift=int(data_cfg.get("source_extra_shift", 0) or 0))
             val_loader = DataLoader(val_ds, batch_size=1, shuffle=False, num_workers=0)
             print(f"[VAL] {val_num} fixed crops from {val_h5} every {val_every} epoch(s)")
 
-    # Models: PatchGAN is conditioned on source (1 or 3 ch) + target (1 or 3 ch).
-    in_ch, out_ch = (3, 1) if direction == "he2dapi" else (1, 3)
+    # Models: PatchGAN is conditioned on source + target channels.
+    if direction == "he2dapi":
+        in_ch, out_ch = (4, 1) if he_nuclei_as_input else (3, 1)
+    else:
+        in_ch, out_ch = (1 + len(extra_channels), 3)
     G = UNetGenerator(in_ch=in_ch, out_ch=out_ch, ngf=model_cfg.get("generator",{}).get("ngf",64)).to(device)
-    D = PatchGANDiscriminator(in_ch=4).to(device)
+    D = PatchGANDiscriminator(in_ch=in_ch + out_ch).to(device)
+    if in_ch > 1:
+        if direction == "he2dapi" and he_nuclei_as_input:
+            print(f"[INPUT] {direction} source has {in_ch} channels "
+                  f"(HE RGB + he_nuclei prior); D in_ch {in_ch + out_ch}")
+        else:
+            print(f"[INPUT] {direction} source has {in_ch} channels "
+                  f"(dapi + H5 channels {extra_channels}); D in_ch {in_ch + out_ch}")
     base_lr = float(train_cfg.get("lr", 2e-4))
     optimG = torch.optim.Adam(G.parameters(), lr=base_lr, betas=(0.5,0.999))
     optimD = torch.optim.Adam(D.parameters(), lr=base_lr, betas=(0.5,0.999))
+    aux_head = AuxNucleiHead(in_ch=out_ch).to(device) if use_instance else None
+    optimH = (torch.optim.Adam(aux_head.parameters(), lr=base_lr, betas=(0.5,0.999))
+              if aux_head is not None else None)
+    if aux_head is not None:
+        print("[INSTANCE] train-only aux head enabled (foreground/centre/boundary)")
     # Losses - DISTS only when weighted; GPU is always allowed, CPU needs opt-in.
     use_dists = loss_cfg.get("dists_weight", 0.0) > 0 and (
         torch.cuda.is_available() or (train_cfg.get("dists_on_cpu", False) and args.optimize_for != "lowram")
@@ -537,6 +659,17 @@ def main():
         ) if use_nuclei else None,
         "color": ColorStatsLoss() if use_color else None,
         "grad": GradientLoss() if use_grad else None,
+        "instance": InstanceNucleiLoss(
+            fg_weight=float(loss_cfg.get("instance_fg_weight", 1.0)),
+            centre_weight=float(loss_cfg.get("instance_centre_weight", 1.0)),
+            boundary_weight=float(loss_cfg.get("instance_boundary_weight", 0.5)),
+        ) if use_instance else None,
+        "he_nuclei": HENucleiPriorLoss(
+            alpha=float(loss_cfg.get("he_nuclei_alpha", 0.7)),
+            beta=float(loss_cfg.get("he_nuclei_beta", 0.3)),
+            bg_weight=float(loss_cfg.get("he_background_weight", 1.0)),
+            dilate=int(loss_cfg.get("he_prior_dilate", 5)),
+        ) if use_he_nuclei else None,
     }
     # filter None
     losses = {k:v for k,v in losses.items() if v is not None}
@@ -548,7 +681,64 @@ def main():
         "nuclei": loss_cfg.get("nuclei_aux_weight",2.0),
         "color": loss_cfg.get("color_weight",0.0),
         "grad": loss_cfg.get("grad_weight",0.0),
+        "instance": loss_cfg.get("instance_aux_weight",0.0),
+        "he_nuclei": loss_cfg.get("he_nuclei_weight",0.0),
     }
+
+    # Optional generator-only warm start (fresh optimizer/D/aux head). The
+    # legacy forward epoch200 is the declared Arm A/B seed; do not resume its
+    # optimizer state into a new recipe.
+    init_from = args.init_from or train_cfg.get("init_from")
+    seed_expansion = None
+    if init_from:
+        init_path = Path(init_from)
+        if not init_path.exists():
+            raise SystemExit(f"--init-from not found: {init_from}")
+        init_ckpt = torch.load(init_path, map_location=device)
+        init_state = (
+            init_ckpt.get("G", init_ckpt.get("generator", init_ckpt))
+            if isinstance(init_ckpt, dict) else init_ckpt
+        )
+        if not isinstance(init_state, dict) or not init_state:
+            raise SystemExit(f"--init-from has no generator state: {init_from}")
+        first_key = "enc1.0.weight"
+        target = G.state_dict()
+        if (first_key in init_state and first_key in target
+                and init_state[first_key].shape != target[first_key].shape):
+            src_w = init_state[first_key]
+            dst_w = target[first_key].clone()
+            if src_w.shape[1] == 1 and src_w.shape[0] == dst_w.shape[0]:
+                for c in range(dst_w.shape[1]):
+                    dst_w[:, c] = src_w[:, 0]
+                seed_expansion = "replicated"
+            elif (src_w.shape[1] == 3 and dst_w.shape[1] == 4
+                    and src_w.shape[0] == dst_w.shape[0]):
+                mode = str(train_cfg.get("seed_expand_init", "zero")).lower()
+                if mode == "rgb_mean":
+                    prior_w = src_w.mean(dim=1, keepdim=True)
+                elif mode == "zero":
+                    prior_w = torch.zeros_like(src_w[:, :1])
+                else:
+                    raise SystemExit(f"unknown training.seed_expand_init: {mode}")
+                dst_w = torch.cat([src_w, prior_w], dim=1)
+                seed_expansion = mode
+            else:
+                raise SystemExit(
+                    f"--init-from channel mismatch for {first_key}: "
+                    f"{tuple(src_w.shape)} vs {tuple(target[first_key].shape)}"
+                )
+            init_state = dict(init_state)
+            init_state[first_key] = dst_w
+            print(f"[INIT] Expanded {first_key} {tuple(src_w.shape)} -> "
+                  f"{tuple(dst_w.shape)} (prior_channel_init={seed_expansion})")
+            print("[INIT] warm_start_not_exact_control")
+            if train_cfg.get("require_exact_seed", False):
+                raise SystemExit(
+                    "warm_start_not_exact_control: seed expansion required but "
+                    "training.require_exact_seed is true"
+                )
+        G.load_state_dict(init_state)
+        print(f"[INIT] Generator weights <- {init_from} (fresh optimizer/D)")
 
     # --- Resume logic (checkpoint every epoch, resumable) ---
     start_epoch = 0
@@ -584,10 +774,14 @@ def main():
                 G.load_state_dict(ckpt.get("G", ckpt.get("generator", ckpt)))
                 if "D" in ckpt:
                     D.load_state_dict(ckpt["D"])
+                if aux_head is not None and ckpt.get("aux_head"):
+                    aux_head.load_state_dict(ckpt["aux_head"])
                 if "optimG" in ckpt:
                     optimG.load_state_dict(ckpt["optimG"])
                 if "optimD" in ckpt:
                     optimD.load_state_dict(ckpt["optimD"])
+                if optimH is not None and ckpt.get("optimH"):
+                    optimH.load_state_dict(ckpt["optimH"])
                 for pg in optimG.param_groups:
                     pg["lr"] = train_cfg.get("lr", 2e-4)
                 for pg in optimD.param_groups:
@@ -623,11 +817,11 @@ def main():
         current_lr = lr_for_epoch(base_lr, train_cfg, epoch, epochs)
         for group in optimG.param_groups + optimD.param_groups:
             group["lr"] = current_lr
-        loss = train_one_epoch(G,D,loader,optimG,optimD,device,losses,weights, grad_accum=grad_accum, oom_guard=oom_guard, monitor=mon, max_steps=args.max_steps, direction=direction)
+        loss = train_one_epoch(G,D,loader,optimG,optimD,device,losses,weights, grad_accum=grad_accum, oom_guard=oom_guard, monitor=mon, max_steps=args.max_steps, direction=direction, aux_head=aux_head, optimH=optimH)
         # new dict form (g/d/components) — keep ckpt["loss"] as G for history continuity
         if isinstance(loss, dict):
             g_loss = loss["g"]
-            print(f"[Epoch {epoch+1}/{epochs}] G loss {g_loss:.4f} D loss {loss['d']:.4f} (gan {loss['gan']:.4f} l1 {loss['l1']:.4f} ssim {loss['ssim']:.4f} nuclei {loss['nuclei']:.4f} color {loss.get('color',0):.4f} grad {loss.get('grad',0):.4f})")
+            print(f"[Epoch {epoch+1}/{epochs}] G loss {g_loss:.4f} D loss {loss['d']:.4f} (gan {loss['gan']:.4f} l1 {loss['l1']:.4f} ssim {loss['ssim']:.4f} nuclei {loss['nuclei']:.4f} instance {loss.get('instance',0):.4f} he_nuclei {loss.get('he_nuclei',0):.4f} color {loss.get('color',0):.4f} grad {loss.get('grad',0):.4f})")
         else:
             g_loss = float(loss)
             print(f"[Epoch {epoch+1}/{epochs}] G loss {g_loss:.4f}")
@@ -653,6 +847,16 @@ def main():
             "D": D.state_dict(),
             "optimG": optimG.state_dict(),
             "optimD": optimD.state_dict(),
+            "aux_head": aux_head.state_dict() if aux_head is not None else None,
+            "optimH": optimH.state_dict() if optimH is not None else None,
+            "init_from": init_from,
+            "seed_expansion": seed_expansion,
+            "instance_targets": {
+                "enabled": aux_targets,
+                "centre_sigma": data_cfg.get("aux_centre_sigma", 2.5),
+                "peak_min_distance": data_cfg.get("aux_peak_min_distance", 3),
+                "fg_thresh": data_cfg.get("aux_fg_thresh"),
+            },
             "loss": g_loss,
             "loss_detail": loss if isinstance(loss, dict) else {"g": g_loss},
             "val": val_metrics,

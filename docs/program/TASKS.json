@@ -1,0 +1,329 @@
+{
+  "program": "he-dapi-translator",
+  "stage": "Stage 3",
+  "blueprint": "docs/STAGE_3_BLUEPRINT.md",
+  "updated_utc": "2026-11-18T05:24:24Z",
+  "gpu_budget_t4h": 9,
+  "gpu_used_t4h": 0,
+  "wip_limit_per_role": 1,
+  "owners": [
+    "program-manager",
+    "research-lead",
+    "data-engineer",
+    "ml-engineer",
+    "eval-auditor",
+    "review-coordinator",
+    "claims-docs-officer",
+    "host-safety-qa",
+    "kaggle-ops"
+  ],
+  "tasks": [
+    {
+      "id": "S1-001",
+      "title": "Program OS: agent roster, ledger, runbook, logging standard",
+      "owner": "program-manager",
+      "priority": 0,
+      "status": "done",
+      "deps": [],
+      "gate": "files exist; pm.py validate passes",
+      "evidence": [
+        ".opencode/agent/*.md",
+        ".opencode/skills/program-orchestration/SKILL.md",
+        "docs/program/README.md",
+        "scripts/program/pm.py",
+        "tests/test_program_ledger.py"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-17T12:40:00Z",
+      "updated_utc": "2026-11-17T14:00:22Z"
+    },
+    {
+      "id": "S1-002",
+      "title": "M0 control matrix: score legacy e200, F1-e12, Stage 2.5b e17 on registered val1024 StarDist; publish gate v2 hash",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "scripts/eval_control_matrix.sh exists; pre-registration block with gate v2; execution blocked pending Kaggle CPU push approval",
+      "evidence": [
+        "scripts/eval_control_matrix.sh",
+        "docs/M0_CONTROL_MATRIX_LAUNCH.md",
+        "gate_v2 sha256=15497d67aaf61d6e96f301cb27592eaf9af519fb897cbf087fb9052662ba2702",
+        "executed locally CPU-only 2026-11-17"
+      ],
+      "blocker": "H2: user approval to push/run the Kaggle CPU eval kernel",
+      "started_utc": null,
+      "updated_utc": "2026-11-18T03:37:46Z"
+    },
+    {
+      "id": "S1-003",
+      "title": "Rebuild H&E-nuclei prior from registered train H5 with 1:1 row assertion",
+      "owner": "data-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "builder supports registered source; row-count/shape assertions; build plan for 3591 rows; local CPU smoke if StarDist available",
+      "evidence": [
+        "scripts/data/make_he_nuclei_masks.py",
+        "scripts/data/build_registered_he_prior.sh",
+        "tests/test_he_nuclei_prior.py (7 passed)",
+        "old unregistered prior correctly rejected 3717!=3591",
+        "tests/test_he_nuclei_prior.py 7 passed",
+        "eval venv StarDist/TF verified; warm per-patch 2-9s"
+      ],
+      "blocker": "Local StarDist/TF absent; registered prior build requires an approved Kaggle build",
+      "started_utc": null,
+      "updated_utc": "2026-11-18T03:37:46Z"
+    },
+    {
+      "id": "S1-004",
+      "title": "M1 implementation: 4-channel soft-prior input behind a flag, config/runner/kernel metadata, seed-expansion record, CPU smoke",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "flag defaults off; existing tests pass; explicit seed strategy; no Kaggle push",
+      "evidence": [
+        "src/models/datasets.py",
+        "src/models/train_paired.py",
+        "configs/hemit_dapi_softprior_512.yaml",
+        "scripts/kaggle/train_softprior_512.py",
+        "tests/test_softprior_input.py (6 passed)",
+        "CPU smoke OK",
+        "docs/SP1_LAUNCH.md",
+        "tests/test_softprior_input.py",
+        "full suite 140 passed 1 skipped 4 deselected"
+      ],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-18T04:11:26Z"
+    },
+    {
+      "id": "S1-005",
+      "title": "Review protocol v1 and pilot pack plan (DRAFT only, human approval required)",
+      "owner": "review-coordinator",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "protocol.json fields complete; sign-off checklist; ethics/DUA determination checklist; no status change to APPROVED; no readers enrolled",
+      "evidence": [
+        "docs/review_protocol/protocol.json (DRAFT, errors=[])",
+        "docs/review_protocol/P0_CHECKLIST.md",
+        "docs/review_protocol/PILOT_PACK_PLAN.md",
+        "dry-run DRY_RUN_COMPLETE",
+        "harness 16 passed",
+        "docs/review_protocol/protocol.json validation errors=[]",
+        "DRY_RUN_COMPLETE; 16 harness tests; no sign-offs (H1)"
+      ],
+      "blocker": "human pathologist lead and user sign-off",
+      "started_utc": null,
+      "updated_utc": "2026-11-18T04:11:26Z"
+    },
+    {
+      "id": "S1-006",
+      "title": "Run registry R-008 entry + docs map + claims cross-links",
+      "owner": "claims-docs-officer",
+      "priority": 2,
+      "status": "done",
+      "deps": [],
+      "gate": "docs/PLAN.md section 5 updated with R-008 placeholder; docs map consistent; progress.json valid",
+      "evidence": [
+        "docs/PLAN.md R-008/R-009",
+        "docs/TRACKER.md Sprint 1",
+        "docs/LIVE_STATE.md 13:20Z",
+        "docs/progress.json valid",
+        "docs/CLAIMS.md C6",
+        "docs/program/logs/SPRINT-01.md"
+      ],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-17T14:00:56Z"
+    },
+    {
+      "id": "S1-007",
+      "title": "Host safety + QA baseline for the stage",
+      "owner": "host-safety-qa",
+      "priority": 0,
+      "status": "done",
+      "deps": [],
+      "gate": "preflight SAFE; fast suite pass count; crash report reviewed; secret hygiene check; corrupt checkpoint listed",
+      "evidence": [
+        "preflight SAFE (C:25749MB swap1023MB mem2201MB)",
+        "141 passed 1 skipped 4 deselected",
+        "4 secrets mode600",
+        "boot change = host reboot not crash",
+        "SAFE_TO_PREPARE"
+      ],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-17T14:00:56Z"
+    },
+    {
+      "id": "S1-008",
+      "title": "Kaggle operations readiness: verify token, kernel list, budget ledger",
+      "owner": "kaggle-ops",
+      "priority": 2,
+      "status": "done",
+      "deps": [],
+      "gate": "token present without echo; existing kernel status listed; no push; budget table initialized",
+      "evidence": [
+        "docs/program/KAGGLE_BUDGET.md",
+        "token mode600",
+        "4 kernels COMPLETE; 17 refs listed; 0/9 T4h used"
+      ],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-17T14:00:57Z"
+    },
+    {
+      "id": "S2-001",
+      "title": "Execute M0 control matrix locally on CPU (legacy e200, F1-e12, Stage 2.5b e17) on registered val1024 StarDist",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S1-002"
+      ],
+      "gate": "H2 approved; push one CPU kernel; three immutable result JSONs + gate verdict",
+      "evidence": [
+        "docs/research/control_matrix/legacy_e200_registered_val1024_stardist.json",
+        "docs/research/control_matrix/f1_e12_registered_val1024_stardist.json",
+        "docs/research/control_matrix/stage25b_e17_registered_val1024_stardist.json",
+        "SUMMARY.txt sha256=f473dd0340b3514b7e790724a32e176c00d137b09aed9c19d03a57fb73e9a658"
+      ],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-18T03:37:46Z"
+    },
+    {
+      "id": "S2-002",
+      "title": "Build registered train and val H&E-nuclei priors with 1:1 row assertions using the eval venv (CPU)",
+      "owner": "data-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S1-003"
+      ],
+      "gate": "source rows 3591 train / 630 val; manifest + SHA; verify-only passes; no unregistered prior used",
+      "evidence": [
+        "PID 19965",
+        "log logs/registered_he_prior/runner.log",
+        "eval venv StarDist; val first then train",
+        "val prior verified 630/630 sha256 b918c7052ccc9aa22bbbba0178a1248055aad9f1b5f1360add5bfe8252df4399",
+        "train prior running PID 19965 log logs/registered_he_prior/runner.log",
+        "train restarted PID 53784 at row 850 after blank-row Clipper abort",
+        "logs/crash_reports/crash_20261118T042824Z.md",
+        "train prior sha256 1e7ff194f5580d5bfec2f92f524742f9ad3eb65c456b08531eb5fd1346e8a53b 3591 rows 98.08% non-empty 0 failed",
+        "val prior sha256 b918c7052ccc9aa22bbbba0178a1248055aad9f1b5f1360add5bfe8252df4399 630/630",
+        "row/shape 1:1 checks pass",
+        "real-data CPU smoke passed 4ch/in_ch5"
+      ],
+      "blocker": "launch after M0 completes; monitor memory",
+      "started_utc": "2026-11-18T03:39:21Z",
+      "updated_utc": "2026-11-18T05:24:24Z"
+    },
+    {
+      "id": "S2-003",
+      "title": "Analyse control matrix, publish gate v2 verdict, and freeze the M1 launch contract",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S2-001"
+      ],
+      "gate": "CONTROL_MATRIX.md with grouped CIs and hash; M1 config/data SHAs confirmed",
+      "evidence": [
+        "docs/research/CONTROL_MATRIX.md",
+        "gate_v2 target=0.3256",
+        "e12=0.3011 DO_NOT_PROMOTE; 2.5b=0.1863 DO_NOT_PROMOTE; legacy control=0.2605"
+      ],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-18T03:37:46Z"
+    },
+    {
+      "id": "S2-004",
+      "title": "M1 soft-prior launch on Kaggle T4 (<=3 T4h) with monitor and pre-registered stop rules",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "todo",
+      "deps": [
+        "S1-004",
+        "S2-002",
+        "S2-003"
+      ],
+      "gate": "H3 approved; preflight SAFE; bundle/kernel SHAs; per-epoch checkpoints",
+      "evidence": [],
+      "blocker": "H3 pending",
+      "started_utc": null,
+      "updated_utc": "2026-11-17T14:02:00Z"
+    },
+    {
+      "id": "S2-005",
+      "title": "M1 object evaluation on registered val1024 StarDist and verdict vs gate v2",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "todo",
+      "deps": [
+        "S2-004"
+      ],
+      "gate": "PROMOTE_CANDIDATE or DO_NOT_PROMOTE; no threshold changes; artifacts hashed",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-17T14:02:00Z"
+    },
+    {
+      "id": "S2-006",
+      "title": "Protocol approval, reader registration, and pilot pack build (24 cases/direction)",
+      "owner": "review-coordinator",
+      "priority": 2,
+      "status": "todo",
+      "deps": [
+        "S1-005"
+      ],
+      "gate": "H1 signed by user + human pathologist lead; OSF id; ethics/DUA recorded; blinding PASS",
+      "evidence": [],
+      "blocker": "H1 pending",
+      "started_utc": null,
+      "updated_utc": "2026-11-17T14:02:00Z"
+    }
+  ],
+  "human_gates": [
+    {
+      "id": "H1",
+      "title": "Approve review protocol v1 (user + human pathologist lead)",
+      "status": "pending",
+      "note": "Deferred by user 2026-11-18; protocol stays DRAFT until human pathologist lead is available."
+    },
+    {
+      "id": "H2",
+      "title": "M0 execution path (resolved: local CPU, no Kaggle push, no GPU)",
+      "status": "resolved"
+    },
+    {
+      "id": "H3",
+      "title": "Approve M1 GPU launch (<=3 T4h) after M0 passes",
+      "status": "approved",
+      "approved_utc": "2026-11-18T05:26:00Z",
+      "note": "User approved H3: private dataset uploads + one <=3 T4h M1 run. Stop at 3 T4h; no test945; no promotion."
+    },
+    {
+      "id": "H4",
+      "title": "Authorize the single sealed test945 read",
+      "status": "pending"
+    },
+    {
+      "id": "H5",
+      "title": "Approve model promotion / public claim / release",
+      "status": "pending"
+    },
+    {
+      "id": "H6",
+      "title": "Approve commit of the pending Stage 3 work (279 dirty entries; code + docs)",
+      "status": "approved",
+      "approved_utc": "2026-11-18T05:26:00Z",
+      "note": "User approved a selective commit of Stage 3 code/docs; exclude large logs/figures and secrets."
+    }
+  ]
+}

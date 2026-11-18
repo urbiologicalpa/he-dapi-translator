@@ -1,8 +1,123 @@
 # Progress tracker — 2026-11-03
 
 > **Canonical plan: [`docs/PLAN.md`](PLAN.md) v2.0.** Live run and recovery:
-> [`docs/LIVE_STATE.md`](LIVE_STATE.md). This file is the short status only.
+> [`docs/LIVE_STATE.md`](LIVE_STATE.md). Next-stage launch:
+> [`docs/STAGE_3_BLUEPRINT.md`](STAGE_3_BLUEPRINT.md). Claim wording:
+> [`docs/CLAIMS.md`](CLAIMS.md). This file is the short status only.
 > Machine-readable counterpart: `docs/progress.json`.
+
+## Stage 3 blueprint — 2026-11-17 (PROPOSED, NO LAUNCH)
+
+[`docs/STAGE_3_BLUEPRINT.md`](STAGE_3_BLUEPRINT.md) is the launch document for
+the next stage. Verified snapshot at 12:35 UTC: **no active training**, host
+preflight **SAFE** (C: 25.7 GB, swap 1024 MB, mem 2.57 GB), fast suite
+**112 passed / 4 deselected**, 14 modified + 6 untracked files uncommitted.
+
+Two findings drive the revision:
+
+- **M0 first (0 GPU).** The +94.3% registered-val gain is single-arm; legacy
+  e200 and Stage 2.5b e17 have not been scored on the same registered val
+  1024/StarDist protocol. Re-score them, publish a control matrix, and hash
+  **gate v2** relative to legacy-on-registered-val before training.
+- **M1 data defect.** `hemit_train_he_nuclei_512.h5` was built from the
+  unregistered 1024 H5 (3717 rows); registered train has 3591 rows (2 corrupt
+  groups dropped, 12 corrected). The prior must be rebuilt on
+  `hemit_train_registered_512.h5` with a 1:1 row assertion before M1.
+
+Revised sequence: M0 control matrix → rebuild prior → **M1** soft H&E-nuclei
+input prior (≤3 T4h) → M2 centre/boundary/merge (≤3 T4h) → M2b nuclei head / M3
+only with evidence. GPU budget for the stage **≤9 T4h**, one run at a time.
+Track P runs in parallel: approve protocol v1 (currently **DRAFT**) → pilot
+24 cases/direction → full MRMC; agents remain assistive, humans are the
+reference standard. Test945 stays sealed. Claim wording is now tracked in
+`docs/CLAIMS.md` (C0–C6), ladder L0 research tool → L1 technical report →
+L2 human pilot → L3 clinical-style claim.
+
+### Sprint 1 — 2026-11-17 (agent orchestration)
+
+Program OS stood up: 9 role agents (`.opencode/agent/*.md`), the
+`program-orchestration` skill, `docs/program/*`, `scripts/program/pm.py`, and
+`tests/test_program_ledger.py` (6 tests). Four deliverables were prepared and
+none was launched:
+
+- **S1-002 M0 control matrix** — `scripts/eval_control_matrix.sh`,
+  `docs/M0_CONTROL_MATRIX_LAUNCH.md`; gate v2 SHA-256 `15497d67…`; checkpoints
+  pinned. Executed locally on CPU (no Kaggle push, H2 resolved).
+- **S1-003 registered prior builder** — `scripts/data/make_he_nuclei_masks.py`
+  extended and `scripts/data/build_registered_he_prior.sh`; old prior rejected
+  (3717 != 3591). The eval venv has StarDist/TF, so the registered val+train
+  build was launched locally on CPU on 2026-11-18.
+- **S1-004 M1 soft-prior** — 4-channel input behind `he_nuclei_as_input`,
+  `configs/hemit_dapi_softprior_512.yaml`,
+  `scripts/kaggle/train_softprior_512.py`, `docs/SP1_LAUNCH.md`; blocked on
+  prior + gate **H3**.
+- **S1-005 review protocol v1** — `docs/review_protocol/P0_CHECKLIST.md`,
+  `PILOT_PACK_PLAN.md`, dry-run complete, harness tests pass; still **DRAFT**,
+  no sign-offs.
+
+Human gates remaining: **H1** protocol approval, **H3** M1 GPU launch,
+**H4** test945, **H5** release, **H6** commit. Full fast suite **131 passed /
+4 deselected**. No GPU, no Kaggle push, no training, no commit.
+
+### Sprint 2 — 2026-11-18 (M0 complete; prior build running)
+
+**M0 is complete** on the matched registered val1024/StarDist protocol
+(`docs/research/CONTROL_MATRIX.md`):
+
+| Model | micro F1 | loc F1 | count err | density r | split | merge | p99 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| legacy e200 | 0.2605 | 0.3660 | 0.2951 | 0.7905 | 0.0640 | 0.0627 | 40.78 |
+| F1 e12 | 0.3011 | 0.4379 | 0.3164 | 0.8706 | 0.0776 | 0.0802 | 39.35 |
+| Stage 2.5b e17 | 0.1863 | 0.3005 | 0.4150 | 0.6113 | 0.0798 | 0.0695 | 28.65 |
+
+Gate v2 target **0.3256** (1.25x legacy). Both experimental models
+**DO_NOT_PROMOTE**; legacy remains the control/default. The earlier +94.3% was
+not a legacy comparison: on the matched protocol e12 is **+15.6% F1** over
+legacy, with worse count/split/merge.
+
+The registered priors are **COMPLETE**: val 630/630 non-empty (SHA
+`b918c705…`), train 3591 rows / 98.08% non-empty / 0 failed (SHA `1e7ff194…`).
+One blank-row Clipper abort at row 799 was fixed with the safe segmenter and a
+per-row flush; the build resumed and verified. A real-data 1-step CPU smoke
+passed (4-channel input, D `in_ch 5`, val plumbing only). M1 is **ready but not
+launched**; it needs **H3** for the private dataset uploads and one <=3 T4h
+run.
+
+## Data audit — 2026-11-14 (COMPLETE, NO GPU)
+
+[`docs/research/DATA_VS_TRAINING_BOTTLENECK.md`](research/DATA_VS_TRAINING_BOTTLENECK.md)
+changes the priority order:
+
+- **Val GT is misregistered.** Raw 1024: val median **8.3 px** (90% >2 px;
+  NCC 0.291→0.576 after shift); train 0.2 px; test 0.1 px.
+- **Train has label noise.** 12/59 groups misregistered; 2 groups grossly
+  mispaired (`[15769,56500]`, `[15379,58805]`; post-shift NCC ≤0.04).
+- **Paired correction (same e12 checkpoint, prediction unchanged):** 1024/Otsu
+  F1 **0.1122→0.2031** (+81%); 512/Otsu **0.0479→0.0687** (+43%). The corrected
+  1024/Otsu subset crosses 0.166, but StarDist (the reported protocol) is not
+  installed locally, so this is **not a gate pass**.
+- **Decision:** M4 data repair first — build registered train/val H5 (drop 2
+  corrupt groups, correct 10 train + 10 val), re-run e12/Stage 2.5b on registered
+  val with StarDist, then choose M1/M2. Test945 untouched.
+- **Hazard:** 1024 H5 `dapi` dataset is the wrong channel; loader correctly uses
+  `mihc[...,2]`, but `scripts/qualitative_reverse.py` still reads `dapi`.
+
+## Next plan — 2026-11-14 (PROPOSED, ORDER REVISED BY AUDIT)
+
+`docs/NEXT_PLAN_V0_3.md` adds two parallel tracks after the F1/maxpmx results:
+
+1. **Track M (GPU):** M1 soft H&E-nuclei prior as an input channel (segmentation-
+   before-staining), then M2 centre/boundary/merge supervision only if M1 is
+   partial; M3 capacity/schedule only with object-progress evidence; M4 data/
+   label audit if both fail. Gate unchanged (F1 ≥0.166, density r ≥0.90, count
+   ≤0.30, split/merge not worse than legacy, p99 ≤80). No test945.
+2. **Track P (no GPU):** fail-closed pathologist multi-agent review harness in
+   `src/review/` + `scripts/review/run_multiagent_review.py`, with MRMC-style
+   blinding/washout, Delphi + hierarchical-cluster consensus, process audit, and
+   instruction to use **human pathologists as the reference standard**. Draft
+   protocol at `docs/review_protocol/protocol.json` (DRAFT, unsigned).
+
+No training or reader enrollment has been launched; user approval is required.
 
 ## Architecture review — 2026-10-27 (PROPOSED)
 
@@ -67,12 +182,17 @@ forward (legacy 512 seed) and reverse (clean control) both completed 20-epoch
 | Stage 2.5b paired reverse 1024 | **COMPLETE 14:48 UTC 2026-10-24** | `bikasash/he-dapi-paired-stage25b-reverse`; 20/20 epochs, exit 0; best epoch 20. Val L1 0.1447 / SSIM 0.5181 / PSNR 15.84 / Pearson 0.6919; local FID 239.18 / LPIPS 0.4875. Beats the 1024 baseline and Stage 2.5 on every metric. |
 | Stage 2.5c forward soft-Dice probe | **COMPLETE + EVALUATED 2026-10-27** | 4/4 epochs; Dice 0.4242/0.3724/0.3978/0.4133. Epoch 1 biological-best but below legacy 0.4315; composite-best epoch 2 misses biological goal. No extension/FID spend; legacy remains default. |
 | U-001 shared-trunk pilot | **COMPLETE + REJECTED 2026-10-28** | `bikasash/he-dapi-u001-shared-trunk-pilot`; 2 epochs/512; best fwd Dice 0.0603 vs teacher 0.1638, rev SSIM 0.4478 vs 0.5131. Keep separate models; no extension. |
+| A2b H&E-prior weight-20 | **COMPLETE + EVALUATED 2026-11-12** | `bikasash/he-dapi-heprior20-512`; 4/4 epochs, prior loss fell 0.3821→0.2486. val63/1024 StarDist best e4 micro F1 **0.1251** vs legacy 0.1328 / target 0.166 ⇒ **DO_NOT_PROMOTE**; count err 0.237 (better), density r 0.913 (better), location F1 0.365 (better) but merge 0.122 (worse). Artifacts `docs/heprior20/`; no test945. |
+| Tranche A3 forward prior+instance | **COMPLETE 2026-11-12 — DO_NOT_PROMOTE** | Joint H&E-prior (w20/w10) + instance aux (w5), 4 epochs 512, seed legacy e200. Best prior10 e1 micro F1 0.1396 (+5.1% over legacy; target +25%; bootstrap F1 0.1286 CI 0.081–0.185), loc F1 0.302, count err 0.424, density r 0.749, split 0.093, merge 0.073, p99 39.6. Instance cut A2b merges (0.122→0.073) but caused over-splitting and worse count calibration; prior20+instance collapsed appearance (p99 253.6) and stopped after e1. A2b remains better-balanced (0.125/0.237/0.913) but fails. Artifacts `docs/tranche_a3/`. Next: zero-GPU registration/labels audit. |
+| Tranche B R1 reverse information ceiling | **COMPLETE 2026-11-12 — NO panCK GAIN, DO_NOT_PROMOTE** | Three matched 4-epoch 512 arms from Stage2.5b e20. val63/1024 reverse location F1: control (DAPI) 0.5878 (CI 0.564–0.611), panck 0.5952 (0.572–0.620), sham (index+1) 0.5912 (0.572–0.612). Panck ≈ sham within CIs ⇒ no measurable panCK information; the gain over the seed is fine-tune epochs, not the extra channel. Control saturation 0.0726 (3/63 >50%) vs panck/sham clean, attributable to training variance. Artifacts `docs/tranche_b_r1/`; no test945. |
+| maxpmx external OOD screen | **COMPLETE 2026-11-13 — DOMAIN SHIFT, NOT A GATE** | 419 maxpmx val patches (512, Otsu proxy), legacy e200: micro F1 **0.0478**, loc F1 **0.1925**, count err **2.378**, p99 **16.7**, blank 0. HEMIT reference 0.1328/0.2710/0.268/40.8. maxpmx is a 4,192-pair Apache-2.0 cohort but its packed split is random and only 8 prefixes carry multiple patches; 2,470/2,478 groups are singletons. Use as OOD screen only until grouped split + QC. F1-e12 checkpoint falls to micro F1 **0.0256**, loc 0.2004, count err 0.989, pred count 113.8; HEMIT gain does not transfer. Artifacts `docs/maxpmx/`, audit `docs/MAXPMX_AUDIT.md`. No training/test945. |
+| F1 forward schedule-length | **DO_NOT_PROMOTE 2026-11-13** | A3 prior10+instance5, only schedule changed: 16 epochs cosine 2e-5→0. Best **e12**: micro F1 **0.1550** (+16.7%), loc 0.312, count **0.271**, density **0.872**, split **0.097**, merge **0.092**, p99 39.3. Fails F1 ≥0.166, density ≥0.90, split/merge non-inferiority; count/p99 pass. e16 0.1496. Bootstrap F1 0.1446 [0.0945,0.2038] overlaps legacy. Artifacts `docs/f1_schedule16/`. No test945. |
 | M2 val630 forward + reverse | **COMPLETE 2026-11-02 06:46 UTC** | Both directions, 630 rows/10 source groups each; per-image JSONL + 10,000-resample source-prefix CIs. Forward SSIM 0.7389 (CI 0.7261–0.7510); reverse 0.4672 (0.4278–0.5078); test945 untouched. Log `logs/m2_val630.log`. |
 | M2 object proxy + blinded GT review | **COMPLETE 2026-11-02 07:41 UTC** | Forward val630 Otsu+watershed proxy + 16-case blinded A/B packs per direction. Object F1 0.0636 (CI 0.0499–0.0772); count density r=0.929; 7 patches predict ≤2 objects. Proxy-only, not clinical AR-09. Log `logs/m2_biological_proxy.log`; test945 untouched. |
 | M1 real artifact signature gate | **PASSED 2026-11-02** | Both directions: real HEMIT patch, actual SHA, output contract, model ID/SHA + synthetic headers; 60 non-slow + 1 real-artifact slow test passed. |
 | M2 representative patch UAT | **QUICK UAT COMPLETE 2026-11-03; server stopped** | User found DAPI→H&E promising but improvable and H&E→DAPI substantially weaker. Inputs were external/schematic, not HEMIT, so this is usability evidence only. Log `logs/m2_patch_uat.log`; outputs `data/test/`; no test945. |
-| Model improvement R&D | **PHASE 0 P0.3–P0.6 COMPLETE; MANUAL DETECTOR/ATLAS REVIEW PENDING 2026-11-04 (DeepSeek)** | P0.3 val63/512: forward IoU F1 0.0728, location F1 0.2418, count error 26.2%; reverse location F1 0.4815, precision 0.962, recall 0.329, median shift 1.64 px, counterfactual 7/7. P0.4 adds true SSIM, consumed LR schedule, seed/provenance, val history, top-k shortlist. P0.5 val63/1024: legacy e200 remains forward best balanced (micro F1 0.1328, count err 0.268, density r 0.787); Stage2.5c e3 location F1 0.3147 but worse IoU/count; Stage2.5b e20 remains reverse best (location F1 0.5196, shift 1.50 px, counterfactual 7/7). P0.6 atlas: forward errors concentrate in low density/H&E intensity; reverse in high density/low intensity; no candidate improves defaults. Human scoring sheets ready: `docs/review_p0_3_detectors/scoring_sheet.csv` and `docs/p0_6/manual_review_sheet.csv`; scores not yet entered. 87 tests passed. No training/test945. |
-| Host safety | **GREEN** | `C:` 27.7 GB free; SwapFree 1022 MB; preflight `SAFE` (1 corrupt-artifact warning) at 2026-11-04 05:49 UTC. |
+| Model improvement R&D | **PHASE 0 AUTOMATED ITEMS COMPLETE (P0.1–P0.6); HUMAN SIGN-OFF PENDING 2026-11-09 (OpenCode)** | P0.1 in-domain HEMIT UAT complete with SHA-verified checkpoints (`docs/p0_1_in_domain_uat.json`). Evaluator agreement on real DAPI val63: Otsu vs StarDist count r=0.940, 10px location F1 0.733 (mean counts 199.7 vs 200.2), so forward F1≈0.13 is model failure, not only evaluator ceiling (`docs/p0_3_detector_agreement_val63.json`). P0.3 val63/512: forward IoU F1 0.0728, location F1 0.2418, count error 26.2%; reverse location F1 0.4815, precision 0.962, recall 0.329, median shift 1.64 px, counterfactual 7/7. P0.4 adds true SSIM, consumed LR schedule, seed/provenance, val history, top-k shortlist. P0.5 val63/1024: legacy e200 remains forward best balanced (micro F1 0.1328, count err 0.268, density r 0.787); Stage2.5c e3 location F1 0.3147 but worse IoU/count; Stage2.5b e20 remains reverse best (location F1 0.5196, shift 1.50 px, counterfactual 7/7). P0.6 atlas: forward errors concentrate in low density/H&E intensity; reverse in high density/low intensity; no candidate improves defaults. Human sheets remain: `docs/review_p0_3_detectors/scoring_sheet.csv` and `docs/p0_6/manual_review_sheet.csv`; scores not entered. Arm B (instance-aware fg/centre/boundary aux head + loss) implemented and CPU-smoked; Tranche A (Arm A control vs Arm B) **ran 2026-11-09 and failed the gate**. Val63/1024 StarDist: legacy e200 micro F1 0.1328/count err 0.268/density r 0.787; control 0.1225/0.303/0.713; instance 0.1333/0.401/0.720. Arm B beat control on F1 (+8.8%) but only +0.4% vs legacy (target +25%) and failed count guardrails ⇒ **DO_NOT_PROMOTE**; CIs overlap. Artifacts `docs/tranche_a/`. Tranche A2 (H&E StarDist prior distillation, 4 epochs 2026-11-11) also **failed**: best e3 micro F1 0.1390 / count err 0.2795 / density r 0.777 vs legacy 0.1328 / 0.268 / 0.787; +4.7% F1 (target +25%), prior loss rose 0.7426→0.7586, no object gain despite SSIM 0.7818. Alignment spot-checked, not a mask bug. Artifacts `docs/heprior/`. No test945. |
+| Host safety | **GREEN 2026-11-13 07:02 UTC** | `C:` 21.8 GB free; SwapFree **1024 MB**; preflight **SAFE**. One known corrupt-artifact warning. |
 | CycleGAN MHIST H&E | **Complete, negative/confounded** | FID 362.34 vs paired 342.98; target domain differed. |
 | CycleGAN HEMIT (14:25) | **INVALID — cancelled** | `CANCEL_ACKNOWLEDGED`; stale code bundle mixed `data/examples`; do not use metrics. |
 | CycleGAN HEMIT 256 (R-006) | **COMPLETE — panCK ch0; invalid for DAPI** | 10 epochs, exit 0; val-50 FID 367.97, LPIPS 0.5948, SSIM 0.2216; do not cite as DAPI. |
@@ -85,7 +205,7 @@ forward (legacy 512 seed) and reverse (clean control) both completed 20-epoch
 | 0. Truth & infra | **DONE** | CI, Docker, guards, channel regression tests. |
 | 1. Data contract | **DONE** | Corrected 1024 + derived 256 H5; no leakage; H5 authoritative. |
 | 2. Model baselines | **PAIRED SELECTED; BIDIRECTIONAL IMPROVEMENT ACTIVE** | Legacy 512 forward remains default; reverse Stage2.5b remains experimental. Soft-Dice and merged U-001 closed. Plan: forward object fidelity first, reverse information/rendering second, shared architecture only after both gates. |
-| 3. Validation | **PARTIAL** | val630 + source-prefix CIs and object proxy complete; quick patch UAT complete but OOD. Test945, pathologist scoring, and controlled in-domain UAT pending. |
+| 3. Validation | **PARTIAL** | val630 + source-prefix CIs, object proxy, and in-domain HEMIT UAT complete; evaluator agreement checked (r=0.940). Test945, pathologist scoring, and OOD decision pending. |
 | 4. Product integration | **ALPHA** | Router/API/UI/ONNX exist; backend resolves a SHA-verified local manifest and fails closed; package/HF epoch alignment pending. |
 | 5. Release | **ALPHA** | Frozen; no promotion until the corrected `ch2` baseline passes full-split/CIs and the reverse model is release quality. |
 | 6. Post-release | **NOT STARTED** | No monitoring/drift loop yet. |
@@ -204,3 +324,13 @@ Kaggle data/code upload, smoke, pretrain, and fine-tune history:
   colour/gradient losses, FID/LPIPS eval, staged code/seed/kernels); tests 44
   passed. Uploaded private datasets and pushed
   `bikasash/he-dapi-paired-stage25-reverse` at 12:56 UTC; running/resumable.
+
+- 2026-11-14 16:05: per-patch registered H5s rebuilt (val 512/1024, train 512);
+  val residual median 0.20 px vs 3.46 px (512) / 2.21 px (1024) with group-median.
+  Same e12 checkpoint on registered val 1024 (Otsu, 63 patches): F1 0.1117→0.2008,
+  density 0.920, count error 0.258; split/merge unchanged (0.094/0.094).
+  StarDist re-eval (`bikasash/he-dapi-eval-registered-val-e12`, 63 patches):
+  micro F1 **0.1550→0.3011** (+94.3%); density 0.8706, count error 0.3164,
+  split 0.0776, merge 0.0802. F1/p99 pass; density/count/split/merge still fail
+  narrowly. Proxy only, not AR-09; data repair validated; remaining gap is
+  object-level. Test945 untouched; no promote.

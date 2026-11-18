@@ -1,0 +1,92 @@
+# M1 / SP1 — soft H&E-nuclei prior as a fourth generator input channel.
+#
+# Single change vs F1: the registered H&E-nuclei prior is concatenated to the
+# RGB source (4 input channels) instead of being used only as a loss target.
+# Recipe, seed, data split, augmentation, prior10 + instance5 and the 16-epoch
+# cosine schedule stay fixed. Train and val priors must be built from the same
+# registered H5 rows (1:1 assertion in the dataset; hard fail on mismatch).
+#
+# Seed: legacy forward epoch200 generator. The first conv is expanded 3->4;
+# RGB filters are copied and the prior filter is deterministic (seed_expand_init).
+# This is recorded as a warm start, not an exact control.
+#
+# Local mean/variance regularizer: deferred. No existing bounded local
+# second-order loss is implemented; see docs/SP1_LAUNCH.md.
+data:
+  name: hemit
+  root: data/raw/hemit
+  processed: data/processed/hemit_train_registered_512.h5
+  patch_size: 512
+  split: [3591, 630, 945]
+  stain_norm: none
+  augment: true
+  augmentation:
+    hflip: 0.5
+    vflip: 0.5
+  lowram_subset: null
+  direction: he2dapi
+  aux_targets: true
+  aux_centre_sigma: 2.5
+  aux_peak_min_distance: 3
+  aux_fg_thresh: null
+  he_nuclei_h5: data/processed/hemit_train_registered_he_nuclei_512.h5
+  he_nuclei_val_h5: data/processed/hemit_val_registered_he_nuclei_512.h5
+  he_nuclei_as_input: true
+
+model:
+  name: pix2pix_unet
+  generator:
+    arch: unet
+    ngf: 64
+  discriminator:
+    arch: patchgan
+    ndf: 64
+    n_layers: 3
+  loss:
+    gan_weight: 1.0
+    l1_weight: 25.0
+    ssim_weight: 10.0
+    dists_weight: 0.0
+    nuclei_aux_weight: 2.0
+    nuclei_thresh: 0.1
+    nuclei_temp: 0.05
+    instance_aux_weight: 5.0
+    he_nuclei_weight: 10.0
+    he_nuclei_alpha: 0.7
+    he_nuclei_beta: 0.3
+    he_background_weight: 1.0
+    he_prior_dilate: 5
+    color_weight: 0.0
+    grad_weight: 0.0
+    local_mean_var_weight: 0.0
+    local_mean_var_status: deferred_no_existing_bounded_loss
+
+training:
+  epochs: 16
+  batch_size: 1
+  grad_accum: 8
+  num_workers: 2
+  lr: 0.00002
+  scheduler: cosine
+  scheduler_end_lr: 0.0
+  beta1: 0.5
+  seed: 42
+  seed_expand_init: zero
+  require_exact_seed: false
+  selection_top_k: 16
+  mixed_precision: false
+  precision: fp32
+  dists_on_cpu: false
+  checkpoint_dir: resources/models/checkpoints/he2dapi_softprior_512
+  save_every: 1
+  resume: auto
+  export_onnx: false
+  oom_guard: true
+  max_cache_mb: 16
+  val_h5: data/processed/hemit_val_registered_512.h5
+  val_num: 63
+  val_every: 1
+
+experiment:
+  tracker: none
+  project: he-dapi-translator

@@ -10,6 +10,564 @@
 
 ---
 
+## 2026-11-18 03:41 UTC — M0 COMPLETE; registered prior build RUNNING (CPU)
+
+- **M0 control matrix complete** on the matched protocol (registered val1024,
+  StarDist `2D_versatile_fluo`, 63 patches, bootstrap 2000). Local CPU only; no
+  GPU, no Kaggle, no test945.
+  - legacy e200: micro F1 **0.2605**, loc F1 0.3660, count 0.2951, density
+    0.7905, split 0.0640, merge 0.0627, p99 40.78.
+  - F1 e12: micro F1 **0.3011**, loc F1 0.4379, count 0.3164, density 0.8706,
+    split 0.0776, merge 0.0802, p99 39.35.
+  - Stage 2.5b e17: micro F1 **0.1863**, loc F1 0.3005, count 0.4150, density
+    0.6113, split 0.0798, merge 0.0695, p99 28.65.
+  - Gate v2 (pre-registered, 1.25x legacy) target **0.3256**. Both experimental
+    models miss F1, density, count, split, merge. **DO_NOT_PROMOTE**; legacy
+    remains the control/default.
+  - Corrected story: the earlier "+94.3%" was e12-on-registered vs e12-on-old
+    val, not vs legacy. Matched protocol: e12 is +15.6% F1 over legacy, with
+    worse count/split/merge. Registration is still the first-order fix; the
+    remaining gap is object separation/count calibration.
+  - Artifacts: `docs/research/CONTROL_MATRIX.md`,
+    `docs/research/control_matrix/*.json`, `SUMMARY.txt` SHA `f473dd03…`;
+    gate v2 SHA `15497d67…` unchanged.
+- **Registered H&E-nuclei prior build RUNNING** on CPU with the eval venv
+  (StarDist/TF), val first then train, resumable:
+  - PID **19965**, command
+    `env PYTHON=$HOME/.venvs/he-dapi-eval/bin/python TF_NUM_INTRAOP_THREADS=2
+    TF_NUM_INTEROP_THREADS=1 OMP_NUM_THREADS=2 WITH_VAL=1 bash
+    scripts/data/build_registered_he_prior.sh`, log
+    `logs/registered_he_prior/runner.log`.
+  - Val prior **COMPLETE + VERIFIED**: 630/630 rows, 630/630 non-empty,
+    SHA256 `b918c7052ccc9aa22bbbba0178a1248055aad9f1b5f1360add5bfe8252df4399`;
+    manifest `docs/research/artifacts/hemit_val_registered_he_nuclei_512.manifest.json`
+    (SHA `47e07f28…`).
+  - Train prior **RUNNING** since 2026-11-18T03:56:55Z:
+    `data/processed/hemit_train_registered_he_nuclei_512.h5` (3591 rows),
+    ~2.2 h ETA, manifest under `docs/research/artifacts/`.
+  - Measured ~3.6 s/patch after warm-up (2 patches took 3:37 including TF/model
+    load); ETA ~4 h. RSS ~0.9 GB, preflight SAFE, no swap use.
+  - Stop rules: OOM, preflight regression, row-count mismatch, or verify-only
+    failure. Do not start M1 until both priors verify.
+- **Prior-build abort + restart (04:12–04:31 UTC).** The first train pass
+  aborted at row 798/799 with an uncatchable StarDist/Clipper
+  `Coordinate outside allowed range` exception. Row 799 is near-blank
+  (mean 254.8, std 3.8, ~99% pixels >=250), so `normalize(..., 1, 99.8)` had a
+  zero denominator. Fixed by (a) using `safe_segment_nuclei_he`, (b) adding a
+  percentile-contrast guard + clip inside `segment_nuclei_he`, and (c) flushing
+  HDF5 before every progress write so a kill cannot leave silent holes.
+  Crash report: `logs/crash_reports/crash_20261118T042824Z.md`. Progress was
+  rolled back to the last guaranteed flush (849); resumed PID **53784** at
+  04:31:12Z from row 850. Val prior was already complete and unaffected.
+- **Registered priors COMPLETE (05:17 UTC).** Train 3591 rows, 98.08% non-empty
+  (69 blank patches), **0 failed**, SHA256
+  `1e7ff194f5580d5bfec2f92f524742f9ad3eb65c456b08531eb5fd1346e8a53b`;
+  manifest `docs/research/artifacts/hemit_train_registered_he_nuclei_512.manifest.json`.
+  Val remains 630/630 non-empty, SHA `b918c705…`. Row/shape checks pass
+  (3591/630, 512x512).
+- **M1 real-data CPU smoke PASSED (05:22 UTC).** 1 epoch / 1 step with the real
+  registered train H5, both priors, and 2 val crops: 4-channel source, D `in_ch
+  5`, seed expansion `warm_start_not_exact_control`, val L1 0.0135 / SSIM 0.8194.
+  Smoke checkpoint is `/tmp/opencode/sp1_smoke` and is **not** a result. Code
+  bundle rebuilt after the safe-segmenter fix: SHA
+  `e8822ea6ecf4f6e3bb23c9cdd693c9f0c8c3d6094114e3d8be97acdc2211c18b`.
+- **M1 is ready but NOT launched.** Requires **H3** (approve private Kaggle
+  dataset uploads + one <=3 T4h run). No Kaggle push, no GPU, no test945, no
+  commit.
+- **Program OS active:** 9 role agents + orchestration skill + ledger
+  (`docs/program/`), 141 fast tests passing. Human gates H1 (protocol), H3 (M1
+  GPU), H4 (test945), H5 (release), H6 (commit) still pending.
+- **No training, no Kaggle push/pull, no commit.** `test945` sealed.
+
+## 2026-11-17 13:20 UTC — Sprint 1 agent orchestration (NO LAUNCH)
+
+Sprint 1 built the agent-operated program OS and prepared four deliverables;
+nothing was launched, pushed, trained, or committed. Host preflight **SAFE**
+(C: 25.7 GB, swap 1024 MB); fast suite **140 passed / 1 skipped / 4 deselected**.
+
+- **Exists:** `.opencode/agent/*.md` (9 role agents), `docs/program/*`,
+  `scripts/program/pm.py`, `tests/test_program_ledger.py` (6 tests);
+  `scripts/eval_control_matrix.sh` + `docs/M0_CONTROL_MATRIX_LAUNCH.md`
+  (gate v2 SHA-256 `15497d67…`); prior builder extensions + 7 tests;
+  4-channel soft-prior input + `docs/SP1_LAUNCH.md` (6 tests); review protocol
+  v1 **DRAFT** + `P0_CHECKLIST.md` + 16 harness tests.
+- **Blocked:** **H1** protocol approval, **H2** approve Kaggle CPU M0 eval,
+  **H3** M1 launch after registered prior is built. M0/PREPARED,
+  M1/PREPARED, no metric claimed.
+- **Not done:** no training, no Kaggle push, no GPU spend, protocol still DRAFT
+  with no sign-offs.
+
+## 2026-11-17 12:35 UTC — Stage 3 blueprint proposed (NO LAUNCH)
+
+- **State:** no active training or Kaggle kernel. Host preflight **SAFE** (C:
+  25.7 GB, SwapFree 1024 MB, MemAvailable 2571 MB, `/tmp` 1884 MB; one warning:
+  corrupt legacy `kaggle_ch2_output/.../dapi_pretrain/checkpoint_epoch14.pt`, do
+  not load). Fast suite **112 passed, 4 deselected**. New WSL boot `c6b68db6`
+  at 12:26 UTC after ~3 days down; previous boot ended 2026-11-14 19:59 UTC with
+  no training process — no project crash.
+- **Working tree:** 14 modified + 6 untracked files (registration audit, review
+  harness, new configs) are **uncommitted**. No commit made; user approval
+  pending.
+- **Blueprint:** `docs/STAGE_3_BLUEPRINT.md` — M0 control matrix first (0 GPU),
+  then M1 soft H&E-nuclei input prior (≤3 T4h), M2 centre/boundary/merge
+  (≤3 T4h), M2b/M3 only with evidence; ≤9 T4h for the stage, one run at a time.
+  Track P runs in parallel (protocol v1 is still DRAFT; no readers enrolled).
+  Timeline 8 weeks with holidays buffered; `test945` stays sealed.
+- **Two defects/gaps found while planning:**
+  1. The +94.3% registered-val gain is single-arm: legacy e200 and Stage 2.5b
+     e17 have **not** been scored on the same registered val 1024/StarDist
+     protocol. Re-score them and re-freeze **gate v2** against the new legacy
+     control before any training.
+  2. `hemit_train_he_nuclei_512.h5` was built from the **unregistered**
+     `hemit_train_1024.h5` (3717 rows); registered train is 3591 rows (2 corrupt
+     groups dropped, 12 corrected). Rebuild
+     `hemit_train_registered_he_nuclei_512.h5` with a 1:1 row assertion before M1.
+- **Claims:** new `docs/CLAIMS.md` (C0–C5). No algorithm novelty claim for
+  H&E→DAPI; the USP is the gated bidirectional workflow, registration-aware
+  evaluation, segmentation-before-staining, and the assistive review harness.
+- **Next:** user approves blueprint → commit pending stage work → M0 matrix →
+  prior rebuild → M1 bundle + local smoke → protocol approval. No GPU, readers,
+  test945, or public claim until the corresponding gate passes.
+
+## 2026-11-14 16:55 UTC — Registered H5 + StarDist re-eval (COMPLETE, NO PROMOTE)
+
+- **Builder:** `scripts/data/register_hemit_h5.py` now supports
+  `--shift-mode per_patch`. It keeps the group-median shift as fallback; uses a
+  per-patch shift only when NCC gain ≥0.02 and shift magnitude ≤64 px. Every
+  chosen shift is written to `<out>.shifts.jsonl`; manifests record mode/stats.
+- **Registered H5 (per-patch):**
+  - `data/processed/hemit_val_registered_512.h5`
+    sha256 `1718863ed52357b020056b7bbb061b50fd6a3d95f687a83bdea82a5518a27d56`
+  - `data/processed/hemit_val_registered_1024.h5`
+    sha256 `2f339c4cf2d17d3bd349492acd6bbd719a353a293191f15e93cd341cf762443a`
+  - `data/processed/hemit_train_registered_512.h5`
+    sha256 `f78d9a2f2bd609980d6edc721c39d40c5e92bf5700f96da50ccae88223c9bc61`
+    (3717→3591; dropped 126 patches = 2 corrupt groups).
+- **Residual after per-patch fix:** 512 median **0.20 px** (p90 0.34; 7.1% >2,
+  4.8% >5; NCC 0.605→0.610). 1024 median **0.20 px** (p90 0.59; 4.8% >2, 0% >5;
+  NCC 0.525→0.530). Low-NCC outliers are blank/edge patches; medians are fixed.
+- **Re-eval on registered val, same e12 checkpoint, Otsu, 63 patches (1024):**
+  micro F1 **0.2008** (was **0.1117** on original val with the same protocol;
+  +79.7%), density r **0.9209** (0.9202), count error **0.2584** (0.2429),
+  split **0.0941** (0.0921), merge **0.0939** (0.0917), p99 **39.35** (39.35).
+  F1/density/count now clear their gate values on this proxy; split/merge are
+  unchanged and remain above gate. **Not a full gate pass; StarDist re-eval below.**
+- **Stage 2.5b** on the same registered 1024 val/Otsu: micro F1 **0.1193**,
+  density 0.9002, count error 0.4297 → worse than e12. **512 registered** e12
+  Otsu: F1 0.0689, density −0.116, count error 32.5 → 512 inference is not
+  usable; 1024 is the evaluation resolution.
+- **StarDist re-eval (same e12 checkpoint, registered val 1024, 63 patches):**
+  micro F1 **0.3011** (was **0.1550** on original val; +94.3%), mean F1 0.2893,
+  density r **0.8706** (was 0.8720), count error **0.3164** (was 0.2706),
+  split **0.0776** (was 0.0969), merge **0.0802** (was 0.0922), p99 39.35.
+  - Gate: F1 PASS (0.301 ≥0.166), p99 PASS; density FAIL (0.871 <0.90),
+    count FAIL (0.316 >0.30), split FAIL (0.0776 >0.0737),
+    merge FAIL (0.0802 >0.0759). **PROXY_ONLY, not AR-09.**
+  - Interpretation: registration explains the F1 failure; the remaining gap is
+    small and object-level (overprediction + boundary quality), not a data-pairing
+    artifact. Do not promote.
+- **Kaggle:** `bikasash/he-dapi-eval-registered-val-e12` v3 COMPLETE 16:45 UTC
+  (CPU, TF 2.22, StarDist fluo). Result artifact:
+  `docs/research/artifacts/e12_registered_val1024_stardist.json`
+  sha256 `6d384e7c2937c2b8f42e7070d8b55ef43215f3e8d77d2799253e556c501d5493`.
+- **Hygiene:** `scripts/qualitative_reverse.py` now reads DAPI from
+  `mihc[...,2]` instead of the wrong 1024 `dapi` dataset. Builder + audit tests:
+  **10 passed** (`tests/test_registration_audit.py`,
+  `tests/test_register_hemit_h5.py`).
+- Test945 untouched; no training launched.
+
+## 2026-11-14 14:11 UTC — Data vs training bottleneck audit (COMPLETE, NO GPU)
+
+- **Finding:** the val split is systematically misregistered, so the reported
+  object gate is confounded. Raw 1024 pairs: val median shift **8.3 px** (90%
+  >2 px; NCC 0.291→0.576 after shift), train **0.2 px**, test **0.1 px**.
+  Train also has 12/59 groups misregistered; 2 groups are grossly mispaired
+  (`[15769,56500]` ~209 px, `[15379,58805]` ~255 px; post-shift NCC ≤0.04).
+- **Paired experiment (same `checkpoint_epoch12.pt`, prediction unchanged):**
+  1024/Otsu 32 patches F1 **0.1122→0.2031** (+81%) after shifting GT DAPI;
+  512/Otsu 63 patches F1 **0.0479→0.0687** (+43%). Corrected 1024/Otsu crosses
+  the 0.166 gate, but the reported protocol uses StarDist (not installed
+  locally), so this is **not a gate pass**.
+- **Secondary:** train L1 0.0162→0.0127 while val L1 plateaus; pixel best e5 vs
+  object best e12 → objective/selection gap. Published HEMIT U-Net DAPI
+  SSIM 0.791 / Pearson 0.659 / PSNR 27.93; our Stage 2.5b 0.7771 / 0.5851 / 28.86.
+- **Hazard:** 1024 H5 `dapi` dataset is the wrong channel (near-empty); loader
+  correctly reads `mihc[...,2]`. `scripts/qualitative_reverse.py` still reads
+  `f["dapi"]` and must be guarded.
+- **Decision:** do **not** launch M1 yet. First build registered train/val H5
+  (drop 2 corrupt groups, correct 10 train + 10 val groups), then re-run the same
+  checkpoints on registered val with the same StarDist protocol. Test945 stays
+  untouched.
+- **Report/log:** `docs/research/DATA_VS_TRAINING_BOTTLENECK.md`,
+  `docs/research/RESEARCH_LOG.md`, artifacts/hashes in `docs/research/artifacts/`.
+  Audit tool `src/research/registration.py` + CLI; 5 tests pass. No model promoted.
+
+## 2026-11-14 13:20 UTC — Next plan v0.3 + pathologist multi-agent review harness (NO RUN)
+
+- **Why:** after the F1/maxpmx results, the next step is a pre-registered
+  object-separation experiment plus a protocol-faithful human review. The user
+  asked for both.
+- **Plan:** `docs/NEXT_PLAN_V0_3.md` (model strengthening M1–M4 + pathologist
+  review P0–P4). **No GPU launched yet; requires user approval.**
+- **Harness:** `src/review/` + `scripts/review/run_multiagent_review.py`;
+  fail-closed protocol, blinded pack builder, Delphi/cluster consensus,
+  Fleiss/ICC/paired bootstrap, process audit. 16 new tests; full fast suite
+  **111 passed, 1 skipped, 4 deselected**.
+- **Draft protocol:** `docs/review_protocol/protocol.json` (status **DRAFT**;
+  not approved; no readers enrolled). LLM agents are assistive only; human
+  pathologists remain the reference standard.
+- **Dry-run:** offline CLI wrote `review_summary.json`, `audit_log.jsonl`,
+  `agent_trace.jsonl`; all pre-reads abstained, audit PASS, human gate PENDING.
+- **Next:** user approval → approve protocol + recruit pathologists; build the
+  soft-prior H5; launch M1 after preflight SAFE. No test945, no release.
+
+## 2026-11-11 08:10–09:10 UTC — Tranche A2: H&E-nuclei prior distillation (COMPLETE, FAILED GATE)
+
+- **Why:** Tranche A failed. Object-aware re-rank of every epoch (control e1/e2,
+  instance e1–e3) found no checkpoint above the gate; post-hoc small-object,
+  intensity, and blur filters did not fix it. The failure is concentrated in
+  relatively lower-density val patches (count ratio ~1.29, count error ~0.41)
+  while high-density patches are near-calibrated (ratio ~0.99, error ~0.12).
+- **New evidence:** an independent StarDist `2D_versatile_he` detector on the
+  H&E input at a **low prob_thresh** is a much stronger nuclei prior than the
+  generated DAPI:
+  - 0.05: micro F1 **0.2013**, count error **0.150**, density r **0.967**
+  - 0.15: micro F1 **0.2066**, count error 0.245, density r 0.967
+  - default 0.69: F1 0.158, count error 0.643.
+  Gating the generated DAPI with the H&E prior (legacy, dilation 0, 0.05)
+  gives F1 **0.1926**, count error 0.242, density r 0.943 — better than raw
+  (F1 0.134, error 0.261) but still below the H&E prior itself. The generator
+  adds appearance, not nuclear utility; the next step is to distill the prior
+  into the generator, not to claim the gated hybrid as a generator pass.
+- **Recipe (A2):** 4 epochs, 512px, batch 1 × grad-accum 8, ngf 64, lr 2e-5,
+  seed legacy e200; L1 25, SSIM 10, GAN 1, nuclei Dice 2,
+  `he_nuclei_weight 5` (Tversky α=0.7/β=0.3) + background suppression 1.0.
+  Training-only prior; inference stays 3-channel H&E→DAPI.
+- **Config:** `configs/hemit_dapi_heprior_512.yaml` SHA
+  `f7737c80…d1`; code bundle `0df07f65…08cb` (241 KB).
+- **Prior data:** `data/processed/hemit_train_he_nuclei_512.h5` (36 MB,
+  SHA `995afc6d…aac69`), StarDist H&E at 0.05, 3586/3717 non-empty; 131 zero
+  masks (skipped/empty) are ignored by the loss.
+- **Kaggle:** kernel `bikasash/he-dapi-heprior-512` (v1 pushed 2026-11-11
+  08:10 UTC; https://www.kaggle.com/code/bikasash/he-dapi-heprior-512);
+  datasets `bikasash/he-dapi-code-tranche-a` (v3, extracted new code),
+  `bikasash/hemit-he-nuclei-512` (36MB H5, ready),
+  `bikasash/hemit-dapi-1024-ch0-macenko`,
+  `bikasash/he-dapi-he2dapi-legacy512-seed`.
+- **Output:** `/kaggle/working/checkpoints/he2dapi_heprior_512`.
+- **Budget/stop:** 4 T4h cap; stop on OOM/NaN or if `he_nuclei` loss is flat
+  after 2 epochs. No test945. Object-aware eval on val63/1024 after pull.
+- **Resume:** rerun the same kernel; per-epoch checkpoints persist.
+- **RESULT (COMPLETE 09:10 UTC): DO_NOT_PROMOTE.** Per-epoch val63/1024
+  StarDist (best first): e3 F1 **0.1390**, count err **0.2795**, count ratio
+  1.027, density r **0.777**, loc F1 0.2767, split 0.078 / merge 0.092;
+  e1 0.1385 / 0.365 / 1.177 / 0.733; e2 0.1302 / 0.381 / 1.197 / 0.728;
+  e4 0.1235 / 0.398 / 1.239 / 0.756. Legacy e200 remains 0.1328 / 0.268 /
+  1.071 / 0.787. Best arm is +4.7% F1 vs legacy (target +25%), slightly worse
+  count error, density r below 0.90, and bootstrap CIs overlap. The H&E prior
+  loss **rose** 0.7426→0.7535→0.7568→0.7586, so the prior was not effectively
+  distilled; pixel SSIM improved to 0.7818 (e3) but object utility did not.
+  Mask/H&E alignment was spot-checked: 25/25 sampled prior foregrounds were
+  darker in H&E than background (mean 0.468 vs 0.746), so this is not a
+  misalignment artifact. Per-epoch JSONs: `docs/heprior/`; aggregate:
+  `docs/heprior/results.json`. Checkpoints pulled to
+  `/home/bikash/kaggle_out_heprior/checkpoints/he2dapi_heprior_512`.
+- **Decision:** stop this recipe. The next GPU experiment requires a user
+  decision: either one stronger prior-weight arm, or pivot to reverse Tranche B
+  / Phase 0 human sign-off. User chose **A2b: stronger prior weight 20** on
+  2026-11-11.
+- **A2b launch (pushed 15:24 UTC):** `configs/hemit_dapi_heprior20_512.yaml`
+  (only `he_nuclei_weight` 5→20, checkpoint dir `he2dapi_heprior20_512`);
+  runner `scripts/kaggle/train_heprior20_512.py`; code bundle v4
+  `e5b1f071…81acf2`; kernel `bikasash/he-dapi-heprior20-512` v1
+  (https://www.kaggle.com/code/bikasash/he-dapi-heprior20-512). CPU 2-step
+  smoke passed (`he_nuclei` 0.7885, G loss ~19). Preflight SAFE at 15:24 UTC
+  (SwapFree 1024MB after `sudo swapon /dev/sdc`). No test945.
+- **Output:** `/kaggle/working/checkpoints/he2dapi_heprior20_512`.
+- **Stop rule:** stop if `he_nuclei` loss does not fall vs the A2 trend
+  (0.7426→0.7586) or object F1 stays near 0.139; do not extend epochs.
+
+## 2026-11-12 05:15 UTC — Tranche B R1 reverse information-ceiling LAUNCH (user-authorized)
+
+- **Authorization:** user picked "Tranche B reverse R1" after the A2b gate fail.
+  This is the workplan's Phase 2 next GPU experiment.
+- **Preflight:** `bash scripts/crash_guard.sh --preflight` SAFE at 05:14 UTC
+  (C: 20.6 GB, SwapFree 819 MB, MemAvailable 2155 MB); only the known zero-byte
+  ch2 epoch-14 warning.
+- **Code changes (all tests green: 93 passed, 1 skipped, 4 deselected):**
+  `PairedHEMITDataset` supports `source_extra_channels` (+ `source_extra_shift`
+  for the sham control) reading `mihc[ch]`; `prepare_pair` concatenates them to
+  the dapi2he source; `train_paired` sizes G/D channels (D in_ch = source+target)
+  and expands a 1-channel `--init-from` filter across extra channels;
+  `eval_offline._load_generator` infers in/out channels from the state dict;
+  `eval_nuclear` reverse accepts `--source-extra-channels` (incl. counterfactual).
+- **Config:** `configs/hemit_dapi2he_r1_512.yaml` (512px, 4 epochs, batch 1 ×
+  grad-accum 8, lr 3e-5, L1 50/SSIM 10/GAN 1, val 50).
+- **Kernel:** `bikasash/he-dapi-tranche-b-r1-reverse-512` (private, T4, internet
+  off), staged at `/home/bikash/kaggle_stage/tranche_b_r1/`; runner
+  `scripts/kaggle/train_r1_reverse_512.py`. Code dataset
+  `bikasash/he-dapi-code-r1` (ready; bundle 167 KB, 87 entries).
+- **Arms (sequential, seeded from Stage 2.5b reverse e20; fresh optimizer/D):**
+  `control` = DAPI only; `panck` = DAPI + `mihc[...,0]` panCK;
+  `sham` = DAPI + panCK from index+1 (mismatched tissue). Outputs
+  `/kaggle/working/checkpoints/dapi2he_r1_512_{control,panck,sham}`.
+- **Gate:** nuclear location preservation, saturation/blank rate, hallucination
+  counterfactual — not FID alone. Compare panck vs control vs sham; do not claim
+  recovered H&E. No test945.
+- **Budget/stop:** ~2–3 T4h total; stop on OOM/NaN or if no arm separates.
+- **Resume:** rerun the same kernel (`R1_ARMS`/`R1_EPOCHS` env); per-arm
+  per-epoch checkpoints persist in the output dir only if re-attached.
+- **COMPLETE 06:36 UTC (all 3 arms, `ALL_ARMS_DONE`).** Pixel val was flat
+  across arms: control best e2 (L1 0.1423/SSIM 0.5159/PSNR 16.19); panck e4
+  (0.1422/0.4956/16.09); sham e1 (0.1481/0.5320/15.89). Pulled to
+  `/home/bikash/kaggle_out_r1_reverse/checkpoints/dapi2he_r1_512_{control,panck,sham}`.
+- **Reverse object gate RUNNING:** `scripts/eval_r1_reverse_epochs.sh`, PID
+  `19045`, driver `logs/tranche_b_r1_eval_driver.log`, per-arm
+  `logs/tranche_b_r1_eval/*.log`, JSONs `docs/tranche_b_r1/`. Evaluates e4 per
+  arm at val63/1024, stride 10, counterfactual stride 10, bootstrap 2000; panck
+  uses `--source-extra-channels 0`, sham adds `--source-extra-shift 1`.
+  Reference: Stage2.5b e20 reverse location F1 0.5196, precision 0.992, recall
+  0.3584, shift 1.50 px, counterfactual 7/7 (`docs/p0_5/reverse_stage25b_e20_1024.json`).
+- **Control e4 result (val63/1024):** location F1 **0.5878** (precision 0.988,
+  recall 0.422), GT-H&E location F1 0.606, median shift 1.50 px, blank 0.0,
+  counterfactual 7/7 — but `mean_saturated_fraction` **0.0726** (vs 0.0002 for
+  Stage2.5b e20), i.e. the 4-epoch 512 fine-tune destabilized brightness.
+  JSON `docs/tranche_b_r1/reverse_control_e4_val63_1024.json`.
+- **Panck eval aborted at patch 0** with a `ClipperLib::clipperException` from
+  the StarDist H&E detector on the blank-input counterfactual (panck blank output
+  is 99.85% saturated, std 0.62). This is a detector abort, not a model/config
+  bug. Added `safe_segment_nuclei_he()` (returns empty labels for degenerate
+  flat/saturated outputs) and used it for predictions + counterfactuals; tests
+  **94 passed, 1 skipped, 4 deselected**. Eval relaunched 08:09 UTC (PID 24405),
+  driver `logs/tranche_b_r1_eval_driver2.log`; control is skipped (JSON exists).
+- **R1 RESULT (COMPLETE 08:25 UTC) — NO panCK INFORMATION GAIN; DO_NOT_PROMOTE.**
+  val63/1024 reverse, e4 per arm (location F1 [95% CI], saturation, blank, cf):
+  | arm | location F1 | 95% CI | saturated | blank | counterfactual |
+  |---|---|---|---|---|---|
+  | Stage2.5b e20 (ref) | 0.5196 | — | 0.0002 | 0.0 | 7/7 |
+  | control (DAPI) | 0.5878 | 0.564–0.611 | **0.0726** | 0.0 | 7/7 |
+  | panck (aligned) | **0.5952** | 0.572–0.620 | 0.0021 | 0.0 | 7/7 |
+  | sham (index+1) | 0.5912 | 0.572–0.612 | 0.0085 | 0.0 | 7/7 |
+  Panck beats sham by only 0.004 and all CIs overlap: a **mismatched** panCK
+  channel matches the real aligned one, so the extra channel conveys no
+  measurable H&E information. The ~0.52→0.59 gain over the seed is the extra
+  4 fine-tune epochs (control shows it too), not panCK. Control also has 3/63
+  patches >50% saturated (max 0.65) while panck/sham are clean — but sham is
+  equally clean, so that is training variance, not information.
+  Artifacts `docs/tranche_b_r1/` (`results.json` + per-arm JSON/jsonl);
+  checkpoints `/home/bikash/kaggle_out_r1_reverse/checkpoints`.
+- **Decision:** DAPI-only is the reverse information ceiling for the measured
+  H&E morphology/rendering gate; do not ship an enhanced DAPI+panCK mode and do
+  not label reverse as recovered H&E. No promotion, no extension, no test945.
+  Next GPU spend needs a user decision (Phase 3 forward coverage vs Phase 0
+  human sign-off); reverse stays a DAPI-conditioned H&E-like visualization.
+
+## 2026-11-12 09:20 UTC — Tranche A3 forward LAUNCH (joint H&E-prior + instance)
+
+- **Authorization:** user asked for the next bidirectional R&D job, no time
+  pressure, no bypassing; this is the evidence-driven forward follow-up to A2b
+  (merge/shape failure) and Tranche A (instance boundaries without count
+  control). Contract: `docs/TRANCHE_A3_LAUNCH.md`.
+- **Why this arm:** A2b fixed localization/count/density (loc F1 0.381, count
+  error 0.251, density r 0.935, prior loss 0.3821→0.2486) but merged nuclei
+  (merge 0.112–0.122) and lost IoU F1 (0.1139–0.1251). The Tranche A instance
+  head improved boundaries but lost count calibration (F1 0.1333, count error
+  0.401). A3 combines them; gate is pre-registered before launch.
+- **Code/config:** added `configs/hemit_dapi_prior_instance_512.yaml` (prior 20
+  + instance 5) and `configs/hemit_dapi_prior_instance10_512.yaml` (prior 10 +
+  instance 5); runner `scripts/kaggle/train_a3_prior_instance_512.py`. CPU
+  2-step smoke at 256/ngf64 passed: init-from loaded, `instance` and
+  `he_nuclei` losses both logged, checkpoint/selection wrote. Fast suite
+  **94 passed, 1 skipped, 4 deselected** (no code change since R1 except the
+  safe HE segmenter; configs only).
+- **Preflight:** `bash scripts/crash_guard.sh --preflight` SAFE at 09:07 UTC
+  (C: 22.0 GB, SwapFree 412 MB, MemAvailable 2474 MB); one known warning
+  (zero-byte ch2 epoch-14 artifact).
+- **Code dataset:** `bikasash/he-dapi-code-a3` (94 KB bundle; `src/models`,
+  `src/utils`, all configs; staged `/home/bikash/kaggle_stage/a3/code`).
+- **Kernel:** `bikasash/he-dapi-tranche-a3-prior-instance-512` v1 (private, T4,
+  internet off), <https://www.kaggle.com/code/bikasash/he-dapi-tranche-a3-prior-instance-512>,
+  pushed 09:18 UTC, staged `/home/bikash/kaggle_stage/a3/`; attaches
+  `he-dapi-code-a3`, `hemit-dapi-1024-ch0-macenko`, `hemit-he-nuclei-512`,
+  `he-dapi-he2dapi-legacy512-seed`.
+- **Arms (sequential, seeded legacy e200):** `prior20` and `prior10`, 4 epochs
+  each, 512 px; outputs `/kaggle/working/checkpoints/he2dapi_prior_instance{20,10}_512`.
+- **Gate:** val63/1024 StarDist fluo, micro F1 ≥ 0.166 with CI excluding no
+  gain; count error ≤0.30; density r ≥0.90; split/merge not worse than legacy
+  and merge below A2b 0.122; hard Dice not >0.02 below legacy; no blank or
+  saturation regression. Training-only prior; no gated-hybrid claim. No test945.
+- **Budget/stop:** ≈1 T4h (cap 4); stop on OOM/NaN or flat instance loss after
+  2 epochs. Monitor `scripts/watch_kaggle_a3.sh` (PID 34846, log
+  `logs/kaggle_a3_monitor.log`, 180 s poll); pull to
+  `/home/bikash/kaggle_out_a3/`, then object eval to `docs/tranche_a3/`.
+- **Resume:** rerun the same kernel with `A3_ARMS`/`A3_EPOCHS`; checkpoints
+  persist only if the output is re-attached.
+- **COMPLETE 10:28 UTC (`ALL_ARMS_DONE`, ~59 min GPU).** Pulled to
+  `/home/bikash/kaggle_out_a3/checkpoints/he2dapi_prior_instance{20,10}_512`
+  after preflight SAFE at 10:30 UTC.
+- **Training/pixel val (512, val-50):** prior20 is anomalous — e1 L1 0.1597 /
+  SSIM 0.5688 / PSNR 12.24, e4 0.1658 / 0.5865 / 11.89, while the prior loss
+  fell 0.3819→0.2409 and instance 2.339→1.915. prior10 looks healthy — e4 L1
+  0.0263 / SSIM 0.7443 / PSNR 29.26, he_nuclei 0.7343, instance 2.070. A 512
+  L1 near 0.16 is a large appearance shift from the seed, so do not interpret
+  pixel val; the pre-registered object gate decides.
+- **Object eval RUNNING:** `scripts/eval_a3_epochs.sh`, PID 37048, driver
+  `logs/tranche_a3_eval_driver.log`, per-epoch logs
+  `logs/tranche_a3_eval/*.log`, JSONs `docs/tranche_a3/`. All 8 checkpoints
+  (both arms e1–e4), val63/1024 stride 10, StarDist, bootstrap 2000.
+  Added `safe_segment_nuclei_stardist()` so a collapsed flat prediction returns
+  empty labels instead of aborting StarDist; tests **95 passed, 1 skipped,
+  4 deselected**.
+- **prior20 e1 object result (val63/1024): FAIL.** micro F1 **0.1022**, loc F1
+  0.3417, count error 0.198, density r 0.893, split 0.028 / merge 0.096, blank
+  0.0, but `mean_pred_p99` **253.6** (near-white saturated output); pixel val
+  also collapsed (L1 0.1597/SSIM 0.5688/PSNR 12.24). It is below legacy micro
+  F1 0.1328 and the 0.166 target, and fails the saturation guardrail. Stopped
+  prior20 e2–e4; evaluated e1 only and recorded it as DO_NOT_PROMOTE.
+- **prior10 eval RUNNING:** `scripts/eval_a3_prior10_epochs.sh`, driver
+  `logs/tranche_a3_eval_driver2.log`, e1–e4 on val63/1024. prior10 pixel val was
+  healthy (e4 L1 0.0263/SSIM 0.7443/PSNR 29.26), so this is the live arm.
+- **A3 RESULT (COMPLETE 12:24 UTC) — DO_NOT_PROMOTE.**
+  | arm | ep | micro F1 | loc F1 | count err | density r | split | merge | p99 |
+  |---|---|---:|---:|---:|---:|---:|---:|---:|
+  | legacy e200 | — | 0.1328 | 0.271 | 0.268 | 0.787 | 0.074 | 0.076 | 40.8 |
+  | A2b (prior 20) | e4 | 0.1251 | 0.365 | 0.237 | 0.913 | 0.027 | 0.122 | 254.0 |
+  | A3 prior20+inst | e1 | 0.1022 | 0.342 | 0.198 | 0.893 | 0.028 | 0.096 | 253.6 |
+  | A3 prior10+inst | e1 | **0.1396** | 0.302 | 0.424 | 0.749 | 0.093 | 0.073 | 39.6 |
+  | A3 prior10+inst | e4 | 0.1313 | 0.355 | 0.500 | 0.852 | 0.108 | 0.063 | 37.0 |
+  Best arm is +5.1% over legacy (target +25%; bootstrap F1 0.1286, CI
+  0.081–0.185 overlapping legacy); count error 0.424 and density r 0.749 fail.
+  Instance supervision removed the A2b merge failure (merge 0.073 vs 0.122) but
+  replaced it with over-splitting (0.093–0.108) and worse count calibration.
+  prior20+instance collapsed pixel output (p99 253.6) and was stopped after e1.
+  A2b (prior only) remains the better-balanced checkpoint but still fails.
+  Artifacts `docs/tranche_a3/` (+ `results.json`); checkpoints
+  `/home/bikash/kaggle_out_a3/checkpoints`. No test945.
+- **Decision:** stop the A3 recipe. Per the workplan fork (F1/F2 fail → inspect
+  data/eval before buying architecture), the next step is a **zero-GPU
+  registration/labels/evaluator audit**: quantify H&E↔DAPI registration on
+  train/val, inspect the H&E StarDist teacher (0.05) vs real-DAPI objects, and
+  locate the count/shape failure before any further GPU spend. Reverse R2
+  planning follows only after that audit (or a user decision to prioritize
+  reverse instead). No promotion, no test945.
+
+## 2026-11-12 03:15 UTC — A2b finished on Kaggle; object eval relaunched after reboot
+
+- **Host:** WSL rebooted 2026-11-11 20:01:50 → 2026-11-12 03:10:02 UTC (clean
+  poweroff, no crash/OOM line). New boot `036d84f3…`; preflight **SAFE** at
+  03:14 UTC (C: 27.7 GB, SwapFree 1024 MB, MemAvailable 2596 MB); only the known
+  zero-byte `kaggle_ch2_output/.../checkpoint_epoch14.pt` warning.
+- **Training was not affected:** A2b ran on Kaggle and reached
+  `KernelWorkerStatus.COMPLETE` at ~15:33 UTC on 2026-11-11; no local training
+  process existed to lose.
+- **A2b prior loss fell as intended:** `he_nuclei` 0.3821 → 0.2692 → 0.2557 →
+  0.2486 (vs A2's rising 0.7426→0.7586), so the weight-20 arm did distill the
+  prior. Pixel val: e3 best L1 0.1543 / SSIM 0.6119 / PSNR 12.38 (score 0.2514);
+  e4 regressed to 0.1715 / 0.5742 / 11.66.
+- **Pulled (filtered):** `/home/bikash/kaggle_out_heprior20/checkpoints/he2dapi_heprior20_512/`
+  (per-epoch + best/last/generator + val_history/shortlist). SHA-256:
+  e1 `6bf61b79…818e`, e2 `a05c76d1…ce55`, e3 `88b074bb…51b1`,
+  e4 `3352dee3…088d`, best `0077c511…f70d`, last `1f4c0a0b…f1ace`.
+- **Object eval COMPLETE** (PID 1857 exited `ALL_DONE`; driver
+  `logs/heprior20_eval_driver.log`, per-epoch `logs/heprior20_eval/e*.log`,
+  JSONs + `docs/heprior20/results.json`). val63/1024 StarDist, bootstrap 2000:
+  | arm | micro F1 | F1 95% CI | count err | density r | location F1 | split/merge |
+  |---|---|---|---|---|---|---|
+  | legacy e200 | **0.1328** | — | 0.268 | 0.787 | 0.2710 | 0.078/0.093 |
+  | A2b e1 | 0.0993 | 0.0661–0.1245 | 0.1977 | 0.891 | 0.3405 | 0.028/0.090 |
+  | A2b e2 | 0.1087 | 0.0721–0.1377 | **0.1950** | 0.912 | 0.3530 | 0.027/0.097 |
+  | A2b e3 | 0.1139 | 0.0741–0.1428 | 0.2508 | **0.935** | **0.3814** | 0.022/0.112 |
+  | A2b e4 | **0.1251** | 0.0794–0.1586 | 0.2368 | 0.913 | 0.3647 | 0.027/0.122 |
+- **Verdict: DO_NOT_PROMOTE — gate FAIL.** Best F1 (e4 0.1251) is below both the
+  +25% target (0.166) and legacy 0.1328; all F1 CIs overlap legacy. However the
+  weight-20 prior clearly shifted the generator the right way on
+  count/calibration: count error 0.195–0.251 vs 0.268 and density r 0.89–0.935
+  vs 0.787, location F1 +26–41% vs legacy. The remaining loss is mask
+  extent/IoU (merge rate rises to 0.112–0.122 vs 0.093).
+- **Decision:** stop prior-distillation GPU spend; do not extend epochs. No
+  tests/launch until the user chooses the next path (reverse Tranche B, a
+  merge/delineation-focused arm, or Phase 0 human sign-off). test945 untouched.
+
+## 2026-11-09 08:12 UTC — Tranche A LAUNCH (user-authorized, GPU)
+
+- **Authorization:** user explicitly instructed "launch according to plan" at
+  08:0x UTC. Phase 0 human scoring remains unrecorded; this launch is treated as
+  an explicit user override, not a Phase 0 exit.
+- **Preflight:** `bash scripts/crash_guard.sh --preflight` SAFE at 08:06 UTC
+  (C: 25.5 GB free; only the known optional ch2 epoch-14 artifact warns).
+- **Kernel:** `bikasash/he-dapi-tranche-a-instance-512` v2 (private, T4,
+  internet off), pushed 09:01 UTC after v1 failed at seed discovery,
+  <https://www.kaggle.com/code/bikasash/he-dapi-tranche-a-instance-512>;
+  staged at `/home/bikash/kaggle_stage/tranche_a/`.
+- **v1 failure (08:58 UTC):** seed dataset exposes `checkpoint_last.pt`, not
+  `checkpoint_epoch200.pt`; runner now accepts `checkpoint_last.pt` and prefers
+  a path containing `legacy`. Code dataset version 2 SHA
+  `a40a5eba…c66184b6`.
+- **Monitor:** PID `9923`, `scripts/watch_kaggle_tranche_a.sh`, log
+  `logs/kaggle_tranche_a_monitor.log` (120 s poll).
+- **Runner:** `TRANCH_A_STAGE=both`, `TRANCH_A_EPOCHS=4` (control then instance).
+- **Code dataset:** `bikasash/he-dapi-code-tranche-a` ready;
+  `code_bundle.zip` SHA-256 `f1a5f2ea…38802b6` (140 KB, 65 entries).
+- **Seed:** `bikasash/he-dapi-he2dapi-legacy512-seed` (epoch200 SHA-256
+  `6789d7d2…4042aa`; `generator_last.pt` `849697d7…f8891a`).
+- **Data:** `bikasash/hemit-dapi-1024-ch0-macenko` (loader reads `mihc[...,2]`).
+- **Configs:** control `d35c6a13…fd2764`; instance `47a03ef6…e5a921`.
+- **Outputs:** `/kaggle/working/checkpoints/he2dapi_control_512` and
+  `/kaggle/working/checkpoints/he2dapi_instance_512`; pull locally after
+  completion.
+- **Budget/stop:** 8 T4h cap; stop on OOM/NaN, no object progress after 2
+  epochs, or material Dice/pixel collapse. No test945.
+- **Resume:** rerun the same kernel (per-epoch checkpoints persist) or locally
+  resume `checkpoint_last.pt`.
+
+## 2026-11-09 15:34 UTC — Tranche A COMPLETE: gate FAIL, do not promote
+
+- **Kernel v2:** COMPLETE 14:06 UTC (both arms, 4 epochs each, ~54 min GPU).
+- **Training (val-50 pixel):** control best e3 L1 0.0244 / SSIM 0.7830 /
+  PSNR 29.77; instance e4 L1 0.0243 / SSIM 0.7769 / PSNR 29.80; instance loss
+  2.2942 → 1.5033.
+- **Object gate (val63/1024, StarDist 2D_versatile_fluo, bootstrap 2000):**
+  legacy e200 micro F1 **0.1328**, loc F1 0.2710, count err 0.268, density r
+  0.787. Control best 0.1225 / 0.2608 / 0.303 / 0.713. Instance 0.1333 /
+  0.2795 / 0.401 / 0.720.
+- **Decision:** **DO_NOT_PROMOTE.** Arm B beats Arm A on micro F1 (+8.8%
+  relative) but is only +0.4% vs legacy (target +25%) and fails the count
+  guardrails (density r 0.720 < 0.90; count error 0.401 vs 0.268). Bootstrap
+  CIs overlap; the F1 gain is not established.
+- **Artifacts:** `docs/tranche_a/results.json`, per-candidate
+  `forward_*_val63_1024.json`/jsonl, generators under
+  `/home/bikash/kaggle_out_tranche_a/checkpoints/`.
+- **Next:** stop GPU spend per the launch contract. Needs a user decision on a
+  different forward strategy (e.g., object-aware loss/selection or data-side
+  fix); do not extend this recipe unchanged.
+
+## Earlier 2026-11-09 — Arm B implemented and Tranche A prepared
+
+- **At that time:** no job was running, no Kaggle push; host rebooted
+  2026-11-09 06:44 UTC; `crash_guard --preflight` SAFE (C: ~31 GB free).
+- **P0.1 in-domain UAT:** both manifest checkpoints ran with SHA checks;
+  forward mean 10.87/p99 28, reverse mean 148.6/p99 242;
+  `docs/p0_1_in_domain_uat.json`.
+- **Evaluator agreement (val63 real DAPI):** Otsu proxy vs StarDist counts
+  199.7 vs 200.2, Pearson **0.940**, 10px loc F1 **0.733**; forward F1≈0.13 is
+  genuine model failure, not an evaluator ceiling.
+  `docs/p0_3_detector_agreement_val63.json`.
+- **Provenance:** `checkpoint_epoch200.pt` (SHA `6789d7d2…`) and
+  `generator_last.pt` (manifest `849697d7…`) have identical 46/46 G tensors.
+- **Arm B code:** `nuclei_aux_targets()` in `datasets.py`; `AuxNucleiHead` +
+  `InstanceNucleiLoss` in `losses.py`; `train_paired.py` supports
+  `--init-from` and saves `aux_head`/`optimH`. Fast suite **81 passed,
+  4 deselected**; 2-epoch CPU smoke at 256/ngf16 logged `instance` and
+  exported ONNX.
+- **Artifacts:** `configs/hemit_dapi_control_512.yaml`,
+  `configs/hemit_dapi_instance_512.yaml`, `scripts/kaggle/train_tranche_a.py`,
+  launch contract `docs/TRANCHE_A_LAUNCH.md`.
+- **Blocked:** Phase 0 human scoring (`docs/review_p0_3_detectors/scoring_sheet.csv`,
+  `docs/p0_6/manual_review_sheet.csv`), GPU quota, explicit launch approval.
+  test945 remains reserved.
+
+---
+
 ## 0. RESOLVED — HEMIT channel audit (2026-10-23)
 
 **ADR-014 is accepted and the corrected run is complete.** The raw HEMIT RGB
@@ -1154,3 +1712,181 @@ swap pressure; do not start it on a box with full swap.
   epochs); it re-saved `generator_last.pt` with the **same** manifest SHA
   `849697d7…` and recreated the flag. No weights changed, no GPU. Leave the flag
   in place while the run is finished; its content is authoritative.
+- `2026-11-09 07:00 UTC` — **P0.1 in-domain HEMIT UAT COMPLETE (no GPU).**
+  Ran the two manifest checkpoints on the in-domain examples with file/model
+  SHA verification and recorded preprocessing:
+  `data/examples/hemit_he_example.png` → `data/test/p0_1_hemit_he2dapi.png`
+  (forward, model SHA `849697d7…`, output mean 10.87/p99 28, expected raw-DAPI
+  darkness); `data/examples/hemit_dapi_ch2_example.png` →
+  `data/test/p0_1_hemit_dapi2he.png` (reverse, model SHA `8d275c83…`, output
+  mean 148.6/p99 242). Record: `docs/p0_1_in_domain_uat.json`. This completes
+  the missing in-domain half of P0.1; it is research UAT, not test945/clinical.
+- `2026-11-09 07:02 UTC` — **Evaluator-trust check COMPLETE (no GPU).** On real
+  DAPI val63 (stride 10, `hemit_val_512.h5`) the classical Otsu/watershed proxy
+  and StarDist `2D_versatile_fluo` agree: mean counts 199.7 vs 200.2, count
+  Pearson **0.940**, mean 10 px location F1 **0.733** (precision 0.769 /
+  recall 0.717), median abs count diff 23. Interpretation: detector disagreement
+  alone cannot explain the forward object F1 ≈ 0.13, so the forward failure is
+  genuinely model mislocalization/shape, not only an evaluator ceiling.
+  Record: `docs/p0_3_detector_agreement_val63.json`. This is automated support
+  for the human scoring sheet, not a replacement for pathologist sign-off.
+- `2026-11-09 07:05 UTC` — **Provenance check:** `checkpoint_epoch200.pt`
+  (file SHA `6789d7d2…`) and `generator_last.pt` (manifest SHA `849697d7…`)
+  have **identical G tensors** (46/46 equal); the SHA difference is only the
+  serialized container/optimizer. P0.5's `UNMANIFESTED_OR_MISMATCH` for legacy
+  e200 is therefore a file-identity annotation gap, not a different model.
+
+## 2026-11-13 — data generalization audit + F1 schedule prep
+
+- **maxpmx audit (no GPU, no test945).** `maxpmx/dataset_dapi-he` is a second
+  paired H&E–DAPI cohort: 4,192 pairs, 512 px, Apache-2.0. Local processing:
+  `data/processed/maxpmx_{train,val,test,512}.h5` (3,353/419/420 random split).
+  Prefix audit: 2,478 first-token groups, but 2,470 are singletons; only 8
+  slides contribute multiple patches (1830=583, 1996=275, 382=234, 191=161,
+  380=156, 1329=143, 1443=134, 183=36). The packed split is therefore not
+  source-disjoint for those 8 slides. Visual spot checks show aligned fields
+  and some discordant/low-quality pairs. Do not train on the full cohort
+  without a grouped split + registration/quality filter.
+- **maxpmx zero-shot OOD screen.** Legacy forward e200 on 419 maxpmx val
+  patches (512, Otsu proxy): micro F1 **0.0478**, location F1 **0.1925**,
+  count error **2.378**, split 0.0134 / merge 0.0258, mean pred p99 **16.7**,
+  blank 0. HEMIT reference: 0.1328 / 0.2710 / 0.268 / 0.0737 / 0.0759 / 40.8.
+  Predictions are dark and object overlap collapses. Artifact
+  `docs/maxpmx/legacy_forward_val_otsu.json`; audit `docs/MAXPMX_AUDIT.md`.
+  This is an OOD signal, not proof maxpmx is unusable.
+- **Other local sources.** `codex_512.h5` is tiny (35 pairs); MHIST (3,152) is
+  H&E-only; BCI is H&E/IHC (not DAPI); AutoFluor is H&E/multi-channel examples;
+  MoNuSeg is DAPI-only. None is a large clean paired H&E–DAPI training cohort.
+  Use them for detector/encoder robustness, not the DAPI target.
+- **F1 schedule-length experiment (superseded snapshot).**
+  `configs/hemit_dapi_f1_schedule16_512.yaml` is the A3 prior10+instance5
+  recipe with **16 epochs and cosine decay 2e-5→0** (only schedule changed).
+  Runner `scripts/kaggle/train_f1_schedule16_512.py`; kernel metadata
+  `scripts/kaggle/he-dapi-f1-schedule16-512.metadata.json`; contract
+  `docs/F1_SCHEDULE_LAUNCH.md`; code bundle staged at
+  `/home/bikash/kaggle_stage/f1/code/code_bundle.zip` (97 KB, 42 entries).
+  Kaggle code dataset `bikasash/he-dapi-code-f1` uploaded and **ready** at
+  ~06:52 UTC. At 07:02 UTC preflight passed and the kernel was launched; see
+  the final result at 10:10 UTC: **DO_NOT_PROMOTE** (best e12). Output
+  `/home/bikash/kaggle_out_f1/checkpoints/he2dapi_f1_schedule16_512`; eval
+  `scripts/eval_f1_schedule16.sh`; monitor `scripts/watch_kaggle_f1.sh`.
+  No test945.
+- **Host safety blocker.** `bash scripts/crash_guard.sh --preflight` at
+  06:17 UTC: `SwapFree 159 MB < 300 MB`, result **BLOCKED** (C: 17.2 GB free,
+  MemAvailable 2.1 GB; known zero-byte ch2 warning). Per AGENTS, do not push
+  the kernel or pull outputs until this passes. `sudo swapoff -a && sudo
+  swapon -a` requires interactive sudo here; a host reboot also clears it.
+- **Why 4 epochs before.** 4 was a pre-registered screening budget (≈1 T4h per
+  A3 pair), not a claim that the model converged. A3's best arm peaked at e1
+  and degraded under constant LR, so F1 now tests schedule length/LR decay
+  before any new architecture or data mix.
+
+## 2026-11-13 07:02 UTC — F1 LAUNCHED
+
+- **Preflight:** SAFE at 07:02:20 UTC (C: 21.8 GB, SwapFree **1024 MB**,
+  MemAvailable 1353 MB; known zero-byte ch2 warning only).
+- **Code dataset:** `bikasash/he-dapi-code-f1` versioned (95 KB bundle); status
+  ready.
+- **Kernel:** `bikasash/he-dapi-f1-schedule16-512` **v1 pushed 07:02 UTC**;
+  status `RUNNING`. URL:
+  <https://www.kaggle.com/code/bikasash/he-dapi-f1-schedule16-512>.
+- **Contract:** `docs/F1_SCHEDULE_LAUNCH.md`; T4, internet off, private.
+- **Config/recipe:** `configs/hemit_dapi_f1_schedule16_512.yaml`; A3
+  prior10+instance5, 16 epochs, cosine 2e-5→0, 512 px, batch1 × grad-accum8,
+  seed legacy e200. Only the schedule changed from A3.
+- **Output:** `/kaggle/working/checkpoints/he2dapi_f1_schedule16_512`;
+  expected pull `/home/bikash/kaggle_out_f1/checkpoints/`.
+- **Monitor:** PID `60220`, `scripts/watch_kaggle_f1.sh`, log
+  `logs/kaggle_f1_monitor.log`, 180 s poll.
+- **Resume:** rerun the same kernel with `F1_EPOCHS=16`; output persists only if
+  the Kaggle output is re-attached.
+- **Gate:** val63/1024 StarDist, micro F1 ≥0.166 with CI excluding no gain,
+  count ≤0.30, density ≥0.90, split/merge not worse than legacy, mean p99 ≤80,
+  no blank regression. Any miss = DO_NOT_PROMOTE. No test945.
+- **Stop:** 16 epochs (~2 T4h, cap 3h); stop on OOM/NaN or flat object progress
+  by e8. Do not extend without a new contract.
+
+### 2026-11-13 07:21 UTC — F1 progress verified
+
+- Kernel active; `kaggle kernels logs` without `-f` is blank for this session, but
+  `kaggle kernels logs -f` streams correctly. Monitor restarted with PID **61189**
+  (previous 60220 retired) and final log fetch now uses `-f`. At 07:41 UTC the
+  monitor was replaced by PID **61688**, which also runs preflight before an
+  automatic output pull on `COMPLETE`.
+- **Epoch 1/16** complete: VAL L1 0.0273, SSIM 0.7298, PSNR 29.00, proxy score
+  0.0948 (50 fixed crops). Checkpoint `checkpoint_epoch1.pt`,
+  `checkpoint_best.pt`, `generator_best.pt` written.
+- Train monitor at step ~2020: RAM ~2.8/32 GB, no OOM; effective batch 8.
+- Epoch-1 proxy is **not** the object gate; StarDist val63 follows completion.
+
+### 2026-11-13 07:31 UTC — F1 epochs 2–3
+
+- Epoch 2: VAL L1 0.0259, SSIM 0.7433, PSNR 29.23, proxy **0.0901**.
+- Epoch 3: VAL L1 0.0278, SSIM 0.7173, PSNR 28.88, proxy **0.0985**;
+  `checkpoint_best.pt` advanced.
+- Pace ~8 min/epoch; projected finish ~09:00–09:20 UTC. No OOM/NaN. Proxy is
+  fixed-crop image loss only, not the object gate.
+
+### 2026-11-13 08:01 UTC — F1 epochs 4–7
+
+- Epoch 4: L1 0.0261, SSIM 0.7466, proxy 0.0894.
+- Epoch 5: L1 0.0264, SSIM **0.7701**, proxy **0.0839** (new best).
+- Epoch 6: L1 0.0267, SSIM 0.7474, proxy 0.0898.
+- Epoch 7: L1 0.0295, SSIM 0.7060, proxy 0.1030; temporary proxy
+  regression as cosine LR is still high. No OOM/NaN.
+- Pace ~7 min/epoch after e4; projected finish ~09:05 UTC. Object gate still
+  pending; do not interpret proxy as promotion evidence.
+
+### 2026-11-13 08:29 UTC — F1 epochs 8–11
+
+- e8: L1 0.0278, SSIM 0.7322, proxy 0.0948.
+- e9: L1 0.0278, SSIM 0.7488, proxy 0.0906.
+- e10: L1 0.0272, SSIM 0.7507, proxy 0.0896.
+- e11: L1 0.0265, SSIM 0.7649, proxy 0.0852; best remains e5 0.0839.
+- Still RUNNING, no OOM/NaN. Projected completion ~09:00 UTC. Object gate
+  pending; image proxy is not promotion evidence.
+
+### 2026-11-13 09:22 UTC — F1 training complete; e1 object eval
+
+- Kernel `COMPLETE`; monitor preflight SAFE and pulled 18 files to
+  `/home/bikash/kaggle_out_f1/checkpoints/he2dapi_f1_schedule16_512/`
+  (epoch1–16, best/last, generator best/last; ~1.3 GB).
+- Final proxy: e13 .0953, e14 .0897, e15 .0978, e16 .0923; **best proxy e5
+  .0839**. Proxy never beat e5 after e5.
+- **e1 val63/1024 object:** micro F1 **0.1400**, location F1 **0.2999**,
+  count err **0.430** (fail ≤0.30), density r **0.744** (fail ≥0.90),
+  split 0.0938, merge 0.0730, mean p99 39.6, blank 0.
+  Bootstrap F1 0.1289 [0.0812, 0.1860]. Essentially A3 e1 (0.1396), as
+  expected: epoch-1 LR is nearly unchanged.
+- `gate_status=PROXY_ONLY_NOT_ACCEPTED_AS_AR-09`; this epoch is not a promote.
+- Eval running PID 63483 for e1/e2/e4/e8/e12/e16, log
+  `logs/f1_schedule16_eval.log`.
+
+### 2026-11-13 10:10 UTC — F1 RESULT: DO_NOT_PROMOTE
+
+- All six pre-registered checkpoints evaluated on val63/1024 StarDist.
+- Micro F1 by epoch: e1 0.1400, e2 0.1269, e4 0.1319, e8 0.1371,
+  **e12 0.1550**, e16 0.1496. Best = **e12** (+16.7% over legacy 0.1328).
+- e12: loc F1 0.312, count err **0.271 (PASS ≤0.30)**, density r
+  **0.872 (FAIL ≥0.90)**, split **0.097 (worse than 0.074)**, merge
+  **0.092 (worse than 0.076)**, p99 39.3 (PASS), blank 0.
+- Bootstrap F1 0.1446 [0.0945, 0.2038], overlapping legacy
+  [0.0744, 0.1764].
+- Decision: **DO_NOT_PROMOTE**. Schedule length was a real lever
+  (4-epoch screen was under-trained for strict F1), but it does not meet the
+  gate and shifts errors toward splits/merges; e16 regressed.
+- Artifacts: `docs/f1_schedule16/results.json` + six epoch JSON/JSONL files;
+  checkpoints `/home/bikash/kaggle_out_f1/checkpoints/he2dapi_f1_schedule16_512/`.
+- Next hypothesis must target object separation/merge control, not simply more
+  epochs. maxpmx remains OOD-only.
+
+### 2026-11-13 10:11 UTC — maxpmx OOD check (F1 e12)
+
+- Same 419 maxpmx val patches, Otsu proxy; result
+  `docs/maxpmx/f1_e12_forward_val_otsu.json`.
+- Micro F1 **0.0256** (legacy 0.0478), loc F1 0.2004 (0.1925), count error
+  **0.989** (2.378), split/merge 0.0087/0.0220, p99 19.3, blank 0.
+- Predicted mean count **113.8** vs GT 201.6 (legacy 152.2). The HEMIT-tuned
+  checkpoint does **not** generalize better; strict F1 and count both fall.
+- Interpretation: HEMIT-specific overfitting. maxpmx remains OOD-only; no
+  promotion or training use.

@@ -113,6 +113,13 @@ def _load_generator(checkpoint_path: str, direction: str, ngf: int = 64):
         str(k).startswith("enc1_he.") for k in state
     )
     in_ch, out_ch = (3, 1) if direction == "he2dapi" else (1, 3)
+    first = state.get("enc1.0.weight")
+    if first is not None and getattr(first, "ndim", 0) == 4:
+        in_ch = int(first.shape[1])
+    last = state.get("dec1.0.weight")
+    if last is not None and getattr(last, "ndim", 0) == 4:
+        # ConvTranspose2d weight is [in_channels, out_channels, kH, kW].
+        out_ch = int(last.shape[1])
     if any(str(k).startswith("net.") for k in state):
         from src.models.train_unpaired import ResnetGenerator
         n_blocks = ckpt.get("config", {}).get("model", {}).get(

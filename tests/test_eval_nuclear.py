@@ -153,3 +153,31 @@ def test_predict_keeps_generator_0_to_1_range():
                        "dapi2he", Constant(), False)
     assert forward.shape == (4, 4) and np.all(forward == 127)
     assert reverse.shape == (4, 4, 3) and np.all(reverse == 127)
+
+
+def test_safe_segment_nuclei_he_short_circuits_flat_output():
+    from src.models.eval_nuclear import safe_segment_nuclei_he
+
+    flat = np.full((32, 32, 3), 254, dtype=np.uint8)
+    labels = safe_segment_nuclei_he(flat)
+    assert labels.shape == (32, 32)
+    assert labels.max() == 0
+
+
+def test_safe_segment_nuclei_stardist_short_circuits_flat_output():
+    from src.models.eval_nuclear import safe_segment_nuclei_stardist
+
+    flat = np.full((32, 32), 7, dtype=np.uint8)
+    labels = safe_segment_nuclei_stardist(flat)
+    assert labels.shape == (32, 32)
+    assert labels.max() == 0
+
+
+def test_segment_nuclei_he_short_circuits_zero_contrast_before_tf():
+    from src.models.eval_nuclear import segment_nuclei_he
+
+    image = np.full((64, 64, 3), 255, dtype=np.uint8)
+    image[0, 0] = 0
+    labels = segment_nuclei_he(image, prob_thresh=0.05)
+    assert labels.shape == (64, 64)
+    assert labels.max() == 0

@@ -26,6 +26,21 @@ def test_dapi2he_pair():
     assert torch.allclose(target, torch.full_like(he, 0.5))
 
 
+def test_dapi2he_with_extra_source_channel():
+    he = torch.zeros(2, 3, 4, 4)
+    dapi = torch.ones(2, 1, 4, 4) * 0.25
+    extra = torch.ones(2, 1, 4, 4) * 0.75
+    src, src01, target = prepare_pair(
+        {"he": he, "dapi": dapi, "source_extra": extra}, "dapi2he"
+    )
+    assert src.shape == (2, 2, 4, 4)
+    assert src01.shape == (2, 2, 4, 4)
+    assert torch.allclose(src01[:, 0:1], dapi)
+    assert torch.allclose(src01[:, 1:2], extra)
+    assert torch.allclose(src[:, 0:1], dapi * 2 - 1)
+    assert torch.allclose(src[:, 1:2], extra * 2 - 1)
+
+
 def test_unknown_direction_rejected():
     batch = {"he": torch.zeros(1, 3, 4, 4), "dapi": torch.zeros(1, 1, 4, 4)}
     with pytest.raises(ValueError):

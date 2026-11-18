@@ -1,0 +1,1 @@
+forward gate v2: micro_F1 >= 1.25 * legacy_registered_F1; density_r >= 0.90; count_error <= 0.30; split <= legacy_registered_split; merge <= legacy_registered_merge; mean_p99 <= 80; no blank regression; protocol = registered val1024, StarDist 2D_versatile_fluo, 63 patches, num=630 sample-stride=10
