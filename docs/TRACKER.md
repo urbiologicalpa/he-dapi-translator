@@ -6,6 +6,51 @@
 > [`docs/CLAIMS.md`](CLAIMS.md). This file is the short status only.
 > Machine-readable counterpart: `docs/progress.json`.
 
+## Stage 3 tooling + M2b — 2026-11-20 (PRE-REGISTERED, LAUNCH BLOCKED)
+
+- Assessed micro-sam and OpenResearch in
+  [`docs/research/TOOLING_STRATEGY.md`](research/TOOLING_STRATEGY.md).
+  micro-sam stays offline/secondary (D1 diagnostic, annotation/QC, conditional
+  prior/target arms); OpenResearch is the literature/sidecar experiment-tree
+  layer, not a Kaggle backend. Gate v2 and StarDist remain frozen.
+- Pre-registered M2b-SEP in [`docs/M2B_LAUNCH.md`](M2B_LAUNCH.md): add a fourth
+  train-only auxiliary channel for **internal watershed interfaces** between
+  touching nuclei (the existing boundary target is only the outer contour).
+  Seed e1, 6 epochs, lr 5e-6, count loss unchanged, ≤1.5 T4h.
+- Implemented behind flags; focused 6 passed; full suite **146 passed /
+  1 skipped / 4 deselected**; real-data 1-step CPU smoke finite.
+- Config SHA `b4e79ae2…`; runner SHA `de695b72…`; seed SHA `a6e1fc07…`.
+- **Launch blocked:** preflight 2026-11-20T04:04:19Z `BLOCKED`, SwapFree
+  264MB < 300MB. No kernel pushed, no pull, no GPU spent. Budget remains
+  3.07/9 T4h used, 5.93 remaining.
+- OpenResearch CLI 0.2.28 installed unmanaged (`orx`), telemetry off, thin
+  OpenCode skill installed; literature discovery used for μSAM2, StarDist
+  robustness, MaskMerge, GDBA-Net.
+
+## Stage 3 M2-CAL — 2026-11-19 (COMPLETE, GATE FAIL)
+
+- User granted full approval for the next stage. M2 is **M2-CAL**, not a repeat
+  of centre/boundary (those were already in M1): one new differentiable
+  foreground-mass/count loss, weight 2.0, seed M1 e1, 8 epochs at lr 1e-5.
+- Pre-registration: [`docs/M2_LAUNCH.md`](M2_LAUNCH.md). Gate v2 thresholds
+  unchanged; primary decision on full-field 1024 prior (63 registered indices),
+  512 center-crop prior secondary. Budget ≤2 T4h (2.08 used / 9 stage).
+- Local: `ForegroundMassLoss` test + 2-step CPU smoke PASS; full suite
+  **144 passed, 1 skipped, 4 deselected**.
+- Preflight **SAFE**; kernel v1 COMPLETE 8/8 epochs, 0.99 T4h.
+- Correct val1024/stride-10 result: best F1 e1 0.3587 (pass), count 0.3695
+  (fail), density 0.9161 (pass), split 0.0714 (fail), merge 0.0665 (fail);
+  best count e5 0.3382 but F1 0.3107. **DO_NOT_PROMOTE.**
+- Eval-protocol correction: prior H5 is populated every 10th row; old first-63
+  full-field numbers were invalid. M1 table corrected; verdict unchanged.
+- Result: [`docs/research/M2_CAL_RESULT.md`](research/M2_CAL_RESULT.md).
+- CPU threshold diagnosis: prob 0.7 fixes count/split/F1 on e1 but merge rises
+  to 0.088; e5 at 0.5 passes count/split/merge but F1 0.316. No fixed operating
+  point passes; NMS barely moves merge. See
+  [`docs/research/M2_THRESHOLD_DIAGNOSIS.md`](research/M2_THRESHOLD_DIAGNOSIS.md).
+- Stage 3 budget 3.07/9 T4h, remaining 5.93. No test945, no promotion, no
+  public claim, no commit.
+
 ## Stage 3 blueprint — 2026-11-17 (PROPOSED, NO LAUNCH)
 
 [`docs/STAGE_3_BLUEPRINT.md`](STAGE_3_BLUEPRINT.md) is the launch document for
@@ -55,8 +100,9 @@ none was launched:
   `PILOT_PACK_PLAN.md`, dry-run complete, harness tests pass; still **DRAFT**,
   no sign-offs.
 
-Human gates remaining: **H1** protocol approval, **H3** M1 GPU launch,
-**H4** test945, **H5** release, **H6** commit. Full fast suite **131 passed /
+Human gates remaining: **H1** protocol approval, **H4** test945, **H5**
+release. **H3** (M1 GPU) and **H6** (selective commit) were approved; H6 does
+not authorize further commits. Full fast suite **131 passed /
 4 deselected**. No GPU, no Kaggle push, no training, no commit.
 
 ### Sprint 2 — 2026-11-18 (M0 complete; prior build running)
@@ -79,9 +125,37 @@ The registered priors are **COMPLETE**: val 630/630 non-empty (SHA
 `b918c705…`), train 3591 rows / 98.08% non-empty / 0 failed (SHA `1e7ff194…`).
 One blank-row Clipper abort at row 799 was fixed with the safe segmenter and a
 per-row flush; the build resumed and verified. A real-data 1-step CPU smoke
-passed (4-channel input, D `in_ch 5`, val plumbing only). M1 is **ready but not
-launched**; it needs **H3** for the private dataset uploads and one <=3 T4h
-run.
+passed (4-channel input, D `in_ch 5`, val plumbing only). H3 was approved and
+M1 was launched as one <=3 T4h run.
+
+### Sprint 3 — 2026-11-18 (M1 complete; gate FAIL)
+
+**M1 soft-prior is COMPLETE — DO_NOT_PROMOTE.** Kernel
+`bikasash/he-dapi-softprior-512` v1 finished 16/16 epochs in **2.08 T4h**.
+Best pixel checkpoint e14 was not the decision; all 16 checkpoints were
+object re-ranked on registered val1024/StarDist
+(`docs/research/M1_SOFTPRIOR_RESULT.md`).
+
+| Candidate | micro F1 | count err | density r | split | merge | p99 |
+|---|---:|---:|---:|---:|---:|---:|
+| M1 e1 (best F1) | **0.3089** | 0.4340 | 0.7865 | 0.0730 | 0.0625 | 36.56 |
+| gate v2 | >=0.3256 | <=0.30 | >=0.90 | <=0.0640 | <=0.0627 | <=80 |
+
+Every epoch fails count (best 0.4340) and density (best 0.7865). e1 is +18.6%
+over legacy (0.2605) and +2.6% over F1-e12 (0.3011), but over-predicts count
+(974 vs 768 GT, +27%) and still misses F1/split. Legacy remains the control.
+
+A post-hoc full-field 1024 prior (same frozen detector, 63 evaluated patches)
+lifts e1 to F1 **0.3480** and density **0.9125** (both pass), while count
+**0.4830** and split **0.0789** still fail. **(First-63 run invalid; corrected
+values in the M2-CAL section above.)** Verdict is unchanged; the remaining
+problem is count calibration/split rate, not prior coverage.
+
+An evaluator bug was fixed before final scoring: the 512 prior is a center crop
+of the 1024 field (corr 0.97), not a downscale. The first upscale pass was
+discarded; `eval_nuclear --he-nuclei-h5` now center-pads and all 16 epochs were
+rerun. 2.08/3 M1 T4h and 2.08/9 Stage 3 T4h used. No test945, promotion, public
+claim, or commit.
 
 ## Data audit — 2026-11-14 (COMPLETE, NO GPU)
 

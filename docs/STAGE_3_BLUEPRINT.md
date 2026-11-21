@@ -3,6 +3,18 @@
 Date: 2026-11-17
 Status: **PROPOSED** (needs user approval before GPU spend, protocol approval,
 reader recruitment, or any public claim)
+
+> **Update 2026-11-18:** M0 complete; M1 soft-prior completed 2.08 T4h and
+> **failed gate v2**. Corrected full-field val1024 e1: F1 0.3587 / density
+> 0.9161 pass, but count 0.3695, split 0.0714 and merge 0.0665 fail. (The old
+> first-63 0.3480/0.4830/0.0789 values were invalid.) **DO_NOT_PROMOTE**; see
+> `docs/research/M1_SOFTPRIOR_RESULT.md`.
+>
+> **Update 2026-11-19:** the user granted full approval to launch the next stage.
+> M2 is re-scoped to **M2-CAL**: one new variable, a differentiable
+> foreground-mass/count calibration loss, warm-started from M1 e1. The prior
+> input, instance head, data, augmentation, gate v2 thresholds, and 8-epoch
+> cap are pre-registered in `docs/M2_LAUNCH.md`.
 Supersedes: execution/timeline sections of `docs/NEXT_PLAN_V0_3.md` (its M1–M4
 and P0–P4 content is retained there; this file is the launch document)
 Canonical state: `docs/LIVE_STATE.md`, `docs/TRACKER.md`, `docs/progress.json`
@@ -86,8 +98,8 @@ SHA-256, non-empty rate, and a 1:1 row-count assertion (3591).
 | ID | Hypothesis | Minimal change | Budget | Kill / promote |
 |---|---|---|---:|---|
 | **M1 / SP1** | A soft H&E-nuclei prior as an **input channel** improves instance fidelity more than loss-only distillation (A2 failed) | H&E RGB + 1 StarDist prior channel; keep A3 prior10+instance5, 16 ep cosine 2e-5→0, 512 px, seed legacy e200; add bounded local mean/variance regularizer | 2–3 T4h | Promote if gate v2 passes; partial → M2 |
-| **M2 / CB1** | Split/merge errors are a boundary/instance problem, not a prior problem | Gaussian centre heatmap + boundary-distance targets from real DAPI StarDist masks + merge penalty; no new backbone | 3 T4h | Only if M1 partial; promote on gate v2 |
-| **M2b / HEAD** | Nuclear utility should be optimized as its own head, decoupled from appearance | Auxiliary nuclei-segmentation head on the decoder, supervised by real DAPI masks; inference can expose an abstention/quality score | 3 T4h | Only if M2 leaves F1 short with appearance fine |
+| **M2 / CAL** | M1's residual errors are count calibration and split, not prior coverage; a bounded foreground-mass loss fixes the count bias without a new backbone | Foreground-mass (count) loss on generated DAPI (`count_aux_weight 2.0`); 4ch prior input + instance aux unchanged; seed M1 e1; 8 ep cosine 1e-5 | ≤2 T4h | Only because M1 partial (full prior F1/density pass); promote only on gate v2 with count ≤0.30, split ≤0.0640 |
+| **M2b / SEP** | Merge is under-supervised because the existing boundary target is the outer contour, not the interface between touching nuclei | Add a fourth train-only auxiliary channel supervised by internal watershed interfaces between adjacent DAPI instances; seed M2 e1; keep count loss; 6 ep at 5e-6 | **≤1.5 T4h** | Gate v2 unchanged; primary merge ≤0.0627; promote only if all thresholds pass; no extension |
 | **M3 / CAP** | Capacity/schedule is the limiter | 32 epochs or ngf 96 + early stopping | ≤3 T4h | Only with monotone object-progress evidence |
 | **M4 / DATA** | Labels/registration still dominate | label-noise + source-stratified error audit; external paired cohort plan | 0 GPU | If both M1/M2 fail |
 
@@ -194,7 +206,7 @@ the release decision waits. No synthetic-only shortcut.
 | 7 | Jan 5–11 | Docs/claim register/candidate eval on sealed test once gates pass | Consensus + adjudication | Test945 read authorized only if gate v2 + human pilot pass |
 | 8 | Jan 12–18 | Release memo / model card | Final stats + CLAIM/TRIPOD mapping | Release/no-release decision |
 
-**GPU budget:** M0 0, M1 ≤3, M2 ≤3, M2b/M3 ≤3 → **≤9 T4h** for the stage.
+**GPU budget:** M0 0, M1 ≤3, M2 ≤3, M2b ≤1.5, D1 micro-sam diagnostic ≤0.25, M3 ≤3 → **≤9 T4h** for the stage.
 One run at a time. Any week slip moves later rows, not the gates.
 
 **Non-negotiables:** no quality shortcut by lowering gate v2 after seeing

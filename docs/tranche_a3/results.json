@@ -1,0 +1,103 @@
+{
+  "experiment": "Tranche A3 joint H&E-nuclei prior + instance supervision",
+  "date": "2026-11-12",
+  "kernel": "bikasash/he-dapi-tranche-a3-prior-instance-512",
+  "contract": "docs/TRANCHE_A3_LAUNCH.md",
+  "protocol": "val63/1024, stride 10, StarDist fluo, bootstrap 2000, no test945",
+  "reference_legacy_e200": {
+    "micro_F1": 0.13281612753443742,
+    "mean_location_F1": 0.2710006190689663,
+    "mean_count_error": 0.26818179797519587,
+    "count_density_pearson": 0.7872473161931627,
+    "mean_split_rate": 0.07369377483427005,
+    "mean_merge_rate": 0.07592233545364357,
+    "mean_pred_p99": 40.77777777777778
+  },
+  "reference_A2b_e4": {
+    "micro_F1": 0.12514375676912942,
+    "mean_location_F1": 0.3647126799568205,
+    "mean_count_error": 0.2367588803167279,
+    "count_density_pearson": 0.9130390680259153,
+    "mean_split_rate": 0.026767973552656536,
+    "mean_merge_rate": 0.12222393518215845,
+    "mean_pred_p99": 254.0
+  },
+  "arms": {
+    "prior20": {
+      "checkpoint_dir": "/home/bikash/kaggle_out_a3/checkpoints/he2dapi_prior_instance20_512",
+      "epochs": {
+        "e1": {
+          "micro_F1": 0.10223188163504138,
+          "micro_F1_ci95": null,
+          "location_F1": 0.34170635659783316,
+          "count_error": 0.1979834468963207,
+          "density_pearson": 0.8929042716013347,
+          "split": 0.02794492023350313,
+          "merge": 0.095795446111923,
+          "p99": 253.5873015873016,
+          "blank": 0.0
+        }
+      }
+    },
+    "prior10": {
+      "checkpoint_dir": "/home/bikash/kaggle_out_a3/checkpoints/he2dapi_prior_instance10_512",
+      "epochs": {
+        "e1": {
+          "micro_F1": 0.13955373109347335,
+          "micro_F1_ci95": null,
+          "location_F1": 0.3022680834097151,
+          "count_error": 0.4239107714592039,
+          "density_pearson": 0.7487881537041097,
+          "split": 0.09319497659053379,
+          "merge": 0.0727202409135489,
+          "p99": 39.58730158730159,
+          "blank": 0.0
+        },
+        "e2": {
+          "micro_F1": 0.1240255376344086,
+          "micro_F1_ci95": null,
+          "location_F1": 0.34949414395693207,
+          "count_error": 0.4992131491168688,
+          "density_pearson": 0.8482455214011655,
+          "split": 0.10420842028773362,
+          "merge": 0.06067337898676494,
+          "p99": 35.65079365079365,
+          "blank": 0.0
+        },
+        "e3": {
+          "micro_F1": 0.12388998263845623,
+          "micro_F1_ci95": null,
+          "location_F1": 0.3453364096287117,
+          "count_error": 0.5330537815180395,
+          "density_pearson": 0.8118586799760615,
+          "split": 0.10413769499565441,
+          "merge": 0.060863122063767164,
+          "p99": 41.333333333333336,
+          "blank": 0.0
+        },
+        "e4": {
+          "micro_F1": 0.1313366182877385,
+          "micro_F1_ci95": null,
+          "location_F1": 0.3548607204257567,
+          "count_error": 0.500332960221531,
+          "density_pearson": 0.8515390332803052,
+          "split": 0.1077665314468717,
+          "merge": 0.06340079340146502,
+          "p99": 37.0,
+          "blank": 0.0
+        }
+      }
+    }
+  },
+  "gate": {
+    "micro_F1_target": 0.166,
+    "count_error_max": 0.3,
+    "density_r_min": 0.9,
+    "merge_max": 0.122,
+    "result": "FAIL \u2014 best arm prior10 e1 micro F1 0.1396, +5.1% over legacy (target +25%); count error 0.424 (>0.30) and density r 0.749 (<0.90) fail; prior20 e1 micro F1 0.1022 and p99 253.6 (saturated output).",
+    "best_arm": "prior10 e1: micro F1 0.1396 (bootstrap source-cluster F1 0.1286, 95% CI 0.0813\u20130.1850)"
+  },
+  "verdict": "DO_NOT_PROMOTE",
+  "interpretation": "Instance supervision removed the A2b merge failure (merge 0.073 vs 0.122) but replaced it with over-splitting and worse count calibration (count error 0.42\u20130.53, density r 0.75\u20130.85). The joint recipe does not fix the IoU/count trade-off. A2b (prior only, no instance) remains the better-balanced checkpoint (F1 0.125, count 0.237, density 0.913) but still misses the 0.166 gate. prior20+instance collapsed the pixel output (p99 253.6) and was stopped after e1. Stop this recipe.",
+  "next": "Zero-GPU registration/labels/evaluator audit before any further architecture or GPU spend (workplan fork: if F1/F2 fail, inspect data/eval first). No test945."
+}

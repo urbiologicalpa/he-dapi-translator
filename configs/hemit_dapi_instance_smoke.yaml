@@ -1,0 +1,70 @@
+# CPU smoke config for the instance-aware Arm B path (no GPU).
+# Run: PYTHONPATH=. .venv/bin/python -m src.models.train_paired \
+#        --config configs/hemit_dapi_instance_smoke.yaml --dummy --max-steps 2
+# --dummy forces a temp checkpoint dir, batch 1, and 2 epochs.
+data:
+  name: hemit
+  root: data/raw/hemit
+  processed: data/processed/hemit_train_256.h5
+  patch_size: 256
+  split: [3717, 630, 945]
+  stain_norm: none
+  augment: false
+  lowram_subset: null
+  direction: he2dapi
+  aux_targets: true
+  aux_centre_sigma: 2.0
+  aux_peak_min_distance: 2
+  aux_fg_thresh: null
+
+model:
+  name: pix2pix_unet
+  generator:
+    arch: unet
+    ngf: 16
+  discriminator:
+    arch: patchgan
+    ndf: 16
+    n_layers: 3
+  loss:
+    gan_weight: 1.0
+    l1_weight: 50.0
+    ssim_weight: 10.0
+    dists_weight: 0.0
+    nuclei_aux_weight: 1.0
+    nuclei_thresh: 0.1
+    nuclei_temp: 0.05
+    instance_aux_weight: 1.0
+    instance_fg_weight: 1.0
+    instance_centre_weight: 1.0
+    instance_boundary_weight: 0.5
+    color_weight: 0.0
+    grad_weight: 0.0
+
+training:
+  epochs: 2
+  batch_size: 1
+  grad_accum: 1
+  num_workers: 0
+  lr: 0.0001
+  beta1: 0.5
+  scheduler: none
+  seed: 7
+  selection_top_k: 2
+  mixed_precision: false
+  precision: fp32
+  dists_on_cpu: false
+  checkpoint_dir: /tmp/he_dapi_instance_smoke
+  save_every: 1
+  resume: auto
+  init_from: null
+  export_onnx: false
+  oom_guard: true
+  max_cache_mb: 4
+  val_h5: null
+  val_num: 0
+  val_every: 1
+
+experiment:
+  tracker: none
+  project: he-dapi-translator

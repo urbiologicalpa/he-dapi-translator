@@ -254,6 +254,108 @@
         "free_gb": 927.6,
         "used_gb": 98.5
       }
+    },
+    {
+      "ts": 1794207458.6198702,
+      "label": "infer:he2dapi:start",
+      "ram": {
+        "total_mb": 3807.6,
+        "avail_mb": 2542.0,
+        "used_mb": 1265.7,
+        "used_pct": 33.2,
+        "swap_total_mb": 1024.0,
+        "swap_free_mb": 1024.0
+      },
+      "disk": {
+        "total_gb": 1081.1,
+        "free_gb": 910.4,
+        "used_gb": 115.7
+      }
+    },
+    {
+      "ts": 1794207466.780908,
+      "label": "infer:he2dapi:patch_end",
+      "ram": {
+        "total_mb": 3807.6,
+        "avail_mb": 2187.2,
+        "used_mb": 1620.5,
+        "used_pct": 42.6,
+        "swap_total_mb": 1024.0,
+        "swap_free_mb": 1024.0
+      },
+      "disk": {
+        "total_gb": 1081.1,
+        "free_gb": 910.4,
+        "used_gb": 115.7
+      }
+    },
+    {
+      "ts": 1794207466.8958395,
+      "label": "infer:he2dapi:end",
+      "ram": {
+        "total_mb": 3807.6,
+        "avail_mb": 2190.0,
+        "used_mb": 1617.6,
+        "used_pct": 42.5,
+        "swap_total_mb": 1024.0,
+        "swap_free_mb": 1024.0
+      },
+      "disk": {
+        "total_gb": 1081.1,
+        "free_gb": 910.4,
+        "used_gb": 115.7
+      }
+    },
+    {
+      "ts": 1794207467.1939478,
+      "label": "infer:dapi2he:start",
+      "ram": {
+        "total_mb": 3807.6,
+        "avail_mb": 2190.3,
+        "used_mb": 1617.4,
+        "used_pct": 42.5,
+        "swap_total_mb": 1024.0,
+        "swap_free_mb": 1024.0
+      },
+      "disk": {
+        "total_gb": 1081.1,
+        "free_gb": 910.4,
+        "used_gb": 115.7
+      }
+    },
+    {
+      "ts": 1794207468.5309112,
+      "label": "infer:dapi2he:patch_end",
+      "ram": {
+        "total_mb": 3807.6,
+        "avail_mb": 2132.2,
+        "used_mb": 1675.4,
+        "used_pct": 44.0,
+        "swap_total_mb": 1024.0,
+        "swap_free_mb": 1024.0
+      },
+      "disk": {
+        "total_gb": 1081.1,
+        "free_gb": 910.4,
+        "used_gb": 115.7
+      }
+    },
+    {
+      "ts": 1794207468.8516665,
+      "label": "infer:dapi2he:end",
+      "ram": {
+        "total_mb": 3807.6,
+        "avail_mb": 2132.4,
+        "used_mb": 1675.3,
+        "used_pct": 44.0,
+        "swap_total_mb": 1024.0,
+        "swap_free_mb": 1024.0
+      },
+      "disk": {
+        "total_gb": 1081.1,
+        "free_gb": 910.4,
+        "used_gb": 115.7
+      }
     }
   ],
   "budget_mb": 1536.0,

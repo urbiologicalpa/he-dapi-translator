@@ -1,4 +1,4 @@
-# LIVE STATE — 2026-10-23 12:45 UTC
+# LIVE STATE — 2026-11-19 07:40 UTC
 
 > **Canonical strategy/decisions: [`docs/PLAN.md`](PLAN.md) v2.0.**
 > **Read this file first after any WSL crash, reboot, or "what is running?" question.**
@@ -9,6 +9,166 @@
 > Repo: `/home/bikash/he-dapi-translator`.
 
 ---
+
+## 2026-11-21 04:16 UTC — M2b-SEP COMPLETE; OBJECT EVAL RUNNING
+
+- Kernel `bikasash/he-dapi-m2b-sep-512` v1 **COMPLETE** 6/6 epochs at ~04:08Z.
+  Stream time **2708 s = 0.75 T4h** (cap 1.5). No OOM/NaN.
+- Output pulled after SAFE preflight to `/home/bikash/kaggle_m2b_output`:
+  all six `checkpoint_epoch{1..6}.pt` (~82 MB each), best/last, shortlist.
+- Pixel proxy (not the gate): best e4 score **0.0537** (L1 .0165, SSIM .8511,
+  PSNR 31.72); e6 0.0568, e1 0.0655. Selection remains `PIXEL_SHORTLIST_NOT_FINAL`.
+- **Eval launched 04:16Z**, pid **3648**: all 6 checkpoints, full-field
+  registered val1024, `--num 630 --sample-stride 10 --patch-size 1024`,
+  StarDist fluo, 1024 eval63 prior, bootstrap 2000. Outputs
+  `docs/research/m2b/m2b_e{1..6}_fullprior_val1024.json`; logs
+  `logs/m2b_eval/`. No test945, no promotion.
+- Budget updated: **3.82/9 T4h used, 5.18 remaining**. Monitor pid 2192 exited
+  normally after the pull.
+
+## 2026-11-21 03:20 UTC — M2b-SEP LAUNCH AFTER WSL RESTART
+
+- WSL restarted; `crash_guard --report` written, then **preflight SAFE**
+  2026-11-21T03:17:16Z (C: 9771MB, SwapFree 1024MB, MemAvailable 2503MB).
+  The 2026-11-20 swap blocker is cleared; the only warning is the known
+  corrupt `kaggle_ch2_output/.../checkpoint_epoch14.pt`, unrelated.
+- Verified staged artifacts: config `b4e79ae2…`, runner `de695b72…`, code
+  bundle `99c37ef6…` (67 entries), seed dataset
+  `bikasash/he-dapi-m1-e1-seed/checkpoint_epoch1.pt` (82,151,081 B).
+- Uploaded new version of `bikasash/he-dapi-code-softprior` with the M2b
+  bundle; confirmed `configs/hemit_dapi_m2b_sep_512.yaml` present in the
+  version (03:19 UTC), no test945, no promotion.
+- Launch: one T4 kernel `bikasash/he-dapi-m2b-sep-512`, 6 epochs, lr 5e-6,
+  cap 1.5 T4h. Command:
+  `KAGGLE_API_TOKEN="$(cat ~/.kaggle/api_token)" .venv/bin/kaggle kernels push -p .tmp_kaggle_kernel_m2b`
+- Monitor: filtered log `logs/kaggle_m2b_monitor.log`; output pull target
+  `/home/bikash/kaggle_m2b_output` only after COMPLETE and a second SAFE
+  preflight. Stage 3 budget before run: 3.07/9 T4h used, 5.93 remaining.
+- **Pushed 03:22Z:** kernel v1 `RUNNING`; monitor pid **2192**
+  (`scripts/watch_kaggle_m2b.sh`). Do not push another GPU run until this exits.
+
+## 2026-11-20 04:05 UTC — M2b PRE-REGISTERED/IMPLEMENTED; TOOLING ASSESSED; LAUNCH BLOCKED BY SWAP
+
+- **M2b-SEP pre-registered:** `docs/M2B_LAUNCH.md`. One mechanism vs M2-CAL:
+  a fourth train-only auxiliary channel supervised by **internal watershed
+  interfaces** between adjacent DAPI instances. Existing M1 boundary target is
+  only the outer contour, which explains why merge was not addressed.
+- Code: `nuclei_aux_targets(..., return_separation=True)`,
+  `AuxNucleiHead(separation=True)`, `InstanceNucleiLoss(separation_logit=...)`,
+  `data.aux_separation`, `loss.instance_separation_weight`; all behind flags.
+- Config `configs/hemit_dapi_m2b_sep_512.yaml` SHA `b4e79ae2…`; runner
+  `scripts/kaggle/train_m2b_sep_512.py` SHA `de695b72…`; kernel metadata
+  `scripts/kaggle/he-dapi-m2b-sep-512.metadata.json`; rebuilt code bundle
+  `/tmp/opencode/m2b_code/code_bundle.zip` SHA `99c37ef6…` (67 entries). Seed
+  remains M1/M2 e1 SHA `a6e1fc07…`.
+- Verification: focused 6 passed; full fast suite **146 passed / 1 skipped /
+  4 deselected**; real-data 1-step CPU smoke finite (`instance 2.3282`,
+  `count 0.0853`), val L1 0.0166 / SSIM 0.8486. Smoke checkpoint is not a result.
+- **micro-sam/OpenResearch assessment:** `docs/research/TOOLING_STRATEGY.md`.
+  micro-sam is offline/secondary (D1 diagnostic, annotation/QC, conditional
+  prior/target arms), **not** the frozen gate evaluator. OpenResearch CLI
+  0.2.28 installed unmanaged at `$HOME/.local/openresearch-cli/orx`, telemetry
+  off, thin OpenCode skill installed; used for literature, not Kaggle compute.
+- **Preflight 2026-11-20T04:04:19Z: BLOCKED** — `SwapFree 264MB < 300MB`
+  (C: 14826MB, MemAvailable 1945MB). Per AGENTS/crash_guard, **no Kaggle
+  launch or output pull** until SAFE. No M2b kernel pushed; no GPU spent.
+- Planned budget (not spent): M2b ≤1.5 T4h, D1 ≤0.25 T4h, conditional
+  micro-sam prior/target ≤1.0 T4h each. Stage 3 remains **3.07/9 used,
+  5.93 remaining**.
+- Staged locally for launch: `.tmp_kaggle_code_m2b/code_bundle.zip` SHA
+  `99c37ef6…` and `.tmp_kaggle_kernel_m2b/` (runner SHA `de695b72…`, kernel
+  metadata `bikasash/he-dapi-m2b-sep-512`). Nothing uploaded/pushed.
+- Next: free swap (reboot WSL or end the 968MB `opencode` process holding swap),
+  rerun preflight, then upload the M2b code dataset version and launch one T4 run.
+
+## 2026-11-19 07:40 UTC — M2-CAL COMPLETE; GATE FAIL; DO_NOT_PROMOTE
+
+- User granted **full approval** for the next stage. M2 reprised as **M2-CAL**:
+  one new variable, differentiable foreground-mass/count calibration, because
+  M1 already contains centre/boundary supervision and its corrected residual
+  failures on full-field prior e1 are count 0.3695, split 0.0714, merge 0.0665
+  (the earlier 0.4830/0.0789 first-63 numbers were invalid).
+- Pre-registration: `docs/M2_LAUNCH.md`. Gate v2 thresholds unchanged; primary
+  decision uses the **full-field 1024 prior** on 63 registered eval indices
+  (deployment-representative); 512 center-crop prior is secondary comparability.
+- Recipe: 8 epochs, lr 1e-5 cosine, seed **M1 e1** (`a6e1fc07…`, 82,151,081 B),
+  4ch prior input + instance5 + prior10 unchanged, `count_aux_weight 2.0`.
+- Artifacts staged:
+  - config `configs/hemit_dapi_m2cal_512.yaml` SHA `edec75da…`
+  - code bundle `.tmp_kaggle_code_softprior/code_bundle.zip` SHA `80a1396e…`
+  - runner `.tmp_kaggle_kernel_m2cal/train_m2cal_512.py` SHA `a2f59c70…`
+  - seed dataset `.tmp_kaggle_seed_m2cal/` SHA `a6e1fc07…`
+  - kernel metadata `scripts/kaggle/he-dapi-m2cal-512.metadata.json`
+- Local verification: `ForegroundMassLoss` unit test; 2-step CPU smoke on real
+  512 data executed the count branch (`count 6.6952` in smoke) and wrote
+  checkpoints. No NaN.
+- **Preflight SAFE** 2026-11-19T05:20:31Z. Code version + private seed dataset
+  uploaded; kernel `bikasash/he-dapi-m2cal-512` v1 pushed 05:23 UTC and
+  **COMPLETE** 8/8 epochs, **3568 s = 0.99 T4h** (cap 2). Output pulled
+  `/home/bikash/kaggle_m2cal_output` (832 MB).
+- **Critical eval-protocol correction:** the full-field prior H5 has 63
+  populated rows at indices 0,10,…,620. The earlier `--num 63` (rows 0..62) run
+  fed blank priors for 56/63 patches and was invalid. Correct protocol is
+  `--h5 hemit_val_registered_1024.h5 --num 630 --sample-stride 10
+  --patch-size 1024`. M1 table corrected in
+  `docs/research/M1_SOFTPRIOR_RESULT.md`.
+- **Correct M2 full-field results (val1024, stride 10, StarDist fluo):**
+  best F1 e1 **0.3587** (pass), count **0.3695** (fail), density **0.9161**
+  (pass), split **0.0714** (fail), merge **0.0665** (fail), p99 47.63, blank 0.
+  Best count e5 **0.3382** but F1 **0.3107** (fail); split/merge pass there.
+  No epoch passes all gate v2 thresholds. **DO_NOT_PROMOTE.**
+- Directionally, within M2 the count loss lowers count .3695 → .3382 and split
+  .0714 → .0602 by e5, but F1 falls .3587 → .3107; no checkpoint passes both.
+- Result doc `docs/research/M2_CAL_RESULT.md` (SHA `5685c628…`); metrics
+  `docs/research/m2/m2_e{1..8}_fullprior_val1024.json` and
+  `m2_e{1,3,5}_centerprior_val1024.json`; manifest SHA `13e372d8…`.
+- **Budget:** 0.99 T4h used; Stage 3 total **3.07/9**, remaining **5.93**.
+  No test945, no promotion, no public claim, no commit.
+- **CPU threshold diagnosis (user-selected next step):** GT fixed at StarDist
+  default; generated-DAPI prob swept. e1 at prob 0.7: F1 0.399, count 0.202,
+  density 0.955, split 0.0364, but merge **0.0884** (fail). e5 at 0.5: count
+  0.284, split 0.0576, merge 0.0627, but F1 0.316 (fail). NMS 0.5–0.7 changes
+  merge <0.01. **No fixed operating point passes; merge is not threshold-fixable.**
+  Result `docs/research/M2_THRESHOLD_DIAGNOSIS.md` (SHA `4bec2aed…`); artifacts
+  `threshold_diagnosis.json`, `threshold_nms_diagnosis.json`. CPU only, 0 T4h.
+- **Recommendation:** stop threshold tuning; a merge-aware M2b is the only
+  evidence-backed GPU option, otherwise freeze and keep legacy control.
+- No test945, no promotion, no public claim, no commit.
+
+## 2026-11-18 15:35 UTC — M1 COMPLETE; GATE FAIL; DO_NOT_PROMOTE
+
+- **Kernel `bikasash/he-dapi-softprior-512` v1 COMPLETE.** 16/16 epochs;
+  logs finished at 7475 s = **2.08 T4h** (cap 3). Seed e200 SHA
+  `6789d7d2…`; config SHA `cd78afe8…`; 4-channel source, D `in_ch 5`,
+  `warm_start_not_exact_control`.
+- **Pixel best e14** (score 0.0502, L1 0.0159, SSIM 0.8629, n=63), but the
+  pre-registered object re-rank covered all 16 checkpoints.
+- **Evaluator bug found and fixed before scoring:** the 512 prior is a center
+  crop of the 1024 field, not a downscale (corr 0.97 at offset 256,256). The
+  first pass upscaled the prior and was discarded. `eval_nuclear --he-nuclei-h5`
+  now center-pads; 15 tests pass. All 16 epochs were rerun with the fix.
+- **Best object candidate e1:** micro F1 **0.3089** (+18.6% vs legacy 0.2605),
+  count error **0.4340**, density r **0.7865**, split 0.0730, merge 0.0625,
+  p99 36.56, blank 0. Checkpoint SHA `a6e1fc07…`; result SHA `aa4d9551…`.
+- **Gate v2 FAIL:** F1 < 0.3256; density < 0.90; count > 0.30; split > 0.0640.
+  Every epoch fails count (best 0.4340) and density (best 0.7865), so no
+  checkpoint can pass. **DO_NOT_PROMOTE**; legacy remains the control.
+- e1 edges F1-e12 (0.3011) by +2.6% but over-predicts count (974 vs 768 GT,
+  +27%) and still misses the gate. Later epochs trade object F1 for pixel SSIM.
+- **Full-field prior sensitivity (post-hoc, no threshold change):** a 63-patch
+  1024 prior (SHA `0f44524c…`) lifts e1 to F1 **0.3480** and density
+  **0.9125**, so F1/density/merge/p99/blank pass, but count **0.4830** and
+  split **0.0789** still fail. **These first-63 numbers are invalid (blank
+  priors); corrected values are in the 2026-11-19 M2 section above.** Verdict
+  remains **DO_NOT_PROMOTE**; the remaining defects are count calibration and
+  split rate, not prior coverage.
+- Artifacts: `docs/research/M1_SOFTPRIOR_RESULT.md`,
+  `docs/research/m1/sp1_e{1..16}_object_val1024.json`, `logs/m1/`,
+  output pull `/home/bikash/kaggle_softprior_output` (1.5 GB).
+- **Budget:** 2.08/3 M1 T4h used; Stage 3 total 2.08/9 T4h. No new GPU run
+  launched. No test945, no promotion, no public claim, no commit.
+- **Next:** diagnose prior-channel utilization and count calibration before
+  any new paid arm; the next GPU step needs a fresh user decision.
 
 ## 2026-11-18 03:41 UTC — M0 COMPLETE; registered prior build RUNNING (CPU)
 
@@ -71,9 +231,16 @@
   Smoke checkpoint is `/tmp/opencode/sp1_smoke` and is **not** a result. Code
   bundle rebuilt after the safe-segmenter fix: SHA
   `e8822ea6ecf4f6e3bb23c9cdd693c9f0c8c3d6094114e3d8be97acdc2211c18b`.
-- **M1 is ready but NOT launched.** Requires **H3** (approve private Kaggle
-  dataset uploads + one <=3 T4h run). No Kaggle push, no GPU, no test945, no
-  commit.
+- **H3 approved 05:26 UTC; M1 LAUNCHED 09:05 UTC.** Private datasets uploaded:
+  `bikasash/he-dapi-code-softprior` (SHA `e6b694d5…`), 
+  `bikasash/hemit-dapi-registered-512` (train 2.87 GB + val 524 MB),
+  `bikasash/hemit-he-nuclei-registered-512` (train/val priors), and the seed
+  dataset with the exact `checkpoint_epoch200.pt`. Kernel
+  `bikasash/he-dapi-softprior-512` version 1, T4, 16 epochs, cap 3 T4h.
+  Monitor with `kaggle kernels logs` filtered; do not pull until complete.
+- **M1 pre-launch checks:** full fast suite **141 passed / 1 skipped / 4
+  deselected**; real-data CPU smoke passed; bundle/config/seed SHAs recorded in
+  `docs/SP1_LAUNCH.md`; preflight SAFE.
 - **Program OS active:** 9 role agents + orchestration skill + ledger
   (`docs/program/`), 141 fast tests passing. Human gates H1 (protocol), H3 (M1
   GPU), H4 (test945), H5 (release), H6 (commit) still pending.

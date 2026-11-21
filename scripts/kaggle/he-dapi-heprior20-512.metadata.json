@@ -1,0 +1,22 @@
+{
+  "id": "bikasash/he-dapi-heprior20-512",
+  "title": "he-dapi heprior20 512",
+  "code_file": "train_heprior20_512.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "bikasash/he-dapi-code-tranche-a",
+    "bikasash/hemit-dapi-1024-ch0-macenko",
+    "bikasash/he-dapi-he2dapi-legacy512-seed",
+    "bikasash/hemit-he-nuclei-512"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

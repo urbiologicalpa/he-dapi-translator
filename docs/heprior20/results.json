@@ -1,0 +1,111 @@
+{
+  "experiment": "Tranche A2b - H&E-nuclei prior distillation, weight 20",
+  "date": "2026-11-12",
+  "kernel": "bikasash/he-dapi-heprior20-512",
+  "config": "configs/hemit_dapi_heprior20_512.yaml",
+  "seed": "legacy he2dapi e200 849697d7...f8891a",
+  "protocol": "val63/1024, StarDist 2D_versatile_fluo, bootstrap 2000, test945 untouched",
+  "reference_legacy_e200": {
+    "micro_F1": 0.1328,
+    "mean_count_error": 0.268,
+    "count_density_pearson": 0.787,
+    "mean_location_F1": 0.271
+  },
+  "reference_he_prior_005": {
+    "micro_F1": 0.2013,
+    "mean_count_error": 0.15,
+    "count_density_pearson": 0.967
+  },
+  "gate": {
+    "target_micro_F1": 0.166,
+    "max_mean_count_error": 0.268
+  },
+  "arms": [
+    {
+      "arm": "e1",
+      "checkpoint": "/home/bikash/kaggle_out_heprior20/checkpoints/he2dapi_heprior20_512/checkpoint_epoch1.pt",
+      "checkpoint_sha256": "6bf61b796b0c8209c04af8c2f4030c8b8e744acd8cf1aabeca95194d15ad818e",
+      "micro_F1": 0.0992904863017246,
+      "mean_count_error": 0.19771713071085062,
+      "count_density_pearson": 0.8906706411022145,
+      "mean_location_F1": 0.34047925694705516,
+      "mean_split_rate": 0.028034146700319194,
+      "mean_merge_rate": 0.09011762211584233,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_ci95": [
+        0.06614372151025726,
+        0.12446758257577412
+      ],
+      "bootstrap_count_error_ci95": [
+        0.15884211531620945,
+        0.24109439638609473
+      ],
+      "json": "docs/heprior20/forward_e1_val63_1024.json"
+    },
+    {
+      "arm": "e2",
+      "checkpoint": "/home/bikash/kaggle_out_heprior20/checkpoints/he2dapi_heprior20_512/checkpoint_epoch2.pt",
+      "checkpoint_sha256": "a05c76d12027ae69233538559027a56c8a8d18d5172f93bfba1502a09c0ace55",
+      "micro_F1": 0.10868872314655446,
+      "mean_count_error": 0.1949545893758746,
+      "count_density_pearson": 0.9116208964577275,
+      "mean_location_F1": 0.35300592891876525,
+      "mean_split_rate": 0.02675508100577562,
+      "mean_merge_rate": 0.09677343844562576,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_ci95": [
+        0.07208286897355055,
+        0.13765002744482402
+      ],
+      "bootstrap_count_error_ci95": [
+        0.15411809037293217,
+        0.23466225659183138
+      ],
+      "json": "docs/heprior20/forward_e2_val63_1024.json"
+    },
+    {
+      "arm": "e3",
+      "checkpoint": "/home/bikash/kaggle_out_heprior20/checkpoints/he2dapi_heprior20_512/checkpoint_epoch3.pt",
+      "checkpoint_sha256": "88b074bbe35cc1a5cd148b8fcc4ca4ef708ac6a860017bc6ad9491470f9251b1",
+      "micro_F1": 0.11386701861375323,
+      "mean_count_error": 0.25081706653799035,
+      "count_density_pearson": 0.9351693225875733,
+      "mean_location_F1": 0.3814494452027485,
+      "mean_split_rate": 0.02193753248040528,
+      "mean_merge_rate": 0.11152419536207607,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_ci95": [
+        0.07407323420110372,
+        0.14276629623104686
+      ],
+      "bootstrap_count_error_ci95": [
+        0.20259980656198312,
+        0.2928923199838545
+      ],
+      "json": "docs/heprior20/forward_e3_val63_1024.json"
+    },
+    {
+      "arm": "e4",
+      "checkpoint": "/home/bikash/kaggle_out_heprior20/checkpoints/he2dapi_heprior20_512/checkpoint_epoch4.pt",
+      "checkpoint_sha256": "3352dee31a64e4627deb1ee8496c534c9734375735e7a85f5d3a6b193022088d",
+      "micro_F1": 0.12514375676912942,
+      "mean_count_error": 0.2367588803167279,
+      "count_density_pearson": 0.9130390680259153,
+      "mean_location_F1": 0.3647126799568205,
+      "mean_split_rate": 0.026767973552656536,
+      "mean_merge_rate": 0.12222393518215845,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_ci95": [
+        0.07938226668940634,
+        0.15859789824500564
+      ],
+      "bootstrap_count_error_ci95": [
+        0.18476124323105822,
+        0.28157597306876453
+      ],
+      "json": "docs/heprior20/forward_e4_val63_1024.json"
+    }
+  ],
+  "verdict": "DO_NOT_PROMOTE_GATE_FAIL",
+  "note": "F1 best e4 0.1251 (<0.166), but count error, density r and location F1 improve over legacy; prior loss fell 0.3821->0.2486. No test945."
+}

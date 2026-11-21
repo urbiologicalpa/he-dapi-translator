@@ -1,0 +1,66 @@
+{
+  "checkpoints": {
+    "checkpoint_epoch1.pt": {
+      "p0.65_n0.5": {
+        "micro_f1": 0.393529573357564,
+        "micro_precision": 0.4024593175285804,
+        "micro_recall": 0.38498749302296736,
+        "mean_count_error": 0.15837582319601518,
+        "mean_pred_count": 734.4920634920635,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9487757308675251,
+        "mean_split_rate": 0.05258861868473648,
+        "mean_merge_rate": 0.08247320498387278
+      },
+      "p0.65_n0.7": {
+        "micro_f1": 0.39033682932445724,
+        "micro_precision": 0.3953355242234708,
+        "micro_recall": 0.38546296487710086,
+        "mean_count_error": 0.1587057288687556,
+        "mean_pred_count": 748.6507936507936,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9484127267414701,
+        "mean_split_rate": 0.05741783725857553,
+        "mean_merge_rate": 0.0811382880996553
+      },
+      "p0.7_n0.5": {
+        "micro_f1": 0.3984134276014297,
+        "micro_precision": 0.4349496036794207,
+        "micro_recall": 0.3675397432451988,
+        "mean_count_error": 0.19317403393187876,
+        "mean_pred_count": 648.8253968253969,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9549249097896073,
+        "mean_split_rate": 0.04086240601982559,
+        "mean_merge_rate": 0.08752537542754073
+      },
+      "p0.7_n0.7": {
+        "micro_f1": 0.39649736522543194,
+        "micro_precision": 0.42995554266937275,
+        "micro_recall": 0.3678705062741612,
+        "mean_count_error": 0.18664844364463742,
+        "mean_pred_count": 656.952380952381,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9549545483811335,
+        "mean_split_rate": 0.043646678396960986,
+        "mean_merge_rate": 0.08671108604095076
+      }
+    }
+  },
+  "protocol": {
+    "h5": "data/processed/hemit_val_registered_1024.h5",
+    "num": 630,
+    "stride": 10,
+    "patch_size": 1024,
+    "thresholds": [
+      0.65,
+      0.7
+    ],
+    "nms": [
+      0.5,
+      0.7
+    ],
+    "gt_threshold": "detector default",
+    "note": "exploratory; gate v2 unchanged; test945 untouched"
+  }
+}

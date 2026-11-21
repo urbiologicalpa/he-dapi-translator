@@ -138,11 +138,11 @@ def find_seed() -> Path:
     candidates = []
     roots = _dataset_dirs() or [INPUT]
     for root in roots:
-        for pattern in ("checkpoint_last.pt", "checkpoint_epoch200.pt",
+        for pattern in ("checkpoint_epoch200.pt", "checkpoint_last.pt",
                         "checkpoint_best.pt", "generator_last.pt"):
             candidates.extend(root.rglob(pattern))
     if not candidates:
-        for pattern in ("checkpoint_last.pt", "checkpoint_epoch200.pt",
+        for pattern in ("checkpoint_epoch200.pt", "checkpoint_last.pt",
                         "checkpoint_best.pt", "generator_last.pt"):
             candidates.extend(INPUT.rglob(pattern))
     if not candidates:
@@ -152,11 +152,15 @@ def find_seed() -> Path:
         candidates,
         key=lambda p: (
             "legacy" not in str(p).lower(),
-            "last" not in p.name,
+            p.name != "checkpoint_epoch200.pt",
+            "last" in p.name,
             str(p),
         ),
     )[0]
-    print("seed:", seed, f"{seed.stat().st_size / 1e6:.1f} MB")
+    import hashlib
+
+    print("seed:", seed, f"{seed.stat().st_size / 1e6:.1f} MB",
+          "sha256", hashlib.sha256(seed.read_bytes()).hexdigest())
     return seed
 
 

@@ -1,0 +1,80 @@
+{
+  "experiment": "Tranche B R1 reverse information ceiling (DAPI vs DAPI+panCK vs sham)",
+  "date": "2026-11-12",
+  "kernel": "bikasash/he-dapi-tranche-b-r1-reverse-512",
+  "config": "configs/hemit_dapi2he_r1_512.yaml",
+  "seed": "Stage2.5b reverse e20 checkpoint_last.pt",
+  "protocol": "val63/1024, stride 10, StarDist fluo in + StarDist HE out, counterfactual stride 10, bootstrap 2000, no test945",
+  "reference_stage25b_e20": {
+    "mean_location_F1": 0.5195650907296037,
+    "mean_location_precision": 0.9920123856381121,
+    "mean_location_recall": 0.3583673334665185,
+    "mean_median_centroid_distance_px": 1.5006936760168488,
+    "mean_saturated_fraction": 0.00017301872293785136,
+    "counterfactual_pass_rate": 1.0
+  },
+  "arms": {
+    "control": {
+      "checkpoint": "/home/bikash/kaggle_out_r1_reverse/checkpoints/dapi2he_r1_512_control/checkpoint_epoch4.pt",
+      "checkpoint_sha256": "0236e2290db7c1ebdca477b314734325d6eb31420eda55f1bd797eefb4020fda",
+      "input": "dapi",
+      "mean_location_F1": 0.5878016080991848,
+      "location_F1_ci95": [
+        0.5639814857530584,
+        0.6113618717297548
+      ],
+      "mean_location_precision": 0.9878464821811724,
+      "mean_location_recall": 0.4221293229706611,
+      "mean_median_centroid_distance_px": 1.5019333683078122,
+      "mean_gt_he_location_F1": 0.606259477244744,
+      "mean_saturated_fraction": 0.07255038508662469,
+      "blank_output_rate": 0.0,
+      "counterfactual_n": 7,
+      "counterfactual_pass_rate": 1.0,
+      "patches_sat_gt_50pct": 3,
+      "json": "docs/tranche_b_r1/reverse_control_e4_val63_1024.json"
+    },
+    "panck": {
+      "checkpoint": "/home/bikash/kaggle_out_r1_reverse/checkpoints/dapi2he_r1_512_panck/checkpoint_epoch4.pt",
+      "checkpoint_sha256": "fe72add1a8b1a2daf9c7f0ce2c5493486b14096bd9fbdbfc7e03fd1004ddf54c",
+      "input": "dapi + mihc[0] (aligned panCK)",
+      "mean_location_F1": 0.5951756709259558,
+      "location_F1_ci95": [
+        0.5715038065183455,
+        0.6198257329978574
+      ],
+      "mean_location_precision": 0.986039738753604,
+      "mean_location_recall": 0.429817156784971,
+      "mean_median_centroid_distance_px": 1.570515143174708,
+      "mean_gt_he_location_F1": 0.6122516962307281,
+      "mean_saturated_fraction": 0.002102624802362351,
+      "blank_output_rate": 0.0,
+      "counterfactual_n": 7,
+      "counterfactual_pass_rate": 1.0,
+      "patches_sat_gt_50pct": 0,
+      "json": "docs/tranche_b_r1/reverse_panck_e4_val63_1024.json"
+    },
+    "sham": {
+      "checkpoint": "/home/bikash/kaggle_out_r1_reverse/checkpoints/dapi2he_r1_512_sham/checkpoint_epoch4.pt",
+      "checkpoint_sha256": "7ad46d89968a3c72b434b55b6d7f367b631db427d4005d2f7bbd9b655617cf86",
+      "input": "dapi + mihc[0] (index+1 sham)",
+      "mean_location_F1": 0.5911767256498461,
+      "location_F1_ci95": [
+        0.5717842147759706,
+        0.61172482106629
+      ],
+      "mean_location_precision": 0.9839765470079697,
+      "mean_location_recall": 0.42568833772836184,
+      "mean_median_centroid_distance_px": 1.4819462263142695,
+      "mean_gt_he_location_F1": 0.6116037399833768,
+      "mean_saturated_fraction": 0.008460832020593067,
+      "blank_output_rate": 0.0,
+      "counterfactual_n": 7,
+      "counterfactual_pass_rate": 1.0,
+      "patches_sat_gt_50pct": 0,
+      "json": "docs/tranche_b_r1/reverse_sham_e4_val63_1024.json"
+    }
+  },
+  "verdict": "NO_PANCK_INFORMATION_GAIN; DO_NOT_PROMOTE",
+  "note": "panck 0.5952 vs sham 0.5912 vs control 0.5878; all location-F1 CIs overlap. A mismatched-channel sham matches real aligned panCK, so the extra channel conveys no measurable H&E information. Control has 3/63 patches >50% saturated; panck/sham are clean, but that difference cannot be attributed to panCK because sham is equally clean. Reverse remains DAPI-conditioned H&E-like visualization, not recovered H&E."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "bikasash/he-dapi-tranche-b-r1-reverse-512",
+  "title": "he-dapi tranche b r1 reverse 512",
+  "code_file": "train_r1_reverse_512.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "bikasash/he-dapi-code-r1",
+    "bikasash/hemit-dapi-1024-ch0-macenko",
+    "bikasash/he-dapi-dapi2he-stage25b-best-seed"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

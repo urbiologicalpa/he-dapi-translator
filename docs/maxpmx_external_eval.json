@@ -1,0 +1,6 @@
+{
+ "source": "maxpmx/dataset_dapi-he",
+ "license": "apache-2.0",
+ "note": "source-grouped external OOD screen; groups disjoint from each other; cap 6 patches/group; do not use these groups for training",
+ "groups": {}
+}

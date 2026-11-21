@@ -1,0 +1,35 @@
+{
+  "kernel": "bikasash/he-dapi-m2cal-512",
+  "version": 1,
+  "runtime_seconds": 3568,
+  "runtime_t4h": 0.9911,
+  "seed_sha256": "a6e1fc074a2ef7d5f405a5637634e9f57f9a7317c41f397a19480de7ec7bd2f3",
+  "code_bundle_sha256": "80a1396ef034920f5ee3198dc645a77e2b5af0c3e3ff363334725c0372e5427f",
+  "eval_protocol": {
+    "h5": "data/processed/hemit_val_registered_1024.h5",
+    "num": 630,
+    "sample_stride": 10,
+    "patch_size": 1024,
+    "detector": "stardist",
+    "bootstrap": 2000
+  },
+  "verdict": "DO_NOT_PROMOTE",
+  "files": {
+    "m2_e1_centerprior_val1024.json": "bc637463c9ef4fe14ed4237d1b2f8eccea3664a1ad38c015a1abe29a332fa68c",
+    "m2_e1_fullprior_val1024.json": "05182b0c05b829d27357a70ccf8d439c5b638c87bfba876f4246eda71e70e164",
+    "m2_e2_fullprior_val1024.json": "6ac2ea2b31558a81be5706fc1f22a664e026c6b184cb4cb8bbf38ac4a8134039",
+    "m2_e3_centerprior_val1024.json": "155c44bc28e055dc954cbc32185bd11e7934ee79ea43619235cb24a2b368d2c2",
+    "m2_e3_fullprior_val1024.json": "01472acbd91097a2eb6ff629aae00d5145d3afeb3092fa6efeca61ccd7ff780e",
+    "m2_e4_fullprior_val1024.json": "598156467e33171259e241e996a61c4f2b41ba2c0b6884f10e99e2f6c6f4e25c",
+    "m2_e5_centerprior_val1024.json": "fcff7781351738ac12e395de3b8302ad0b95179a25fc5e01f1182b54201e505a",
+    "m2_e5_fullprior_val1024.json": "66b40ed26c4fc104055ea0553656960a2259713e702718e2387f76cfc08a0871",
+    "m2_e6_fullprior_val1024.json": "d7eb1ce703d12d50d55556f55fa02fe548ba449f5d18921b69892c5c702655a3",
+    "m2_e7_fullprior_val1024.json": "d181ea1c48859c669006909f0042397fbd384d6d9205e7fd3c840b054272191b",
+    "m2_e8_fullprior_val1024.json": "406b14c574fec14d3e6251e3249101bf3f3a902f06470d7ec4e6bdd18691de05",
+    "hemit_dapi_m2cal_512.yaml": "edec75da7e86f408f4fdf5eaf80271f2ef4e9dc4fc051eb589f6bcd0059734c7",
+    "train_m2cal_512.py": "a2f59c705330f98da39f71d8488d5077a233cf45b08ada4429c084be3f95593c",
+    "threshold_diagnosis.json": "145c11ae2b4075073dc6963b9bfc6dc1fc61d06a3ea406d82a8da70a7fbabe29",
+    "threshold_nms_diagnosis.json": "2fc747d9c6cf748378eb52851bee651a3f6a8615f1219c687241be3a89c26fde"
+  },
+  "diagnosis": "docs/research/M2_THRESHOLD_DIAGNOSIS.md"
+}

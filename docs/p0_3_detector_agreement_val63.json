@@ -1,0 +1,585 @@
+{
+  "timestamp_utc": "2026-11-09T07:02:13.612264+00:00",
+  "h5": "data/processed/hemit_val_512.h5",
+  "n": 63,
+  "protocol": "val stride 10 (val63); real DAPI only",
+  "otsu_mean": 199.68253968253967,
+  "stardist_mean": 200.22222222222223,
+  "mean_abs_count_diff": 29.77777777777778,
+  "median_abs_count_diff": 23.0,
+  "count_pearson": 0.9398809370715694,
+  "mean_loc_f1": 0.7328526115188906,
+  "mean_loc_precision": 0.7692149957032379,
+  "mean_loc_recall": 0.7171970672775819,
+  "stardist_lower_than_otsu_patches": 20,
+  "interpretation": "Automated detector-agreement check on real DAPI. Not ground truth and not a substitute for the human scoring sheet; if agreement is low the evaluator ceiling is suspect.",
+  "rows": [
+    {
+      "index": 0,
+      "otsu": 92,
+      "stardist": 115,
+      "loc_tp": 72,
+      "loc_precision": 0.782608695652174,
+      "loc_recall": 0.6260869565217392,
+      "loc_f1": 0.6956521739130436
+    },
+    {
+      "index": 10,
+      "otsu": 10,
+      "stardist": 15,
+      "loc_tp": 7,
+      "loc_precision": 0.7,
+      "loc_recall": 0.4666666666666667,
+      "loc_f1": 0.56
+    },
+    {
+      "index": 20,
+      "otsu": 131,
+      "stardist": 155,
+      "loc_tp": 107,
+      "loc_precision": 0.816793893129771,
+      "loc_recall": 0.6903225806451613,
+      "loc_f1": 0.7482517482517483
+    },
+    {
+      "index": 30,
+      "otsu": 63,
+      "stardist": 73,
+      "loc_tp": 57,
+      "loc_precision": 0.9047619047619048,
+      "loc_recall": 0.7808219178082192,
+      "loc_f1": 0.8382352941176471
+    },
+    {
+      "index": 40,
+      "otsu": 43,
+      "stardist": 53,
+      "loc_tp": 40,
+      "loc_precision": 0.9302325581395349,
+      "loc_recall": 0.7547169811320755,
+      "loc_f1": 0.8333333333333334
+    },
+    {
+      "index": 50,
+      "otsu": 163,
+      "stardist": 171,
+      "loc_tp": 138,
+      "loc_precision": 0.8466257668711656,
+      "loc_recall": 0.8070175438596491,
+      "loc_f1": 0.8263473053892216
+    },
+    {
+      "index": 60,
+      "otsu": 213,
+      "stardist": 232,
+      "loc_tp": 179,
+      "loc_precision": 0.8403755868544601,
+      "loc_recall": 0.771551724137931,
+      "loc_f1": 0.8044943820224719
+    },
+    {
+      "index": 70,
+      "otsu": 254,
+      "stardist": 312,
+      "loc_tp": 213,
+      "loc_precision": 0.8385826771653543,
+      "loc_recall": 0.6826923076923077,
+      "loc_f1": 0.7526501766784451
+    },
+    {
+      "index": 80,
+      "otsu": 226,
+      "stardist": 260,
+      "loc_tp": 177,
+      "loc_precision": 0.7831858407079646,
+      "loc_recall": 0.6807692307692308,
+      "loc_f1": 0.7283950617283951
+    },
+    {
+      "index": 90,
+      "otsu": 144,
+      "stardist": 209,
+      "loc_tp": 128,
+      "loc_precision": 0.8888888888888888,
+      "loc_recall": 0.6124401913875598,
+      "loc_f1": 0.725212464589235
+    },
+    {
+      "index": 100,
+      "otsu": 8,
+      "stardist": 5,
+      "loc_tp": 5,
+      "loc_precision": 0.625,
+      "loc_recall": 1.0,
+      "loc_f1": 0.7692307692307693
+    },
+    {
+      "index": 110,
+      "otsu": 4,
+      "stardist": 10,
+      "loc_tp": 4,
+      "loc_precision": 1.0,
+      "loc_recall": 0.4,
+      "loc_f1": 0.5714285714285715
+    },
+    {
+      "index": 120,
+      "otsu": 9,
+      "stardist": 15,
+      "loc_tp": 9,
+      "loc_precision": 1.0,
+      "loc_recall": 0.6,
+      "loc_f1": 0.7499999999999999
+    },
+    {
+      "index": 130,
+      "otsu": 202,
+      "stardist": 190,
+      "loc_tp": 163,
+      "loc_precision": 0.8109452736318408,
+      "loc_recall": 0.8578947368421053,
+      "loc_f1": 0.8337595907928389
+    },
+    {
+      "index": 140,
+      "otsu": 216,
+      "stardist": 203,
+      "loc_tp": 156,
+      "loc_precision": 0.7222222222222222,
+      "loc_recall": 0.7684729064039408,
+      "loc_f1": 0.7446300715990453
+    },
+    {
+      "index": 150,
+      "otsu": 247,
+      "stardist": 229,
+      "loc_tp": 184,
+      "loc_precision": 0.7449392712550608,
+      "loc_recall": 0.8034934497816594,
+      "loc_f1": 0.773109243697479
+    },
+    {
+      "index": 160,
+      "otsu": 181,
+      "stardist": 185,
+      "loc_tp": 138,
+      "loc_precision": 0.7624309392265194,
+      "loc_recall": 0.745945945945946,
+      "loc_f1": 0.7540983606557378
+    },
+    {
+      "index": 170,
+      "otsu": 189,
+      "stardist": 215,
+      "loc_tp": 146,
+      "loc_precision": 0.7724867724867724,
+      "loc_recall": 0.6790697674418604,
+      "loc_f1": 0.7227722772277227
+    },
+    {
+      "index": 180,
+      "otsu": 107,
+      "stardist": 137,
+      "loc_tp": 93,
+      "loc_precision": 0.8691588785046729,
+      "loc_recall": 0.6788321167883211,
+      "loc_f1": 0.762295081967213
+    },
+    {
+      "index": 190,
+      "otsu": 571,
+      "stardist": 362,
+      "loc_tp": 375,
+      "loc_precision": 0.6578947368421053,
+      "loc_recall": 1.0359116022099448,
+      "loc_f1": 0.8047210300429185
+    },
+    {
+      "index": 200,
+      "otsu": 496,
+      "stardist": 388,
+      "loc_tp": 363,
+      "loc_precision": 0.7318548387096774,
+      "loc_recall": 0.9355670103092784,
+      "loc_f1": 0.8212669683257918
+    },
+    {
+      "index": 210,
+      "otsu": 417,
+      "stardist": 333,
+      "loc_tp": 297,
+      "loc_precision": 0.7122302158273381,
+      "loc_recall": 0.8918918918918919,
+      "loc_f1": 0.7919999999999999
+    },
+    {
+      "index": 220,
+      "otsu": 389,
+      "stardist": 304,
+      "loc_tp": 260,
+      "loc_precision": 0.6683804627249358,
+      "loc_recall": 0.8552631578947368,
+      "loc_f1": 0.7503607503607505
+    },
+    {
+      "index": 230,
+      "otsu": 386,
+      "stardist": 318,
+      "loc_tp": 282,
+      "loc_precision": 0.7305699481865285,
+      "loc_recall": 0.8867924528301887,
+      "loc_f1": 0.8011363636363638
+    },
+    {
+      "index": 240,
+      "otsu": 252,
+      "stardist": 241,
+      "loc_tp": 180,
+      "loc_precision": 0.7142857142857143,
+      "loc_recall": 0.7468879668049793,
+      "loc_f1": 0.7302231237322514
+    },
+    {
+      "index": 250,
+      "otsu": 197,
+      "stardist": 208,
+      "loc_tp": 146,
+      "loc_precision": 0.7411167512690355,
+      "loc_recall": 0.7019230769230769,
+      "loc_f1": 0.7209876543209877
+    },
+    {
+      "index": 260,
+      "otsu": 24,
+      "stardist": 30,
+      "loc_tp": 19,
+      "loc_precision": 0.7916666666666666,
+      "loc_recall": 0.6333333333333333,
+      "loc_f1": 0.7037037037037038
+    },
+    {
+      "index": 270,
+      "otsu": 38,
+      "stardist": 73,
+      "loc_tp": 27,
+      "loc_precision": 0.7105263157894737,
+      "loc_recall": 0.3698630136986301,
+      "loc_f1": 0.48648648648648646
+    },
+    {
+      "index": 280,
+      "otsu": 229,
+      "stardist": 255,
+      "loc_tp": 170,
+      "loc_precision": 0.74235807860262,
+      "loc_recall": 0.6666666666666666,
+      "loc_f1": 0.7024793388429752
+    },
+    {
+      "index": 290,
+      "otsu": 482,
+      "stardist": 378,
+      "loc_tp": 348,
+      "loc_precision": 0.7234927234927235,
+      "loc_recall": 0.9206349206349206,
+      "loc_f1": 0.8102444703143189
+    },
+    {
+      "index": 300,
+      "otsu": 233,
+      "stardist": 245,
+      "loc_tp": 196,
+      "loc_precision": 0.8412017167381974,
+      "loc_recall": 0.8,
+      "loc_f1": 0.8200836820083682
+    },
+    {
+      "index": 310,
+      "otsu": 199,
+      "stardist": 213,
+      "loc_tp": 166,
+      "loc_precision": 0.8341708542713567,
+      "loc_recall": 0.7793427230046949,
+      "loc_f1": 0.8058252427184466
+    },
+    {
+      "index": 320,
+      "otsu": 231,
+      "stardist": 236,
+      "loc_tp": 183,
+      "loc_precision": 0.7922077922077922,
+      "loc_recall": 0.7754237288135594,
+      "loc_f1": 0.7837259100642399
+    },
+    {
+      "index": 330,
+      "otsu": 181,
+      "stardist": 191,
+      "loc_tp": 133,
+      "loc_precision": 0.7348066298342542,
+      "loc_recall": 0.6963350785340314,
+      "loc_f1": 0.7150537634408602
+    },
+    {
+      "index": 340,
+      "otsu": 207,
+      "stardist": 214,
+      "loc_tp": 177,
+      "loc_precision": 0.855072463768116,
+      "loc_recall": 0.8271028037383178,
+      "loc_f1": 0.8408551068883611
+    },
+    {
+      "index": 350,
+      "otsu": 191,
+      "stardist": 194,
+      "loc_tp": 145,
+      "loc_precision": 0.7591623036649214,
+      "loc_recall": 0.7474226804123711,
+      "loc_f1": 0.7532467532467532
+    },
+    {
+      "index": 360,
+      "otsu": 83,
+      "stardist": 105,
+      "loc_tp": 69,
+      "loc_precision": 0.8313253012048193,
+      "loc_recall": 0.6571428571428571,
+      "loc_f1": 0.7340425531914894
+    },
+    {
+      "index": 370,
+      "otsu": 88,
+      "stardist": 96,
+      "loc_tp": 69,
+      "loc_precision": 0.7840909090909091,
+      "loc_recall": 0.71875,
+      "loc_f1": 0.75
+    },
+    {
+      "index": 380,
+      "otsu": 226,
+      "stardist": 180,
+      "loc_tp": 156,
+      "loc_precision": 0.6902654867256637,
+      "loc_recall": 0.8666666666666667,
+      "loc_f1": 0.768472906403941
+    },
+    {
+      "index": 390,
+      "otsu": 260,
+      "stardist": 233,
+      "loc_tp": 172,
+      "loc_precision": 0.6615384615384615,
+      "loc_recall": 0.7381974248927039,
+      "loc_f1": 0.6977687626774847
+    },
+    {
+      "index": 400,
+      "otsu": 171,
+      "stardist": 202,
+      "loc_tp": 125,
+      "loc_precision": 0.7309941520467836,
+      "loc_recall": 0.6188118811881188,
+      "loc_f1": 0.6702412868632708
+    },
+    {
+      "index": 410,
+      "otsu": 161,
+      "stardist": 211,
+      "loc_tp": 117,
+      "loc_precision": 0.7267080745341615,
+      "loc_recall": 0.5545023696682464,
+      "loc_f1": 0.6290322580645161
+    },
+    {
+      "index": 420,
+      "otsu": 185,
+      "stardist": 203,
+      "loc_tp": 129,
+      "loc_precision": 0.6972972972972973,
+      "loc_recall": 0.6354679802955665,
+      "loc_f1": 0.6649484536082474
+    },
+    {
+      "index": 430,
+      "otsu": 214,
+      "stardist": 210,
+      "loc_tp": 146,
+      "loc_precision": 0.6822429906542056,
+      "loc_recall": 0.6952380952380952,
+      "loc_f1": 0.6886792452830188
+    },
+    {
+      "index": 440,
+      "otsu": 245,
+      "stardist": 220,
+      "loc_tp": 153,
+      "loc_precision": 0.6244897959183674,
+      "loc_recall": 0.6954545454545454,
+      "loc_f1": 0.6580645161290323
+    },
+    {
+      "index": 450,
+      "otsu": 183,
+      "stardist": 190,
+      "loc_tp": 147,
+      "loc_precision": 0.8032786885245902,
+      "loc_recall": 0.7736842105263158,
+      "loc_f1": 0.7882037533512064
+    },
+    {
+      "index": 460,
+      "otsu": 176,
+      "stardist": 202,
+      "loc_tp": 147,
+      "loc_precision": 0.84,
+      "loc_recall": 0.7277227722772277,
+      "loc_f1": 0.779840848806366
+    },
+    {
+      "index": 470,
+      "otsu": 181,
+      "stardist": 195,
+      "loc_tp": 155,
+      "loc_precision": 0.856353591160221,
+      "loc_recall": 0.7948717948717948,
+      "loc_f1": 0.824468085106383
+    },
+    {
+      "index": 480,
+      "otsu": 222,
+      "stardist": 268,
+      "loc_tp": 197,
+      "loc_precision": 0.8914027149321267,
+      "loc_recall": 0.7350746268656716,
+      "loc_f1": 0.8057259713701431
+    },
+    {
+      "index": 490,
+      "otsu": 268,
+      "stardist": 274,
+      "loc_tp": 216,
+      "loc_precision": 0.8089887640449438,
+      "loc_recall": 0.7883211678832117,
+      "loc_f1": 0.798521256931608
+    },
+    {
+      "index": 500,
+      "otsu": 269,
+      "stardist": 245,
+      "loc_tp": 198,
+      "loc_precision": 0.7388059701492538,
+      "loc_recall": 0.8081632653061225,
+      "loc_f1": 0.7719298245614035
+    },
+    {
+      "index": 510,
+      "otsu": 253,
+      "stardist": 291,
+      "loc_tp": 193,
+      "loc_precision": 0.7628458498023716,
+      "loc_recall": 0.6632302405498282,
+      "loc_f1": 0.7095588235294118
+    },
+    {
+      "index": 520,
+      "otsu": 215,
+      "stardist": 256,
+      "loc_tp": 153,
+      "loc_precision": 0.7116279069767442,
+      "loc_recall": 0.59765625,
+      "loc_f1": 0.6496815286624205
+    },
+    {
+      "index": 530,
+      "otsu": 230,
+      "stardist": 256,
+      "loc_tp": 161,
+      "loc_precision": 0.7,
+      "loc_recall": 0.62890625,
+      "loc_f1": 0.6625514403292181
+    },
+    {
+      "index": 540,
+      "otsu": 296,
+      "stardist": 263,
+      "loc_tp": 206,
+      "loc_precision": 0.6959459459459459,
+      "loc_recall": 0.7832699619771863,
+      "loc_f1": 0.7370304114490162
+    },
+    {
+      "index": 550,
+      "otsu": 305,
+      "stardist": 278,
+      "loc_tp": 212,
+      "loc_precision": 0.6950819672131148,
+      "loc_recall": 0.762589928057554,
+      "loc_f1": 0.7272727272727274
+    },
+    {
+      "index": 560,
+      "otsu": 311,
+      "stardist": 299,
+      "loc_tp": 231,
+      "loc_precision": 0.7427652733118971,
+      "loc_recall": 0.7725752508361204,
+      "loc_f1": 0.7573770491803279
+    },
+    {
+      "index": 570,
+      "otsu": 76,
+      "stardist": 115,
+      "loc_tp": 58,
+      "loc_precision": 0.7631578947368421,
+      "loc_recall": 0.5043478260869565,
+      "loc_f1": 0.6073298429319371
+    },
+    {
+      "index": 580,
+      "otsu": 214,
+      "stardist": 260,
+      "loc_tp": 170,
+      "loc_precision": 0.794392523364486,
+      "loc_recall": 0.6538461538461539,
+      "loc_f1": 0.7172995780590717
+    },
+    {
+      "index": 590,
+      "otsu": 47,
+      "stardist": 79,
+      "loc_tp": 32,
+      "loc_precision": 0.6808510638297872,
+      "loc_recall": 0.4050632911392405,
+      "loc_f1": 0.5079365079365079
+    },
+    {
+      "index": 600,
+      "otsu": 70,
+      "stardist": 99,
+      "loc_tp": 47,
+      "loc_precision": 0.6714285714285714,
+      "loc_recall": 0.47474747474747475,
+      "loc_f1": 0.5562130177514792
+    },
+    {
+      "index": 610,
+      "otsu": 186,
+      "stardist": 205,
+      "loc_tp": 141,
+      "loc_precision": 0.7580645161290323,
+      "loc_recall": 0.6878048780487804,
+      "loc_f1": 0.7212276214833759
+    },
+    {
+      "index": 620,
+      "otsu": 220,
+      "stardist": 212,
+      "loc_tp": 162,
+      "loc_precision": 0.7363636363636363,
+      "loc_recall": 0.7641509433962265,
+      "loc_f1": 0.7500000000000001
+    }
+  ]
+}

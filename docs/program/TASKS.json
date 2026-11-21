@@ -2,9 +2,9 @@
   "program": "he-dapi-translator",
   "stage": "Stage 3",
   "blueprint": "docs/STAGE_3_BLUEPRINT.md",
-  "updated_utc": "2026-11-18T05:24:24Z",
+  "updated_utc": "2026-11-21T04:35:00Z",
   "gpu_budget_t4h": 9,
-  "gpu_used_t4h": 0,
+  "gpu_used_t4h": 3.82,
   "wip_limit_per_role": 1,
   "owners": [
     "program-manager",
@@ -246,32 +246,46 @@
       "title": "M1 soft-prior launch on Kaggle T4 (<=3 T4h) with monitor and pre-registered stop rules",
       "owner": "ml-engineer",
       "priority": 1,
-      "status": "todo",
+      "status": "done",
       "deps": [
         "S1-004",
         "S2-002",
         "S2-003"
       ],
       "gate": "H3 approved; preflight SAFE; bundle/kernel SHAs; per-epoch checkpoints",
-      "evidence": [],
-      "blocker": "H3 pending",
-      "started_utc": null,
-      "updated_utc": "2026-11-17T14:02:00Z"
+      "evidence": [
+        "H3 approved 2026-11-18T05:26Z",
+        "code bundle sha256 e8822ea6ecf4f6e3bb23c9cdd693c9f0c8c3d6094114e3d8be97acdc2211c18b",
+        "kernel bikasash/he-dapi-softprior-512 v1 queued 2026-11-18T09:05Z; COMPLETE 2026-11-18T11:39:17Z",
+        "16/16 epochs, 2.08 T4h of 3 cap; output pulled /home/bikash/kaggle_softprior_output (1.5 GB)",
+        "best pixel e14 score 0.0502; all 16 checkpoints retained"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-18T05:27:17Z",
+      "updated_utc": "2026-11-18T15:35:00Z"
     },
     {
       "id": "S2-005",
       "title": "M1 object evaluation on registered val1024 StarDist and verdict vs gate v2",
       "owner": "eval-auditor",
       "priority": 1,
-      "status": "todo",
+      "status": "done",
       "deps": [
         "S2-004"
       ],
       "gate": "PROMOTE_CANDIDATE or DO_NOT_PROMOTE; no threshold changes; artifacts hashed",
-      "evidence": [],
+      "evidence": [
+        "all 16 checkpoints object re-ranked on registered val1024 StarDist, bootstrap 2000",
+        "evaluator bug fixed: 512 prior is a center crop of 1024; --he-nuclei-h5 center-pads, 15 tests pass",
+        "best e1 micro F1 0.3089 vs gate 0.3256; count 0.4340 > 0.30; density 0.7865 < 0.90; split 0.0730 > 0.0640",
+        "every center-prior epoch fails count and density; no center-prior checkpoint can pass",
+        "post-hoc full-field 1024 prior sensitivity (e1/e2/e3/e4/e5/e14): e1 F1 0.3480 and density 0.9125 pass, but count 0.4830 and split 0.0789 fail; verdict unchanged",
+        "docs/research/M1_SOFTPRIOR_RESULT.md; result sha256 aa4d95519f7885b89027849b4572d05e90e1b0ea986185e7fc4415d6d919d104",
+        "verdict DO_NOT_PROMOTE; legacy remains control"
+      ],
       "blocker": null,
-      "started_utc": null,
-      "updated_utc": "2026-11-17T14:02:00Z"
+      "started_utc": "2026-11-18T12:00:00Z",
+      "updated_utc": "2026-11-18T15:35:00Z"
     },
     {
       "id": "S2-006",
@@ -287,6 +301,232 @@
       "blocker": "H1 pending",
       "started_utc": null,
       "updated_utc": "2026-11-17T14:02:00Z"
+    },
+    {
+      "id": "S3-001",
+      "title": "M2-CAL pre-registration, code/seed upload, and one <=2 T4h Kaggle launch",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S2-005"
+      ],
+      "gate": "Pre-registered in docs/M2_LAUNCH.md; SAFE preflight; code bundle and seed SHAs; kernel pushed; per-epoch checkpoints",
+      "evidence": [
+        "config sha256 edec75da7e86f408f4fdf5eaf80271f2ef4e9dc4fc051eb589f6bcd0059734c7",
+        "code bundle sha256 80a1396ef034920f5ee3198dc645a77e2b5af0c3e3ff363334725c0372e5427f",
+        "runner sha256 a2f59c705330f98da39f71d8488d5077a233cf45b08ada4429c084be3f95593c",
+        "seed M1 e1 sha256 a6e1fc074a2ef7d5f405a5637634e9f57f9a7317c41f397a19480de7ec7bd2f3",
+        "local ForegroundMassLoss test + 2-step CPU smoke PASS",
+        "SAFE preflight 2026-11-19T05:20:31Z",
+        "kernel bikasash/he-dapi-m2cal-512 v1 RUNNING 2026-11-19T05:23Z",
+        "early log seed SHA matched a6e1fc07..., 4ch CUDA, 63 val",
+        "kernel COMPLETE 8/8, 3568 s = 0.99 T4h; output /home/bikash/kaggle_m2cal_output (832 MB)"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-19T05:20:00Z",
+      "updated_utc": "2026-11-19T07:40:00Z"
+    },
+    {
+      "id": "S3-002",
+      "title": "M2-CAL object evaluation on registered val1024 (full-field prior primary) and gate verdict",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-001"
+      ],
+      "gate": "All 8 checkpoints scored; full-field and 512-prior results reported; PROMOTE_CANDIDATE or DO_NOT_PROMOTE; no threshold changes",
+      "evidence": [
+        "correct protocol val1024 --num 630 --sample-stride 10 --patch-size 1024",
+        "corrected first-63 full-field run invalid: 56/63 priors blank; M1 table corrected",
+        "best F1 e1 0.3587, count 0.3695, density 0.9161, split 0.0714, merge 0.0665, p99 47.63",
+        "best count e5 0.3382 but F1 0.3107; no epoch passes all gate v2 thresholds",
+        "docs/research/M2_CAL_RESULT.md; verdict DO_NOT_PROMOTE"
+      ],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-19T07:40:00Z"
+    },
+    {
+      "id": "S3-003",
+      "title": "CPU detector threshold diagnosis for M2-CAL count/split/merge",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-002"
+      ],
+      "gate": "Exploratory only; no gate change; report whether a fixed operating point passes",
+      "evidence": [
+        "e1 p0.7: F1 .399 count .202 density .955 split .036 merge .0884 fail",
+        "e5 p0.5: count .284 split .0576 merge .0627 pass but F1 .316 fail",
+        "NMS .5-.7 changes merge <0.01; no operating point passes",
+        "docs/research/M2_THRESHOLD_DIAGNOSIS.md"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-19T07:45:00Z",
+      "updated_utc": "2026-11-19T08:25:00Z"
+    },
+    {
+      "id": "S3-004",
+      "title": "Assess micro-sam and alphaXiv/OpenResearch for strategic placement in the Stage 3 product/research roadmap",
+      "owner": "research-lead",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-003"
+      ],
+      "gate": "Written assessment with fit matrix, licensing/install constraints, experiment queue, and explicit gate-integrity rules",
+      "evidence": [
+        "docs/research/TOOLING_STRATEGY.md",
+        "micro-sam 2.0.1 MIT, SAM2/torch>=2.5/napari; PathoSAM v1 histopathology; CPU/8GB constraint",
+        "OpenResearch CLI 0.2.28 unmanaged at ~/.local/openresearch-cli/orx; telemetry off; OpenCode skill installed",
+        "literature: micro-sam \u03bcSAM2, StarDist robustness, MaskMerge, GDBA-Net",
+        "decision: micro-sam offline/secondary, not gate; OpenResearch literature/sidecar, no Kaggle backend"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-20T03:20:00Z",
+      "updated_utc": "2026-11-20T04:10:00Z"
+    },
+    {
+      "id": "S3-005",
+      "title": "Pre-register and implement M2b-SEP internal watershed separation target/loss; CPU smoke",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-004"
+      ],
+      "gate": "One new mechanism vs M2; gates/config/seed/stop rules frozen; focused tests and real-data smoke pass",
+      "evidence": [
+        "docs/M2B_LAUNCH.md",
+        "config sha256 b4e79ae2ddf7cc6c5eb5e220c960473a6454175e362b66adea863cf7129dc6e8",
+        "runner sha256 de695b725f5b8489edc180fba1507c918fc9aa0b54aebcc25fe1023c2df25bee",
+        "nuclei_aux_targets return_separation; AuxNucleiHead 4ch; InstanceNucleiLoss separation_logit",
+        "focused 6 passed; full suite 146 passed 1 skipped 4 deselected",
+        "smoke instance 2.3282 count 0.0853; val L1 0.0166 SSIM 0.8486",
+        "code bundle sha256 99c37ef605e29edb2a1ecbb3061a91feaa1329f7d76e76dd9c7198b56db3d721 (67 entries)"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-20T03:30:00Z",
+      "updated_utc": "2026-11-20T04:10:00Z"
+    },
+    {
+      "id": "S3-006",
+      "title": "Launch M2b-SEP on Kaggle T4 (<=1.5 T4h) after SAFE preflight; evaluate all 6 checkpoints",
+      "owner": "kaggle-ops",
+      "priority": 1,
+      "status": "in_progress",
+      "deps": [
+        "S3-005"
+      ],
+      "gate": "SAFE preflight; code bundle/seed SHAs recorded; one T4 kernel; corrected val1024/stride-10 eval; gate v2 verdict",
+      "evidence": [
+        "preflight 2026-11-21T03:22:10Z SAFE: SwapFree 1024MB, C: 16783MB",
+        "code dataset version uploaded with bundle sha256 99c37ef6 (67 entries); m2b config confirmed",
+        "kernel bikasash/he-dapi-m2b-sep-512 v1 pushed 2026-11-21T03:22Z; status RUNNING",
+        "monitor pid 2192 log logs/kaggle_m2b_monitor.log; output target /home/bikash/kaggle_m2b_output",
+        "budget before run 3.07/9 used; 5.93 remaining; cap 1.5 T4h",
+        "kernel COMPLETE 2026-11-21T04:08Z, 2708s = 0.75 T4h (cap 1.5)",
+        "pulled 6 checkpoints + best/last to /home/bikash/kaggle_m2b_output",
+        "eval running pid 3648: all 6 full-field val1024/stride-10 StarDist; logs/m2b_eval",
+        "budget 3.82/9 used; 5.18 remaining"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-21T03:22:00Z",
+      "updated_utc": "2026-11-21T04:16:00Z"
+    },
+    {
+      "id": "S3-007",
+      "title": "Commit and push pending Stage 3 code/docs under H6 (exclude data, logs, checkpoints, secrets); second commit for M2b results after verdict",
+      "owner": "program-manager",
+      "priority": 1,
+      "status": "todo",
+      "deps": [
+        "S3-006"
+      ],
+      "gate": "H6 approved; no data/logs/checkpoints/secrets staged; tests/lint not regressed",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-21T04:35:00Z"
+    },
+    {
+      "id": "S3-008",
+      "title": "Post-M2b decision memo: choose M3 capacity arm only with monotone object-progress evidence, otherwise M4 data audit",
+      "owner": "research-lead",
+      "priority": 1,
+      "status": "todo",
+      "deps": [
+        "S3-006"
+      ],
+      "gate": "All 6 M2b epochs evaluated; decision cites pre-registered gate v2; no post-hoc threshold change",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-21T04:35:00Z"
+    },
+    {
+      "id": "S3-009",
+      "title": "Host safety QA before next launch: full fast suite, secret scan, preflight, budget check",
+      "owner": "host-safety-qa",
+      "priority": 1,
+      "status": "todo",
+      "deps": [
+        "S3-006"
+      ],
+      "gate": "Tests pass; secret scan clean; preflight SAFE; no active GPU run",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-21T04:35:00Z"
+    },
+    {
+      "id": "S3-010",
+      "title": "Sync TRACKER, progress.json, R-011 registry, CLAIMS C0/C1/C3, model-card addendum after M2b verdict",
+      "owner": "claims-docs-officer",
+      "priority": 2,
+      "status": "todo",
+      "deps": [
+        "S3-006"
+      ],
+      "gate": "Docs consistent; claims do not exceed evidence; no public performance claim",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-11-21T04:35:00Z"
+    },
+    {
+      "id": "S3-011",
+      "title": "M4 data audit (0 GPU): label-noise and source-stratified error audit; registration provenance check",
+      "owner": "data-engineer",
+      "priority": 1,
+      "status": "todo",
+      "deps": [
+        "S3-008"
+      ],
+      "gate": "Runs only if S3-008 selects M4; artifact hashes and per-source strata reported",
+      "evidence": [],
+      "blocker": "Conditional on S3-008 decision",
+      "started_utc": null,
+      "updated_utc": "2026-11-21T04:35:00Z"
+    },
+    {
+      "id": "S3-012",
+      "title": "M3 capacity arm pre-registration/implementation (<=3 T4h) only if S3-008 cites monotone object-progress evidence",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "todo",
+      "deps": [
+        "S3-008",
+        "S3-009"
+      ],
+      "gate": "Pre-registered config/bundle/seed/gate/stop rules; CPU smoke; H3-equivalent approval",
+      "evidence": [],
+      "blocker": "Conditional on S3-008 decision",
+      "started_utc": null,
+      "updated_utc": "2026-11-21T04:35:00Z"
     }
   ],
   "human_gates": [

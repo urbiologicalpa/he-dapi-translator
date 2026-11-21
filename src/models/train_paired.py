@@ -26,6 +26,7 @@ from .datasets import PairedHEMITDataset
 from .losses import (
     SSIMLoss, DISTSLoss, NucleiDiceLoss, ColorStatsLoss, GradientLoss,
     AuxNucleiHead, InstanceNucleiLoss, HENucleiPriorLoss,
+    ForegroundMassLoss,
 )
 
 
@@ -198,6 +199,7 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
     nuclei_accum = 0.0
     instance_accum = 0.0
     he_nuclei_accum = 0.0
+    count_accum = 0.0
     color_accum = 0.0
     grad_accum_loss = 0.0
     seen = 0
@@ -284,17 +286,24 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
                 loss_G_grad = losses["grad"](fake, target) if "grad" in losses else 0
                 loss_G_instance = 0
                 if aux_head is not None and aux_targets and "instance" in losses:
-                    fg_logit, centre_logit, boundary_logit = aux_head(fake)
+                    head_out = aux_head(fake)
+                    fg_logit, centre_logit, boundary_logit = head_out[:3]
+                    separation_logit = head_out[3] if len(head_out) > 3 else None
                     loss_G_instance = losses["instance"](
-                        fg_logit, centre_logit, boundary_logit, aux_targets)
+                        fg_logit, centre_logit, boundary_logit, aux_targets,
+                        separation_logit=separation_logit)
                 loss_G_he = 0
                 if "he_nuclei" in losses and "he_nuclei" in aux_targets:
                     loss_G_he = losses["he_nuclei"](fake, aux_targets["he_nuclei"])
+                loss_G_count = 0
+                if "count" in losses and "fg" in aux_targets:
+                    loss_G_count = losses["count"](fake, aux_targets["fg"])
                 loss_G = (weights["gan"]*loss_G_gan + weights["l1"]*loss_G_l1 +
                           weights["ssim"]*loss_G_ssim + weights["dists"]*loss_G_dists +
                           weights["nuclei"]*loss_G_nuclei + weights["color"]*loss_G_color +
                           weights["grad"]*loss_G_grad + weights["instance"]*loss_G_instance +
-                          weights["he_nuclei"]*loss_G_he)
+                          weights["he_nuclei"]*loss_G_he +
+                          weights["count"]*loss_G_count)
                 loss_G.backward()
             pending_g += 1
             if pending_g == grad_accum:
@@ -331,6 +340,10 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
                 pass
             try:
                 he_nuclei_accum += float(loss_G_he.item() if hasattr(loss_G_he, "item") else loss_G_he)
+            except Exception:
+                pass
+            try:
+                count_accum += float(loss_G_count.item() if hasattr(loss_G_count, "item") else loss_G_count)
             except Exception:
                 pass
             try:
@@ -380,6 +393,7 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
         "nuclei": nuclei_accum / denom,
         "instance": instance_accum / denom,
         "he_nuclei": he_nuclei_accum / denom,
+        "count": count_accum / denom,
         "color": color_accum / denom,
         "grad": grad_accum_loss / denom,
     }
@@ -521,11 +535,13 @@ def main():
         and direction == "he2dapi"
     )
     aux_targets = bool(data_cfg.get("aux_targets", False)) and use_instance
+    use_separation = use_instance and bool(data_cfg.get("aux_separation", False))
     use_he_nuclei = (
         float(loss_cfg.get("he_nuclei_weight", 0.0) or 0.0) > 0
         and direction == "he2dapi"
     )
     print(f"[DIRECTION] {direction} | instance_aux={use_instance} "
+          f"separation_aux={use_separation} "
           f"aux_targets={aux_targets} he_nuclei_prior={use_he_nuclei} "
           f"he_nuclei_as_input={he_nuclei_as_input}")
 
@@ -577,6 +593,7 @@ def main():
                             aux_centre_sigma=data_cfg.get("aux_centre_sigma",2.5),
                             aux_peak_min_distance=data_cfg.get("aux_peak_min_distance",3),
                             aux_fg_thresh=data_cfg.get("aux_fg_thresh"),
+                            aux_separation=use_separation,
                             he_nuclei_h5=data_cfg.get("he_nuclei_h5"),
                             he_nuclei_as_input=he_nuclei_as_input,
                             source_extra_channels=extra_channels or None,
@@ -636,11 +653,12 @@ def main():
     base_lr = float(train_cfg.get("lr", 2e-4))
     optimG = torch.optim.Adam(G.parameters(), lr=base_lr, betas=(0.5,0.999))
     optimD = torch.optim.Adam(D.parameters(), lr=base_lr, betas=(0.5,0.999))
-    aux_head = AuxNucleiHead(in_ch=out_ch).to(device) if use_instance else None
+    aux_head = AuxNucleiHead(in_ch=out_ch, separation=use_separation).to(device) if use_instance else None
     optimH = (torch.optim.Adam(aux_head.parameters(), lr=base_lr, betas=(0.5,0.999))
               if aux_head is not None else None)
     if aux_head is not None:
-        print("[INSTANCE] train-only aux head enabled (foreground/centre/boundary)")
+        print("[INSTANCE] train-only aux head enabled (foreground/centre/boundary"
+              f"{'/separation' if use_separation else ''})")
     # Losses - DISTS only when weighted; GPU is always allowed, CPU needs opt-in.
     use_dists = loss_cfg.get("dists_weight", 0.0) > 0 and (
         torch.cuda.is_available() or (train_cfg.get("dists_on_cpu", False) and args.optimize_for != "lowram")
@@ -663,7 +681,12 @@ def main():
             fg_weight=float(loss_cfg.get("instance_fg_weight", 1.0)),
             centre_weight=float(loss_cfg.get("instance_centre_weight", 1.0)),
             boundary_weight=float(loss_cfg.get("instance_boundary_weight", 0.5)),
+            separation_weight=float(loss_cfg.get("instance_separation_weight", 1.0)),
         ) if use_instance else None,
+        "count": ForegroundMassLoss(
+            thresh=float(loss_cfg.get("nuclei_thresh", 0.1)),
+            temperature=float(loss_cfg.get("nuclei_temp", 0.05)),
+        ) if float(loss_cfg.get("count_aux_weight", 0.0) or 0.0) > 0 else None,
         "he_nuclei": HENucleiPriorLoss(
             alpha=float(loss_cfg.get("he_nuclei_alpha", 0.7)),
             beta=float(loss_cfg.get("he_nuclei_beta", 0.3)),
@@ -683,6 +706,7 @@ def main():
         "grad": loss_cfg.get("grad_weight",0.0),
         "instance": loss_cfg.get("instance_aux_weight",0.0),
         "he_nuclei": loss_cfg.get("he_nuclei_weight",0.0),
+        "count": loss_cfg.get("count_aux_weight",0.0),
     }
 
     # Optional generator-only warm start (fresh optimizer/D/aux head). The
@@ -821,7 +845,7 @@ def main():
         # new dict form (g/d/components) — keep ckpt["loss"] as G for history continuity
         if isinstance(loss, dict):
             g_loss = loss["g"]
-            print(f"[Epoch {epoch+1}/{epochs}] G loss {g_loss:.4f} D loss {loss['d']:.4f} (gan {loss['gan']:.4f} l1 {loss['l1']:.4f} ssim {loss['ssim']:.4f} nuclei {loss['nuclei']:.4f} instance {loss.get('instance',0):.4f} he_nuclei {loss.get('he_nuclei',0):.4f} color {loss.get('color',0):.4f} grad {loss.get('grad',0):.4f})")
+            print(f"[Epoch {epoch+1}/{epochs}] G loss {g_loss:.4f} D loss {loss['d']:.4f} (gan {loss['gan']:.4f} l1 {loss['l1']:.4f} ssim {loss['ssim']:.4f} nuclei {loss['nuclei']:.4f} instance {loss.get('instance',0):.4f} he_nuclei {loss.get('he_nuclei',0):.4f} count {loss.get('count',0):.4f} color {loss.get('color',0):.4f} grad {loss.get('grad',0):.4f})")
         else:
             g_loss = float(loss)
             print(f"[Epoch {epoch+1}/{epochs}] G loss {g_loss:.4f}")

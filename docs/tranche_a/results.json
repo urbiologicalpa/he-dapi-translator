@@ -1,0 +1,125 @@
+{
+  "experiment": "tranche_a_forward_val63_1024",
+  "kernel": "bikasash/he-dapi-tranche-a-instance-512",
+  "kernel_version": 2,
+  "run_completed_utc": "2026-11-09T14:06:44Z",
+  "protocol": {
+    "h5": "data/processed/hemit_val_1024.h5",
+    "num": 63,
+    "sample_stride": 10,
+    "patch_size": 1024,
+    "detector": "stardist_2D_versatile_fluo",
+    "bootstrap": 2000,
+    "manifest_status": "UNMANIFESTED_OR_MISMATCH"
+  },
+  "candidates": {
+    "control_best": {
+      "checkpoint": "/home/bikash/kaggle_out_tranche_a/checkpoints/he2dapi_control_512/generator_best.pt",
+      "checkpoint_sha256": "00420345f34a20292c2233048e614a35d9556a337a742a2fa4c59345c609b1ed",
+      "micro_F1": 0.12253106674852342,
+      "mean_F1": 0.11051498788106053,
+      "micro_precision": 0.12992143658810326,
+      "micro_recall": 0.11593622305904976,
+      "mean_location_F1": 0.2607777605336017,
+      "mean_count_error": 0.3033638260733133,
+      "count_density_pearson": 0.7126655008596685,
+      "mean_split_rate": 0.06089417638269816,
+      "mean_merge_rate": 0.09616954776501221,
+      "mean_location_median_centroid_distance_px": 6.3923514048976084,
+      "bootstrap_F1_mean": 0.11051498788106053,
+      "bootstrap_F1_ci95": [
+        0.07495174908173229,
+        0.15359044780875195
+      ]
+    },
+    "control_last": {
+      "checkpoint": "/home/bikash/kaggle_out_tranche_a/checkpoints/he2dapi_control_512/generator_last.pt",
+      "checkpoint_sha256": "7b8504a21edae64cc0c38e8a5ab8cc28df86710e170a5740e1f719acdc22b3c1",
+      "micro_F1": 0.12191492923168487,
+      "mean_F1": 0.11249885631285121,
+      "micro_precision": 0.11378232945669155,
+      "micro_recall": 0.1312995753545389,
+      "mean_location_F1": 0.2682263038081415,
+      "mean_count_error": 0.39091264152210126,
+      "count_density_pearson": 0.6634622471635221,
+      "mean_split_rate": 0.08258392597503315,
+      "mean_merge_rate": 0.06677980760355781,
+      "mean_location_median_centroid_distance_px": 6.258314491031272,
+      "bootstrap_F1_mean": 0.11249885631285121,
+      "bootstrap_F1_ci95": [
+        0.073117138871228,
+        0.162011068524709
+      ]
+    },
+    "instance_best": {
+      "checkpoint": "/home/bikash/kaggle_out_tranche_a/checkpoints/he2dapi_instance_512/generator_best.pt",
+      "checkpoint_sha256": "699e3d911a08b80a12bbeb22f7d39efcf827bc69d07747a2ea19580d6146104a",
+      "micro_F1": 0.1333116036505867,
+      "mean_F1": 0.12227767936009842,
+      "micro_precision": 0.12163769744233692,
+      "micro_recall": 0.14746414550116177,
+      "mean_location_F1": 0.27948743275059434,
+      "mean_count_error": 0.4005227072635628,
+      "count_density_pearson": 0.7198055406576549,
+      "mean_split_rate": 0.09176664061098612,
+      "mean_merge_rate": 0.07656872913794109,
+      "mean_location_median_centroid_distance_px": 6.322430580030035,
+      "bootstrap_F1_mean": 0.12227767936009842,
+      "bootstrap_F1_ci95": [
+        0.07808516286352024,
+        0.17529724352859427
+      ]
+    },
+    "instance_last": {
+      "checkpoint": "/home/bikash/kaggle_out_tranche_a/checkpoints/he2dapi_instance_512/generator_last.pt",
+      "checkpoint_sha256": "919e170209aec25601eaecb57722d43e91d5c5ba56a98cbc9507cfe96319ecdd",
+      "micro_F1": 0.1333116036505867,
+      "mean_F1": 0.12227767936009842,
+      "micro_precision": 0.12163769744233692,
+      "micro_recall": 0.14746414550116177,
+      "mean_location_F1": 0.27948743275059434,
+      "mean_count_error": 0.4005227072635628,
+      "count_density_pearson": 0.7198055406576549,
+      "mean_split_rate": 0.09176664061098612,
+      "mean_merge_rate": 0.07656872913794109,
+      "mean_location_median_centroid_distance_px": 6.322430580030035,
+      "bootstrap_F1_mean": 0.12227767936009842,
+      "bootstrap_F1_ci95": [
+        0.07808516286352024,
+        0.17529724352859427
+      ]
+    },
+    "legacy": {
+      "checkpoint": "resources/models/checkpoints/he2dapi/checkpoint_epoch200.pt",
+      "checkpoint_sha256": "6789d7d244cc6ac93dffd98a30ed2c17498aa7ee6081560dedac5173b44042aa",
+      "micro_F1": 0.13281612753443742,
+      "mean_F1": 0.12111707269344368,
+      "micro_precision": 0.12843298660480432,
+      "micro_recall": 0.13750901370082524,
+      "mean_location_F1": 0.2710006190689663,
+      "mean_count_error": 0.26818179797519587,
+      "count_density_pearson": 0.7872473161931627,
+      "mean_split_rate": 0.07369377483427005,
+      "mean_merge_rate": 0.07592233545364357,
+      "mean_location_median_centroid_distance_px": 6.273836521766127,
+      "bootstrap_F1_mean": 0.12111707269344368,
+      "bootstrap_F1_ci95": [
+        0.07442116251857497,
+        0.1764196899245848
+      ]
+    }
+  },
+  "gate": {
+    "primary_micro_F1_target": 0.166,
+    "legacy_micro_F1": 0.13281612753443742,
+    "instance_micro_F1": 0.1333116036505867,
+    "relative_gain_vs_legacy": 0.003730541805029075,
+    "relative_gain_vs_control": 0.08798207008340753,
+    "count_density_pearson_target": 0.9,
+    "instance_count_density_pearson": 0.7198055406576549,
+    "legacy_count_error": 0.26818179797519587,
+    "instance_count_error": 0.4005227072635628,
+    "decision": "DO_NOT_PROMOTE",
+    "reason": "Instance arm beats control on micro F1 (+8.8% relative) but is only +0.4% vs legacy (target +25%), and fails the count guardrails (density r 0.720 < 0.90; count error 0.401 vs legacy 0.268)."
+  }
+}

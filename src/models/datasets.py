@@ -27,22 +27,30 @@ try:
     from scipy import ndimage as ndi
     from skimage.feature import peak_local_max
     from skimage.filters import threshold_otsu
+    from skimage.segmentation import watershed
 except ImportError:
     ndi = None
     peak_local_max = None
     threshold_otsu = None
+    watershed = None
 
 
 def nuclei_aux_targets(dapi, centre_sigma: float = 2.5,
                        peak_min_distance: int = 3,
-                       fg_thresh: float | None = None):
+                       fg_thresh: float | None = None,
+                       return_separation: bool = False):
     """Build training-only nucleus targets from a real DAPI patch.
 
     Returns ``(foreground, centre_heatmap, boundary)`` as float32 arrays in
     ``[0, 1]`` with the same HxW shape as the input. The centre map is a Gaussian
     at each distance-transform peak (so merged nuclei can yield >1 centre); the
-    boundary is a 1px morphological ring dilated by one pixel. These targets are
-    used only by the auxiliary training head and are never required at inference.
+    boundary is a 1px morphological ring dilated by one pixel.
+
+    When ``return_separation`` is true, a fourth array marks the **internal
+    interfaces between adjacent watershed instances** (not the outer contour).
+    This is the merge-aware target used by the M2b separation arm. These targets
+    are used only by the auxiliary training head and are never required at
+    inference.
     """
     if ndi is None or peak_local_max is None:
         raise RuntimeError("scipy/skimage are required for aux targets")
@@ -97,7 +105,28 @@ def nuclei_aux_targets(dapi, centre_sigma: float = 2.5,
     if fg.any():
         eroded = ndi.binary_erosion(fg, iterations=1)
         boundary = ndi.binary_dilation(fg & ~eroded, iterations=1).astype(np.float32)
-    return fg.astype(np.float32), centre, boundary
+
+    if not return_separation:
+        return fg.astype(np.float32), centre, boundary
+
+    separation = np.zeros_like(arr, dtype=np.float32)
+    if fg.any() and peaks.size and watershed is not None:
+        markers = np.zeros(arr.shape, dtype=np.int32)
+        for label_id, (y, x) in enumerate(peaks, start=1):
+            markers[int(y), int(x)] = label_id
+        labels = watershed(-dist, markers, mask=fg)
+        internal = np.zeros(arr.shape, dtype=bool)
+        internal[:, :-1] |= ((labels[:, :-1] > 0) & (labels[:, 1:] > 0) &
+                             (labels[:, :-1] != labels[:, 1:]))
+        internal[:, 1:] |= ((labels[:, 1:] > 0) & (labels[:, :-1] > 0) &
+                            (labels[:, 1:] != labels[:, :-1]))
+        internal[:-1, :] |= ((labels[:-1, :] > 0) & (labels[1:, :] > 0) &
+                             (labels[:-1, :] != labels[1:, :]))
+        internal[1:, :] |= ((labels[1:, :] > 0) & (labels[:-1, :] > 0) &
+                            (labels[1:, :] != labels[:-1, :]))
+        if internal.any():
+            separation = ndi.binary_dilation(internal, iterations=1).astype(np.float32)
+    return fg.astype(np.float32), centre, boundary, separation
 
 
 class PairedHEMITDataset(Dataset):
@@ -116,6 +145,7 @@ class PairedHEMITDataset(Dataset):
                  augmentation: dict = None, max_cache_mb: int = 4, indices=None,
                  aux_targets: bool = False, aux_centre_sigma: float = 2.5,
                  aux_peak_min_distance: int = 3, aux_fg_thresh: float | None = None,
+                 aux_separation: bool = False,
                  he_nuclei_h5: str | None = None,
                  he_nuclei_as_input: bool = False,
                  source_extra_channels: list[int] | None = None,
@@ -128,6 +158,7 @@ class PairedHEMITDataset(Dataset):
         self.aux_centre_sigma = float(aux_centre_sigma)
         self.aux_peak_min_distance = int(aux_peak_min_distance)
         self.aux_fg_thresh = aux_fg_thresh
+        self.aux_separation = bool(aux_separation)
         self.h5_path = h5_path
         self.he_nuclei_h5 = he_nuclei_h5
         self.he_nuclei_as_input = bool(he_nuclei_as_input)
@@ -446,13 +477,17 @@ class PairedHEMITDataset(Dataset):
         # inference; kept in the batch so the aux head can consume them.
         aux = {}
         if self.aux_targets:
-            fg, centre, boundary = nuclei_aux_targets(
+            targets = nuclei_aux_targets(
                 dapi,
                 centre_sigma=self.aux_centre_sigma,
                 peak_min_distance=self.aux_peak_min_distance,
                 fg_thresh=self.aux_fg_thresh,
+                return_separation=self.aux_separation,
             )
+            fg, centre, boundary = targets[:3]
             aux = {"fg": fg, "centre": centre, "boundary": boundary}
+            if self.aux_separation:
+                aux["separation"] = targets[3]
 
         # To tensor: HE [-1,1], DAPI [0,1]
         if torch is None:

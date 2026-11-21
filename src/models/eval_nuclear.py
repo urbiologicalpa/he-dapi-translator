@@ -354,6 +354,26 @@ def _predict(he: np.ndarray, dapi: np.ndarray, direction: str,
 
     if direction == "he2dapi":
         src = torch.from_numpy(he).permute(2, 0, 1).float().unsqueeze(0) / 127.5 - 1
+        if source_extra:
+            prior = np.asarray(source_extra[0], dtype=np.float32)
+            if prior.shape != he.shape[:2]:
+                h, w = he.shape[:2]
+                ph, pw = prior.shape
+                canvas = np.zeros((h, w), dtype=np.float32)
+                y0, x0 = (h - ph) // 2, (w - pw) // 2
+                src_y0, src_x0 = max(0, -y0), max(0, -x0)
+                dst_y0, dst_x0 = max(0, y0), max(0, x0)
+                copy_h = min(ph - src_y0, h - dst_y0)
+                copy_w = min(pw - src_x0, w - dst_x0)
+                canvas[dst_y0:dst_y0 + copy_h, dst_x0:dst_x0 + copy_w] = (
+                    prior[src_y0:src_y0 + copy_h, src_x0:src_x0 + copy_w]
+                )
+                prior = canvas
+            if prior.max() > 1.0:
+                prior = prior / 255.0
+            prior_t = torch.from_numpy(np.ascontiguousarray(prior))
+            prior_t = (prior_t.float().unsqueeze(0).unsqueeze(0) * 2.0 - 1.0)
+            src = torch.cat([src, prior_t], dim=1)
         with torch.no_grad():
             out = generator(src, direction) if is_unified else generator(src)
         arr = (out[0, 0].cpu().numpy() * 255).clip(0, 255)
@@ -389,7 +409,8 @@ def evaluate_object_utility(checkpoint: str, manifest: str, h5_path: str,
                             segmenter=None,
                             location_max_distance: float = 10.0,
                             sample_stride: int = 1,
-                            allow_unmanifested: bool = False) -> dict:
+                            allow_unmanifested: bool = False,
+                            he_nuclei_h5: str | None = None) -> dict:
     _validate_h5(h5_path, num)
     if sample_stride < 1:
         raise ValueError("sample_stride must be >= 1")
@@ -413,14 +434,26 @@ def evaluate_object_utility(checkpoint: str, manifest: str, h5_path: str,
         path = Path(per_image_out)
         path.parent.mkdir(parents=True, exist_ok=True)
         sink = path.open("w")
+    prior_handle = None
     try:
         import h5py
 
+        if he_nuclei_h5:
+            prior_handle = h5py.File(he_nuclei_h5, "r")
+            if "he_nuclei" not in prior_handle:
+                raise ValueError(f"{he_nuclei_h5} has no he_nuclei dataset")
         with h5py.File(h5_path, "r") as handle:
             for position, index in enumerate(indices):
                 he = handle["he"][index]
                 dapi = handle["mihc"][index, ..., 2]
-                pred_dapi = _predict(he, dapi, "he2dapi", generator, is_unified)
+                priors = (
+                    [prior_handle["he_nuclei"][index]]
+                    if prior_handle is not None else None
+                )
+                pred_dapi = _predict(
+                    he, dapi, "he2dapi", generator, is_unified,
+                    source_extra=priors,
+                )
                 gt_labels = segmenter(dapi)
                 pred_labels = segmenter(pred_dapi)
                 matched = _match_objects(gt_labels, pred_labels)
@@ -479,6 +512,8 @@ def evaluate_object_utility(checkpoint: str, manifest: str, h5_path: str,
     finally:
         if sink:
             sink.close()
+        if prior_handle is not None:
+            prior_handle.close()
     gc.collect()
     if len(rows) != len(indices):
         raise RuntimeError(
@@ -1117,6 +1152,9 @@ def main():
     ap.add_argument("--prob-thresh", type=float, default=None)
     ap.add_argument("--nms-thresh", type=float, default=None)
     ap.add_argument("--location-max-distance", type=float, default=10.0)
+    ap.add_argument("--he-nuclei-h5", default=None,
+                    help="H&E nuclei prior H5 aligned 1:1 with --h5; fed as "
+                         "a 4th source channel for soft-prior checkpoints")
     ap.add_argument("--reverse-input-detector", choices=["otsu", "stardist"],
                     default="stardist")
     ap.add_argument("--he-detector", choices=["stardist_he"],
@@ -1153,6 +1191,7 @@ def main():
             location_max_distance=args.location_max_distance,
             sample_stride=args.sample_stride,
             allow_unmanifested=args.allow_unmanifested,
+            he_nuclei_h5=args.he_nuclei_h5,
         )
         out = Path(args.out)
         out.parent.mkdir(parents=True, exist_ok=True)

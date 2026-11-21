@@ -57,13 +57,13 @@ def main() -> None:
     G.eval()
 
     with h5py.File(args.h5, "r") as f:
-        n = len(f["dapi"])
+        n = len(f["he"])
         rng = np.random.default_rng(args.seed)
         idxs = sorted(rng.choice(n, size=min(args.num, n), replace=False).tolist())
         rows = []
         summary = []
         for idx in idxs:
-            dapi = np.asarray(f["dapi"][idx], dtype=np.float32) / 255.0
+            dapi = np.asarray(f["mihc"][idx, ..., 2], dtype=np.float32) / 255.0
             he = np.asarray(f["he"][idx], dtype=np.float32).transpose(2, 0, 1) / 255.0
             with torch.no_grad():
                 fake = G(torch.from_numpy(dapi[None, None]).float() * 2 - 1)[0].numpy()

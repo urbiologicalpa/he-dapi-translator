@@ -1,0 +1,144 @@
+{
+  "experiment": "Tranche A2 - H&E-nuclei prior distillation",
+  "date": "2026-11-11",
+  "kernel": "bikasash/he-dapi-heprior-512",
+  "config": "configs/hemit_dapi_heprior_512.yaml",
+  "config_sha256": "f7737c8071cb261b099abcd1",
+  "seed": "legacy he2dapi e200 849697d7...f8891a",
+  "protocol": "val63/1024, StarDist, bootstrap 2000, test945 untouched",
+  "arms": [
+    {
+      "arm": "e1",
+      "checkpoint": "/home/bikash/kaggle_out_heprior/checkpoints/he2dapi_heprior_512/checkpoint_epoch1.pt",
+      "checkpoint_sha256": "a150ed2e2bcd1b3b011b10b29180b199f9df0b05aaf44e52352262ed77007623",
+      "micro_F1": 0.13854518357696802,
+      "micro_precision": 0.12811133606682887,
+      "micro_recall": 0.1508292604759234,
+      "mean_count_error": 0.36540499499389256,
+      "count_ratio": 1.1773295409021713,
+      "count_density_pearson": 0.732859038362511,
+      "mean_location_F1": 0.288825822449947,
+      "mean_split_rate": 0.08665788662109505,
+      "mean_merge_rate": 0.07429060646956667,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_ci95": [
+        0.08100911377887396,
+        0.18311306629357035
+      ],
+      "bootstrap_count_error_ci95": [
+        0.23854507604763087,
+        0.48860374687849417
+      ]
+    },
+    {
+      "arm": "e2",
+      "checkpoint": "/home/bikash/kaggle_out_heprior/checkpoints/he2dapi_heprior_512/checkpoint_epoch2.pt",
+      "checkpoint_sha256": "4d8048ce5e0a2c10204a12d62eadcd18c5fbfbe521daf88114c25cbc600ef487",
+      "micro_F1": 0.1301720130172013,
+      "micro_precision": 0.11944393328537732,
+      "micro_recall": 0.1430173864273696,
+      "mean_count_error": 0.3805654478946691,
+      "count_ratio": 1.1973599871805145,
+      "count_density_pearson": 0.728253254968697,
+      "mean_location_F1": 0.2830548473543632,
+      "mean_split_rate": 0.08596293407772784,
+      "mean_merge_rate": 0.06874484336043164,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_ci95": [
+        0.07708890220979045,
+        0.17227731666980112
+      ],
+      "bootstrap_count_error_ci95": [
+        0.2382972322261205,
+        0.5270452824356867
+      ]
+    },
+    {
+      "arm": "e3",
+      "checkpoint": "/home/bikash/kaggle_out_heprior/checkpoints/he2dapi_heprior_512/checkpoint_epoch3.pt",
+      "checkpoint_sha256": "0911de89f86e9ef0a0a8a1775f3a71e993df54509902db645820999c40895f59",
+      "micro_F1": 0.1389800355801542,
+      "micro_precision": 0.13717418448571875,
+      "micro_recall": 0.1408340677830302,
+      "mean_count_error": 0.27953925900989535,
+      "count_ratio": 1.0266805544427529,
+      "count_density_pearson": 0.7772097587190898,
+      "mean_location_F1": 0.2766731888518394,
+      "mean_split_rate": 0.07783570166322863,
+      "mean_merge_rate": 0.09177346546184909,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_ci95": [
+        0.08468275656022713,
+        0.1792366471496192
+      ],
+      "bootstrap_count_error_ci95": [
+        0.1880185443235977,
+        0.3966096537415929
+      ]
+    },
+    {
+      "arm": "e4",
+      "checkpoint": "/home/bikash/kaggle_out_heprior/checkpoints/he2dapi_heprior_512/checkpoint_epoch4.pt",
+      "checkpoint_sha256": "509c576dca6eeb7b4abf7d7241dfe6c4999b70656afe8641eb11902ffe1dfb82",
+      "micro_F1": 0.12349699398797596,
+      "micro_precision": 0.11158895427795383,
+      "micro_recall": 0.13825014021312396,
+      "mean_count_error": 0.3983321576045972,
+      "count_ratio": 1.2389231632080764,
+      "count_density_pearson": 0.7563929203281636,
+      "mean_location_F1": 0.2971295689623986,
+      "mean_split_rate": 0.08852619457092872,
+      "mean_merge_rate": 0.0655466228918938,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_ci95": [
+        0.07532650926543863,
+        0.16297487190466584
+      ],
+      "bootstrap_count_error_ci95": [
+        0.23338716921811548,
+        0.5714531261866134
+      ]
+    }
+  ],
+  "legacy": {
+    "micro_F1": 0.13281612753443742,
+    "mean_count_error": 0.26818179797519587,
+    "count_ratio": 1.0706674144699944,
+    "count_density_pearson": 0.7872473161931627,
+    "mean_location_F1": 0.2710006190689663
+  },
+  "best_arm": "e3",
+  "gate": {
+    "status": "DO_NOT_PROMOTE",
+    "reason": "Best arm e3 micro F1 0.1390 vs legacy 0.1328 (+4.7%, target +25%); count error 0.2795 vs 0.2682; density r 0.777 vs 0.787 (<0.90). Bootstrap CIs overlap. H&E prior loss rose 0.7426->0.7586 across epochs, so the prior was not effectively distilled.",
+    "target": "+25% object F1 vs matched control; count-density r>=0.90; no blank increase; L1 <=5% worse; true SSIM <=0.01 drop"
+  },
+  "prior_loss_trend": {
+    "e1": 0.7426,
+    "e2": 0.7535,
+    "e3": 0.7568,
+    "e4": 0.7586
+  },
+  "pixel_val50": {
+    "e1": {
+      "L1": 0.0266,
+      "SSIM": 0.7395,
+      "PSNR": 29.29
+    },
+    "e2": {
+      "L1": 0.0255,
+      "SSIM": 0.7471,
+      "PSNR": 29.35
+    },
+    "e3": {
+      "L1": 0.0244,
+      "SSIM": 0.7818,
+      "PSNR": 29.8
+    },
+    "e4": {
+      "L1": 0.0256,
+      "SSIM": 0.762,
+      "PSNR": 29.42
+    }
+  }
+}

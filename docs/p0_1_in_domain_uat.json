@@ -1,0 +1,68 @@
+{
+  "timestamp_utc": "2026-11-09T06:57:38.429113Z",
+  "scope": "P0.1 in-domain HEMIT UAT (not test945, not clinical)",
+  "cases": [
+    {
+      "direction": "he2dapi",
+      "input": "data/examples/hemit_he_example.png",
+      "input_sha256": "323efebd0a2f66dcd44f812b9d55b466ccf4caa6ce4c0b298e9183db661c7528",
+      "input_shape": [
+        512,
+        512,
+        3
+      ],
+      "model_id": "he2dapi-unet-legacy512-epoch200",
+      "model_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "checkpoint": "resources/models/checkpoints/he2dapi/generator_last.pt",
+      "patch_size": 512,
+      "preprocessing": "RGB uint8 / 127.5 - 1",
+      "target_channel": "mihc[...,2] (DAPI)",
+      "output": "data/test/p0_1_hemit_he2dapi.png",
+      "output_sha256": "d2a449345dad13ebdd34c5a6ea92e7dee96feaeb65792d17890f760c0303cf5a",
+      "output_shape": [
+        512,
+        512
+      ],
+      "output_stats": {
+        "min": 0.0,
+        "max": 40.0,
+        "mean": 10.86669921875,
+        "std": 7.145240794342764,
+        "p99": 28.0
+      },
+      "synthetic": true,
+      "research_use_only": true
+    },
+    {
+      "direction": "dapi2he",
+      "input": "data/examples/hemit_dapi_ch2_example.png",
+      "input_sha256": "af0feb349fb43641b35a70c8f6220cccad37e8bcd4c3a4a193d69707f6991d7f",
+      "input_shape": [
+        512,
+        512
+      ],
+      "model_id": "dapi2he-unet-stage25b-epoch20",
+      "model_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "checkpoint": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+      "patch_size": 512,
+      "preprocessing": "DAPI mihc[...,2] uint8 / 255 * 2 - 1 (grayscale preserved; RGB uses blue channel)",
+      "target_channel": "H&E-like visualization (not recovered ground truth)",
+      "output": "data/test/p0_1_hemit_dapi2he.png",
+      "output_sha256": "d56a645ddc8b5fb64aea25009a2db5b2fbe04327d3bd3e7c7c3eee5af256a42c",
+      "output_shape": [
+        512,
+        512,
+        3
+      ],
+      "output_stats": {
+        "min": 35.0,
+        "max": 251.0,
+        "mean": 148.64126586914062,
+        "std": 47.5674033048504,
+        "p99": 242.0
+      },
+      "synthetic": true,
+      "research_use_only": true
+    }
+  ]
+}

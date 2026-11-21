@@ -1,3 +1,42 @@
+## 2026-11-19 — M2-CAL threshold diagnosis (CPU)
+
+- Fixed GT StarDist segmentation at default; swept only generated-DAPI
+  `prob_thresh` (0.3/0.5/0.7) and NMS (0.5/0.7) on e1/e5.
+- e1 prob 0.7: F1 0.399, count 0.202, density 0.955, split 0.036, merge 0.088
+  (fails merge). e5 prob 0.5: count 0.284, split 0.058, merge 0.063 (passes)
+  but F1 0.316 (fails).
+- No fixed threshold/NMS passes gate v2; merge is not threshold-fixable in this
+  range. Exploratory only, no promotion. Next GPU arm, if any, must target
+  merge/instance separation.
+- `docs/research/M2_THRESHOLD_DIAGNOSIS.md`.
+
+## 2026-11-19 — M2-CAL complete: count improved, gate FAIL
+
+- Kernel `bikasash/he-dapi-m2cal-512` v1: 8/8 epochs, 3568 s = 0.99 T4h.
+- Found and corrected an evaluation bug: the full-field prior H5 is populated
+  at every 10th row. `--num 63` on rows 0..62 fed 56/63 blank priors; M1's
+  full-field sensitivity table is invalid (corrected in the M1 result doc).
+- Correct val1024 protocol (`--num 630 --sample-stride 10 --patch-size 1024`):
+  e1 F1 0.3587, count 0.3695, density 0.9161, split 0.0714, merge 0.0665;
+  e5 count 0.3382 but F1 0.3107. No epoch passes gate v2.
+- Within M2, count falls to 0.338 by e5 while F1 falls to 0.311. No single
+  checkpoint clears both count and F1, and split/merge never all pass.
+- Verdict **DO_NOT_PROMOTE**; result `docs/research/M2_CAL_RESULT.md`.
+
+## 2026-11-19 — M2-CAL pre-registration (count calibration)
+
+- M1 analysis showed the full-field-prior e1 already passes F1 (0.3480) and
+  density (0.9125); residual failures are count (0.4830) and split (0.0789).
+  **Correction 2026-11-19:** this first-63 run used blank priors for 56/63
+  patches; see the M2-CAL entry below and `docs/research/m1/CORRECTION_FULLPRIOR.md`.
+- M1 already used centre/boundary instance targets, so M2 was re-scoped to a
+  single new variable: differentiable foreground-mass calibration
+  (`ForegroundMassLoss`, weight 2.0) on generated DAPI.
+- Warm start M1 e1; 8 epochs, lr 1e-5; all other recipe/data/gates fixed.
+- Primary evaluation is full-field 1024 prior (deployment-representative);
+  512-prior is secondary comparability. Pre-registration: `docs/M2_LAUNCH.md`.
+- Local unit test + 2-step CPU smoke PASS; no GPU run yet.
+
 # Research log — data vs training bottleneck
 
 All timestamps UTC. No GPU, no training, no `test945` access.
@@ -297,3 +336,42 @@ Key external facts used:
 - Artifacts: `docs/research/CONTROL_MATRIX.md`,
   `docs/research/control_matrix/*.json`, `SUMMARY.txt` (SHA `f473dd03…`).
   Gate v2 SHA `15497d67…` unchanged.
+
+## 2026-11-18 — M1 soft-prior result (GPU run; local eval)
+
+- Kernel `bikasash/he-dapi-softprior-512` v1, 16/16 epochs, 2.08 T4h.
+- Object re-rank of all 16 checkpoints on registered val1024 StarDist:
+  best e1 micro F1 **0.3089** (legacy 0.2605; gate 0.3256), count error
+  **0.4340**, density r **0.7865**, split 0.0730, merge 0.0625, p99 36.56,
+  blank 0. Every epoch fails count and density; **DO_NOT_PROMOTE**.
+- The soft prior improved pixel SSIM while object F1 peaked at e1 and then
+  declined; mean predicted count 974 vs 768 GT (+27%). The bottleneck is count
+  calibration/over-segmentation, not prior availability alone.
+- Evaluator alignment: the 512 prior is a center crop of the 1024 field
+  (corr 0.97), not a downscale; `--he-nuclei-h5` now center-pads. The first
+  upscale pass was discarded and all epochs rerun.
+- Artifact: `docs/research/M1_SOFTPRIOR_RESULT.md`. No test945, no promotion.
+
+## 2026-11-20 — M2b-SEP + micro-sam/OpenResearch assessment
+
+- M2-CAL residual: e1 F1 0.3587 pass, count 0.3695, split 0.0714, merge
+  0.0665 fail; threshold diagnosis shows merge is not fixable by a fixed
+  StarDist operating point. The existing M1 boundary target is the outer
+  contour, not the internal interface between touching nuclei.
+- Pre-registered M2b-SEP (`docs/M2B_LAUNCH.md`): fourth train-only auxiliary
+  channel supervised by internal watershed interfaces; seed e1, 6 epochs,
+  lr 5e-6, count loss unchanged, gate v2 frozen, <=1.5 T4h. Implemented,
+  focused 6 passed, full suite 146 passed / 1 skipped / 4 deselected; real-data
+  1-step CPU smoke finite. No GPU launch: preflight BLOCKED on SwapFree 264MB.
+- micro-sam/OpenResearch assessment: `docs/research/TOOLING_STRATEGY.md`.
+  micro-sam 2.0.1 (MIT package, SAM2/torch>=2.5/napari) is offline/secondary:
+  D1 diagnostic after M2b, annotation/QC, conditional H&E-prior or DAPI-target
+  arms. It does **not** replace the frozen StarDist gate.
+- OpenResearch CLI 0.2.28 installed unmanaged at `~/.local/openresearch-cli/orx`;
+  telemetry off; thin OpenCode skill installed. `orx discover` used for
+  literature; no Kaggle backend, no secrets, no canonical-ledger replacement.
+- Literature signals: μSAM2 (bioRxiv `10.64898/2026.11.12.766082`); StarDist
+  robustness benchmark (bioRxiv `10.64898/2026.08.21.746302`, StarDist more
+  robust than many foundation models); MaskMerge (alphaXiv `2610.22921`);
+  GDBA-Net (alphaXiv `2610.20073`); COMB (`2609.10914`); DynaCell
+  (`2611.02324`).

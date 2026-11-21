@@ -165,19 +165,25 @@ class AuxNucleiHead(nn.Module):
     """Train-only head that predicts nucleus foreground/centre/boundary logits.
 
     It is applied to the generated DAPI patch and discarded at inference, so the
-    shipped generator architecture and checkpoint keys are unchanged.
+    shipped generator architecture and checkpoint keys are unchanged. With
+    ``separation=True`` a fourth channel predicts the internal interfaces
+    between adjacent nuclei for the M2b merge-aware arm.
     """
 
-    def __init__(self, in_ch: int = 1, hidden: int = 16):
+    def __init__(self, in_ch: int = 1, hidden: int = 16,
+                 separation: bool = False):
         super().__init__()
+        self.separation = bool(separation)
         self.net = nn.Sequential(
             nn.Conv2d(in_ch, hidden, 3, padding=1), nn.ReLU(inplace=True),
             nn.Conv2d(hidden, hidden, 3, padding=1), nn.ReLU(inplace=True),
-            nn.Conv2d(hidden, 3, 1),
+            nn.Conv2d(hidden, 4 if self.separation else 3, 1),
         )
 
     def forward(self, x):
         out = self.net(x)
+        if self.separation:
+            return out[:, 0:1], out[:, 1:2], out[:, 2:3], out[:, 3:4]
         return out[:, 0:1], out[:, 1:2], out[:, 2:3]
 
 
@@ -190,12 +196,14 @@ class InstanceNucleiLoss(nn.Module):
     """
 
     def __init__(self, fg_weight: float = 1.0, centre_weight: float = 1.0,
-                 boundary_weight: float = 0.5, gamma: float = 2.0,
-                 pos_weight: float = 4.0, smooth: float = 1e-5):
+                 boundary_weight: float = 0.5, separation_weight: float = 1.0,
+                 gamma: float = 2.0, pos_weight: float = 4.0,
+                 smooth: float = 1e-5):
         super().__init__()
         self.fg_weight = float(fg_weight)
         self.centre_weight = float(centre_weight)
         self.boundary_weight = float(boundary_weight)
+        self.separation_weight = float(separation_weight)
         self.gamma = float(gamma)
         self.pos_weight = float(pos_weight)
         self.smooth = float(smooth)
@@ -215,7 +223,8 @@ class InstanceNucleiLoss(nn.Module):
         weight = 1.0 + self.pos_weight * target
         return (bce * focal * weight).mean()
 
-    def forward(self, fg_logit, centre_logit, boundary_logit, aux: dict):
+    def forward(self, fg_logit, centre_logit, boundary_logit, aux: dict,
+                separation_logit=None):
         fg = aux["fg"].float()
         centre = aux["centre"].float()
         boundary = aux["boundary"].float()
@@ -224,9 +233,39 @@ class InstanceNucleiLoss(nn.Module):
         centre_loss = self._focal_bce(centre_logit, centre)
         boundary_loss = (F.binary_cross_entropy_with_logits(boundary_logit, boundary) +
                          self._dice(torch.sigmoid(boundary_logit), boundary))
-        return (self.fg_weight * fg_loss +
-                self.centre_weight * centre_loss +
-                self.boundary_weight * boundary_loss)
+        total = (self.fg_weight * fg_loss +
+                 self.centre_weight * centre_loss +
+                 self.boundary_weight * boundary_loss)
+        if separation_logit is not None and "separation" in aux:
+            separation = aux["separation"].float()
+            separation_loss = (
+                F.binary_cross_entropy_with_logits(separation_logit, separation) +
+                self._dice(torch.sigmoid(separation_logit), separation)
+            )
+            total = total + self.separation_weight * separation_loss
+        return total
+
+
+class ForegroundMassLoss(nn.Module):
+    """Differentiable count/density calibration for generated DAPI.
+
+    Matches the soft foreground mass of the prediction to the real-DAPI
+    foreground mass per patch. Directly penalises the systematic over-prediction
+    seen in M1 without changing the backbone or inference path.
+    """
+
+    def __init__(self, thresh: float = 0.1, temperature: float = 0.05,
+                 eps: float = 1e-4):
+        super().__init__()
+        self.thresh = float(thresh)
+        self.temperature = float(temperature)
+        self.eps = float(eps)
+
+    def forward(self, fake_dapi: torch.Tensor, fg: torch.Tensor) -> torch.Tensor:
+        pred = torch.sigmoid((fake_dapi - self.thresh) / self.temperature)
+        pred_mass = pred.mean(dim=(1, 2, 3))
+        gt_mass = fg.float().mean(dim=(1, 2, 3))
+        return ((pred_mass - gt_mass).abs() / (gt_mass + self.eps)).mean()
 
 
 class HENucleiPriorLoss(nn.Module):

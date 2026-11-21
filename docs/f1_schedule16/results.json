@@ -1,0 +1,191 @@
+{
+  "study": "F1 schedule-length (A3 prior10+instance5, 16 epochs cosine 2e-5->0)",
+  "protocol": "HEMIT val63/1024, stride 10, all 10 sources, StarDist fluo, bootstrap 2000, source-prefix cluster (not verified patient IDs)",
+  "reference_legacy_e200": {
+    "micro_F1": 0.13281612753443742,
+    "location_F1": 0.2710006190689663,
+    "count_error": 0.26818179797519587,
+    "density_r": 0.7872473161931627,
+    "split_rate": 0.07369377483427005,
+    "merge_rate": 0.07592233545364357,
+    "mean_pred_p99": 40.77777777777778,
+    "target_micro_F1": 0.166
+  },
+  "epochs": {
+    "e12": {
+      "checkpoint": "/home/bikash/kaggle_out_f1/checkpoints/he2dapi_f1_schedule16_512/checkpoint_epoch12.pt",
+      "checkpoint_sha256": "5f416f6472690c5cd5f1433f02c92dc5fcfe3029de28af5fdf27cf86266af6dd",
+      "micro_F1": 0.1549810040580139,
+      "micro_precision": 0.14389687076231183,
+      "micro_recall": 0.16791523115135004,
+      "location_F1": 0.3121481696630977,
+      "count_error": 0.27056932785089605,
+      "density_r": 0.8720440849368206,
+      "split_rate": 0.09691740755400434,
+      "merge_rate": 0.0922460266437618,
+      "mean_pred_p99": 39.34920634920635,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_mean": 0.14464822905309124,
+      "bootstrap_F1_ci95": [
+        0.09453336207110115,
+        0.20375825159610111
+      ],
+      "count_ci95": [
+        0.17341063284124444,
+        0.36605420853851317
+      ]
+    },
+    "e16": {
+      "checkpoint": "/home/bikash/kaggle_out_f1/checkpoints/he2dapi_f1_schedule16_512/checkpoint_epoch16.pt",
+      "checkpoint_sha256": "10906e68b8f90b1603f2a60bf43f2afebdfb7cd7c1f80c68b6b71e94f6e365d6",
+      "micro_F1": 0.14958907854494505,
+      "micro_precision": 0.13041859079398183,
+      "micro_recall": 0.17536655716689367,
+      "location_F1": 0.33551913828462576,
+      "count_error": 0.4638420511855258,
+      "density_r": 0.8359359127466892,
+      "split_rate": 0.10794943759283264,
+      "merge_rate": 0.07846272687093134,
+      "mean_pred_p99": 39.63492063492063,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_mean": 0.13860545676769953,
+      "bootstrap_F1_ci95": [
+        0.08855223903425238,
+        0.19738521903434017
+      ],
+      "count_ci95": [
+        0.31910397582160477,
+        0.6059504235221829
+      ]
+    },
+    "e1": {
+      "checkpoint": "/home/bikash/kaggle_out_f1/checkpoints/he2dapi_f1_schedule16_512/checkpoint_epoch1.pt",
+      "checkpoint_sha256": "31aa652f72df5bb1441477c5e6b76773fc4141416f918e8bb2d20b483d901065",
+      "micro_F1": 0.14004918320744772,
+      "micro_precision": 0.12470282782782782,
+      "micro_recall": 0.15970274817722938,
+      "location_F1": 0.2998791634577074,
+      "count_error": 0.43003271307686447,
+      "density_r": 0.7444514845021781,
+      "split_rate": 0.09375885443580685,
+      "merge_rate": 0.0729603802345212,
+      "mean_pred_p99": 39.61904761904762,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_mean": 0.12886985484928243,
+      "bootstrap_F1_ci95": [
+        0.0811825102442579,
+        0.18601899310952164
+      ],
+      "count_ci95": [
+        0.277915415194822,
+        0.5741798704034943
+      ]
+    },
+    "e2": {
+      "checkpoint": "/home/bikash/kaggle_out_f1/checkpoints/he2dapi_f1_schedule16_512/checkpoint_epoch2.pt",
+      "checkpoint_sha256": "248803d565b3c56272a460226b8ee1ed93c8e7f7ff1ccdc8a2f250fcdab3c46d",
+      "micro_F1": 0.1268532800633845,
+      "micro_precision": 0.10950710886680153,
+      "micro_recall": 0.1507291082445317,
+      "location_F1": 0.34518178532162663,
+      "count_error": 0.49135929533652656,
+      "density_r": 0.8415290058690109,
+      "split_rate": 0.1043405670808213,
+      "merge_rate": 0.06276075742116048,
+      "mean_pred_p99": 35.285714285714285,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_mean": 0.11760114202721854,
+      "bootstrap_F1_ci95": [
+        0.07512181995925817,
+        0.1678731626427562
+      ],
+      "count_ci95": [
+        0.34585490070134584,
+        0.6371292109419352
+      ]
+    },
+    "e4": {
+      "checkpoint": "/home/bikash/kaggle_out_f1/checkpoints/he2dapi_f1_schedule16_512/checkpoint_epoch4.pt",
+      "checkpoint_sha256": "31b79f93a3bb28ad629635ffd5b5ff655fd372468070eb8c58f3ccf4fe1893ad",
+      "micro_F1": 0.13192954107438923,
+      "micro_precision": 0.11376402455839876,
+      "micro_recall": 0.15699863792965307,
+      "location_F1": 0.3525292687093398,
+      "count_error": 0.49355743787708206,
+      "density_r": 0.8484712443236598,
+      "split_rate": 0.10847584177682007,
+      "merge_rate": 0.06518398100686387,
+      "mean_pred_p99": 36.476190476190474,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_mean": 0.12232842349443857,
+      "bootstrap_F1_ci95": [
+        0.07811594688010609,
+        0.17467056094272193
+      ],
+      "count_ci95": [
+        0.35247655486690366,
+        0.6390024619698974
+      ]
+    },
+    "e8": {
+      "checkpoint": "/home/bikash/kaggle_out_f1/checkpoints/he2dapi_f1_schedule16_512/checkpoint_epoch8.pt",
+      "checkpoint_sha256": "c71d556d3053e5b2e93bc0beb36364317a0fc1a4b97c09ceed1d2b2eb29d8d58",
+      "micro_F1": 0.1371046945590257,
+      "micro_precision": 0.11591475228342098,
+      "micro_recall": 0.16777501802740166,
+      "location_F1": 0.3449469803843171,
+      "count_error": 0.5776694839834974,
+      "density_r": 0.8049158321850802,
+      "split_rate": 0.11108416722177183,
+      "merge_rate": 0.066223831791716,
+      "mean_pred_p99": 40.142857142857146,
+      "blank_output_rate": 0.0,
+      "bootstrap_F1_mean": 0.1268911543552216,
+      "bootstrap_F1_ci95": [
+        0.08070770995450463,
+        0.18228026138355607
+      ],
+      "count_ci95": [
+        0.4164642717078825,
+        0.740618308018749
+      ]
+    }
+  },
+  "best_epoch": "e12",
+  "best": {
+    "checkpoint": "/home/bikash/kaggle_out_f1/checkpoints/he2dapi_f1_schedule16_512/checkpoint_epoch12.pt",
+    "checkpoint_sha256": "5f416f6472690c5cd5f1433f02c92dc5fcfe3029de28af5fdf27cf86266af6dd",
+    "micro_F1": 0.1549810040580139,
+    "micro_precision": 0.14389687076231183,
+    "micro_recall": 0.16791523115135004,
+    "location_F1": 0.3121481696630977,
+    "count_error": 0.27056932785089605,
+    "density_r": 0.8720440849368206,
+    "split_rate": 0.09691740755400434,
+    "merge_rate": 0.0922460266437618,
+    "mean_pred_p99": 39.34920634920635,
+    "blank_output_rate": 0.0,
+    "bootstrap_F1_mean": 0.14464822905309124,
+    "bootstrap_F1_ci95": [
+      0.09453336207110115,
+      0.20375825159610111
+    ],
+    "count_ci95": [
+      0.17341063284124444,
+      0.36605420853851317
+    ]
+  },
+  "gate_checks": {
+    "micro_F1_ge_0.166": false,
+    "count_error_le_0.30": true,
+    "density_r_ge_0.90": false,
+    "split_not_worse": false,
+    "merge_not_worse": false,
+    "p99_le_80": true,
+    "no_blank_increase": true
+  },
+  "decision": "DO_NOT_PROMOTE",
+  "decision_reason": "Best epoch e12 micro F1 0.1550 < 0.166 target; density r 0.872 < 0.90; split 0.0969 and merge 0.0922 worse than legacy 0.0737/0.0759. Count error 0.271 passes and p99 39.3 passes. Bootstrap F1 CI includes legacy, so schedule length alone is insufficient.",
+  "test945_used_for_selection": false,
+  "date": "2026-11-13"
+}

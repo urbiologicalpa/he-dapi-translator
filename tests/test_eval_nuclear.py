@@ -155,6 +155,60 @@ def test_predict_keeps_generator_0_to_1_range():
     assert reverse.shape == (4, 4, 3) and np.all(reverse == 127)
 
 
+def test_predict_appends_normalized_prior_channel():
+    import torch
+
+    class Capture(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.channels = None
+            self.values = None
+
+        def forward(self, x, *args):
+            self.channels = x.shape[1]
+            self.values = x.detach().clone()
+            return torch.full((1, 1, 4, 4), 0.5)
+
+    generator = Capture()
+    prior = np.zeros((4, 4), dtype=np.uint8)
+    prior[:, 2:] = 255
+    _predict(np.zeros((4, 4, 3), dtype=np.uint8),
+             np.zeros((4, 4), dtype=np.uint8),
+             "he2dapi", generator, False, source_extra=[prior])
+    assert generator.channels == 4
+    assert torch.allclose(generator.values[0, 3, 0, :2],
+                          torch.full((2,), -1.0))
+    assert torch.allclose(generator.values[0, 3, 0, 2:],
+                          torch.full((2,), 1.0))
+
+
+def test_predict_center_pads_smaller_prior_without_rescaling():
+    import torch
+
+    class Capture(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.channels = None
+            self.values = None
+
+        def forward(self, x, *args):
+            self.channels = x.shape[1]
+            self.values = x.detach().clone()
+            return torch.full((1, 1, 8, 8), 0.5)
+
+    generator = Capture()
+    prior = np.zeros((4, 4), dtype=np.uint8)
+    prior[1:3, 1:3] = 255
+    _predict(np.zeros((8, 8, 3), dtype=np.uint8),
+             np.zeros((8, 8), dtype=np.uint8),
+             "he2dapi", generator, False, source_extra=[prior])
+    assert generator.channels == 4
+    channel = generator.values[0, 3]
+    assert torch.allclose(channel[:3, :], torch.full((3, 8), -1.0))
+    assert torch.allclose(channel[3:5, 3:5], torch.full((2, 2), 1.0))
+    assert torch.allclose(channel[5:, :], torch.full((3, 8), -1.0))
+
+
 def test_safe_segment_nuclei_he_short_circuits_flat_output():
     from src.models.eval_nuclear import safe_segment_nuclei_he
 

@@ -1,0 +1,172 @@
+{
+  "legacy": {
+    "checkpoint": "resources/models/checkpoints/he2dapi/generator_last.pt",
+    "variants": {
+      "raw": {
+        "micro_F1": 0.1340134477162068,
+        "precision": 0.129296845872791,
+        "recall": 0.13908719018208068,
+        "mean_count_error": 0.2612716756065544,
+        "count_ratio": 1.1298253544403993,
+        "count_density_r": 0.8070357669841527,
+        "mean_location_F1": 0.25801775803932275,
+        "n": 32
+      },
+      "he_labels": {
+        "micro_F1": 0.1573134061746405,
+        "precision": 0.3052570768341999,
+        "recall": 0.10595973369695998,
+        "mean_count_error": 0.6456313647251255,
+        "count_ratio": 0.35436863527487444,
+        "count_density_r": 0.8368998682745753,
+        "mean_location_F1": 0.29954100770666453,
+        "n": 32
+      },
+      "gate_dilate_0": {
+        "micro_F1": 0.15323803013641632,
+        "precision": 0.29587971995868245,
+        "recall": 0.10339295740755594,
+        "mean_count_error": 0.6377359605197598,
+        "count_ratio": 0.3622640394802402,
+        "count_density_r": 0.8162255067058959,
+        "mean_location_F1": 0.2929299303857738,
+        "n": 32
+      },
+      "gate_dilate_5": {
+        "micro_F1": 0.14262696186668258,
+        "precision": 0.27855477855477856,
+        "recall": 0.09585305205743162,
+        "mean_count_error": 0.6429566425799473,
+        "count_ratio": 0.3570433574200528,
+        "count_density_r": 0.8011432436730572,
+        "mean_location_F1": 0.28061964360538444,
+        "n": 32
+      },
+      "gate_dilate_10": {
+        "micro_F1": 0.08604877473386217,
+        "precision": 0.1625264564999443,
+        "recall": 0.05851447822250742,
+        "mean_count_error": 0.6227840489423362,
+        "count_ratio": 0.3772159510576638,
+        "count_density_r": 0.7322667851424457,
+        "mean_location_F1": 0.2599149251580565,
+        "n": 32
+      },
+      "gate_dilate_20": {
+        "micro_F1": 0.09578646888037672,
+        "precision": 0.12228243941942316,
+        "recall": 0.07872784150156413,
+        "mean_count_error": 0.35114733425793637,
+        "count_ratio": 0.6645755081276221,
+        "count_density_r": 0.6924290402085098,
+        "mean_location_F1": 0.23964502622791484,
+        "n": 32
+      },
+      "gate_dilate_30": {
+        "micro_F1": 0.12135784388729809,
+        "precision": 0.13336536151813597,
+        "recall": 0.11133392155289966,
+        "mean_count_error": 0.23909149284590905,
+        "count_ratio": 0.8474491558938833,
+        "count_density_r": 0.7958461368645998,
+        "mean_location_F1": 0.23739202217799332,
+        "n": 32
+      },
+      "gate_soft_sigma5": {
+        "micro_F1": 0.14723276546914998,
+        "precision": 0.27637247321329944,
+        "recall": 0.10034491056388867,
+        "mean_count_error": 0.6218703858219956,
+        "count_ratio": 0.37812961417800434,
+        "count_density_r": 0.7902868807324139,
+        "mean_location_F1": 0.2916812316347632,
+        "n": 32
+      }
+    }
+  },
+  "instance_best": {
+    "checkpoint": "/home/bikash/kaggle_out_tranche_a/checkpoints/he2dapi_instance_512/generator_best.pt",
+    "variants": {
+      "raw": {
+        "micro_F1": 0.1340741415429456,
+        "precision": 0.12282634090984947,
+        "recall": 0.14758963664073152,
+        "mean_count_error": 0.34511889993001094,
+        "count_ratio": 1.295540603681151,
+        "count_density_r": 0.7945313235752096,
+        "mean_location_F1": 0.26856514222513084,
+        "n": 32
+      },
+      "he_labels": {
+        "micro_F1": 0.1573134061746405,
+        "precision": 0.3052570768341999,
+        "recall": 0.10595973369695998,
+        "mean_count_error": 0.6456313647251255,
+        "count_ratio": 0.35436863527487444,
+        "count_density_r": 0.8368998682745753,
+        "mean_location_F1": 0.29954100770666453,
+        "n": 32
+      },
+      "gate_dilate_0": {
+        "micro_F1": 0.15691775098483943,
+        "precision": 0.3066246792628878,
+        "recall": 0.10543835726317478,
+        "mean_count_error": 0.6476674232746445,
+        "count_ratio": 0.3523325767253555,
+        "count_density_r": 0.8347593979681506,
+        "mean_location_F1": 0.2952055196377974,
+        "n": 32
+      },
+      "gate_dilate_5": {
+        "micro_F1": 0.14065615370672468,
+        "precision": 0.2850146914789422,
+        "recall": 0.09336648752707147,
+        "mean_count_error": 0.6615659098952266,
+        "count_ratio": 0.33843409010477343,
+        "count_density_r": 0.8359316694682061,
+        "mean_location_F1": 0.2854285908262493,
+        "n": 32
+      },
+      "gate_dilate_10": {
+        "micro_F1": 0.06856899488926746,
+        "precision": 0.1419753086419753,
+        "recall": 0.04519932622122403,
+        "mean_count_error": 0.6662269028422548,
+        "count_ratio": 0.33377309715774517,
+        "count_density_r": 0.7883862255597187,
+        "mean_location_F1": 0.26217216994628095,
+        "n": 32
+      },
+      "gate_dilate_20": {
+        "micro_F1": 0.08515605176351179,
+        "precision": 0.1159159988947223,
+        "recall": 0.06729766583781183,
+        "mean_count_error": 0.4094239636761724,
+        "count_ratio": 0.6104778923069718,
+        "count_density_r": 0.6751355027193555,
+        "mean_location_F1": 0.2316414637454492,
+        "n": 32
+      },
+      "gate_dilate_30": {
+        "micro_F1": 0.12170367415680539,
+        "precision": 0.1359944532488114,
+        "recall": 0.11013074516724151,
+        "mean_count_error": 0.24670514256410223,
+        "count_ratio": 0.8436511808177498,
+        "count_density_r": 0.7739035573496753,
+        "mean_location_F1": 0.23774741745700978,
+        "n": 32
+      },
+      "gate_soft_sigma5": {
+        "micro_F1": 0.1558187160537797,
+        "precision": 0.2996917456330631,
+        "recall": 0.10527793374508702,
+        "mean_count_error": 0.6340258150426411,
+        "count_ratio": 0.3659741849573589,
+        "count_density_r": 0.8282635156436804,
+        "mean_location_F1": 0.2962961221440206,
+        "n": 32
+      }
+    }
+  }
+}

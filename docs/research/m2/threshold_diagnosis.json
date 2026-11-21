@@ -1,0 +1,87 @@
+{
+  "checkpoints": {
+    "checkpoint_epoch1.pt": {
+      "0.3": {
+        "micro_f1": 0.31709184894462256,
+        "micro_precision": 0.25816717542378387,
+        "micro_recall": 0.4108697000392781,
+        "mean_count_error": 0.7439329692513058,
+        "mean_pred_count": 1221.984126984127,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.8751242355206329,
+        "mean_split_rate": 0.0865521389599236,
+        "mean_merge_rate": 0.05385279131839635
+      },
+      "0.5": {
+        "micro_f1": 0.36414482270032444,
+        "micro_precision": 0.33159601378537595,
+        "micro_recall": 0.4037789676058959,
+        "mean_count_error": 0.32188487569399277,
+        "mean_pred_count": 934.968253968254,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9195317724214234,
+        "mean_split_rate": 0.0691335263282186,
+        "mean_merge_rate": 0.06859243882923553
+      },
+      "0.7": {
+        "micro_f1": 0.3994988769878444,
+        "micro_precision": 0.4399423287262603,
+        "micro_recall": 0.36586525541107645,
+        "mean_count_error": 0.20162144283951677,
+        "mean_pred_count": 638.5396825396825,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9553803900026803,
+        "mean_split_rate": 0.03643372097604443,
+        "mean_merge_rate": 0.08840012907327986
+      }
+    },
+    "checkpoint_epoch5.pt": {
+      "0.3": {
+        "micro_f1": 0.26831140350877186,
+        "micro_precision": 0.21598345669360838,
+        "micro_recall": 0.3541024951935997,
+        "mean_count_error": 0.7941132683220147,
+        "mean_pred_count": 1258.8412698412699,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.8996836756758606,
+        "mean_split_rate": 0.07495204584575077,
+        "mean_merge_rate": 0.047694724835933726
+      },
+      "0.5": {
+        "micro_f1": 0.31609593263094005,
+        "micro_precision": 0.2919966360641951,
+        "micro_recall": 0.34453104004299917,
+        "mean_count_error": 0.2840840895072741,
+        "mean_pred_count": 905.968253968254,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9343722099744641,
+        "mean_split_rate": 0.05762253339022618,
+        "mean_merge_rate": 0.06267755926785568
+      },
+      "0.7": {
+        "micro_f1": 0.3457476641090202,
+        "micro_precision": 0.4089138534492492,
+        "micro_recall": 0.2994852500361772,
+        "mean_count_error": 0.2738163573028473,
+        "mean_pred_count": 562.3492063492064,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9421150222657335,
+        "mean_split_rate": 0.027962126521914397,
+        "mean_merge_rate": 0.08335329762528898
+      }
+    }
+  },
+  "protocol": {
+    "h5": "data/processed/hemit_val_registered_1024.h5",
+    "num": 630,
+    "stride": 10,
+    "patch_size": 1024,
+    "thresholds": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "gt_threshold": "detector default",
+    "note": "exploratory; gate v2 unchanged; test945 untouched"
+  }
+}
