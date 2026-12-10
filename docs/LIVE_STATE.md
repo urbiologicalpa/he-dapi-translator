@@ -10,6 +10,22 @@
 
 ---
 
+## 2026-12-10 06:45 UTC — CI FIXED GREEN; R3B WINDOW APPROVED, FREEZE PENDING
+
+- **CI green on `e39bafe`.** `guards` and `cd-staging` both pass. Fixes: secret
+  scan `hf_[A-Za-z0-9]{30,}` (stops matching `hf_distribution` test name);
+  smoke `PYTHONPATH=.:packages/he-dapi/src`; smokes accept fail-closed
+  `/health` 503 (`MODEL_NOT_READY`) when weights are absent.
+- **S3-050:** owner approved the R3B **CPU window** (D19 partial). Execution
+  still blocked: D01–D20 value freeze (D09 six items), new frozen-rule hash,
+  dated authorization, SAFE preflight. Request doc:
+  `docs/research/s4/reverse/r3b/OWNER_FREEZE_REQUEST_20261210.md`
+  sha256 `8bf281eb…`. No inference launched.
+- **H1 review path:** `docs/review_protocol/README.md`,
+  `protocol.json` (v0.3 DRAFT), `docs/research/s4/review/R4_PROTOCOL_V1_DRAFT.md`,
+  `H1_PATHOLOGIST_RECRUITMENT_PACK.md`, `PILOT_PACK_PLAN.md`, `P0_CHECKLIST.md`.
+  H1 needs two human signatures + OSF id + ethics/DUA + readers + blinding PASS.
+
 ## 2026-12-10 06:05 UTC — SPRINT 05 CLOSEOUT; push resolved; gates still human
 
 - **No active heavy job.** Sprint 05 (0-GPU) closed: S5-001..S5-008.

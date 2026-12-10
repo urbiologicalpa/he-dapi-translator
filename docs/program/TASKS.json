@@ -2,7 +2,7 @@
   "program": "he-dapi-translator",
   "stage": "Stage 3",
   "blueprint": "docs/STAGE_3_BLUEPRINT.md",
-  "updated_utc": "2026-12-10T06:13:59Z",
+  "updated_utc": "2026-12-10T06:40:03Z",
   "gpu_budget_t4h": 9,
   "gpu_used_t4h": 4.36,
   "wip_limit_per_role": 1,
@@ -1260,11 +1260,12 @@
       "evidence": [
         "docs/research/s4/reverse/r3b/PREP.md sha256=351cb1d5a541d8fe7da8be7d0120c7fda048dfd5c6482163b48140d35aa23cb2",
         "scripts/research/s4_r3b.py sha256=f9a979516b0c9020373044087f06896d7547233075cc1ae91cc4db6e5227a46c",
-        "self_check_20261210.log PASS; SHA256SUMS verify OK; no model/inference/GPU/network"
+        "self_check_20261210.log PASS; SHA256SUMS verify OK; no model/inference/GPU/network",
+        "docs/research/s4/reverse/r3b/OWNER_FREEZE_REQUEST_20261210.md sha256=8bf281ebf4608d3d67a57b2f2c42b3840951e067d47121285986847479e09202"
       ],
-      "blocker": "PREP delivered (R3B PREP.md+skeleton+self-check); execution NOT authorized: owner must freeze D01-D20 (esp D09 ring/insertion/masks) and issue a fresh dated inference window + SAFE preflight",
+      "blocker": "Owner approved R3B CPU window 2026-12-10 (D19 partial). Still requires D01-D20 value freeze (esp D09 six items), new frozen-rule hash, dated authorization, and SAFE preflight. See docs/research/s4/reverse/r3b/OWNER_FREEZE_REQUEST_20261210.md.",
       "started_utc": "2026-12-08T09:15:00Z",
-      "updated_utc": "2026-12-10T05:21:24Z"
+      "updated_utc": "2026-12-10T06:40:03Z"
     },
     {
       "id": "S3-022",
