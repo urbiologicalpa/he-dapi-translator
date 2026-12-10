@@ -2,7 +2,7 @@
   "program": "he-dapi-translator",
   "stage": "Stage 3",
   "blueprint": "docs/STAGE_3_BLUEPRINT.md",
-  "updated_utc": "2026-12-10T05:53:00Z",
+  "updated_utc": "2026-12-10T06:13:59Z",
   "gpu_budget_t4h": 9,
   "gpu_used_t4h": 4.36,
   "wip_limit_per_role": 1,
@@ -446,7 +446,7 @@
       "title": "Commit and push pending Stage 3 code/docs under H6 (exclude data, logs, checkpoints, secrets); second commit for M2b results after verdict",
       "owner": "program-manager",
       "priority": 1,
-      "status": "blocked",
+      "status": "done",
       "deps": [
         "S3-006"
       ],
@@ -457,11 +457,13 @@
         "PAT revalidated 2026-11-23: GitHub API returns HTTP 200; push pending explicit owner instruction",
         "workplan docs/program/WORKPLAN.md added",
         "local commits b5e0c63, cb984f3, 520f4c5 (code+docs+tests; 327 files / 7.5MB; data/logs/checkpoints and large npy/onnx/npz excluded via .gitignore)",
-        "2026-12-10 push attempt: 403 'Permission to urbiologicalpa/he-dapi-translator.git denied'; API /user=200, repo read=200, gh absent"
+        "2026-12-10 push attempt: 403 'Permission to urbiologicalpa/he-dapi-translator.git denied'; API /user=200, repo read=200, gh absent",
+        "origin/main == e24a9f7; git push 31400c8..e24a9f7 succeeded 2026-12-10",
+        "PAT verified: user 200, permissions push/admin true; 6 commits synced incl. Sprint 02-05"
       ],
       "blocker": "Push blocked 2026-12-10: read-only PAT returns 403 write-denied (read/clone OK). Owner must refresh ~/.github_pat with Contents: Read and write (fine-grained) or repo scope (classic), then git push origin main. Local main ahead 3.",
       "started_utc": "2026-11-21T04:33:00Z",
-      "updated_utc": "2026-12-10T05:21:55Z"
+      "updated_utc": "2026-12-10T06:10:07Z"
     },
     {
       "id": "S3-008",
@@ -1390,6 +1392,22 @@
       "blocker": null,
       "started_utc": "2026-12-10T05:47:18Z",
       "updated_utc": "2026-12-10T05:53:00Z"
+    },
+    {
+      "id": "S5-008",
+      "title": "Reconcile remaining registry gaps: R-012 cross-ref, per-run git SHAs for R-013..R-017, and 2 unreconciled P0-4a pins",
+      "owner": "claims-docs-officer",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "all registry items reconciled; no claim change",
+      "evidence": [
+        "docs/research/s4/docs/REGISTRY_SYNC_20261210B.md full sha256=e4ae12a33f2decf144d21e6f0a4dd306ddde0d51ff14ce9a8d23a4511cf27733 body=bf9f4e34cb528de37c442653224304ffab96b72924a0a76f175f2c413ca4cb59",
+        "R-012 cross-ref added; git SHA 5/5 (520f4c5); P0-4a pins reconciled to observed hashes (not superseded); no claim change"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-10T06:05:00Z",
+      "updated_utc": "2026-12-10T06:13:59Z"
     }
   ],
   "human_gates": [
