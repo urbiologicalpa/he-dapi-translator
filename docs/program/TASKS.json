@@ -2,7 +2,7 @@
   "program": "he-dapi-translator",
   "stage": "Stage 3",
   "blueprint": "docs/STAGE_3_BLUEPRINT.md",
-  "updated_utc": "2026-12-10T15:40:00Z",
+  "updated_utc": "2026-12-10T15:56:18Z",
   "gpu_budget_t4h": 9,
   "gpu_used_t4h": 4.36,
   "wip_limit_per_role": 1,
@@ -1449,15 +1449,20 @@
       "title": "Implement R3B perturbation battery and execute once on the frozen rule",
       "owner": "eval-auditor",
       "priority": 1,
-      "status": "in_progress",
+      "status": "blocked",
       "deps": [
         "S6-002"
       ],
       "gate": "frozen rule + SAFE preflight + authorization; 0 T4h, <=1GiB, <=12h",
-      "evidence": [],
-      "blocker": null,
+      "evidence": [
+        "scripts/research/s4_r3b.py sha256=f9b122b2df0db82e603640156a6908ca21afe500b87d14fd70472bff6d1a90fc",
+        "tests/test_r3b_perturbations.py sha256=2841707929431f5e9e6593d3877d43300993c57dee17c7cb1abd4906045b8ff2",
+        "docs/research/s4/reverse/r3b/IMPLEMENTATION_20261210.md sha256=0450de531452f5529b5c41a91919c8883d930c6ce3e061d00a39f9414fb6fabc",
+        "self-check PASS; pytest 9 passed; preflight SAFE (SwapFree 659MB)"
+      ],
+      "blocker": "Perturbation primitives + report-only metrics implemented and self-tested (18 checks; 9 tests pass), but no end-to-end runner: s4_r3b.py contains no model/H5 load and --execute always raises EXECUTION_NOT_AUTHORIZED. Remaining: build generator+StarDist runner, verify 1 GiB RSS feasibility with a 1-row smoke (TF/torch CPU likely exceeds it), then SAFE preflight + dated window.",
       "started_utc": "2026-12-10T15:40:00Z",
-      "updated_utc": "2026-12-10T15:40:00Z"
+      "updated_utc": "2026-12-10T15:56:18Z"
     },
     {
       "id": "S6-004",

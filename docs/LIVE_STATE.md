@@ -10,6 +10,18 @@
 
 ---
 
+## 2026-12-10 15:55 UTC — S6-003 PRIMITIVES DONE; RUNNER + RAM DECISION PENDING
+
+- Implemented in `scripts/research/s4_r3b.py` (sha256 `f9b122b2…`): eligibility,
+  blank, deletion ring-median, insertion grid, shuffle, edited/unchanged masks,
+  report-only metrics + bootstrap. `tests/test_r3b_perturbations.py`
+  (sha256 `28417079…`): **9 passed**; synthetic self-check PASS (18 checks).
+- **Execution runner still absent.** `s4_r3b.py` imports no model/H5 and
+  `--execute` always raises `EXECUTION_NOT_AUTHORIZED`; nothing was inferred.
+- Preflight SAFE but **SwapFree 659 MB**; the frozen ≤1 GiB RSS envelope is
+  unverified for TF/torch CPU. Need a 1-row smoke; if it exceeds 1 GiB the owner
+  must amend D19 or stop. **No inference has run.**
+
 ## 2026-12-10 15:27 UTC — OWNER APPROVED D09 + H1 ATTESTATION; SPRINT 06 OPEN
 
 - **D09 frozen** from measured H5 evidence: `FROZEN_RULE_20261210.json`

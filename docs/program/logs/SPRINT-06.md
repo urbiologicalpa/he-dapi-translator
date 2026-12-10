@@ -6,3 +6,4 @@
 2026-12-10T15:40Z | S6-001 | review-coordinator | assembled H1 sign-off packet | docs/review_protocol/H1_SIGNOFF_PACKET_20261210.md sha256=cbbdd2ea | 36 sign-off items all OPEN; H1 pending; no signatures/enrolment | owner + pathologist lead
 2026-12-10T15:40Z | S6-004 | research-lead | forward D-B feasibility audit | docs/program/S6-004_FORWARD_FEASIBILITY.md sha256=2e512078 | NOT ADMISSIBLE; stop-and-report; only a 0-GPU D-B check; 0 T4h | no GPU
 2026-12-10T15:40Z | S6-005 | data-engineer | evidence-gap pass | docs/research/s4/docs/EVIDENCE_GAPS_20261210.md sha256=1ca15753 | R-013..R-018 clean; PARTIALs need human/GPU; CLAIMS pin stale -> S6-008 | S6-008
+2026-12-10T15:55Z | S6-003 | eval-auditor | implemented R3B primitives + metrics; execution runner absent | s4_r3b.py sha256=f9b122b2; tests sha256=28417079; IMPLEMENTATION_20261210.md sha256=0450de53 | self-check PASS, 9 tests pass; --execute still refuses; no end-to-end inference | build runner + RAM smoke
