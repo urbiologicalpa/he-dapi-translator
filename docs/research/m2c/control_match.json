@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-11-25T13:20:37.470363+00:00",
+  "control_json": "/home/bikash/he-dapi-translator/docs/research/m2c/screen_e6_control_fullprior_val1024.json",
+  "control_sha256": "c71c0bb3fe24050abd2ea4fec455fd9e14112df87ba286e712bc981636eb443d",
+  "reference_json": "/home/bikash/he-dapi-translator/docs/research/m2b/m2b_e6_fullprior_val1024.json",
+  "reference_sha256": "c47611c08cf73bfde762bce04a0457f6cbb0ab03ac2c319b6354fb03a744dfc0",
+  "tolerance": 1e-09,
+  "keys": [
+    "micro_F1",
+    "mean_count_error",
+    "count_density_pearson",
+    "mean_split_rate",
+    "mean_merge_rate",
+    "mean_pred_p99",
+    "blank_output_rate"
+  ],
+  "deltas": {
+    "micro_F1": {
+      "fresh": 0.33335506645678675,
+      "reference": 0.33335506645678675,
+      "delta": 0.0,
+      "within_1e-9": true
+    },
+    "mean_count_error": {
+      "fresh": 0.3277098212664572,
+      "reference": 0.3277098212664572,
+      "delta": 0.0,
+      "within_1e-9": true
+    },
+    "count_density_pearson": {
+      "fresh": 0.9242414853936115,
+      "reference": 0.9242414853936115,
+      "delta": 0.0,
+      "within_1e-9": true
+    },
+    "mean_split_rate": {
+      "fresh": 0.0637505431930005,
+      "reference": 0.0637505431930005,
+      "delta": 0.0,
+      "within_1e-9": true
+    },
+    "mean_merge_rate": {
+      "fresh": 0.06621814181164645,
+      "reference": 0.06621814181164645,
+      "delta": 0.0,
+      "within_1e-9": true
+    },
+    "mean_pred_p99": {
+      "fresh": 45.96825396825397,
+      "reference": 45.96825396825397,
+      "delta": 0.0,
+      "within_1e-9": true
+    },
+    "blank_output_rate": {
+      "fresh": 0.0,
+      "reference": 0.0,
+      "delta": 0.0,
+      "within_1e-9": true
+    }
+  },
+  "extra": {
+    "total_pred_objects": {
+      "fresh": 58990,
+      "reference": 58990,
+      "delta": 0
+    },
+    "total_gt_objects": {
+      "fresh": 48373,
+      "reference": 48373,
+      "delta": 0
+    },
+    "mean_pred_count": {
+      "fresh": 936.3492063492064,
+      "reference": 936.3492063492064,
+      "delta": 0.0
+    },
+    "merge_pred_total": {
+      "fresh": 4157.0,
+      "reference": 4157.0,
+      "delta": 0.0
+    }
+  },
+  "match": true
+}

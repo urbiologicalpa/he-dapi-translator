@@ -1,0 +1,22 @@
+{
+  "altered_retry": "FORBIDDEN",
+  "created_utc": "2026-12-07T13:43:58.230491+00:00",
+  "identity": "EQUAL",
+  "quality_assessment": "NOT_ASSESSED_MEASUREMENT_ONLY",
+  "reason": "{\"phase\": \"predict\", \"wall_seconds\": 13.732458609010791, \"worker_exit\": 1, \"peak_job_tree_rss_mib\": 328.03515625, \"gnu_time_maxrss_plus_parent_mib\": 325.60546875, \"stop_reason\": \"predict worker exit 1\"}",
+  "resources": [
+    {
+      "gnu_time_maxrss_plus_parent_mib": 374.5,
+      "peak_job_tree_rss_mib": 374.5,
+      "phase": "identity",
+      "stop_reason": "NONE",
+      "wall_seconds": 30.473102249990916,
+      "worker_exit": 0
+    }
+  ],
+  "resume": "FORBIDDEN",
+  "rule_sha256": "4c4505fbe7c3f2039bb5eb0547fc7f14d1399b3bfb898879ef4d2d32c423033c",
+  "started_utc": "2026-12-07T13:43:13.963946+00:00",
+  "status": "INCONCLUSIVE",
+  "task": "S3-038/reverse-R1"
+}

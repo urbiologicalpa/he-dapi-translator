@@ -2,9 +2,9 @@
   "program": "he-dapi-translator",
   "stage": "Stage 3",
   "blueprint": "docs/STAGE_3_BLUEPRINT.md",
-  "updated_utc": "2026-11-21T04:35:00Z",
+  "updated_utc": "2026-12-08T09:16:11Z",
   "gpu_budget_t4h": 9,
-  "gpu_used_t4h": 3.82,
+  "gpu_used_t4h": 4.36,
   "wip_limit_per_role": 1,
   "owners": [
     "program-manager",
@@ -417,7 +417,7 @@
       "title": "Launch M2b-SEP on Kaggle T4 (<=1.5 T4h) after SAFE preflight; evaluate all 6 checkpoints",
       "owner": "kaggle-ops",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "deps": [
         "S3-005"
       ],
@@ -431,102 +431,843 @@
         "kernel COMPLETE 2026-11-21T04:08Z, 2708s = 0.75 T4h (cap 1.5)",
         "pulled 6 checkpoints + best/last to /home/bikash/kaggle_m2b_output",
         "eval running pid 3648: all 6 full-field val1024/stride-10 StarDist; logs/m2b_eval",
-        "budget 3.82/9 used; 5.18 remaining"
+        "budget 3.82/9 used; 5.18 remaining",
+        "all 6 epochs evaluated on full-field val1024/stride-10 StarDist",
+        "no epoch passes gate v2; e6 closest: F1 .3334, count .3277(fail), density .9242, split .0638(pass), merge .0662(fail), p99 45.97",
+        "e2 merge .0625 passes but count .3428/split .0724 fail; e1 count/split pass but F1 .2887/p99 127.44 fail",
+        "docs/research/M2B_RESULT.md; manifest sha256 8ba08ee58828...; verdict DO_NOT_PROMOTE"
       ],
       "blocker": null,
       "started_utc": "2026-11-21T03:22:00Z",
-      "updated_utc": "2026-11-21T04:16:00Z"
+      "updated_utc": "2026-11-21T05:20:00Z"
     },
     {
       "id": "S3-007",
       "title": "Commit and push pending Stage 3 code/docs under H6 (exclude data, logs, checkpoints, secrets); second commit for M2b results after verdict",
       "owner": "program-manager",
       "priority": 1,
-      "status": "todo",
+      "status": "blocked",
       "deps": [
         "S3-006"
       ],
       "gate": "H6 approved; no data/logs/checkpoints/secrets staged; tests/lint not regressed",
-      "evidence": [],
-      "blocker": null,
-      "started_utc": null,
-      "updated_utc": "2026-11-21T04:35:00Z"
+      "evidence": [
+        "local commit cb984f3 (253 files, no data/logs/checkpoints; secret scan clean)",
+        "push origin main FAILED on 2026-11-21: GitHub PAT 401 Bad credentials",
+        "PAT revalidated 2026-11-23: GitHub API returns HTTP 200; push pending explicit owner instruction",
+        "workplan docs/program/WORKPLAN.md added"
+      ],
+      "blocker": "Push pending explicit owner instruction (PAT is valid again; no auto-push by policy)",
+      "started_utc": "2026-11-21T04:33:00Z",
+      "updated_utc": "2026-11-21T04:36:00Z"
     },
     {
       "id": "S3-008",
       "title": "Post-M2b decision memo: choose M3 capacity arm only with monotone object-progress evidence, otherwise M4 data audit",
       "owner": "research-lead",
       "priority": 1,
-      "status": "todo",
+      "status": "done",
       "deps": [
         "S3-006"
       ],
       "gate": "All 6 M2b epochs evaluated; decision cites pre-registered gate v2; no post-hoc threshold change",
-      "evidence": [],
+      "evidence": [
+        "decision: M4 data audit (0 GPU) next; M3 capacity NOT supported (non-monotone object trends)",
+        "cites M2B_RESULT.md and pre-registered gate v2",
+        "targeted M2c only if M4 shows labels clean"
+      ],
       "blocker": null,
-      "started_utc": null,
-      "updated_utc": "2026-11-21T04:35:00Z"
+      "started_utc": "2026-11-21T05:18:00Z",
+      "updated_utc": "2026-11-21T05:20:00Z"
     },
     {
       "id": "S3-009",
-      "title": "Host safety QA before next launch: full fast suite, secret scan, preflight, budget check",
+      "title": "Host safety QA + host gate for Sprint 02 diagnostics: preflight, swap remediation, suite, memory envelope (was: pre-launch QA)",
       "owner": "host-safety-qa",
       "priority": 1,
-      "status": "todo",
+      "status": "done",
       "deps": [
         "S3-006"
       ],
       "gate": "Tests pass; secret scan clean; preflight SAFE; no active GPU run",
-      "evidence": [],
+      "evidence": [
+        "Sprint 02 diagnostic host gate; preflight 2026-11-26 BLOCKED SwapFree 151MB < 300MB",
+        "docs/research/s2_diag/host/HOST_GATE.md",
+        "Fast suite 148 passed, 1 skipped, 4 deselected; secret hygiene PASS; no active training",
+        "R1 approved by owner 2026-11-30; attempted sudo fallocate failed: terminal required to authenticate; no host mutation applied",
+        "2026-11-30T06:32Z preflight BLOCKED SwapFree 0MB; MemAvailable 1347MB; heavy diagnostics stopped",
+        "docs/research/s2_diag/host/HOST_GATE_R1_20261130.md",
+        "2026-11-30T06:41:15Z preflight SAFE: SwapFree 2048MB, MemAvailable 1351MB, C: 17650MB; no active training/Kaggle/eval; R1 /swapfile mode600 verified",
+        "docs/research/s2_diag/host/HOST_GATE_R1_20261130.md sha256=d3d560dad43505928c1197249421a842ec7b220c7337eeb726ea3c0306088c83"
+      ],
       "blocker": null,
-      "started_utc": null,
-      "updated_utc": "2026-11-21T04:35:00Z"
+      "started_utc": "2026-11-26T05:00:00Z",
+      "updated_utc": "2026-11-30T06:42:23Z"
     },
     {
       "id": "S3-010",
       "title": "Sync TRACKER, progress.json, R-011 registry, CLAIMS C0/C1/C3, model-card addendum after M2b verdict",
       "owner": "claims-docs-officer",
       "priority": 2,
-      "status": "todo",
+      "status": "done",
       "deps": [
         "S3-006"
       ],
       "gate": "Docs consistent; claims do not exceed evidence; no public performance claim",
-      "evidence": [],
+      "evidence": [
+        "PM already synced TRACKER/progress.json/KAGGLE_BUDGET and completed MODEL_CARD_LEGACY_ADDENDUM.md under S3-027; remaining run registry and CLAIMS cross-links delegated",
+        "docs/research/s2_diag/docs/S3_010_SYNC.md sha256=5b139375a5341246bbf7bb1c0e16dd5933e2ce7a0667da97844dd16b34009f9f",
+        "docs/PLAN.md sha256=5104c4cb9e6f32d185fbac5f0b093aacb7f785634f60b3e6eb37f0c741c36e41; R-011 completed M2b run metadata",
+        "docs/CLAIMS.md sha256=0c5eec202421606e2a18365191e1d4294b3222c58dc012f19cc1f30a6bfb0cb6; C0/C1/C3 remain PARTIAL; evidence links only"
+      ],
       "blocker": null,
-      "started_utc": null,
-      "updated_utc": "2026-11-21T04:35:00Z"
+      "started_utc": "2026-11-30T16:38:55Z",
+      "updated_utc": "2026-11-30T16:43:26Z"
     },
     {
       "id": "S3-011",
       "title": "M4 data audit (0 GPU): label-noise and source-stratified error audit; registration provenance check",
       "owner": "data-engineer",
       "priority": 1,
-      "status": "todo",
+      "status": "done",
       "deps": [
         "S3-008"
       ],
       "gate": "Runs only if S3-008 selects M4; artifact hashes and per-source strata reported",
-      "evidence": [],
-      "blocker": "Conditional on S3-008 decision",
-      "started_utc": null,
-      "updated_utc": "2026-11-21T04:35:00Z"
+      "evidence": [
+        "relaunched 2026-11-23 after host reboot; 0 GPU; no test945; data/ read-only",
+        "scripts/research/audit_m4_data.py sha256 2d328cd5e9a164926fd264fed5cc620cdc5b92edffc19e95265b9a3743a5e864",
+        "scripts/research/run_m4_audit.sh sha256 0b39a8c25293d8b612075624b84abde94764b5592f093c006bc9bc7037edab46",
+        "docs/research/M4_DATA_AUDIT.md sha256 aa4c015f9b925cd7aa84477945f4bbd759a0dafed0b874599dcb4ef3df38bbad",
+        "registration provenance PASS: train 3717->3591 (126 dropped, 2 groups), val 630/630, all H5 SHA-256 match manifests, shifts 1:1",
+        "label noise: StarDist deterministic 63/63; blur/gamma CV 3.31% mean = 9.4% of count gate budget",
+        "errors diffuse: top-2 source groups only 29.8% of e2 errors; worst F1 [12146,53552] 0.230 / [17118,50662] 0.270",
+        "e2 F1 vs ncc_chosen rho 0.764 (p=0.0005); shift secondary; legacy count_error vs shift rho 0.378 (p=0.0045)",
+        "manifest docs/research/m4/manifest.json sha256 f3bed3e216f89d22ae2042d4964da413d5f811b6da5fb0702f22cdd4437bfeba",
+        "recommendation: labels/registration/evaluator clean; targeted M2c count-calibration+separation justified, M3 capacity not"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-21T05:20:00Z",
+      "updated_utc": "2026-11-23T07:07:00Z"
     },
     {
       "id": "S3-012",
       "title": "M3 capacity arm pre-registration/implementation (<=3 T4h) only if S3-008 cites monotone object-progress evidence",
       "owner": "ml-engineer",
       "priority": 1,
-      "status": "todo",
+      "status": "blocked",
       "deps": [
         "S3-008",
         "S3-009"
       ],
       "gate": "Pre-registered config/bundle/seed/gate/stop rules; CPU smoke; H3-equivalent approval",
       "evidence": [],
-      "blocker": "Conditional on S3-008 decision",
+      "blocker": "S3-008 ruled out M3 (non-monotone object trends); M4 recommends targeted M2c instead (S3-013)",
       "started_utc": null,
-      "updated_utc": "2026-11-21T04:35:00Z"
+      "updated_utc": "2026-11-23T07:07:00Z"
+    },
+    {
+      "id": "S3-013",
+      "title": "Pre-register targeted M2c (count-calibration + separation, same capacity, <=2 T4h) per M4 audit; no launch without human GPU approval",
+      "owner": "research-lead",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-011",
+        "S3-009"
+      ],
+      "gate": "M4 shows labels/registration/evaluator clean; one pre-registered change; config/bundle/seed/gate/stop rules; CPU smoke; new human GPU-spend approval",
+      "evidence": [
+        "H7 approved 2026-11-23 by owner: targeted M2c <=2 T4h",
+        "pre-registration docs/M2C_LAUNCH.md; single change = one-sided ForegroundMassLoss (count_loss_mode one_sided)",
+        "0-GPU screen SCREEN_FAIL: alpha=0.5 F1 .3353 count .3472 split .0699 merge .0647; control reproduced e6 exactly",
+        "config sha256 19ad137b3f486d9ecd4c890dce249639a9f27d0c6a69a0b02fcfe1c832998a0b; runner db96eb5c2bd146809b6adfb552524b75f9c7e0bceb07d81d0455205f25e8a089",
+        "code bundle 0bdf0d5305bdb0de717acc745d4e365b7a71154683972b8cc48d6b4f80d88137 (68 entries); parent e6 sha256 27a7bb5e...",
+        "focused 8 passed; full fast suite 148 passed 1 skipped 4 deselected; CPU smoke loaded e6 parent start_epoch 0 and finite instance/count losses",
+        "preflight SAFE 2026-11-25T14:21Z",
+        "kernel bikasash/he-dapi-m2c-count-512 v1 RUNNING 14:22Z; COMPLETE 14:54:29Z, ~1934s = 0.54 T4h (cap 1.5; H7 2.0)",
+        "parent G+D+aux_head(4ch)+optimizers verified in Kaggle log; [RESUME] start_epoch 0; 4ch input; 63 val",
+        "pulled 4 epoch checkpoints + best/last + generator to /home/bikash/kaggle_m2c_output; budget 4.36/9 T4h",
+        "object eval running on full-field val1024/stride-10 StarDist; logs/m2c_eval",
+        "VERDICT DO_NOT_PROMOTE: no epoch passes gate v2; all 4 fail count/split/merge simultaneously",
+        "e1 F1 .3493 count .3960 split .0702 merge .0669; e2 .3442/.4098/.0709/.0664; e3 .3428/.3955/.0709/.0669; e4 F1 .3494 count .4192 split .0724 merge .0658",
+        "count worsened vs parent e6 (.3277 -> .3955-.4192); absolute merges rose 4157 -> 4368-4402; pred_count 58990 -> 61856-62966",
+        "p99 41.1-44.4 and blank 0 pass; density .9154-.9225 pass; result docs/research/M2C_RESULT.md sha256 64084ba40c3c4acd2893ef9b718c2d4f6546f635f7cd32cf8a678ad44509f057",
+        "eval JSONs e1 a1cb0323, e2 ba4d1de2, e3 c9907012, e4 afa7485a; budget 4.36/9 T4h; no extension, no promotion"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-23T07:10:00Z",
+      "updated_utc": "2026-11-26T04:20:00Z"
+    },
+    {
+      "id": "S3-014",
+      "title": "Error forensics on existing M1/M2/M2b/M2c per-image metrics: FP/FN by size, density, source; split/merge coupling; operating-point Pareto",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "0 GPU, read-only existing artifacts; artifact+SHA; no protocol changes",
+      "evidence": [
+        "docs/research/s2_diag/eval/ERROR_FORENSICS.md sha256=05ea6dba038e93d1d5feec7b4fa82a75321e49f07b6ade18de2a88a61abe2b1c",
+        "docs/research/s2_diag/eval/error_forensics_20261130.json sha256=92cb878fa684acf732e3c9a078723fc9a48c79b49907309be2e26037524f68f1",
+        "scripts/research/s2_error_forensics.py sha256=3ab18fa7ff03efb2431aa6e2c20098df0d4be76b3346e0ef1fe2a9f5247be450; 11 arms/34 epoch points verified; max RSS 27.6MB",
+        "H-A partial operating-point only; H-E inconclusive; DO_NOT_PROMOTE"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-26T05:00:00Z",
+      "updated_utc": "2026-11-30T06:18:49Z"
+    },
+    {
+      "id": "S3-015",
+      "title": "Training-target vs eval-GT audit: nuclei/separation/boundary channels, scale, thresholds, 1:1 rows; quantify target-eval mismatch",
+      "owner": "data-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "0 GPU, data read-only; manifest+SHA; no rebuild without PM gate",
+      "evidence": [
+        "docs/research/s2_diag/data/TARGET_AUDIT.md sha256=70db10c4452bb3c2f8faa5000c497a36901fc759a3c6caedb32718f785383cfc",
+        "docs/research/s2_diag/data/manifest.json sha256=782b1b81399539a1bd31d7235dc3866a385af2c148b9b6ded183c8609382dd32; 3654/3654 rows; eval63 targets 88842 vs GT 48373 = 1.8366x",
+        "H-B supported as target/eval mismatch; no directional full-gate crossing prediction; max RSS 120.18MiB"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-26T05:00:00Z",
+      "updated_utc": "2026-11-30T06:18:49Z"
+    },
+    {
+      "id": "S3-016",
+      "title": "Code + training-signal audit: count/aux loss wiring, decoder, EMA, resume correctness; synthetic perturbation tests",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "0 GPU; focused tests pass; no training launch",
+      "evidence": [
+        "docs/research/s2_diag/ml/CODE_AUDIT.md sha256=f031729770834a5410e7992ddc11e1bf1ed051b4b6768cd9578032b02b857e0d",
+        "tests/test_s2_code_audit.py sha256=8344c19c60541a2c0b823b2fb916f19099959613769be3930ffe518483c39ab1; PYTHONPATH=. .venv/bin/python -m pytest -q tests/test_s2_code_audit.py = 7 passed",
+        "H-C supported as objective/wiring defect; separation targets dropped before loss; no directional gate-crossing prediction"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-26T05:00:00Z",
+      "updated_utc": "2026-11-30T06:18:49Z"
+    },
+    {
+      "id": "S3-017",
+      "title": "Literature-grounded hypothesis matrix (H-A..H-E), rank with decisive tests and predicted gate movement; decision memo",
+      "owner": "research-lead",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-014",
+        "S3-015",
+        "S3-016"
+      ],
+      "gate": "citations for every external claim; no arm without directional prediction",
+      "evidence": [
+        "docs/research/s2_diag/research/HYPOTHESIS_MATRIX.md sha256=f7b484d06e62791cdced1c4814d9921a3b9172b97385714de353b4ef00c03a4e",
+        "Rank H-C > H-B > H-A > H-E > H-D; next pre-registered 0-GPU M2-CAL-e5/p0.5 oracle candidate decode on registered val1024/StarDist63; S3-022 not justified"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-26T05:00:00Z",
+      "updated_utc": "2026-11-30T06:30:19Z"
+    },
+    {
+      "id": "S3-019",
+      "title": "Sprint 02 documentation standard, registry/log skeleton, and legacy model-card draft (facts only)",
+      "owner": "claims-docs-officer",
+      "priority": 2,
+      "status": "done",
+      "deps": [],
+      "gate": "no claims without file+SHA; no promotion/push",
+      "evidence": [
+        "docs/program/SPRINT-02_DOC_STANDARD.md sha256=5e698418605bd3c51c68451c6025776ee1ce9ab2b8e69ab327d4d3ae86da6470",
+        "docs/MODEL_CARD_LEGACY_DRAFT.md sha256=c22add41006cd2b2ae0c51493fb6d13df83285f0c233df7197db49bd90aa4b19; facts only; legacy control/default; no claim upgrade"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-26T05:00:00Z",
+      "updated_utc": "2026-11-30T06:18:49Z"
+    },
+    {
+      "id": "S3-020",
+      "title": "Review readiness plan: H1 dependencies, pilot pack prerequisites, timeline (no approval/sign-off)",
+      "owner": "review-coordinator",
+      "priority": 2,
+      "status": "done",
+      "deps": [],
+      "gate": "process only; no reader enrollment or sign-off",
+      "evidence": [
+        "H1 inputs I1-I12; pilot 24/direction prereqs; harness 16 passed; timeline T0+8-13wk pilot, 4-6mo full MRMC; no approval/sign-off/enrollment",
+        "docs/research/s2_diag/review/REVIEW_READINESS.md sha256=91cad50994cc7d6187512ffd9fd12a917ab9db199cff4ae411dd7541a3488fda"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-26T05:00:00Z",
+      "updated_utc": "2026-11-30T06:42:23Z"
+    },
+    {
+      "id": "S3-021",
+      "title": "Consolidate Sprint 02 diagnostics; name mechanism or INCONCLUSIVE; define legacy baseline; gate S3-022",
+      "owner": "program-manager",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-014",
+        "S3-015",
+        "S3-016",
+        "S3-017",
+        "S3-009",
+        "S3-019",
+        "S3-020"
+      ],
+      "gate": "decision cites >=2 independent tests; no GPU before H8",
+      "evidence": [
+        "docs/research/S2_DECISION.md sha256=07575581c805171831c71436aeccef76b817501e4a9d2e5c0df4bd842c83140d",
+        "Decision: full-gate mechanism INCONCLUSIVE; H-C/H-B defects confirmed; S3-022 not justified; legacy e200 remains control/default",
+        "docs/program/SPRINT-03_PLAN.md sha256=59f9587098669c562e9d59c35ab0b43c1c6c123d518c55260748ec6d2e22ffeb",
+        "Host dependency S3-009 closed 2026-11-30T06:41Z; decision stands: full-gate INCONCLUSIVE, S3-022 not justified, next D-A/D-C 0-GPU",
+        "docs/program/SPRINT-03_PLAN.md execution-outcome update sha256=1940a2bc12410bf20ef07bf6ad714f01c8765d7172e9b059faf8895fb4e0881e"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-26T05:00:00Z",
+      "updated_utc": "2026-11-30T16:38:22Z"
+    },
+    {
+      "id": "S3-023",
+      "title": "D-A fixed 0-GPU oracle candidate decode: M2-CAL e5 p0.5 on registered val1024/StarDist63, one run only",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-017",
+        "S3-021",
+        "S3-009"
+      ],
+      "gate": "Frozen S3-017 D-A rule 88805b0e; identical raw candidates; control reproduced; oracle F1 and FN candidate recovery; no threshold/checkpoint sweep",
+      "evidence": [
+        "docs/research/s2_diag/eval/da/PREP.md sha256=f31fa5ac9cfb3b9cc91673ba5bbcf5ff55518317f3d3b29e4e90115bb30d22b6",
+        "scripts/research/s2_oracle_decode.py sha256=d39b71fd5bc70c9c4170c9d34bef4b234f81ec5a52abaf76aa8fe46d9d46bed3; verify-only input hashes and exact 63 rows passed; cache empty",
+        "docs/research/s2_diag/eval/da/ORACLE_DECODE_RESULT.md sha256=c40cf24e289dd040537b641f0f6213dcd76b5fdf6e95d5037ab27b2186f789a7",
+        "Frozen command executed once; INCONCLUSIVE technical/resource stop after 1/63 rows; peak RSS 1285.9MiB >1GiB; row0 parity PASS; aggregate/oracle readouts N/A",
+        "docs/research/S3_DA_ADJUDICATION.md; no altered retry; non-oracle branch not opened; incomplete row0 values not extrapolated"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-30T06:42:00Z",
+      "updated_utc": "2026-11-30T07:50:57Z"
+    },
+    {
+      "id": "S3-024",
+      "title": "D-C separation-wiring correctness repair: route aux_targets separation and prove focused synthetic gradients; no retrain",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-016",
+        "S3-021",
+        "S3-009"
+      ],
+      "gate": "One-key routing change; finite nonzero separation loss/gradient; other losses and non-separation recipes unchanged; focused tests pass",
+      "evidence": [
+        "docs/research/s2_diag/ml/DC_WIRING_REPAIR.md sha256=b2c509f384e1cff5bc29aec1a0a02c16db2fda092af89d4593d5be5948cfc5fd",
+        "src/models/train_paired.py sha256=3598b1ea68dca8b637a8377e528bca8e53aae3f3d3f917b7a7447b2fc0ed1f81; tests/test_s2_code_audit.py sha256=c138b45d984b4fa2a2f4addc806e80f0b8efe28cb9886ebf754a52ee6f6277c2",
+        "Independent verification: PYTHONPATH=. .venv/bin/python -m pytest -q tests/test_s2_code_audit.py tests/test_instance_losses.py = 16 passed; one pre-existing warning",
+        "Correctness only: separation loss finite positive, fourth-logit gradient nonzero, non-separation behavior unchanged; no retrain authorization",
+        "Post-repair full fast suite: HE_DAPI_TEST_MEM_MB=3200 bash scripts/run_tests.sh -q = 156 passed, 1 skipped, 4 deselected, 5 warnings in 33.28s"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-30T06:42:00Z",
+      "updated_utc": "2026-11-30T07:57:44Z"
+    },
+    {
+      "id": "S3-027",
+      "title": "Finalize legacy-baseline technical report and model-card addendum after D-A technical INCONCLUSIVE; facts only",
+      "owner": "claims-docs-officer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-021",
+        "S3-023",
+        "S3-024"
+      ],
+      "gate": "Cite D-A resource stop without extrapolation; legacy remains control/default; no decoder/non-oracle branch, promotion, or claim upgrade",
+      "evidence": [
+        "docs/research/LEGACY_BASELINE_TECHNICAL_REPORT.md sha256=fd0cc639d7a86028a6ef0efa3470c11b8809c2bd75cfb4db8aa42d031050ce6f",
+        "docs/MODEL_CARD_LEGACY_ADDENDUM.md sha256=679e226654cde5bd28f7acf88cd88568f1e08245f37cc34aba9c4e70a96879f1",
+        "Legacy he2dapi-unet-legacy512-epoch200 remains control/default research-only; D-A technical INCONCLUSIVE; no decoder/GPU branch; H1/H4/H5 pending"
+      ],
+      "blocker": null,
+      "started_utc": "2026-11-30T07:51:00Z",
+      "updated_utc": "2026-11-30T07:57:44Z"
+    },
+    {
+      "id": "S3-028",
+      "title": "Sprint 04 pathologist-lead recruitment and H1 readiness pack; process only, no signature/contact/enrollment",
+      "owner": "review-coordinator",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-020"
+      ],
+      "gate": "Qualified-role rubric, COI, compensation/ethics/OSF inputs, outreach templates and timeline; H1 remains a human decision",
+      "evidence": [
+        "docs/review_protocol/H1_PATHOLOGIST_RECRUITMENT_PACK.md sha256=33e55395edb0b09a0059e7b77e6591cb3eefb345eb8536ffd1bec24f2067a513",
+        "docs/review_protocol/recruitment/PACK_MANIFEST.md sha256=03ce6fe0dd80a02c7fb747861a582ce90991f73dc18217f6ca7ca6b9257662ce; scorecard/COI/outreach/contract/onboarding complete; review harness 16 passed",
+        "Owner-led institutional + API recruitment route; realistic H1 4-6 weeks; no contact/enrollment/signature"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-05T03:20:00Z",
+      "updated_utc": "2026-12-05T05:36:07Z"
+    },
+    {
+      "id": "S3-029",
+      "title": "Sprint 04 reverse-direction baseline and evidence-gap audit using existing artifacts",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-021"
+      ],
+      "gate": "Artifact+SHA backed reverse metrics and missing full-split/qualitative/hallucination/OOD/release evidence; no gate relaxation",
+      "evidence": [
+        "docs/research/s4/reverse/REVERSE_BASELINE_AUDIT.md sha256=5de96a67d899c952927d05c1b3d8ac3db08563668db86181890703237933d92b",
+        "docs/research/s4/reverse/REVERSE_EVIDENCE_GAPS_20261205.json sha256=ca28b597b481b56b56e1b420d3c4de9fcb2d8afb3d7b507b402d59007aeca0d1",
+        "Stage2.5b e20 selected reverse sha256=8d275c83...; val630 SSIM .46717 PSNR 17.601; DO_NOT_PROMOTE; full perceptual/hallucination/OOD/UAT gaps"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-05T03:20:00Z",
+      "updated_utc": "2026-12-05T05:36:07Z"
+    },
+    {
+      "id": "S3-030",
+      "title": "Sprint 04 bidirectional product integration, same-SHA, patch/WSI, ONNX and UAT audit",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-027"
+      ],
+      "gate": "Artifact identity matrix and focused verification; forward/reverse router, API/UI/packages/Docker/HF, watermark/abstention; no deploy",
+      "evidence": [
+        "docs/research/s4/product/BIDIRECTIONAL_PRODUCT_AUDIT.md sha256=b89e452dea0a5f157efa7f643d279ad5782ef5da73fd4ea8552fe54dd0eda571",
+        "docs/research/s4/product/BIDIRECTIONAL_PRODUCT_MATRIX.json sha256=9fae4ae888dd2755d80797e1dbe0ecfd38647f11e272acb55f44a4b191c76dee; 26 surface rows",
+        "104 passed, 1 skipped, 4 deselected; local FastAPI both-direction SHA PASS; overall same-SHA FAIL; reverse packages/HF, ONNX parity, provenance/OOD, WSI and staging/prod P0 gaps"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-05T03:20:00Z",
+      "updated_utc": "2026-12-05T05:36:07Z"
+    },
+    {
+      "id": "S3-031",
+      "title": "Sprint 04 research and production budget scenarios for forward, reverse, confirmation and reserve",
+      "owner": "kaggle-ops",
+      "priority": 2,
+      "status": "done",
+      "deps": [
+        "S3-021"
+      ],
+      "gate": "Reconcile 4.36/9 T4h; 0-GPU-first and expanded owner-decision scenarios; no push/pull/spend",
+      "evidence": [
+        "docs/program/BIDIRECTIONAL_BUDGET_SCENARIOS.md sha256=59d8b3e2024ec7279861e8cf2011be336015d49bd02a1ab4b2476cf53c3f98c5",
+        "Scenario A 0-GPU recommended; current cap only <=1.5 discretionary; illustrative expanded 24 T4h cap inactive pending owner; no spend"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-05T03:20:00Z",
+      "updated_utc": "2026-12-05T05:36:07Z"
+    },
+    {
+      "id": "S3-032",
+      "title": "Integrated bidirectional research plan: forward and reverse mechanisms, decisive 0-GPU tests and gated arm options",
+      "owner": "research-lead",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-029",
+        "S3-030",
+        "S3-031"
+      ],
+      "gate": "Literature citations and directional predictions; independent reverse gate; no model-arm roulette or clinical claim",
+      "evidence": [
+        "docs/research/s4/research/BIDIRECTIONAL_RESEARCH_PLAN.md sha256=86708eea894f538c7da83966b503a8d3fdcc152043cfc98204c524afa28a49f2",
+        "8 protocol-rule hashes verified; forward D-A-R separate-process <=1GiB/12h proposal; reverse R1/R2 identity/provenance first; P0 product queue; no GPU arm justified"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-05T05:36:07Z",
+      "updated_utc": "2026-12-05T06:00:24Z"
+    },
+    {
+      "id": "S3-033",
+      "title": "Consolidate Sprint 04 evidence into ordered product/research/H1 execution decisions",
+      "owner": "program-manager",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-028",
+        "S3-029",
+        "S3-030",
+        "S3-031",
+        "S3-032"
+      ],
+      "gate": "Ordered implementation queue, human decisions, dates and budget; no unapproved GPU, enrollment or production action",
+      "evidence": [
+        "docs/research/s4/S4_EXECUTION_DECISION.md; Scenario A active both directions; S3-034/S3-035 authorized; D-A-R/R1 blocked on owner 12h CPU windows; no GPU/publish/prod",
+        "Owner 2026-12-05: all three CPU jobs approved sequentially; GPU cap retained at 9 T4h; owner will lead pathologist outreach using S3-028 pack"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-05T06:00:25Z",
+      "updated_utc": "2026-12-05T10:59:30Z"
+    },
+    {
+      "id": "S3-034",
+      "title": "P0-1 bidirectional distribution/same-SHA resolver: reverse package support, fail-closed identity, napari behavior; build unpublished",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-033"
+      ],
+      "gate": "Focused tests and package builds pass; exact forward/reverse artifact binding; no HF/PyPI publish or production action",
+      "evidence": [
+        "docs/research/s4/product/P0_1_REPAIR.md sha256=202d802647be0c1196c49e64990e6638dc43af5bb3e134fe65ea2e601ad72d05",
+        "docs/research/s4/product/P0_1_REPAIR_MATRIX.json sha256=c91b944d554037eb5f4decb0e02f1a1fb21fbb603822b208ff36e5873a7b5421",
+        "Focused 35 passed; independent full suite 176 passed/1 skipped/4 deselected; offline he-dapi+napari 0.1.3 builds PASS; local API/wheel both-direction SHA PASS",
+        "he-dapi 0.1.3 wheel sha256=4689a1830b5e39ac23fae606f4125b1ab0d3795197789edd1fc129e48360d5cb; napari wheel sha256=bf0898c3790632a29bf52e2a9cb7ad5fc1ca80f1288b0a66572735b867fb0aa0; UNPUBLISHED",
+        "Remote reverse HF and PyPI remain blocked; napari reverse truthfully hidden; no publish/deploy/model inference"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-05T03:45:00Z",
+      "updated_utc": "2026-12-05T08:00:30Z"
+    },
+    {
+      "id": "S3-035",
+      "title": "R2 reverse preprocessing parity fixture matrix: grayscale/RGB-blue equivalence and luma-discordance detection",
+      "owner": "data-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-033"
+      ],
+      "gate": "Frozen rule 7dbe63cb; bitwise tensor/shape/dtype/range parity and luma-discordance detection; <=512MiB <=30min; no model load",
+      "evidence": [
+        "docs/research/s4/reverse/r2/R2_RESULT.md sha256=e08fc4695bcdb674f62423fa135a171f94135ce211a1d4621515c7a0bfe75676",
+        "docs/research/s4/reverse/r2/fixture_manifest.json sha256=e2242e634d0a1ed2d588e83db679b60abcee14798a6ade33c8053f9900a1c23f; matrix sha256=92d499fef780b9f3f26e27a71ca234331a3b3873520156182f2d94a18cd45174",
+        "R2 PASS: grayscale/replicated RGB/blue-only bitwise parity; luma discordance 8/8 detected; 5 passed; peak 263.03MiB; no source changes/model load"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-05T03:45:00Z",
+      "updated_utc": "2026-12-05T08:00:31Z"
+    },
+    {
+      "id": "S3-036",
+      "title": "P0-2 exact selected-artifact forward/reverse ONNX export, numerical parity and resource benchmark",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "blocked",
+      "deps": [
+        "S3-034"
+      ],
+      "gate": "Source-checkpoint/ONNX SHA binding and FP32 parity; latency/RSS artifacts; panCK benchmarks excluded; host clearance before loads",
+      "evidence": [
+        "Owner approved sequential CPU model-load jobs 2026-12-05; P0-2 first, <=1GiB RSS, host preflight required; no GPU/publish/deploy",
+        "docs/research/s4/product/onnx/P0_2_RESULT.md sha256=e04969815ba067857802351001b617ab0240f826e627a75be397654e6a60cbf3",
+        "Forward ONNX sha256=2b74f1d9aa4430b9cd23f5b5dad1aafdf9203e2da29b3f5f454e19a1e3406fd2 PASS; result sha256=b54a49151179898035ebc72cb60133f7b4766c96c32aa086500ee7cf1d14987b",
+        "Reverse ONNX sha256=70450e01cbf413017d2230b405af2eff54a26cf7e76d6266505a69ed9fd1396b audit-only FAIL; result sha256=b6926d7e800228fa3221841ef5d08d7f231f4b02d6a9b4c2ce125ddeadce0556",
+        "Forward ONNX sha256=2b74f1d9aa4430b9cd23f5b5dad1aafdf9203e2da29b3f5f454e19a1e3406fd2 PASS: allclose true, max 5.364e-07, mean 5.458e-08, peak 563MiB",
+        "Reverse ONNX sha256=70450e01cbf413017d2230b405af2eff54a26cf7e76d6266505a69ed9fd1396b FAIL: allclose false, max 8.047e-06, mean 4.488e-07, peak 560MiB; audit-only",
+        "docs/research/s4/product/onnx/REVERSE_PARITY_DIAGNOSIS.md sha256=f3dcb1cae1b897f56980559c4d13daf3ab482327163219319015215516c1cd73",
+        "27/786432 allclose failures (0.003433%), all channel 1 near bottom; structured FP32 backend divergence; exact operator UNKNOWN; static graph audit S3-040 next"
+      ],
+      "blocker": "Reverse FAIL unchanged. Static audit and one instrumented diagnostic could not localize operator; instrumented graph provenance failed before ORT. No further retry without new pre-registration/approval",
+      "started_utc": "2026-12-05T10:59:30Z",
+      "updated_utc": "2026-12-07T17:30:21Z"
+    },
+    {
+      "id": "S3-037",
+      "title": "D-A-R frozen-science separate-process oracle decode, one <=12h CPU execution after owner window approval",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-033"
+      ],
+      "gate": "Rule 759b9daa; <=1GiB job-tree RSS; exact cache/control parity; one fixed result; no altered science",
+      "evidence": [
+        "Owner authorized D-A-R separate-process frozen-science implementation and one <=12h execution; sequential after P0-2",
+        "docs/research/s4/forward/dar/PREP.md sha256=56b7fcb08b49b7c44b8f1d9ef0e22f03329e968ab2f5b74bb73e96c8ac0c076c",
+        "scripts/research/s4_dar.py sha256=9254f84b7e60874a02d6d1c8c23bdef311aa5d88c8f8f3e88358a18d4173b8d5; s4_dar.sh sha256=f6b4a52335b018dc2f6e0b3f2950009f800e51c98e836d0d3fb3d25326fe17d1; synthetic 11/11 PASS",
+        "docs/research/s4/forward/dar/DAR_RESULT.md sha256=4805a5c02265345e220c2da117a43fff79796a4812e452c3b0a30a7eea36d509",
+        "docs/research/s4/forward/dar/oracle_decode_20261205.json sha256=004da7c1b06459e61d15020544e971071c2792116256036b349da0f11b3191d4",
+        "INCONCLUSIVE interrupted technical stop, cause UNKNOWN; 9/63 rows complete; aggregate control/oracle N/A; no resume or partial extrapolation; peak 978.10MiB <1GiB"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-05T10:59:30Z",
+      "updated_utc": "2026-12-07T13:25:43Z"
+    },
+    {
+      "id": "S3-038",
+      "title": "Reverse R1 selected-generator identity plus direct full-val630 FID/LPIPS, one <=12h CPU window after owner approval",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-033"
+      ],
+      "gate": "Rule 4c4505fb; exact tensor identity and complete n630 perceptual provenance or technical stop; <=1GiB; no quality-pass claim",
+      "evidence": [
+        "Owner authorized reverse R1 identity/full-val630 perceptual diagnostic after D-A-R; no GPU",
+        "LAUNCHED 2026-12-07T13:42:14Z PID 133490; exact command bash scripts/research/s4_r1.sh --execute; nohup log /tmp/opencode/s4_r1_nohup.log",
+        "Preflight SAFE: SwapFree 1058MB, MemAvailable 1516MB, C: 12638MB; supervisor 133530, python parent 133532",
+        "PREP sha256=cc40c25341acddddcbca2d126f18e09f2e24867a681854190474ce3e7a47acc1; runner aeef02febaa93a8bdd53e4ad270878eb2c011a7f24c71bdc520f17d16c033715; launcher 7c12f6c4dc20e2114c0a6a9b3ce99f89e9075ea2e56cd39308728c5aac10d9cb",
+        "docs/research/s4/reverse/r1/R1_RESULT.md sha256=33e725b83c2b0688e98be0bcc0f0ca6d8216af49c0c25b0cb845fba38cd87b00",
+        "r1_20261207.json sha256=c30f67799900e77a260f9aea6a45fd65b478edb46fd221c5075f81d68b558277; INCONCLUSIVE technical stop: work directory missing; identity EQUAL 46/46 tensors; no FID/LPIPS; no resume"
+      ],
+      "blocker": "Owner approved <=12h CPU window; D-A-R closed. R1 preparation allowed; execution requires exact LIVE_STATE command and fresh SAFE preflight",
+      "started_utc": "2026-12-07T13:25:43Z",
+      "updated_utc": "2026-12-07T13:55:49Z"
+    },
+    {
+      "id": "S3-039",
+      "title": "Reverse R1-B directory-initialization-only technical rerun of frozen R1 science after fresh owner approval",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-038"
+      ],
+      "gate": "Implementation rule 1f90cd30; only work-directory creation/validation changes; new immutable outputs; <=1GiB <=12h; no resume",
+      "evidence": [
+        "docs/research/s4/reverse/r1b/PREP.md sha256=960f4646d5d71d62c5ff6a2f1f942fc737589c43d663c2057d4f122aa2566c16",
+        "scripts/research/s4_r1b.py sha256=1eeea8a122abaead76adf861aed7ebab63aa5dbe48d085a1d08943d10e6f7f9b; launcher sha256=23b1ab7d9539f134cef128a048963d3630e400fdcf5e07ffa19e729da6fb4bfa; synthetic regression PASS",
+        "Owner approved fresh R1-B <=12h CPU window; sequential after S3-041",
+        "LAUNCHED 2026-12-07T17:30:47Z PID 140760; exact command bash scripts/research/s4_r1b.sh --execute; nohup log /tmp/opencode/s4_r1b_nohup.log",
+        "Preflight SAFE: SwapFree 1566MB, MemAvailable 1163MB, C: 21039MB; supervisor 140806, python parent 140808",
+        "docs/research/s4/reverse/r1b/r1b_20261207.json sha256=71451147b9e66e90e7a4149987dac3121955a70e9994c14b33f583f808eefaf8",
+        "COMPLETE n=630: FID 177.873841, LPIPS 0.458424; identity EQUAL; predictions/features/per-image hashes present; full checksum verification PASS",
+        "Resource peaks MiB: identity 368.14, predict 526.52, FID 782.21, LPIPS 838.52; all <1GiB; total phases 1928.78s; no quality threshold/promotion"
+      ],
+      "blocker": "Owner approved R1-B once; S3-041 complete. Execution requires exact LIVE_STATE entry and fresh SAFE preflight",
+      "started_utc": "2026-12-07T17:30:21Z",
+      "updated_utc": "2026-12-08T08:17:51Z"
+    },
+    {
+      "id": "S3-040",
+      "title": "Reverse ONNX frozen static-graph audit after 27 localized allclose failures; no tolerance change or new inference",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-033"
+      ],
+      "gate": "Identify divergent operator/graph evidence or UNKNOWN; unchanged fixtures/tolerances/checkpoint; no model execution or integration",
+      "evidence": [
+        "docs/research/s4/product/onnx/REVERSE_PARITY_DIAGNOSIS.md sha256=f3dcb1cae1b897f56980559c4d13daf3ab482327163219319015215516c1cd73",
+        "27/786432 failures, all channel 1 near bottom; structured small FP32 divergence; exact operator UNKNOWN"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-07T13:55:00Z",
+      "updated_utc": "2026-12-07T14:03:46Z"
+    },
+    {
+      "id": "S3-041",
+      "title": "Instrumented reverse ONNX same-checkpoint/fixture operator diagnostic with unchanged tolerances after fresh owner approval",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-040"
+      ],
+      "gate": "Identify first divergent operator or INCONCLUSIVE; frozen checkpoint/fixture/tolerances; no export retry or integration",
+      "evidence": [
+        "docs/research/s4/product/onnx/REVERSE_STATIC_GRAPH_AUDIT.md sha256=a77f3314484033b23264fe94203b0b2657dd50242ace0d27c8f4f47a3c320461",
+        "docs/research/s4/product/onnx/REVERSE_STATIC_GRAPH_AUDIT.json sha256=80dea2786d604e9856ef5c1c4af92c14191b3dc915270e8581f782cc65cf7b96",
+        "Owner approved one instrumented same-checkpoint/fixture diagnostic with unchanged tolerances/weights",
+        "docs/research/s4/product/onnx/operator/OPERATOR_RESULT.md sha256=20ec878fece1079e796ccd85747e34b040e9f465b888b7ec4f15a2478a89dd3e",
+        "result.json sha256=fdb70c88ddc9412db50d307e0411c34475af7301ab94892472770094ef1643d2; INCONCLUSIVE provenance gate before ORT; first divergent operator UNKNOWN; no retry"
+      ],
+      "blocker": "Owner approved instrumented diagnostic 2026-12-07; prepare exact command, then execute before R1-B with SAFE preflight",
+      "started_utc": "2026-12-07T14:13:51Z",
+      "updated_utc": "2026-12-07T17:30:20Z"
+    },
+    {
+      "id": "S3-042",
+      "title": "Reverse R3A cached-output hallucination/failure audit after R1-B; no new inference",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-033"
+      ],
+      "gate": "Frozen R3A rule e4513993; all available cached selected-generator cases plus P0.6 worst cases; grouped readouts; no population claim or model load",
+      "evidence": [
+        "R1-B COMPLETE and verified; R3A preparation/execution now eligible with no model inference",
+        "docs/research/s4/reverse/r3a/R3A_RESULT.md sha256=fdd8dbc3485d7235801001de9b15c78fcf3325d591df070fb25a31c79acaab3f",
+        "r3a_20261208.json sha256=42a634386340a1c0bc0b4b46ac135a980047eefeb2304e0fef9219253432457b; CACHE_INCOMPLETE/DO_NOT_PROMOTE",
+        "All 63 controls + five bootstrap entries exactly reproduced; mean location F1 .519565, count error .638590, density r .636073; raw cache 0/63; 95.17s/54.12MiB"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-08T05:45:00Z",
+      "updated_utc": "2026-12-08T08:38:18Z"
+    },
+    {
+      "id": "S3-043",
+      "title": "Reverse R4 synthetic fail-closed human-review dry run and reader-pack validation; no real cases or enrollment",
+      "owner": "review-coordinator",
+      "priority": 2,
+      "status": "done",
+      "deps": [
+        "S3-028"
+      ],
+      "gate": "Frozen R4 rule 41db7af8; synthetic/public fixtures only; harness pass; protocol DRAFT and H1 signatures/readers unchanged",
+      "evidence": [
+        "docs/research/s4/review/R4_DRY_RUN.md sha256=4cf2648c243be050ae03f8e2db14ee97c901028d25c1308ac0ef7e1cfba31f61",
+        "R4_DRY_RUN_RESULTS.json sha256=5bfac0ca7a906d53ca7466f1ce09198dc65f3888dffe01e1eb9d856bbb5d4049; both DRY_RUN_COMPLETE 36/36 abstentions",
+        "Verdict BLOCKED_FAIL_CLOSED_GAPS: control_type dropped; 20-day washout accepted; score-lock/hash + human attestation absent; 31 passed 5 failed; no non-dry review"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-08T05:50:00Z",
+      "updated_utc": "2026-12-08T08:18:22Z"
+    },
+    {
+      "id": "S3-044",
+      "title": "R4 fail-closed review harness remediation: sealed control types, 21-full-day enforcement, score-lock/hash and human unblind attestation",
+      "owner": "review-coordinator",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-043"
+      ],
+      "gate": "All legacy+R4 tests pass after fixes; non-dry DRAFT refusal retained; no real readers/cases/approval/unblinding",
+      "evidence": [
+        "docs/research/s4/review/R4_REMEDIATION.md sha256=ffe140b77acead9afdc916f42f5038edac9f4077c1e44e55729479e4e011aa03",
+        "Independent focused verification 44 passed; full suite 176 passed/1 skipped/4 deselected",
+        "Typed controls retained; 21-full-day config/timestamps enforced; locked/complete/hash-matched scores + human attestation required before key access; DRAFT/H1 unchanged"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-08T08:20:00Z",
+      "updated_utc": "2026-12-08T08:32:48Z"
+    },
+    {
+      "id": "S3-045",
+      "title": "P0-4a persistent synthetic output provenance/watermark and artifact identity across API/package/UI downloads",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-034"
+      ],
+      "gate": "Persistent SYNTHETIC label plus model ID/SHA/direction/provenance in downloaded outputs; focused tests pass; no inference/publish/deploy",
+      "evidence": [
+        "docs/research/s4/product/P0_4A_PROVENANCE.md sha256=25b3242d66980ce7a5ca6aa548f329b312e70974b2d581c6d493c2ebb7886631",
+        "Focused 47 passed + built-wheel 12 passed; independent full suite 188 passed/1 skipped/4 deselected and focused/package 25 passed/1 skipped",
+        "Both directions visible SYNTHETIC RESEARCH USE ONLY pixels + PNG/TIFF model ID/full SHA/direction/UTC/input/output hashes; React actual identity; he-dapi/napari 0.1.4 local unpublished",
+        "he-dapi wheel sha256=c41e57a52cf719a4c2903f921f25cdc217e012e1851fb9281dda28a671379b27; napari wheel sha256=c7cca176901121c1cf84f89de9b46291826e3fb4a825a4d46fe77c06af9662b1"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-08T08:40:00Z",
+      "updated_utc": "2026-12-08T08:55:01Z"
+    },
+    {
+      "id": "S3-046",
+      "title": "P0-4b structural QC and fail-closed abstention: ambiguous direction, invalid/blank input, degraded readiness; no unapproved OOD thresholds",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-045"
+      ],
+      "gate": "Focused tests prove no generated pixels on abstain/error; ambiguous pseudocolor requires explicit direction; degraded readiness non-200; statistical OOD remains frozen/unset",
+      "evidence": [
+        "docs/research/s4/product/P0_4B_STRUCTURAL_QC.md sha256=877b4c0f6fbafa4f9075a5d5fbaf57c9190a8812ca8a74eb74bfad38bc4109f4",
+        "Focused 62 passed; independent full suite 203 passed/1 skipped/4 deselected",
+        "Auto accepts only exact nonblank grayscale DAPI; pseudocolor/chromatic auto=DIRECTION_AMBIGUOUS no pixels; blank/invalid typed errors; degraded health/models 503; success provenance preserved; statistical OOD UNSET"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-08T08:50:00Z",
+      "updated_utc": "2026-12-08T09:05:33Z"
+    },
+    {
+      "id": "S3-047",
+      "title": "P0-3 fail-closed WSI worker contract with bounded/resumable tiling and tiny synthetic ragged/seam/coverage tests; no real WSI on host",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-046"
+      ],
+      "gate": "Worker disabled by default; bounded concurrency/scratch/output, resume and failure semantics, tiny synthetic coverage/seam tests; no real-slide inference or production deploy",
+      "evidence": [
+        "docs/research/s4/product/P0_3_WSI_WORKER.md sha256=04ce3dae5b594c26f6724d77aea44747d54c2edc22c66c84276a38e17bee0cec",
+        "Focused 79 passed incl 17 WSI; independent full suite 220 passed/1 skipped/4 deselected",
+        "Disabled default 501; background resumable jobs, bounded resources, ragged/seam coverage, cancel/rollback, both-direction provenance; no real WSI/inference"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-08T09:00:00Z",
+      "updated_utc": "2026-12-08T09:16:11Z"
+    },
+    {
+      "id": "S3-048",
+      "title": "Reverse independent model-quality and QC/OOD gate proposal for owner freeze before further results",
+      "owner": "research-lead",
+      "priority": 1,
+      "status": "done",
+      "deps": [
+        "S3-029",
+        "S3-039",
+        "S3-042"
+      ],
+      "gate": "Pre-registered control-relative quality criteria and structural/OOD/abstention rules; no post-hoc relaxation or auto-pass; human blinded review remains required",
+      "evidence": [
+        "docs/research/s4/research/REVERSE_QUALITY_QC_GATE_PROPOSAL.md sha256=e34105e1203a777f83baf315595b0767e67d93fb5cb7bdd4177c6c342b6e835a",
+        "Proposal semantic rule sha256=930e8b7c4e7b996c811158ebc80a65fdd1f1aa0457c9fad33b4b679883a07595; A/B/C/D independent gates; baseline NOT_ASSESSED/DO_NOT_PROMOTE",
+        "Owner/pathologist D01-D20 numeric criteria remain unfrozen; no self-NI/FID-only promotion/statistical-OOD auto-pass"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-08T09:00:00Z",
+      "updated_utc": "2026-12-08T09:16:11Z"
+    },
+    {
+      "id": "S3-049",
+      "title": "P0-4c deterministic output-QC and non-pixel abstention provenance across API/package/WSI; no statistical thresholds",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "in_progress",
+      "deps": [
+        "S3-046"
+      ],
+      "gate": "Constant/nonfinite/wrong-shape output quarantined with no pixels; typed non-pixel abstention records with identity/schema/input hash; success provenance retained",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": "2026-12-08T09:15:00Z",
+      "updated_utc": "2026-12-08T09:15:00Z"
+    },
+    {
+      "id": "S3-050",
+      "title": "Reverse R3B paired counterfactual battery implementation preparation; execution requires fresh owner inference window",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "in_progress",
+      "deps": [
+        "S3-039",
+        "S3-042",
+        "S3-048"
+      ],
+      "gate": "Frozen R3B rule 6c9d861e; paired blank/deletion/insertion/shuffle on identical pixels with unchanged-region controls; no execution before owner approval",
+      "evidence": [],
+      "blocker": "Preparation only; new selected-generator inference window required after owner freezes applicable execution rules",
+      "started_utc": "2026-12-08T09:15:00Z",
+      "updated_utc": "2026-12-08T09:15:00Z"
+    },
+    {
+      "id": "S3-022",
+      "title": "Conditional decisive GPU arm (<=1.5 T4h) after S3-021 and H8; pre-register config/bundle/gate/stop rules",
+      "owner": "ml-engineer",
+      "priority": 1,
+      "status": "blocked",
+      "deps": [
+        "S3-021"
+      ],
+      "gate": "S3-021 evidence + H8 approval + SAFE preflight; keep >=3.14 T4h reserve",
+      "evidence": [],
+      "blocker": "D-A completed as technical INCONCLUSIVE; no full-gate directional prediction and no H8. Legacy-baseline branch S3-027 active; no GPU arm authorized",
+      "started_utc": "2026-11-26T05:00:00Z",
+      "updated_utc": "2026-11-30T07:50:57Z"
     }
   ],
   "human_gates": [
@@ -534,7 +1275,7 @@
       "id": "H1",
       "title": "Approve review protocol v1 (user + human pathologist lead)",
       "status": "pending",
-      "note": "Deferred by user 2026-11-18; protocol stays DRAFT until human pathologist lead is available."
+      "note": "Protocol stays DRAFT. Recruitment pack S3-028 completed 2026-12-05; owner accepted responsibility to lead human pathologist outreach (R0=2026-12-05). No candidate/contact/selection/signature yet; realistic H1 4-6 weeks."
     },
     {
       "id": "H2",
@@ -564,6 +1305,13 @@
       "status": "approved",
       "approved_utc": "2026-11-18T05:26:00Z",
       "note": "User approved a selective commit of Stage 3 code/docs; exclude large logs/figures and secrets."
+    },
+    {
+      "id": "H7",
+      "title": "Approve targeted M2c GPU spend (<=2 T4h)",
+      "status": "approved",
+      "approved_utc": "2026-11-23T07:10:00Z",
+      "note": "User approved one targeted M2c run after the M4 audit: <=2 T4h, gate v2 unchanged, no test945, no promotion. Pre-registration and CPU smoke required before the kernel push."
     }
   ]
 }

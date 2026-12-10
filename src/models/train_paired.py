@@ -220,7 +220,7 @@ def train_one_epoch(G, D, loader, optimG, optimD, device, losses, weights, grad_
             src, src01, target = prepare_pair(pair, direction)
             aux_targets = {}
             if aux_head is not None:
-                for key in ("fg", "centre", "boundary"):
+                for key in ("fg", "centre", "boundary", "separation"):
                     if key in batch:
                         aux_targets[key] = batch[key].to(device)
             if "he_nuclei" in batch and "he_nuclei" in losses:
@@ -686,6 +686,7 @@ def main():
         "count": ForegroundMassLoss(
             thresh=float(loss_cfg.get("nuclei_thresh", 0.1)),
             temperature=float(loss_cfg.get("nuclei_temp", 0.05)),
+            mode=str(loss_cfg.get("count_loss_mode", "symmetric")),
         ) if float(loss_cfg.get("count_aux_weight", 0.0) or 0.0) > 0 else None,
         "he_nuclei": HENucleiPriorLoss(
             alpha=float(loss_cfg.get("he_nuclei_alpha", 0.7)),

@@ -1,0 +1,143 @@
+{
+  "arrays": {
+    "fixture_input_fp32": {
+      "path": "docs/research/s4/product/onnx/dapi2he/fixture_input_fp32.npy",
+      "sha256": "633c0b1dfcb5573f8e48fb630bffee2f88a9b2551a4da6c6fe4dd6346e9a1f3e"
+    },
+    "onnx_output_fp32": {
+      "path": "docs/research/s4/product/onnx/dapi2he/onnx_output_fp32.npy",
+      "sha256": "812aaed6dcfa2e5bf4b7687f50565fbbbe7ea327e831bd914c14955a50d722cf"
+    },
+    "pytorch_output_fp32": {
+      "path": "docs/research/s4/product/onnx/dapi2he/pytorch_output_fp32.npy",
+      "sha256": "9e683be5e069ec8109e3d34e1c2863744cf16bd921d01d48e6339cf956c4dbdc"
+    }
+  },
+  "direction": "dapi2he",
+  "environment": {
+    "device": "CPU",
+    "model_parameters": 6171651,
+    "numpy": "2.5.3",
+    "onnxruntime": "1.31.0",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.14.0+cpu"
+  },
+  "fixture": {
+    "blue_only_rgb_tensor_sha256": "e6604fd0b7f1ecdfa89d455de9a9dfbf4ec5685b715828af4cbf9e0a2a7ef3e7",
+    "file_sha256": "af0feb349fb43641b35a70c8f6220cccad37e8bcd4c3a4a193d69707f6991d7f",
+    "luma_discordant_rgb_channel2_tensor_sha256": "e6604fd0b7f1ecdfa89d455de9a9dfbf4ec5685b715828af4cbf9e0a2a7ef3e7",
+    "luma_negative_control": "detected",
+    "path": "data/examples/hemit_dapi_ch2_example.png",
+    "pixel_shape": [
+      512,
+      512
+    ],
+    "pixels_sha256": "69b24c4563af8425f449ef67336ee30b8bd5e570a022aded7bd2cc271b2ab0ba",
+    "preprocessing": "grayscale preserved; RGB channel 2 -> float32 NCHW / 255 * 2 - 1",
+    "r2_rule_sha256": "7dbe63cbafc141cd0fce6073d71ce01fe567ae16acd65a268d52f906687f1f2c",
+    "replicated_rgb_tensor_sha256": "e6604fd0b7f1ecdfa89d455de9a9dfbf4ec5685b715828af4cbf9e0a2a7ef3e7",
+    "tensor_dtype": "float32",
+    "tensor_sha256": "e6604fd0b7f1ecdfa89d455de9a9dfbf4ec5685b715828af4cbf9e0a2a7ef3e7",
+    "tensor_shape": [
+      1,
+      1,
+      512,
+      512
+    ]
+  },
+  "latency": {
+    "onnx_fp32": {
+      "max_ms": 1022.5377229799051,
+      "mean_ms": 913.8974713375015,
+      "median_ms": 910.3588240104727,
+      "min_ms": 808.7958670221269,
+      "samples_ms": [
+        1022.5377229799051,
+        808.7958670221269,
+        910.3588240104727
+      ],
+      "timed_runs": 3,
+      "warmup_runs": 1
+    },
+    "pytorch_fp32": {
+      "max_ms": 1464.7961000155192,
+      "mean_ms": 1406.4292926729347,
+      "median_ms": 1420.0314969930332,
+      "min_ms": 1334.4602810102515,
+      "samples_ms": [
+        1464.7961000155192,
+        1420.0314969930332,
+        1334.4602810102515
+      ],
+      "timed_runs": 3,
+      "warmup_runs": 1
+    }
+  },
+  "network": false,
+  "onnx": {
+    "opset": 17,
+    "path": "docs/research/s4/product/onnx/dapi2he/selected_fp32.onnx",
+    "precision": "FP32",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "sha256": "70450e01cbf413017d2230b405af2eff54a26cf7e76d6266505a69ed9fd1396b",
+    "size_bytes": 24687922,
+    "static_patch": [
+      512,
+      512
+    ]
+  },
+  "panCK_benchmarks_and_artifacts": "excluded_not_read",
+  "parity": {
+    "allclose": false,
+    "atol": 1e-06,
+    "dtype": "float32",
+    "finite": true,
+    "max_abs_diff": 8.046627044677734e-06,
+    "max_abs_limit": 1e-05,
+    "mean_abs_diff": 4.4881767280458007e-07,
+    "mean_abs_limit": 1e-06,
+    "pass": false,
+    "rtol": 1e-05,
+    "shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "uint8_diagnostic_not_a_gate": {
+      "differing_values": 92,
+      "max_abs_diff": 1
+    }
+  },
+  "promotion": false,
+  "resource": {
+    "external_time_log": "docs/research/s4/product/onnx/dapi2he/time.txt",
+    "limit_mib": 1024.0,
+    "pass": true,
+    "self_peak_rss_mib": 560.1640625
+  },
+  "rule": "S3-036-P0-2-v1|forward_checkpoint_sha256=849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a|reverse_checkpoint_sha256=8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c|forward_fixture_file_sha256=323efebd0a2f66dcd44f812b9d55b466ccf4caa6ce4c0b298e9183db661c7528|reverse_fixture_file_sha256=af0feb349fb43641b35a70c8f6220cccad37e8bcd4c3a4a193d69707f6991d7f|patch=512x512_static|precision=FP32|opset=17|parity=exact_shape_dtype_finite_and_allclose_rtol_1e-5_atol_1e-6_and_maxabs<=1e-5_meanabs<=1e-6|forward_preprocessing=RGB_uint8_float32_div127.5_minus1|reverse_preprocessing=grayscale_preserved_RGB_channel2_float32_div255_mul2_minus1|warmup=1|timed_runs=3|RSS<=1024MiB|wall<=55m_per_direction_and_2h_total|sequence=forward_then_reverse_separate_processes|stop=first_complete_result_or_any_identity_parity_resource_technical_failure|panCK=excluded|test945=sealed|network=false|GPU=false|promotion=false",
+  "rule_sha256": "2da8aaab3057ec3dad0ee3edc1a7b463713a314a475fb2ebd8206b517e5932a8",
+  "schema_version": 1,
+  "script_sha256": "bb8f9d4632955cd0456a13752706ab43b85a42cc15e685c957c4fe62b2797ccb",
+  "source": {
+    "checkpoint": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+    "checkpoint_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+    "manifest_sha256": "3649bab71a45cfc77ff3e9a7bdd146eeeda69365c7f00620d097b6246be9727f",
+    "model_id": "dapi2he-unet-stage25b-epoch20",
+    "p0_1_code_bundle_sha256": "8445d48687578ff4382ff471986dd72de284bd45d50df649eb6303f1d2ec6e67",
+    "source_sha256": {
+      "packages/he-dapi/src/he_dapi/model.py": "05353a7753a090c8bdc02686774c810e67040df9802e4df41119551f75c506f4",
+      "packages/he-dapi/src/he_dapi/translate.py": "2d7bb614e5474b9026c2066f3adee08711e270bdd87e332fc23132edd2a7871a",
+      "packages/he-dapi/src/he_dapi_release/__init__.py": "3df585e480d27a81179562f3bbe74d6da9409128db3231c391fb35769a478128",
+      "resources/models/manifest.json": "3649bab71a45cfc77ff3e9a7bdd146eeeda69365c7f00620d097b6246be9727f"
+    }
+  },
+  "task": "S3-036 / P0-2",
+  "test945": "sealed_not_accessed",
+  "verdict": "FAIL"
+}

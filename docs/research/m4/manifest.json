@@ -1,0 +1,316 @@
+{
+  "artifact_sources": {
+    "docs/research/m4/error_correlations.json": [
+      "docs/research/m2b/m2b_e2_fullprior_val1024_per_image.jsonl",
+      "docs/research/m2b/m2b_e6_fullprior_val1024_per_image.jsonl",
+      "docs/research/control_matrix/legacy_e200_registered_val1024_stardist_per_image.jsonl",
+      "data/processed/hemit_val_registered_1024.shifts.jsonl"
+    ],
+    "docs/research/m4/label_noise.json": [
+      "data/processed/hemit_val_registered_1024.h5",
+      "data/processed/hemit_val_registered_he_nuclei_1024_eval63.h5",
+      "docs/research/m2b/m2b_e2_fullprior_val1024_per_image.jsonl"
+    ],
+    "docs/research/m4/registration_provenance.json": [
+      "data/processed/hemit_train_registered_512.h5",
+      "data/processed/hemit_train_512.h5",
+      "data/processed/hemit_val_registered_1024.h5",
+      "data/processed/hemit_val_1024.h5",
+      "data/processed/hemit_val_registered_1024.shifts.jsonl",
+      "data/processed/hemit_train_registered_512.shifts.jsonl",
+      "data/processed/hemit_val_registered_he_nuclei_1024_eval63.h5",
+      "docs/research/registration_manifests/hemit_train_registered_512.json",
+      "docs/research/registration_manifests/hemit_val_registered_1024.json",
+      "docs/research/artifacts/hemit_val_registered_he_nuclei_1024_eval63.manifest.json"
+    ],
+    "docs/research/m4/source_strata.csv": [
+      "docs/research/m2b/m2b_e2_fullprior_val1024_per_image.jsonl",
+      "docs/research/m2b/m2b_e6_fullprior_val1024_per_image.jsonl",
+      "docs/research/control_matrix/legacy_e200_registered_val1024_stardist_per_image.jsonl",
+      "data/processed/hemit_val_registered_1024.shifts.jsonl"
+    ],
+    "docs/research/m4/source_strata.md": [
+      "docs/research/m2b/m2b_e2_fullprior_val1024_per_image.jsonl",
+      "docs/research/m2b/m2b_e6_fullprior_val1024_per_image.jsonl",
+      "docs/research/control_matrix/legacy_e200_registered_val1024_stardist_per_image.jsonl",
+      "data/processed/hemit_val_registered_1024.shifts.jsonl"
+    ],
+    "docs/research/m4/source_stratified_errors.json": [
+      "docs/research/m2b/m2b_e2_fullprior_val1024_per_image.jsonl",
+      "docs/research/m2b/m2b_e6_fullprior_val1024_per_image.jsonl",
+      "docs/research/control_matrix/legacy_e200_registered_val1024_stardist_per_image.jsonl",
+      "data/processed/hemit_val_registered_1024.shifts.jsonl"
+    ]
+  },
+  "artifacts": {
+    "docs/research/m4/error_correlations.json": {
+      "bytes": 20921,
+      "sha256": "434042436b685b81a12bf87e26ca8c9e459ab1993ac125c05ca800da9abd4a29"
+    },
+    "docs/research/m4/label_noise.json": {
+      "bytes": 56372,
+      "sha256": "8fb23d24b1138c7a7df6d9f7fcef4848338fe6adef52863671d1d90c79a16b89"
+    },
+    "docs/research/m4/registration_provenance.json": {
+      "bytes": 9102,
+      "sha256": "3136cbb120c16e9072e1bb7ba4f441321b8eb1c669db48d9399c6f6d40052e20"
+    },
+    "docs/research/m4/source_strata.csv": {
+      "bytes": 9531,
+      "sha256": "20fc6d76fbc305f06332d1fa7954d0ee9864110638d2b7ab58c210c2384d406e"
+    },
+    "docs/research/m4/source_strata.md": {
+      "bytes": 3872,
+      "sha256": "c639bb7e301a56d6b30beed6c2ce43a816e762014f6593a37882608fdd9281e3"
+    },
+    "docs/research/m4/source_stratified_errors.json": {
+      "bytes": 62145,
+      "sha256": "0d8211c0d254939094a181c34b5ed1e7744377d1aabf8d9e3aeb9a397ae3599c"
+    }
+  },
+  "build_command": "/home/bikash/.venvs/he-dapi-eval/bin/python scripts/research/audit_m4_data.py --out-dir docs/research/m4 --created-utc 2026-11-23T06:15:00+00:00 --extra-artifact docs/research/M4_DATA_AUDIT.md",
+  "cache": {
+    "docs/research/m4/_label_noise_cache.json": {
+      "bytes": 68296,
+      "sha256": "c5463b4097594dd161843b94fa8a97c6f6d67d04d30f3345849a8482b7275693"
+    }
+  },
+  "created_utc": "2026-11-23T06:15:00+00:00",
+  "detector_model": "stardist_2D_versatile_fluo",
+  "detector_version": "stardist==0.9.2 / csbdeep==0.8.2 / tensorflow-cpu==2.18.1",
+  "dropped_rows": {
+    "train_unregistered_to_registered": {
+      "dropped_groups": [
+        "[15379,58805]",
+        "[15769,56500]"
+      ],
+      "dropped_rows": 126,
+      "registered_rows": 3591,
+      "source_rows": 3717
+    },
+    "val": {
+      "dropped_rows": 0,
+      "registered_rows": 630,
+      "source_rows": 630
+    }
+  },
+  "extra_artifacts": {
+    "docs/research/M4_DATA_AUDIT.md": {
+      "bytes": 16932,
+      "sha256": "aa4c015f9b925cd7aa84477945f4bbd759a0dafed0b874599dcb4ef3df38bbad"
+    }
+  },
+  "host": {
+    "numpy": "1.26.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.11.16"
+  },
+  "inputs": {
+    "data/processed/hemit_train_512.h5": {
+      "exists": true,
+      "path": "data/processed/hemit_train_512.h5",
+      "sha256": "6ac3f697e7cd447861978205416265879e8823e5d17d3372a5e1b2c9f884fe8c"
+    },
+    "data/processed/hemit_train_registered_512.h5": {
+      "exists": true,
+      "path": "data/processed/hemit_train_registered_512.h5",
+      "sha256": "f78d9a2f2bd609980d6edc721c39d40c5e92bf5700f96da50ccae88223c9bc61"
+    },
+    "data/processed/hemit_train_registered_512.shifts.jsonl": {
+      "exists": true,
+      "path": "data/processed/hemit_train_registered_512.shifts.jsonl",
+      "sha256": "dd26ac845df69cf35eb42c49a647dee466dbcc9c9f615ea90ff7ba4ed4e2b02a"
+    },
+    "data/processed/hemit_val_1024.h5": {
+      "exists": true,
+      "path": "data/processed/hemit_val_1024.h5",
+      "sha256": "6039e5aa6073d905e0cb7c9fe5c106fae6c2c8f44662d8495828c93bba7066f4"
+    },
+    "data/processed/hemit_val_registered_1024.h5": {
+      "exists": true,
+      "path": "data/processed/hemit_val_registered_1024.h5",
+      "sha256": "2f339c4cf2d17d3bd349492acd6bbd719a353a293191f15e93cd341cf762443a"
+    },
+    "data/processed/hemit_val_registered_1024.shifts.jsonl": {
+      "exists": true,
+      "path": "data/processed/hemit_val_registered_1024.shifts.jsonl",
+      "sha256": "56c9d6ebd7939c788a7339f3cbd0870f77914e72f8b3ebe109c09f088fcbe3e8"
+    },
+    "data/processed/hemit_val_registered_he_nuclei_1024_eval63.h5": {
+      "exists": true,
+      "path": "data/processed/hemit_val_registered_he_nuclei_1024_eval63.h5",
+      "sha256": "0f44524c74dbf88d5c0db65aab0d5285b05d1d21e9003f2cb0e6d33758d7b6eb"
+    },
+    "data/processed/hemit_val_registered_he_nuclei_512.h5": {
+      "exists": true,
+      "path": "data/processed/hemit_val_registered_he_nuclei_512.h5",
+      "sha256": "b918c7052ccc9aa22bbbba0178a1248055aad9f1b5f1360add5bfe8252df4399"
+    },
+    "docs/research/artifacts/hemit_train_registered_he_nuclei_512.manifest.json": {
+      "exists": true,
+      "path": "docs/research/artifacts/hemit_train_registered_he_nuclei_512.manifest.json",
+      "sha256": "a0be550c6aa91dd2d0501ae82d585c020c4dd020b711b090d2ac0a39bfa4a99b"
+    },
+    "docs/research/artifacts/hemit_val_registered_he_nuclei_1024_eval63.manifest.json": {
+      "exists": true,
+      "path": "docs/research/artifacts/hemit_val_registered_he_nuclei_1024_eval63.manifest.json",
+      "sha256": "f29e796e8622c3a68960eba8dbae9d27a9dd06d8db87cc41a3fc78e085ce8b43"
+    },
+    "docs/research/artifacts/hemit_val_registered_he_nuclei_512.manifest.json": {
+      "exists": true,
+      "path": "docs/research/artifacts/hemit_val_registered_he_nuclei_512.manifest.json",
+      "sha256": "47e07f286a0f61f41be775a31113e49992e5751dbc66d78ac311dc3a44fcbb3d"
+    },
+    "docs/research/control_matrix/gate_v2.sha256": {
+      "exists": true,
+      "path": "docs/research/control_matrix/gate_v2.sha256",
+      "sha256": "d1221a0c19d70105dfc7d8235cc02830e5049e975257c30e6f7812ed39de8694"
+    },
+    "docs/research/control_matrix/gate_v2.txt": {
+      "exists": true,
+      "path": "docs/research/control_matrix/gate_v2.txt",
+      "sha256": "a51cb0232a11f9c9e7815b348071bcf7c98f52ff46d7700f07d3d13592fe7e7f"
+    },
+    "docs/research/control_matrix/legacy_e200_registered_val1024_stardist.json": {
+      "exists": true,
+      "path": "docs/research/control_matrix/legacy_e200_registered_val1024_stardist.json",
+      "sha256": "a5b815cd8e02adcd269141c40254c2a70aeab00b11fe0edcf520d900147fe93a"
+    },
+    "docs/research/control_matrix/legacy_e200_registered_val1024_stardist_per_image.jsonl": {
+      "exists": true,
+      "path": "docs/research/control_matrix/legacy_e200_registered_val1024_stardist_per_image.jsonl",
+      "sha256": "580fd74be361d50c785eceedb749eba296f492defd96841787e0c070bc2afa6c"
+    },
+    "docs/research/m2b/m2b_e1_fullprior_val1024.json": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e1_fullprior_val1024.json",
+      "sha256": "71b5f66ec6b3a140fa029b638158924e8f761cb36ddce1739611e5b1e45eb945"
+    },
+    "docs/research/m2b/m2b_e1_fullprior_val1024_per_image.jsonl": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e1_fullprior_val1024_per_image.jsonl",
+      "sha256": "198aefb47531730808f4ccf649a3404086354c2c7404aef5085d1a1077316010"
+    },
+    "docs/research/m2b/m2b_e2_fullprior_val1024.json": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e2_fullprior_val1024.json",
+      "sha256": "79ce765c490e3dcab6e40c12dd70cce7bbec84706231c0882c86172dc86a046a"
+    },
+    "docs/research/m2b/m2b_e2_fullprior_val1024_per_image.jsonl": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e2_fullprior_val1024_per_image.jsonl",
+      "sha256": "b53ac89b6a4c5cbd214a754ddb218da15623248cbdfe481872442f47f1418701"
+    },
+    "docs/research/m2b/m2b_e3_fullprior_val1024.json": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e3_fullprior_val1024.json",
+      "sha256": "90e7cb9fc3b7a0cf71ef099d448f494da942107b8b0c4ce1bc1075970f147a9a"
+    },
+    "docs/research/m2b/m2b_e3_fullprior_val1024_per_image.jsonl": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e3_fullprior_val1024_per_image.jsonl",
+      "sha256": "0104a71b392d628c196e8b195613432a690e04ec59e3d9be80165a5e9195922a"
+    },
+    "docs/research/m2b/m2b_e4_fullprior_val1024.json": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e4_fullprior_val1024.json",
+      "sha256": "036ad5b2db1a605aac75e663cb1de94a6395e5e5c4b7fec081948517baedc5de"
+    },
+    "docs/research/m2b/m2b_e4_fullprior_val1024_per_image.jsonl": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e4_fullprior_val1024_per_image.jsonl",
+      "sha256": "d4f6b786ca9b522c6af2ace50a7cad2dd10c91b8eecbf048c0fc7ac9f00e6508"
+    },
+    "docs/research/m2b/m2b_e5_fullprior_val1024.json": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e5_fullprior_val1024.json",
+      "sha256": "722585c7c2e3dbf592f7f5f30b02072fab49dd01e0427a6b3445766f094caafc"
+    },
+    "docs/research/m2b/m2b_e5_fullprior_val1024_per_image.jsonl": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e5_fullprior_val1024_per_image.jsonl",
+      "sha256": "baa24c8344659d80796cb32bdf036916331d1bf22335e4a6213978af622da588"
+    },
+    "docs/research/m2b/m2b_e6_fullprior_val1024.json": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e6_fullprior_val1024.json",
+      "sha256": "c47611c08cf73bfde762bce04a0457f6cbb0ab03ac2c319b6354fb03a744dfc0"
+    },
+    "docs/research/m2b/m2b_e6_fullprior_val1024_per_image.jsonl": {
+      "exists": true,
+      "path": "docs/research/m2b/m2b_e6_fullprior_val1024_per_image.jsonl",
+      "sha256": "045ebde7aa05376d7b0a1c8d05ae42dea8eafbfb6ecb8e1500e8d0dc68fdb1a5"
+    },
+    "docs/research/m2b/manifest.json": {
+      "exists": true,
+      "path": "docs/research/m2b/manifest.json",
+      "sha256": "8ba08ee588287781ace20787663eb97132595682cc73eee460d59e04f7ab7546"
+    },
+    "docs/research/registration_manifests/hemit_train_registered_512.json": {
+      "exists": true,
+      "path": "docs/research/registration_manifests/hemit_train_registered_512.json",
+      "sha256": "6c96dabb5992861cc9a44d2e61da94ebcbbb4a0c5159a2628bb26d9cba004010"
+    },
+    "docs/research/registration_manifests/hemit_val_registered_1024.json": {
+      "exists": true,
+      "path": "docs/research/registration_manifests/hemit_val_registered_1024.json",
+      "sha256": "91a4bfc38964076c34666ba6d7704a4cd79fd9d890c8474d1d6f5e896e81aff8"
+    },
+    "docs/research/registration_manifests/hemit_val_registered_512.json": {
+      "exists": true,
+      "path": "docs/research/registration_manifests/hemit_val_registered_512.json",
+      "sha256": "4f378f3b9951081f6a0441e460c6e00c2ff4b8d950169fa8e53f84cba9d5a4d0"
+    },
+    "scripts/research/audit_m4_data.py": {
+      "exists": true,
+      "path": "scripts/research/audit_m4_data.py",
+      "sha256": "2d328cd5e9a164926fd264fed5cc620cdc5b92edffc19e95265b9a3743a5e864"
+    },
+    "scripts/research/run_m4_audit.sh": {
+      "exists": true,
+      "path": "scripts/research/run_m4_audit.sh",
+      "sha256": "0b39a8c25293d8b612075624b84abde94764b5592f093c006bc9bc7037edab46"
+    },
+    "src/models/eval_nuclear.py": {
+      "exists": true,
+      "path": "src/models/eval_nuclear.py",
+      "sha256": "4314a12f3f1e0d9b598e64691876b6f74200295578ea8538e8f46ddce95e3592"
+    },
+    "src/models/eval_offline.py": {
+      "exists": true,
+      "path": "src/models/eval_offline.py",
+      "sha256": "860133f90a08aea91a8b2b3177fb24c8238bfcd0ef99161a3631cc7f4117b3d2"
+    }
+  },
+  "non_empty_rates": {
+    "eval63_prior_populated": 0.1,
+    "val_patches_evaluated": 63
+  },
+  "notes": [
+    "No GPU, no Kaggle, no training, no test945.",
+    "Gate v2 unchanged; this audit is not a promotion.",
+    "data/ was read-only; all outputs are under docs/research/m4."
+  ],
+  "patch_size": {
+    "train": 512,
+    "val": 1024
+  },
+  "runner_command": "bash scripts/research/run_m4_audit.sh",
+  "script": {
+    "path": "scripts/research/audit_m4_data.py",
+    "runner": "scripts/research/run_m4_audit.sh",
+    "runner_sha256": "0b39a8c25293d8b612075624b84abde94764b5592f093c006bc9bc7037edab46",
+    "sha256": "2d328cd5e9a164926fd264fed5cc620cdc5b92edffc19e95265b9a3743a5e864"
+  },
+  "seeds": {
+    "bootstrap_resamples": 2000,
+    "global_seed": 20261123,
+    "permutations": 2000
+  },
+  "task": "S3-011 / M4 data audit (0 GPU)",
+  "threshold": {
+    "gate_v2_count_error_max": 0.3,
+    "registration_max_patch_shift": 64.0,
+    "registration_min_post_ncc": 0.2
+  }
+}

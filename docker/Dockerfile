@@ -28,6 +28,8 @@ WORKDIR /app
 # Backend dependencies
 COPY docker/requirements.txt /app/docker/requirements.txt
 RUN pip install --no-cache-dir -r docker/requirements.txt
+COPY packages/he-dapi /tmp/he-dapi
+RUN pip install --no-cache-dir --no-deps /tmp/he-dapi && rm -rf /tmp/he-dapi
 
 # Copy source + built frontend
 COPY src/ /app/src/

@@ -1,0 +1,142 @@
+{
+  "FID": 177.87384118350224,
+  "LPIPS": 0.45842408339182533,
+  "container_sha256": "652438e1906a61994c1af8db5e8f0932b91184f2722deacdf1c751fd360fd108",
+  "container_used_for_identity_only": "/home/bikash/kaggle_out_stage25b_reverse/checkpoints/dapi2he_quality/checkpoint_best.pt",
+  "created_utc": "2026-12-08T05:48:52.288904+00:00",
+  "feature_artifact": "docs/research/s4/reverse/r1b/features_20261207.npz",
+  "feature_artifact_sha256": "667a7665365276793d7ff66d90d66ba2254074cd30a2a77b9e0ae1502e428677",
+  "fid": {
+    "FID": 177.87384118350224,
+    "created_utc": "2026-12-07T17:50:06.715033+00:00",
+    "feature_dtype": "float32",
+    "feature_shape_per_image": [
+      2048
+    ],
+    "features": "docs/research/s4/reverse/r1b/features_20261207.npz",
+    "features_sha256": "667a7665365276793d7ff66d90d66ba2254074cd30a2a77b9e0ae1502e428677",
+    "implementation": "torchvision InceptionV3 IMAGENET1K_V1 pool3/fc Identity; 299x299 bilinear align_corners=False; [0,1]->[-1,1]; eval_offline scipy sqrtm formula",
+    "implementation_change": "create_and_validate_work_directory_before_workers_only",
+    "implementation_rule_sha256": "1f90cd30d1a3c5c7c47807f3ebcedc86f4bb0d0e385e4c1468227140d568fafd",
+    "inception_weights_sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef",
+    "n": 630,
+    "phase": "fid",
+    "science_rule_sha256": "4c4505fbe7c3f2039bb5eb0547fc7f14d1399b3bfb898879ef4d2d32c423033c",
+    "small_n_limitation": "630 samples for 2048-dimensional covariance; descriptive diagnostic only",
+    "status": "COMPLETE"
+  },
+  "h5": "data/processed/hemit_val_512.h5",
+  "h5_sha256": "b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201",
+  "identity": "EQUAL",
+  "identity_artifact": "docs/research/s4/reverse/r1b/identity_20261207.json",
+  "identity_artifact_sha256": "c11e73866c5eadc25d3a3b53a278120f8e522e4cf035f20e792107adc77efce7",
+  "implementation_change": "create_and_validate_work_directory_before_workers_only",
+  "implementation_rule_sha256": "1f90cd30d1a3c5c7c47807f3ebcedc86f4bb0d0e385e4c1468227140d568fafd",
+  "lpips": {
+    "LPIPS": 0.45842408339182533,
+    "alexnet_weights_sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+    "created_utc": "2026-12-08T05:45:38.217069+00:00",
+    "implementation": "lpips 0.1.4 LPIPS(net=alex,version=0.1,spatial=False), ImageNet AlexNet trunk; inputs [0,1]->[-1,1], normalize=False",
+    "implementation_change": "create_and_validate_work_directory_before_workers_only",
+    "implementation_rule_sha256": "1f90cd30d1a3c5c7c47807f3ebcedc86f4bb0d0e385e4c1468227140d568fafd",
+    "lpips_linear_weights_sha256": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0",
+    "n": 630,
+    "phase": "lpips",
+    "science_rule_sha256": "4c4505fbe7c3f2039bb5eb0547fc7f14d1399b3bfb898879ef4d2d32c423033c",
+    "status": "COMPLETE"
+  },
+  "n": 630,
+  "per_image_artifact": "docs/research/s4/reverse/r1b/r1b_20261207_per_image.jsonl",
+  "per_image_sha256": "115dc3267eb45107aaf783b18e0689fb031ea4ebdc01f09db87907c64625ba2e",
+  "prediction_count": 630,
+  "prediction_stream": "docs/research/s4/reverse/r1b/predictions_20261207",
+  "preprocessing": "DAPI mihc[...,2] uint8 -> float32 NCHW /255*2-1; real HE uint8 -> float32 CHW /127.5-1 then (x+1)/2 exactly as eval_offline; no augmentation/crop/resize",
+  "quality_assessment": "NOT_ASSESSED_MEASUREMENT_ONLY_NO_THRESHOLD_OR_CHECKPOINT_SELECTION",
+  "resources": [
+    {
+      "gnu_time_maxrss_plus_parent_mib": 368.13671875,
+      "peak_job_tree_rss_mib": 368.13671875,
+      "phase": "identity",
+      "stop_reason": "NONE",
+      "wall_seconds": 21.97456607100321,
+      "worker_exit": 0
+    },
+    {
+      "gnu_time_maxrss_plus_parent_mib": 522.2578125,
+      "peak_job_tree_rss_mib": 526.515625,
+      "phase": "predict",
+      "stop_reason": "NONE",
+      "wall_seconds": 588.0277603139984,
+      "worker_exit": 0
+    },
+    {
+      "gnu_time_maxrss_plus_parent_mib": 780.31640625,
+      "peak_job_tree_rss_mib": 782.20703125,
+      "phase": "fid",
+      "stop_reason": "NONE",
+      "wall_seconds": 535.8536407390202,
+      "worker_exit": 0
+    },
+    {
+      "gnu_time_maxrss_plus_parent_mib": 836.12109375,
+      "peak_job_tree_rss_mib": 838.5234375,
+      "phase": "lpips",
+      "stop_reason": "NONE",
+      "wall_seconds": 782.9274207089911,
+      "worker_exit": 0
+    }
+  ],
+  "rule": "S3-032-R1-v1|selected_generator_sha256=8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c|container_sha256=652438e1906a61994c1af8db5e8f0932b91184f2722deacdf1c751fd360fd108|change=none_measurement_only|identity_control=exact_generator_state_dict_keys_shapes_dtypes_and_tensor_values|perceptual_protocol=selected_generator_direct_val630_512_H5_b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201|metrics=FID_LPIPS_with_frozen_implementations_and_streaming_features|gate=identity_reported_and_630_complete_no_null_or UNKNOWN_perceptual_fields|RSS<=1GiB|wall_stop=12h|budget=0_T4h|stop=identity_phase_then_one_fixed_perceptual_result_or_technical_stop|test945=sealed",
+  "rule_sha256": "4c4505fbe7c3f2039bb5eb0547fc7f14d1399b3bfb898879ef4d2d32c423033c",
+  "science_rule_sha256": "4c4505fbe7c3f2039bb5eb0547fc7f14d1399b3bfb898879ef4d2d32c423033c",
+  "selected_generator": "/home/bikash/he-dapi-translator/resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+  "selected_generator_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+  "small_n_limitation": "FID/LPIPS are full-val630 diagnostics; 2048-d FID covariance remains small-n; no pathology/reference-standard claim",
+  "split": "unregistered HEMIT val512 direct all rows 0..629; no val50 transfer or cross-registration comparison",
+  "started_utc": "2026-12-07T17:31:04.821367+00:00",
+  "static_binding": {
+    "dependency_versions": {
+      "h5py": "3.16.0",
+      "lpips": "0.1.4",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "torch": "2.14.0+cpu",
+      "torchvision": "0.29.0+cpu"
+    },
+    "input_and_source_sha256": {
+      "/home/bikash/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+      "/home/bikash/.cache/torch/hub/checkpoints/inception_v3_google-0cc3c7bd.pth": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef",
+      "/home/bikash/he-dapi-translator/.venv/lib/python3.14/site-packages/lpips/lpips.py": "780d09b907cb9b661e0ae28b2d163ddfba92f9e870d7feba34d4790cc6590658",
+      "/home/bikash/he-dapi-translator/.venv/lib/python3.14/site-packages/lpips/pretrained_networks.py": "6a27f714c51796db466e86bebba6a617c1bfc4d566f3a1756497629c1248686e",
+      "/home/bikash/he-dapi-translator/.venv/lib/python3.14/site-packages/lpips/weights/v0.1/alex.pth": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0",
+      "/home/bikash/he-dapi-translator/data/processed/hemit_val_512.h5": "b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201",
+      "/home/bikash/he-dapi-translator/packages/he-dapi/src/he_dapi/model.py": "05353a7753a090c8bdc02686774c810e67040df9802e4df41119551f75c506f4",
+      "/home/bikash/he-dapi-translator/resources/models/checkpoints/dapi2he/generator_epoch20.pt": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "/home/bikash/he-dapi-translator/resources/models/manifest.json": "3649bab71a45cfc77ff3e9a7bdd146eeeda69365c7f00620d097b6246be9727f",
+      "/home/bikash/he-dapi-translator/src/models/eval_offline.py": "860133f90a08aea91a8b2b3177fb24c8238bfcd0ef99161a3631cc7f4117b3d2",
+      "/home/bikash/kaggle_out_stage25b_reverse/checkpoints/dapi2he_quality/checkpoint_best.pt": "652438e1906a61994c1af8db5e8f0932b91184f2722deacdf1c751fd360fd108"
+    },
+    "interpreter": "/usr/bin/python3.14",
+    "manifest_model": {
+      "architecture": "unet-ngf64",
+      "checkpoint": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+      "model_id": "dapi2he-unet-stage25b-epoch20",
+      "patch_size": 512,
+      "preprocessing": "DAPI mihc[...,2] uint8 / 255 * 2 - 1 (grayscale preserved; RGB uses blue channel)",
+      "quality_status": "experimental; 512 val50 SSIM 0.5131, PSNR 15.89; blinded review pending",
+      "revision": "epoch20",
+      "sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "target_channel": "H&E-like visualization (not recovered ground truth)",
+      "training_resolution": 1024
+    },
+    "metric_weight_files": {
+      "alexnet_owt": "/home/bikash/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+      "inception_v3_google": "/home/bikash/.cache/torch/hub/checkpoints/inception_v3_google-0cc3c7bd.pth",
+      "lpips_v0.1_alex": "/home/bikash/he-dapi-translator/.venv/lib/python3.14/site-packages/lpips/weights/v0.1/alex.pth"
+    },
+    "python_version": "3.14.4",
+    "rule_sha256": "4c4505fbe7c3f2039bb5eb0547fc7f14d1399b3bfb898879ef4d2d32c423033c"
+  },
+  "status": "COMPLETE",
+  "task": "S3-038/reverse-R1-B"
+}

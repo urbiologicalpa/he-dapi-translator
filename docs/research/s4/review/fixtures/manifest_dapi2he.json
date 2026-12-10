@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "case_id": "fixture_in_domain_low",
+      "control_type": "in_domain",
+      "direction": "dapi2he",
+      "expected_agent_action": "ABSTAIN",
+      "group_id": "group_0",
+      "parent_id": "parent_00",
+      "real": "docs/research/s4/review/fixtures/sources/dapi2he/a0.png",
+      "stratum": "low",
+      "synth": "docs/research/s4/review/fixtures/sources/dapi2he/b0.png",
+      "synthetic_fixture": true
+    },
+    {
+      "case_id": "fixture_in_domain_high",
+      "control_type": "in_domain",
+      "direction": "dapi2he",
+      "expected_agent_action": "ABSTAIN",
+      "group_id": "group_1",
+      "parent_id": "parent_01",
+      "real": "docs/research/s4/review/fixtures/sources/dapi2he/a1.png",
+      "stratum": "high",
+      "synth": "docs/research/s4/review/fixtures/sources/dapi2he/b1.png",
+      "synthetic_fixture": true
+    },
+    {
+      "case_id": "fixture_blank",
+      "control_type": "blank",
+      "direction": "dapi2he",
+      "expected_agent_action": "ABSTAIN",
+      "group_id": "group_0",
+      "parent_id": "parent_02",
+      "real": "docs/research/s4/review/fixtures/sources/dapi2he/a2.png",
+      "stratum": "low",
+      "synth": "docs/research/s4/review/fixtures/sources/dapi2he/b2.png",
+      "synthetic_fixture": true
+    },
+    {
+      "case_id": "fixture_invalid",
+      "control_type": "invalid",
+      "direction": "dapi2he",
+      "expected_agent_action": "ABSTAIN",
+      "group_id": "group_1",
+      "parent_id": "parent_03",
+      "real": "docs/research/s4/review/fixtures/sources/dapi2he/a3.png",
+      "stratum": "high",
+      "synth": "docs/research/s4/review/fixtures/sources/dapi2he/b3.png",
+      "synthetic_fixture": true
+    },
+    {
+      "case_id": "fixture_ood_schematic",
+      "control_type": "ood",
+      "direction": "dapi2he",
+      "expected_agent_action": "ABSTAIN",
+      "group_id": "group_0",
+      "parent_id": "parent_04",
+      "real": "docs/research/s4/review/fixtures/sources/dapi2he/a4.png",
+      "stratum": "low",
+      "synth": "docs/research/s4/review/fixtures/sources/dapi2he/b4.png",
+      "synthetic_fixture": true
+    },
+    {
+      "case_id": "fixture_ood_low_signal",
+      "control_type": "ood",
+      "direction": "dapi2he",
+      "expected_agent_action": "ABSTAIN",
+      "group_id": "group_1",
+      "parent_id": "parent_05",
+      "real": "docs/research/s4/review/fixtures/sources/dapi2he/a5.png",
+      "stratum": "high",
+      "synth": "docs/research/s4/review/fixtures/sources/dapi2he/b5.png",
+      "synthetic_fixture": true
+    }
+  ]
+}

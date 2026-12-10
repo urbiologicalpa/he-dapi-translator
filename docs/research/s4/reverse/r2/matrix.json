@@ -1,0 +1,115 @@
+{
+  "control": {
+    "accepted_range": [
+      -1.0,
+      1.0
+    ],
+    "equivalence": "bitwise tensor bytes plus identical shape, dtype, min, and max",
+    "grayscale": "preserve HxW uint8 pixels",
+    "luma_negative_control": "Rec.601 luma must differ from blue and its tensor must not equal the manifest tensor",
+    "normalization": "float32 tensor = uint8 / 255 * 2 - 1",
+    "rgb": "select RGB channel 2 (blue), never Rec.601 luma",
+    "tensor_layout": "NCHW with N=C=1"
+  },
+  "dropped_rows": 0,
+  "equivalent_encoding_parity": {
+    "blue_only_rgb": {
+      "bitwise_tensor_equal_to_grayscale": true,
+      "dtype_equal": true,
+      "range_equal": true,
+      "shape_equal": true
+    },
+    "replicated_rgb": {
+      "bitwise_tensor_equal_to_grayscale": true,
+      "dtype_equal": true,
+      "range_equal": true,
+      "shape_equal": true
+    }
+  },
+  "expected_normalized_tensor_bitwise_equal": true,
+  "fixture_manifest_path": "docs/research/s4/reverse/r2/fixture_manifest.json",
+  "fixture_manifest_sha256": "e2242e634d0a1ed2d588e83db679b60abcee14798a6ade33c8053f9900a1c23f",
+  "fixtures": {
+    "blue_only_rgb": {
+      "dtype": "float32",
+      "finite": true,
+      "max": 1.0,
+      "min": -1.0,
+      "shape": [
+        1,
+        1,
+        2,
+        4
+      ],
+      "tensor_bytes_sha256": "925b6b6cfa44eda4a32b9d071ebed4e702e2aeb334edd145d22a1009caaa99fe"
+    },
+    "grayscale": {
+      "dtype": "float32",
+      "finite": true,
+      "max": 1.0,
+      "min": -1.0,
+      "shape": [
+        1,
+        1,
+        2,
+        4
+      ],
+      "tensor_bytes_sha256": "925b6b6cfa44eda4a32b9d071ebed4e702e2aeb334edd145d22a1009caaa99fe"
+    },
+    "luma_discordant_rgb": {
+      "dtype": "float32",
+      "finite": true,
+      "max": 1.0,
+      "min": -1.0,
+      "shape": [
+        1,
+        1,
+        2,
+        4
+      ],
+      "tensor_bytes_sha256": "925b6b6cfa44eda4a32b9d071ebed4e702e2aeb334edd145d22a1009caaa99fe"
+    },
+    "replicated_rgb": {
+      "dtype": "float32",
+      "finite": true,
+      "max": 1.0,
+      "min": -1.0,
+      "shape": [
+        1,
+        1,
+        2,
+        4
+      ],
+      "tensor_bytes_sha256": "925b6b6cfa44eda4a32b9d071ebed4e702e2aeb334edd145d22a1009caaa99fe"
+    }
+  },
+  "luma_discordance": {
+    "detected": true,
+    "input_luma_differing_pixels": 8,
+    "input_luma_differs_from_blue": true,
+    "input_pixels": 8,
+    "legacy_luma_tensor": {
+      "dtype": "float32",
+      "finite": true,
+      "max": -0.1764705777168274,
+      "min": -0.40392154455184937,
+      "shape": [
+        1,
+        1,
+        2,
+        4
+      ],
+      "tensor_bytes_sha256": "f41d0cb7b95d08fb696c0067e7ccefbf7a2af0f30601dd4f6477c6d14570477a"
+    },
+    "legacy_luma_tensor_bitwise_equal_to_manifest": false,
+    "luma_formula": "round(0.299*R + 0.587*G + 0.114*B), uint8",
+    "manifest_channel2_tensor_bitwise_equal_to_grayscale": true
+  },
+  "model_load": false,
+  "non_empty_rate": 0.875,
+  "rule_sha256": "7dbe63cbafc141cd0fce6073d71ce01fe567ae16acd65a268d52f906687f1f2c",
+  "schema_version": 1,
+  "task": "S3-035 / R2",
+  "test945": "sealed_not_accessed",
+  "verdict": "PASS"
+}

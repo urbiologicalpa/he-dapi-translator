@@ -1,0 +1,7 @@
+R4 logistics fixture — reverse lane
+Score each displayed image only as an H&E-like visualization.
+Do not call it recovered H&E and do not infer diagnostic equivalence.
+Score nuclear preservation, morphology plausibility, hallucination, artifacts, and saturation/blank appearance.
+Do not seek source, model, paired-image, or other-reader information.
+Use ABSTAIN for blank, invalid, out-of-domain, or insufficient-evidence images.
+This fixture is not human validation or release evidence.

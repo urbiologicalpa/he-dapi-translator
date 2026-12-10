@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "task": "S3-034 / P0-1",
+  "date_utc": "2026-12-05",
+  "scope": {
+    "source_and_package_repair": true,
+    "model_or_checkpoint_load": false,
+    "model_inference": false,
+    "network": false,
+    "gpu_or_kaggle": false,
+    "test945": "sealed_not_accessed",
+    "publish_or_deploy": false,
+    "remote_state": "Not re-queried. The previously recorded absent reverse HF upload remains an explicit unpublished blocker."
+  },
+  "config_sha256": {
+    "resources/models/manifest.json": "3649bab71a45cfc77ff3e9a7bdd146eeeda69365c7f00620d097b6246be9727f"
+  },
+  "code_bundle": {
+    "sha256": "8445d48687578ff4382ff471986dd72de284bd45d50df649eb6303f1d2ec6e67",
+    "algorithm": "SHA-256 over each sorted relative path UTF-8 bytes, NUL, file bytes, NUL for the 17 changed source/test/package-metadata files listed in P0_1_REPAIR.md"
+  },
+  "canonical_artifacts": {
+    "he2dapi": {
+      "model_id": "he2dapi-unet-legacy512-epoch200",
+      "local_checkpoint": "resources/models/checkpoints/he2dapi/generator_last.pt",
+      "sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "observed_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "hf_filename": "he2dapi_unet_epoch200.pt"
+    },
+    "dapi2he": {
+      "model_id": "dapi2he-unet-stage25b-epoch20",
+      "local_checkpoint": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+      "sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "observed_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "reserved_hf_filename": "dapi2he_unet_stage25b_epoch20.pt",
+      "hf_upload": "UNPUBLISHED_BLOCKER"
+    }
+  },
+  "same_sha_surfaces": [
+    {
+      "surface": "Local FastAPI manifest resolution",
+      "direction": "he2dapi",
+      "verdict": "PASS",
+      "evidence": "Shared he_dapi_release.selected_spec resolver returned ready=true with the selected model ID and exact SHA."
+    },
+    {
+      "surface": "Local FastAPI manifest resolution",
+      "direction": "dapi2he",
+      "verdict": "PASS",
+      "evidence": "Shared he_dapi_release.selected_spec resolver returned ready=true with the selected model ID and exact SHA; a forged manifest SHA override failed closed."
+    },
+    {
+      "surface": "he-dapi 0.1.3 source with exact local artifact",
+      "direction": "he2dapi",
+      "verdict": "PASS",
+      "evidence": "Explicit local path resolved only after exact SHA verification; wrong local/Hub content failed before torch.load."
+    },
+    {
+      "surface": "he-dapi 0.1.3 source with exact local artifact",
+      "direction": "dapi2he",
+      "verdict": "PASS",
+      "evidence": "Selected reverse path and SHA are supported; explicit local path resolved only after exact SHA verification; wrong local/Hub content failed before torch.load."
+    },
+    {
+      "surface": "Built he_dapi-0.1.3 wheel with exact local artifact",
+      "direction": "both",
+      "verdict": "PASS",
+      "evidence": "Imported directly from the built wheel; both exact local artifacts resolved and all frozen R2 fixture tensor SHAs matched."
+    },
+    {
+      "surface": "napari-he-dapi 0.1.3",
+      "direction": "he2dapi",
+      "verdict": "PASS_SOURCE_AND_BUILT_METADATA",
+      "evidence": "Widget delegates to he-dapi>=0.1.3,<0.2; the forward choice is present. No napari/Qt runtime or inference was run."
+    },
+    {
+      "surface": "napari-he-dapi 0.1.3",
+      "direction": "dapi2he",
+      "verdict": "HIDDEN_TRUTHFULLY",
+      "evidence": "Built widget DIRECTION_CHOICES is exactly [he2dapi] while reverse HF distribution is unpublished and no local-artifact picker exists."
+    },
+    {
+      "surface": "HF default distribution",
+      "direction": "dapi2he",
+      "verdict": "BLOCKED_UNPUBLISHED",
+      "evidence": "The selected filename/SHA are pinned, but no upload or remote availability is claimed."
+    },
+    {
+      "surface": "PyPI",
+      "direction": "both",
+      "verdict": "BLOCKED_UNPUBLISHED_0_1_3",
+      "evidence": "0.1.3 packages were built locally only. Recorded published-package state was not changed or re-queried."
+    }
+  ],
+  "verdicts": {
+    "local_api_both_directions": "PASS",
+    "local_he_dapi_source_and_built_wheel_both_directions": "PASS",
+    "napari_forward": "PASS_SOURCE_AND_BUILT_METADATA_NO_QT_RUNTIME",
+    "napari_reverse": "HIDDEN_TRUTHFULLY_NOT_AVAILABLE",
+    "remote_distribution_both_directions": "NOT_CLOSED_UNPUBLISHED",
+    "overall_p0_1": "LOCAL_REPAIR_PASS_WITH_REMOTE_PUBLISH_BLOCKERS"
+  },
+  "verification": {
+    "focused_tests": {
+      "result": "35 passed, 7 deselected, 4 warnings in 6.80s",
+      "exit_status": 0,
+      "wall_seconds": 9.46,
+      "maximum_rss_kib": 341780,
+      "command": "/usr/bin/time -v env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:packages/he-dapi/src:packages/napari-he-dapi/src TMPDIR=/tmp/opencode .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_release_manifest.py tests/test_reverse_preprocessing_parity.py tests/test_direction_router.py tests/test_infer_direction.py packages/he-dapi/tests/test_he_dapi.py packages/napari-he-dapi/tests/test_manifest.py -k 'not real_manifest_artifacts and not reverse_infer_uses_unet_checkpoint and not unified_checkpoint_routes_both_directions and not build_model_forward and not translate_synthetic and not widget_importable'"
+    },
+    "he_dapi_build": {
+      "result": "PASS: he_dapi-0.1.3.tar.gz and he_dapi-0.1.3-py3-none-any.whl",
+      "command": "/usr/bin/time -v uv build --offline packages/he-dapi",
+      "exit_status": 0,
+      "wall_seconds": 3.47,
+      "maximum_rss_kib": 34336
+    },
+    "napari_build": {
+      "result": "PASS: napari_he_dapi-0.1.3.tar.gz and napari_he_dapi-0.1.3-py3-none-any.whl",
+      "command": "/usr/bin/time -v uv build --offline packages/napari-he-dapi",
+      "exit_status": 0,
+      "wall_seconds": 2.28,
+      "maximum_rss_kib": 34280
+    },
+    "built_wheel_uat": {
+      "result": "PASS: wheel identity, both exact local artifact resolutions, frozen R2 tensor parity, napari choice and dependency metadata",
+      "exit_status": 0,
+      "wall_seconds": 4.17,
+      "maximum_rss_kib": 243336,
+      "model_or_checkpoint_load": false,
+      "inference": false
+    }
+  },
+  "patch_uat_boundary": {
+    "existing_artifact_uat": "docs/p0_1_in_domain_uat.json",
+    "existing_artifact_uat_sha256": "8ff8371291c99a6566474342630f0f335417a6c2faad3961c31f6b26690198d7",
+    "new_real_model_patch_uat": false,
+    "note": "This task adds resolver/preprocessing/built-package evidence only. It does not replace or extend the prior one-case-per-direction artifact UAT."
+  }
+}

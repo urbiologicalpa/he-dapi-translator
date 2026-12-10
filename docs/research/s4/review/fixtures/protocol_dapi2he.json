@@ -1,0 +1,312 @@
+{
+  "agent_policy": {
+    "abstain_allowed": true,
+    "abstain_rule": "An agent that cannot cite image/region evidence must abstain.",
+    "audit_flags": [
+      "repetition_without_new_evidence",
+      "authority_bias",
+      "unsupported_claim",
+      "minority_suppression",
+      "contradiction_neglect"
+    ],
+    "calibration_required": true,
+    "confidence_range": [
+      0.0,
+      1.0
+    ],
+    "evidence_refs_required": true,
+    "human_override": "Always available and logged; override quality is audited.",
+    "human_reference_standard": true,
+    "independent_first_read": true,
+    "llm_can_sign_off": false,
+    "llm_role": "assistive_pre_read_and_audit",
+    "no_consensus_forcing": true,
+    "no_training_use": "Agent outputs never enter training or model improvement without a separate governed change process."
+  },
+  "blinding": {
+    "coordinator_only_files": [
+      "cases.csv",
+      "key.json",
+      "readers.csv"
+    ],
+    "independent_first_read": true,
+    "key_access": "Coordinator-held only; opened after all scores are locked and hashed.",
+    "leak_action": "Any leak or paired adjacency is a fail-closed stop; the pack is rebuilt from scratch and the incident is logged.",
+    "no_metadata_leakage": [
+      "strip filenames and EXIF",
+      "normalize display size and windowing",
+      "no model version, prompt, or checkpoint identifiers"
+    ],
+    "no_model_identity": true,
+    "no_paired_side_by_side": true,
+    "randomization_unit": "per case, real vs synthetic slot assignment, balanced 50/50 and reproducible from a recorded seed",
+    "randomized_ab": true,
+    "reader_facing_files": [
+      "schedule.csv",
+      "scoring_sheet.csv"
+    ],
+    "sealed_key": true
+  },
+  "case_selection": {
+    "blank_controls": true,
+    "cases_per_direction": 96,
+    "controls": {
+      "negative_blank": "Blank/empty and non-nuclear fields to detect invented nuclei.",
+      "ood": "Out-of-domain source(s) used as a diagnostic screen only; never pooled into the primary estimate.",
+      "positive_control": "Known-adequate real/real duplicate pair hidden as a consistency check; excluded from primary analysis.",
+      "real_reference": "Real images paired to each synthetic image; the reference standard for counts and hallucination checks."
+    },
+    "exclusion_rules": [
+      "Exclude a case only for pre-registered technical failure (corrupt file, failed registration) recorded before unblinding.",
+      "Never exclude a case because it makes the model look worse.",
+      "Report every excluded case and reason in the analysis output."
+    ],
+    "full_study_max_cases_per_direction": 120,
+    "full_study_min_cases_per_direction": 80,
+    "full_study_size_rule": "Fix the full-study N from pilot variance (paired reader-average SD and ICC) to achieve the pre-registered CI width; do not choose N after seeing effects.",
+    "negative_controls": true,
+    "ood_controls": true,
+    "pilot_cases_per_direction": 24,
+    "strata": [
+      "source_group",
+      "density_tertile",
+      "intensity_tertile"
+    ],
+    "stratification_detail": {
+      "balance_target": "Near-equal allocation across source groups with all density x intensity cells represented; report any empty or sparse cell.",
+      "nucleus_size_proxy": "Exploratory subgroup only; not a selection variable.",
+      "tertile_source": "Tertile cut points frozen on the registered validation split before any reader sees a case; stored with the pack manifest."
+    },
+    "test945": false
+  },
+  "consensus": {
+    "aggregation": "hierarchical clustering of raters; simple majority vote is not a substitute for consensus estimates.",
+    "delphi_scope": "Only items without objective ground truth; never used to override real-reference counts or hallucination checks.",
+    "dissent_reporting": "Report minority scores, cluster membership, and unresolved items verbatim in the consensus report.",
+    "force_consensus": false,
+    "max_rounds": 3,
+    "method": "delphi+hierarchical_cluster",
+    "preserve_dissent": true,
+    "round_1": "Independent scores only; no aggregate shown.",
+    "round_2": "Anonymized distribution (median, IQR, percent within window) with no authority ranking.",
+    "round_3": "Only if pre-registered disagreement threshold is still unmet.",
+    "senior_adjudication": "ties_only",
+    "senior_adjudication_rule": "A senior reader may break a tie but may not overwrite a documented minority; the tie-break and rationale are logged."
+  },
+  "created_utc": "2026-11-14T13:28:00Z",
+  "direction": "dapi2he",
+  "endpoints": {
+    "exploratory": [
+      "free_text_theme_coding",
+      "failure_atlas_categories",
+      "reader_experience_interaction"
+    ],
+    "multiplicity": "One primary per direction; all other comparisons are secondary/exploratory and reported with nominal CIs plus a multiplicity note. No endpoint is added after unblinding.",
+    "primary": [
+      "nuclear_visibility_1to7",
+      "separability_1to7",
+      "action_accept_amend_reject_escalate"
+    ],
+    "primary_definition": "Paired real-minus-synthetic difference in reader-average nuclear visibility and separability, with action recoded as accept_rate; non-inferiority margin fixed in gates.",
+    "reverse_primary": [
+      "nuclear_preservation_1to7",
+      "morphology_plausibility_1to7",
+      "hallucination_present_yes_no"
+    ],
+    "secondary": [
+      "count_estimate",
+      "false_nuclei_0to5",
+      "artifact_severity_1to5",
+      "confidence_1to3",
+      "display_issue_yes_no",
+      "hallucination_present_yes_no",
+      "hallucination_type",
+      "saturation_blank_yes_no",
+      "morphology_plausibility_1to7"
+    ]
+  },
+  "gates": {
+    "agent": {
+      "else": "logistics-only",
+      "kappa_min_for_nonlogistics": 0.4
+    },
+    "agreement": {
+      "icc_2_1_lower_ci_min": 0.5,
+      "report_below_floor": "If below, report reader-average effects as exploratory only."
+    },
+    "fail_closed": "Any missing gate input, missing signoff, or unresolved leak = DO_NOT_RELEASE.",
+    "forward": {
+      "action_gate": "accept_rate reduction no worse than the pre-registered absolute margin",
+      "count_error_max": 0.3,
+      "density_r_min": 0.9,
+      "merge_max": 0.0759,
+      "micro_f1_min": 0.166,
+      "p99_max": 80,
+      "reader_non_inferiority": "CI lower bound above the pre-registered margin for nuclear visibility and separability",
+      "split_max": 0.0737
+    },
+    "release": "both directions pass; manual production approval by the human owner; no agent may promote.",
+    "reverse": {
+      "claim_language": "Never ask or report whether the image is recovered H&E.",
+      "hallucination_increase": "not allowed",
+      "label": "H&E-like visualization only",
+      "nuclear_preservation": "non-inferior to real reference"
+    }
+  },
+  "human_gates": {
+    "compensation": "HUMAN",
+    "ethics_dua_determination": "HUMAN",
+    "key_unblinding": "HUMAN after score lock",
+    "protocol_approval": "HUMAN: protocol owner and human pathologist lead sign; status may only then move to APPROVED.",
+    "reader_enrollment": "HUMAN",
+    "release_decision": "HUMAN",
+    "test945_access": "HUMAN, single sealed read"
+  },
+  "hypotheses": {
+    "H1_forward": "Synthetic DAPI is non-inferior to real DAPI on nuclear visibility and separability at the pre-registered margin.",
+    "H2_reverse": "Synthetic H&E-like images are non-inferior on nuclear preservation and do not increase hallucination severity.",
+    "H3_agreement": "Reader agreement is substantial enough (ICC(2,1) lower CI > 0.5) for reader-average effects to be interpretable.",
+    "H4_agents": "LLM pre-reads, when calibrated, reach kappa >= 0.4 against human consensus; otherwise they remain logistics-only."
+  },
+  "objectives": [
+    "Primary: blinded, randomized, paired comparison of real vs synthetic images for each direction, reported as a paired reader-average effect with a two-way bootstrap CI.",
+    "Co-primary anchor (H&E to DAPI): determine whether the synthetic DAPI preserves nuclear visibility and separability enough to be usable without amendment.",
+    "Secondary (DAPI to H&E-like): determine whether the synthetic image is a plausible H&E-like visualization without increased hallucination; never framed as recovered H&E.",
+    "Estimate inter-reader agreement (Fleiss/Cohen kappa, ICC(2,1)) and report hidden stratification by source, density, and intensity.",
+    "Quantify disagreement, abstention, and minority views; test whether an assistive LLM pre-read is calibrated against humans before any use beyond logistics.",
+    "Produce a protocol-faithful audit trail (sealed key, washout proof, dissent report) suitable for CLAIM 2024 / TRIPOD+AI / STARD-AI mapping."
+  ],
+  "pre_registration": {
+    "freeze_fields": [
+      "objectives",
+      "endpoints",
+      "case_selection",
+      "readers",
+      "blinding",
+      "washout_days",
+      "consensus",
+      "statistics",
+      "gates",
+      "stopping_rules"
+    ],
+    "id": "",
+    "registry": "OSF",
+    "status": "NOT_SUBMITTED",
+    "submission_human_action": "HUMAN",
+    "url": ""
+  },
+  "protocol_id": "he-dapi-review-2026-11-14-synthetic-dapi2he",
+  "readers": {
+    "coi_declaration": true,
+    "coi_fields": [
+      "employment",
+      "consultancies_relevant_to_AI_pathology",
+      "equity_or_financial_interest",
+      "prior_involvement_with_this_model",
+      "relationship_to_sponsor"
+    ],
+    "coi_handling": "Declare before enrollment. A material COI is logged and adjudicated by the human protocol owner; no reader is enrolled by an agent.",
+    "compensation": "HUMAN decision; record amount and source before enrollment; no agent may promise compensation.",
+    "eligibility": [
+      "Board-certified or board-eligible pathologist, or equivalent qualification recorded by the protocol owner.",
+      "Comfortable scoring H&E and fluorescence nuclear images at the case level.",
+      "No role in model development, training data curation, or prompt design for this study.",
+      "Able to complete two sessions at least 21 days apart."
+    ],
+    "enrollment_human_action": "HUMAN",
+    "experience_mix": "At least one less-experienced and one experienced reader in the full study; record years of practice as a band, not an identifier.",
+    "independent_first_read": true,
+    "min_readers": 3,
+    "no_model_development_involvement": true,
+    "pilot_readers_max": 3,
+    "pilot_readers_min": 2,
+    "target_readers": 5,
+    "training_required": true
+  },
+  "reading_sessions": {
+    "modality_order": "Latin-square/crossover randomization of session slots across readers",
+    "session_1": "slot A for odd readers, B for even readers as produced by the harness readers.csv",
+    "session_2": "complementary slot after washout",
+    "session_length_guard": "Cap at a pre-set number of cases per sitting; log breaks; stop on fatigue self-report.",
+    "session_room_rule": "No AI suggestion, no prior case feedback, no other reader's scores shown before session 2 is locked.",
+    "sessions_per_reader": 2
+  },
+  "reporting": {
+    "claims_boundary": "No clinical or diagnostic claim. Intended use remains research/visualization unless a separate claim is approved.",
+    "guidelines": [
+      "CLAIM_2024",
+      "TRIPOD+AI",
+      "STARD-AI"
+    ],
+    "required_tables": [
+      "reader demographics in bands",
+      "case flow and exclusions",
+      "primary effects with CIs",
+      "agreement matrices",
+      "subgroup effects",
+      "dissent and unresolved items",
+      "agent calibration",
+      "audit flag rates"
+    ]
+  },
+  "signoffs": {
+    "date_utc": "",
+    "human_pathologist_lead": "",
+    "human_pathologist_lead_role": "HUMAN named pathologist lead",
+    "instructions": "Human sign-off only. Agents must leave these empty. Record names only in the approved copy, not in chat or logs.",
+    "protocol_owner": "",
+    "protocol_owner_role": "HUMAN named protocol owner"
+  },
+  "statistics": {
+    "agent_calibration": {
+      "fallback": "If kappa < 0.4 or CIs are wide, agents remain logistics-only.",
+      "held_out_set": "Human-graded subset disjoint from any prompt-development cases.",
+      "metrics": [
+        "cohen_kappa",
+        "sensitivity",
+        "specificity",
+        "f1",
+        "ece"
+      ],
+      "recalibration_trigger": "Any change to model, prompt, or rubric."
+    },
+    "agreement": [
+      "fleiss_kappa",
+      "cohen_kappa",
+      "icc_2_1"
+    ],
+    "alpha": 0.05,
+    "bootstrap": 2000,
+    "bootstrap_design": "Two-way resampling of readers and cases; preserve pairing within reader-case.",
+    "ci_level": 0.95,
+    "counts": "Bland-Altman bias and limits of agreement plus count error against the real reference.",
+    "effect": "paired_reader_average_bootstrap",
+    "hidden_stratification": "Report subgroup effects even when the overall result passes; flag sign reversals.",
+    "missing_data": "Pre-register handling; report reader non-completion as a protocol deviation, never silently dropped.",
+    "non_inferiority_margin": {
+      "accept_rate_absolute": 0.1,
+      "note": "Proposed margins for human approval; freeze before unblinding.",
+      "nuclear_visibility_points": 0.5,
+      "separability_points": 0.5
+    },
+    "software": "src/review/stats.py; seeds and versions recorded with the analysis output.",
+    "subgroups": [
+      "source_group",
+      "density_tertile",
+      "intensity_tertile",
+      "nucleus_size_proxy"
+    ]
+  },
+  "status": "DRAFT",
+  "stopping_rules": [
+    "Stop and block if any blinding or washout check fails.",
+    "Stop reader enrollment if the protocol is not APPROVED and signed.",
+    "Stop the study if the pack is rebuilt after unblinding (requires a new protocol amendment).",
+    "Stop and report if a reader withdraws; do not replace reader-specific missing scores with imputation.",
+    "Do not add cases, endpoints, or subgroup tests after the key is opened."
+  ],
+  "updated_utc": "2026-11-17T00:00:00Z",
+  "version": "0.3",
+  "washout_days": 21,
+  "washout_rule": "Session 2 for a given reader starts at least 21 full days after session 1 ends, verified from timestamps, not from memory."
+}

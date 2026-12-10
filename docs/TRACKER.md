@@ -6,6 +6,61 @@
 > [`docs/CLAIMS.md`](CLAIMS.md). This file is the short status only.
 > Machine-readable counterpart: `docs/progress.json`.
 
+## Sprint 04 bidirectional product — 2026-12-07 (ACTIVE, R1 RUNNING)
+
+- **Both directions are explicitly in scope.** S3-028..035 are done: pathologist
+  recruitment/H1 pack, reverse baseline audit, product audit, budget scenarios,
+  integrated research plan, local distribution repair, and R2 preprocessing
+  parity. Full suite **176 passed / 1 skipped / 4 deselected**.
+- **Product:** local FastAPI and built he-dapi 0.1.3 wheels resolve both exact
+  artifact SHAs fail-closed; packages are **unpublished**, reverse HF is absent,
+  and napari reverse is truthfully hidden. Overall remote same-SHA remains open.
+- **Reverse model:** selected Stage2.5b e20 remains **DO_NOT_PROMOTE**; full
+  val630 SSIM 0.46717 / PSNR 17.601, with perceptual/hallucination/OOD gaps.
+- **P0-2 ONNX:** forward **PASS**; reverse **FAIL** mandatory `np.allclose`, no
+  retry or tolerance change. **D-A-R:** **INCONCLUSIVE** after 9/63 rows; no
+  aggregate and no resume. H-A remains unresolved.
+- **R1:** **INCONCLUSIVE** technical stop (missing work directory); identity
+  **EQUAL 46/46 tensors**, no FID/LPIPS and no resume. **R1-B** is now running
+  with only that directory initialization fixed: PID **140760**, launched
+  2026-12-07T17:30Z, <=1 GiB/<=12 h. See LIVE_STATE.
+- **Reverse ONNX follow-up:** static audit found identical 26-node topology;
+  one instrumented diagnostic was INCONCLUSIVE on graph provenance before ORT.
+  Original reverse FAIL remains; no tolerance change or integration.
+- GPU remains **4.36/9 T4h**; no arm justified. Owner retains 9 T4h cap and will
+  lead pathologist outreach; H1/H4/H5 pending, protocol DRAFT, no test945.
+
+## Sprint 03 decisive diagnostics — 2026-11-30 (BASELINE COMPLETE)
+
+- R1 swap remediation verified **SAFE**; S3-009/S3-021 closed. **D-C (S3-024)**
+  repaired the dropped separation-target route with a one-key code change;
+  focused 16 passed and full suite **156 passed / 1 skipped / 4 deselected**.
+  This is correctness evidence only, not a model improvement.
+- **D-A (S3-023)** executed once and stopped **INCONCLUSIVE** at 1/63 rows,
+  peak RSS 1285.9 MiB >1 GiB. Aggregate oracle readouts were not reached; row 0
+  is not extrapolated. No altered retry and no non-oracle decoder branch.
+- **S3-027 complete:** [`research/LEGACY_BASELINE_TECHNICAL_REPORT.md`](research/LEGACY_BASELINE_TECHNICAL_REPORT.md)
+  and [`MODEL_CARD_LEGACY_ADDENDUM.md`](MODEL_CARD_LEGACY_ADDENDUM.md). Legacy
+  e200 remains the non-promoted, non-clinical control/default. GPU 4.36/9 T4h;
+  S3-022 remains blocked; H1/H4/H5 pending.
+
+## Sprint 02 diagnostics — 2026-11-30 (DECISION READY, HOST BLOCKED)
+
+- S3-014/015/016/017/019/020 are **done with hashed artifacts**. Two real
+  defects are confirmed: separation targets are dropped before the loss, and
+  training-target centres exceed matched eval GT by **1.8366x**. Neither repair
+  yet predicts a full gate-v2 crossing.
+- Ranked mechanism: **H-C wiring/objective > H-B target mismatch > H-A decode >
+  H-E domain gap > H-D capacity**. M1/M2/M2b/M2c remain **DO_NOT_PROMOTE**;
+  **S3-022 is not justified** and GPU remains **4.36/9 T4h**.
+- Decision: [`research/S2_DECISION.md`](research/S2_DECISION.md). Legacy e200
+  remains the control/default research baseline, not a release-approved model.
+- Next: one frozen 0-GPU D-A oracle decode plus the D-C wiring correctness
+  probe, planned in [`program/SPRINT-03_PLAN.md`](program/SPRINT-03_PLAN.md).
+- **Blocker:** SwapFree 0 MB. R1 2 GiB swapfile is owner-approved but needs
+  interactive sudo; S3-009/S3-021 stay blocked until preflight is SAFE. H1/H4/H5
+  remain pending; no test945, promotion, or public claim.
+
 ## Stage 3 tooling + M2b — 2026-11-20 (PRE-REGISTERED, LAUNCH BLOCKED)
 
 - Assessed micro-sam and OpenResearch in
@@ -408,3 +463,10 @@ Kaggle data/code upload, smoke, pretrain, and fine-tune history:
   split 0.0776, merge 0.0802. F1/p99 pass; density/count/split/merge still fail
   narrowly. Proxy only, not AR-09; data repair validated; remaining gap is
   object-level. Test945 untouched; no promote.
+- 2026-11-21: M2b-SEP complete (0.75 T4h, 6 ep) -> DO_NOT_PROMOTE; e6 closest
+  (F1 .3334, count .3277, split .0638 pass, merge .0662 fail).
+- 2026-11-23: M4 data audit complete (0 GPU); labels/registration/evaluator
+  clean; targeted M2c justified, M3 capacity not.
+- 2026-11-25/26: M2c-COUNT complete (0.54 T4h, 4 ep) -> DO_NOT_PROMOTE; F1
+  passes (.3428-.3494) but count worsens (.3955-.4192 vs e6 .3277) and
+  split/merge fail. GPU 4.36/9 T4h. Result: docs/research/M2C_RESULT.md.

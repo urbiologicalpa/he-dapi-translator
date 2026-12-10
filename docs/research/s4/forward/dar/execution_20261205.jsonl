@@ -1,0 +1,538 @@
+{"time_utc": "2026-12-07T12:33:01.430996+00:00", "elapsed_seconds": 0.07818912400398403, "event": "execution_start", "implementation_sha256": "9254f84b7e60874a02d6d1c8c23bdef311aa5d88c8f8f3e88358a18d4173b8d5"}
+{"time_utc": "2026-12-07T12:33:52.323006+00:00", "elapsed_seconds": 50.97017770001548, "event": "resource", "job_tree_rss_mib": 66.265625, "peak_rss_mib": 66.265625}
+{"time_utc": "2026-12-07T12:33:52.335732+00:00", "elapsed_seconds": 50.98290209801053, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000000_detector.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "detector", "--row", "0"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000000_detector.log"}
+{"time_utc": "2026-12-07T12:34:30.625153+00:00", "elapsed_seconds": 89.27298673000769, "event": "rss_target_exceeded", "job_tree_rss_mib": 784.12109375}
+{"time_utc": "2026-12-07T12:34:31.634210+00:00", "elapsed_seconds": 90.28140579900355, "event": "rss_target_exceeded", "job_tree_rss_mib": 823.24609375}
+{"time_utc": "2026-12-07T12:34:32.642840+00:00", "elapsed_seconds": 91.29002486800891, "event": "rss_target_exceeded", "job_tree_rss_mib": 848.99609375}
+{"time_utc": "2026-12-07T12:34:43.765936+00:00", "elapsed_seconds": 102.41326687100809, "event": "process_exit", "return_code": 0, "duration_seconds": 51.42642767299549, "worker_peak_rss_mib": 808.8515625, "peak_rss_mib": 874.9921875}
+{"time_utc": "2026-12-07T12:34:43.767774+00:00", "elapsed_seconds": 102.41499327099882, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000000_decode.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "decode", "--row", "0"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000000_decode.log"}
+{"time_utc": "2026-12-07T12:34:52.842773+00:00", "elapsed_seconds": 111.489958613005, "event": "resource", "job_tree_rss_mib": 389.0234375, "peak_rss_mib": 874.9921875}
+{"time_utc": "2026-12-07T12:35:04.920529+00:00", "elapsed_seconds": 123.56770775100449, "event": "process_exit", "return_code": 0, "duration_seconds": 21.149867879983503, "worker_peak_rss_mib": 416.15234375, "peak_rss_mib": 874.9921875}
+{"time_utc": "2026-12-07T12:35:04.979292+00:00", "elapsed_seconds": 123.62646454499918, "event": "row_complete", "index": 0, "position": 1, "row_seconds": 72.64364004699746, "cache_reused": true}
+{"time_utc": "2026-12-07T12:35:05.000475+00:00", "elapsed_seconds": 123.6477724420256, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000010_generator.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "generator", "--row", "10"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000010_generator.log"}
+{"time_utc": "2026-12-07T12:35:24.199898+00:00", "elapsed_seconds": 142.84707593600615, "event": "rss_target_exceeded", "job_tree_rss_mib": 802.109375}
+{"time_utc": "2026-12-07T12:35:25.208022+00:00", "elapsed_seconds": 143.8553715570015, "event": "rss_target_exceeded", "job_tree_rss_mib": 832.484375}
+{"time_utc": "2026-12-07T12:35:26.215498+00:00", "elapsed_seconds": 144.86267587801558, "event": "rss_target_exceeded", "job_tree_rss_mib": 864.9140625}
+{"time_utc": "2026-12-07T12:35:27.226095+00:00", "elapsed_seconds": 145.87339228900964, "event": "rss_target_exceeded", "job_tree_rss_mib": 906.2890625}
+{"time_utc": "2026-12-07T12:35:28.231797+00:00", "elapsed_seconds": 146.87974936200771, "event": "rss_target_exceeded", "job_tree_rss_mib": 839.7109375}
+{"time_utc": "2026-12-07T12:35:29.236068+00:00", "elapsed_seconds": 147.88323734601727, "event": "rss_target_exceeded", "job_tree_rss_mib": 921.3359375}
+{"time_utc": "2026-12-07T12:35:30.240458+00:00", "elapsed_seconds": 148.8880183250003, "event": "rss_target_exceeded", "job_tree_rss_mib": 968.9609375}
+{"time_utc": "2026-12-07T12:35:32.251124+00:00", "elapsed_seconds": 150.89829943000223, "event": "process_exit", "return_code": 0, "duration_seconds": 27.24757088799379, "worker_peak_rss_mib": 904.12890625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:35:32.251451+00:00", "elapsed_seconds": 150.8986146300158, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000010_detector.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "detector", "--row", "10"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000010_detector.log"}
+{"time_utc": "2026-12-07T12:35:53.408538+00:00", "elapsed_seconds": 172.05572430600296, "event": "resource", "job_tree_rss_mib": 615.51171875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:36:18.568193+00:00", "elapsed_seconds": 197.2155046230182, "event": "rss_target_exceeded", "job_tree_rss_mib": 813.390625}
+{"time_utc": "2026-12-07T12:36:19.572763+00:00", "elapsed_seconds": 198.2199359940132, "event": "rss_target_exceeded", "job_tree_rss_mib": 874.515625}
+{"time_utc": "2026-12-07T12:36:20.576453+00:00", "elapsed_seconds": 199.22589386600885, "event": "rss_target_exceeded", "job_tree_rss_mib": 935.265625}
+{"time_utc": "2026-12-07T12:36:23.594645+00:00", "elapsed_seconds": 202.24194018202252, "event": "rss_target_exceeded", "job_tree_rss_mib": 798.625}
+{"time_utc": "2026-12-07T12:36:24.599259+00:00", "elapsed_seconds": 203.24663263800903, "event": "rss_target_exceeded", "job_tree_rss_mib": 854.203125}
+{"time_utc": "2026-12-07T12:36:25.605151+00:00", "elapsed_seconds": 204.25311889400473, "event": "rss_target_exceeded", "job_tree_rss_mib": 852.9375}
+{"time_utc": "2026-12-07T12:36:26.611783+00:00", "elapsed_seconds": 205.25900825002464, "event": "rss_target_exceeded", "job_tree_rss_mib": 916.1875}
+{"time_utc": "2026-12-07T12:36:27.792578+00:00", "elapsed_seconds": 206.43976981501328, "event": "rss_target_exceeded", "job_tree_rss_mib": 950.4375}
+{"time_utc": "2026-12-07T12:36:30.818741+00:00", "elapsed_seconds": 209.46600638201926, "event": "rss_target_exceeded", "job_tree_rss_mib": 795.578125}
+{"time_utc": "2026-12-07T12:36:31.831531+00:00", "elapsed_seconds": 210.47871900702012, "event": "rss_target_exceeded", "job_tree_rss_mib": 839.328125}
+{"time_utc": "2026-12-07T12:36:33.855288+00:00", "elapsed_seconds": 212.50260355800856, "event": "rss_target_exceeded", "job_tree_rss_mib": 901.69921875}
+{"time_utc": "2026-12-07T12:36:34.864500+00:00", "elapsed_seconds": 213.51173158400343, "event": "rss_target_exceeded", "job_tree_rss_mib": 939.07421875}
+{"time_utc": "2026-12-07T12:36:35.871222+00:00", "elapsed_seconds": 214.5184963089996, "event": "rss_target_exceeded", "job_tree_rss_mib": 861.953125}
+{"time_utc": "2026-12-07T12:36:38.889493+00:00", "elapsed_seconds": 217.53676408500178, "event": "rss_target_exceeded", "job_tree_rss_mib": 778.09375}
+{"time_utc": "2026-12-07T12:36:39.905065+00:00", "elapsed_seconds": 218.55225551102194, "event": "rss_target_exceeded", "job_tree_rss_mib": 785.96875}
+{"time_utc": "2026-12-07T12:36:40.920665+00:00", "elapsed_seconds": 219.56784403600614, "event": "rss_target_exceeded", "job_tree_rss_mib": 844.83984375}
+{"time_utc": "2026-12-07T12:36:45.975700+00:00", "elapsed_seconds": 224.62290046500857, "event": "process_exit", "return_code": 0, "duration_seconds": 73.71321533498121, "worker_peak_rss_mib": 896.4296875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:36:45.978395+00:00", "elapsed_seconds": 224.62570506500197, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000010_decode.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "decode", "--row", "10"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000010_decode.log"}
+{"time_utc": "2026-12-07T12:36:54.102234+00:00", "elapsed_seconds": 232.74941416300135, "event": "resource", "job_tree_rss_mib": 185.08203125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:37:08.211559+00:00", "elapsed_seconds": 246.85874009202234, "event": "process_exit", "return_code": 0, "duration_seconds": 22.223006624000845, "worker_peak_rss_mib": 395.08203125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:37:08.342861+00:00", "elapsed_seconds": 246.99003162802546, "event": "row_complete", "index": 10, "position": 2, "row_seconds": 123.34252778498922, "cache_reused": false}
+{"time_utc": "2026-12-07T12:37:08.370281+00:00", "elapsed_seconds": 247.01744823501213, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000020_generator.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "generator", "--row", "20"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000020_generator.log"}
+{"time_utc": "2026-12-07T12:37:34.555567+00:00", "elapsed_seconds": 273.2027587890043, "event": "rss_target_exceeded", "job_tree_rss_mib": 791.015625}
+{"time_utc": "2026-12-07T12:37:35.561167+00:00", "elapsed_seconds": 274.20834547901177, "event": "rss_target_exceeded", "job_tree_rss_mib": 801.015625}
+{"time_utc": "2026-12-07T12:37:36.608959+00:00", "elapsed_seconds": 275.25629066702095, "event": "rss_target_exceeded", "job_tree_rss_mib": 804.265625}
+{"time_utc": "2026-12-07T12:37:37.620978+00:00", "elapsed_seconds": 276.2681735510123, "event": "rss_target_exceeded", "job_tree_rss_mib": 807.015625}
+{"time_utc": "2026-12-07T12:37:38.625243+00:00", "elapsed_seconds": 277.2724183340033, "event": "rss_target_exceeded", "job_tree_rss_mib": 823.140625}
+{"time_utc": "2026-12-07T12:37:39.629076+00:00", "elapsed_seconds": 278.27624761802144, "event": "rss_target_exceeded", "job_tree_rss_mib": 836.390625}
+{"time_utc": "2026-12-07T12:37:40.631912+00:00", "elapsed_seconds": 279.27908080100315, "event": "rss_target_exceeded", "job_tree_rss_mib": 793.73828125}
+{"time_utc": "2026-12-07T12:37:41.635374+00:00", "elapsed_seconds": 280.2825479840103, "event": "rss_target_exceeded", "job_tree_rss_mib": 803.11328125}
+{"time_utc": "2026-12-07T12:37:42.639007+00:00", "elapsed_seconds": 281.2861814680218, "event": "rss_target_exceeded", "job_tree_rss_mib": 807.23828125}
+{"time_utc": "2026-12-07T12:37:43.641572+00:00", "elapsed_seconds": 282.28873814301915, "event": "rss_target_exceeded", "job_tree_rss_mib": 810.98828125}
+{"time_utc": "2026-12-07T12:37:44.653918+00:00", "elapsed_seconds": 283.3011198150052, "event": "rss_target_exceeded", "job_tree_rss_mib": 848.61328125}
+{"time_utc": "2026-12-07T12:37:45.657587+00:00", "elapsed_seconds": 284.3047553860233, "event": "rss_target_exceeded", "job_tree_rss_mib": 879.36328125}
+{"time_utc": "2026-12-07T12:37:46.660962+00:00", "elapsed_seconds": 285.3081392570166, "event": "rss_target_exceeded", "job_tree_rss_mib": 822.6171875}
+{"time_utc": "2026-12-07T12:37:47.666790+00:00", "elapsed_seconds": 286.3139717290178, "event": "rss_target_exceeded", "job_tree_rss_mib": 944.1171875}
+{"time_utc": "2026-12-07T12:37:48.670452+00:00", "elapsed_seconds": 287.317626700009, "event": "rss_target_exceeded", "job_tree_rss_mib": 968.4921875}
+{"time_utc": "2026-12-07T12:37:52.715003+00:00", "elapsed_seconds": 291.3621916800039, "event": "process_exit", "return_code": 0, "duration_seconds": 44.33972524499404, "worker_peak_rss_mib": 906.59765625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:37:52.715902+00:00", "elapsed_seconds": 291.3631427799992, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000020_detector.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "detector", "--row", "20"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000020_detector.log"}
+{"time_utc": "2026-12-07T12:37:54.750142+00:00", "elapsed_seconds": 293.39809541602153, "event": "resource", "job_tree_rss_mib": 199.89453125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:38:18.881374+00:00", "elapsed_seconds": 317.5286410220142, "event": "rss_target_exceeded", "job_tree_rss_mib": 789.6015625}
+{"time_utc": "2026-12-07T12:38:19.896711+00:00", "elapsed_seconds": 318.5445501060167, "event": "rss_target_exceeded", "job_tree_rss_mib": 803.7265625}
+{"time_utc": "2026-12-07T12:38:20.918207+00:00", "elapsed_seconds": 319.56547118900926, "event": "rss_target_exceeded", "job_tree_rss_mib": 813.9765625}
+{"time_utc": "2026-12-07T12:38:21.924890+00:00", "elapsed_seconds": 320.60707274102606, "event": "rss_target_exceeded", "job_tree_rss_mib": 819.7265625}
+{"time_utc": "2026-12-07T12:38:22.970761+00:00", "elapsed_seconds": 321.61793698801193, "event": "rss_target_exceeded", "job_tree_rss_mib": 820.3515625}
+{"time_utc": "2026-12-07T12:38:23.976282+00:00", "elapsed_seconds": 322.6238885910134, "event": "rss_target_exceeded", "job_tree_rss_mib": 830.2265625}
+{"time_utc": "2026-12-07T12:38:24.993906+00:00", "elapsed_seconds": 323.64108602300985, "event": "rss_target_exceeded", "job_tree_rss_mib": 843.1015625}
+{"time_utc": "2026-12-07T12:38:26.000890+00:00", "elapsed_seconds": 324.64818226601346, "event": "rss_target_exceeded", "job_tree_rss_mib": 865.1015625}
+{"time_utc": "2026-12-07T12:38:27.014995+00:00", "elapsed_seconds": 325.66229790099896, "event": "rss_target_exceeded", "job_tree_rss_mib": 891.8515625}
+{"time_utc": "2026-12-07T12:38:28.023206+00:00", "elapsed_seconds": 326.67047084402293, "event": "rss_target_exceeded", "job_tree_rss_mib": 915.6015625}
+{"time_utc": "2026-12-07T12:38:31.075689+00:00", "elapsed_seconds": 329.72359063400654, "event": "rss_target_exceeded", "job_tree_rss_mib": 770.390625}
+{"time_utc": "2026-12-07T12:38:33.099650+00:00", "elapsed_seconds": 331.74685627099825, "event": "rss_target_exceeded", "job_tree_rss_mib": 799.67578125}
+{"time_utc": "2026-12-07T12:38:35.116963+00:00", "elapsed_seconds": 333.76415720701334, "event": "rss_target_exceeded", "job_tree_rss_mib": 788.09765625}
+{"time_utc": "2026-12-07T12:38:38.147776+00:00", "elapsed_seconds": 336.7949618610146, "event": "rss_target_exceeded", "job_tree_rss_mib": 871.48046875}
+{"time_utc": "2026-12-07T12:38:39.161089+00:00", "elapsed_seconds": 337.8082773790229, "event": "rss_target_exceeded", "job_tree_rss_mib": 904.10546875}
+{"time_utc": "2026-12-07T12:38:40.171239+00:00", "elapsed_seconds": 338.8184279400157, "event": "rss_target_exceeded", "job_tree_rss_mib": 943.35546875}
+{"time_utc": "2026-12-07T12:38:42.181980+00:00", "elapsed_seconds": 340.83586116399965, "event": "rss_target_exceeded", "job_tree_rss_mib": 798.8125}
+{"time_utc": "2026-12-07T12:38:43.195155+00:00", "elapsed_seconds": 341.8423353660037, "event": "rss_target_exceeded", "job_tree_rss_mib": 812.9375}
+{"time_utc": "2026-12-07T12:38:47.227029+00:00", "elapsed_seconds": 345.87422179200803, "event": "rss_target_exceeded", "job_tree_rss_mib": 858.98046875}
+{"time_utc": "2026-12-07T12:38:48.241128+00:00", "elapsed_seconds": 346.88830987599795, "event": "rss_target_exceeded", "job_tree_rss_mib": 922.10546875}
+{"time_utc": "2026-12-07T12:38:49.257179+00:00", "elapsed_seconds": 347.9050825610175, "event": "rss_target_exceeded", "job_tree_rss_mib": 859.875}
+{"time_utc": "2026-12-07T12:38:51.269264+00:00", "elapsed_seconds": 349.91645502802567, "event": "rss_target_exceeded", "job_tree_rss_mib": 794.7109375}
+{"time_utc": "2026-12-07T12:38:52.274982+00:00", "elapsed_seconds": 350.9221711110149, "event": "rss_target_exceeded", "job_tree_rss_mib": 778.359375}
+{"time_utc": "2026-12-07T12:38:55.320936+00:00", "elapsed_seconds": 353.9871415400121, "event": "resource", "job_tree_rss_mib": 699.84375, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:39:02.421465+00:00", "elapsed_seconds": 361.0696196790086, "event": "process_exit", "return_code": 0, "duration_seconds": 69.68871839999338, "worker_peak_rss_mib": 896.9609375, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:39:02.438300+00:00", "elapsed_seconds": 361.08547437901143, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000020_decode.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "decode", "--row", "20"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000020_decode.log"}
+{"time_utc": "2026-12-07T12:39:33.934057+00:00", "elapsed_seconds": 392.58126648902544, "event": "process_exit", "return_code": 0, "duration_seconds": 31.486947610013885, "worker_peak_rss_mib": 429.09375, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:39:36.172225+00:00", "elapsed_seconds": 394.81989739401615, "event": "row_complete", "index": 20, "position": 3, "row_seconds": 147.80254905900802, "cache_reused": false}
+{"time_utc": "2026-12-07T12:39:36.263487+00:00", "elapsed_seconds": 394.91083170301863, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000030_generator.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "generator", "--row", "30"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000030_generator.log"}
+{"time_utc": "2026-12-07T12:39:52.360128+00:00", "elapsed_seconds": 411.00732608902035, "event": "rss_target_exceeded", "job_tree_rss_mib": 786.30859375}
+{"time_utc": "2026-12-07T12:39:53.364520+00:00", "elapsed_seconds": 412.01177679601824, "event": "rss_target_exceeded", "job_tree_rss_mib": 811.43359375}
+{"time_utc": "2026-12-07T12:39:54.369057+00:00", "elapsed_seconds": 413.01622630201746, "event": "rss_target_exceeded", "job_tree_rss_mib": 836.0625}
+{"time_utc": "2026-12-07T12:39:55.376566+00:00", "elapsed_seconds": 414.02374860900454, "event": "resource", "job_tree_rss_mib": 877.3125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:39:55.376933+00:00", "elapsed_seconds": 414.0241029090248, "event": "rss_target_exceeded", "job_tree_rss_mib": 877.3125}
+{"time_utc": "2026-12-07T12:39:56.382618+00:00", "elapsed_seconds": 415.02980361602386, "event": "rss_target_exceeded", "job_tree_rss_mib": 837.125}
+{"time_utc": "2026-12-07T12:39:57.387169+00:00", "elapsed_seconds": 416.0343412220245, "event": "rss_target_exceeded", "job_tree_rss_mib": 922.625}
+{"time_utc": "2026-12-07T12:39:58.393652+00:00", "elapsed_seconds": 417.0408389290096, "event": "rss_target_exceeded", "job_tree_rss_mib": 940.625}
+{"time_utc": "2026-12-07T12:39:59.399262+00:00", "elapsed_seconds": 418.04660223500105, "event": "rss_target_exceeded", "job_tree_rss_mib": 946.75}
+{"time_utc": "2026-12-07T12:40:00.403571+00:00", "elapsed_seconds": 419.05073834300856, "event": "rss_target_exceeded", "job_tree_rss_mib": 948.875}
+{"time_utc": "2026-12-07T12:40:02.414234+00:00", "elapsed_seconds": 421.06197966102627, "event": "process_exit", "return_code": 0, "duration_seconds": 26.147712558013154, "worker_peak_rss_mib": 905.23046875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:40:02.417221+00:00", "elapsed_seconds": 421.06493306101765, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000030_detector.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "detector", "--row", "30"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000030_detector.log"}
+{"time_utc": "2026-12-07T12:40:29.564252+00:00", "elapsed_seconds": 448.2114293240011, "event": "rss_target_exceeded", "job_tree_rss_mib": 810.375}
+{"time_utc": "2026-12-07T12:40:33.589133+00:00", "elapsed_seconds": 452.2363190340111, "event": "rss_target_exceeded", "job_tree_rss_mib": 770.66015625}
+{"time_utc": "2026-12-07T12:40:35.605745+00:00", "elapsed_seconds": 454.25304844701895, "event": "rss_target_exceeded", "job_tree_rss_mib": 854.12109375}
+{"time_utc": "2026-12-07T12:40:38.618699+00:00", "elapsed_seconds": 457.2658717650047, "event": "rss_target_exceeded", "job_tree_rss_mib": 783.11328125}
+{"time_utc": "2026-12-07T12:40:40.635965+00:00", "elapsed_seconds": 459.28649217801285, "event": "rss_target_exceeded", "job_tree_rss_mib": 901.38671875}
+{"time_utc": "2026-12-07T12:40:41.642205+00:00", "elapsed_seconds": 460.2893703840091, "event": "rss_target_exceeded", "job_tree_rss_mib": 919.13671875}
+{"time_utc": "2026-12-07T12:40:43.651451+00:00", "elapsed_seconds": 462.2987382970168, "event": "rss_target_exceeded", "job_tree_rss_mib": 775.60546875}
+{"time_utc": "2026-12-07T12:40:45.664610+00:00", "elapsed_seconds": 464.31180111001595, "event": "rss_target_exceeded", "job_tree_rss_mib": 838.2265625}
+{"time_utc": "2026-12-07T12:40:48.687095+00:00", "elapsed_seconds": 467.3364305330033, "event": "process_exit", "return_code": 0, "duration_seconds": 46.264641371992184, "worker_peak_rss_mib": 897.5546875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:40:48.690888+00:00", "elapsed_seconds": 467.3380617330258, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000030_decode.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "decode", "--row", "30"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000030_decode.log"}
+{"time_utc": "2026-12-07T12:40:55.748203+00:00", "elapsed_seconds": 474.39848841002095, "event": "resource", "job_tree_rss_mib": 354.625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:41:06.820343+00:00", "elapsed_seconds": 485.46753744900343, "event": "process_exit", "return_code": 0, "duration_seconds": 18.122601615992608, "worker_peak_rss_mib": 392.8984375, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:41:06.984030+00:00", "elapsed_seconds": 485.6312096530164, "event": "row_complete", "index": 30, "position": 4, "row_seconds": 90.72498455102323, "cache_reused": false}
+{"time_utc": "2026-12-07T12:41:07.024749+00:00", "elapsed_seconds": 485.67193775300984, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000040_generator.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "generator", "--row", "40"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000040_generator.log"}
+{"time_utc": "2026-12-07T12:41:28.166798+00:00", "elapsed_seconds": 506.81400617200416, "event": "rss_target_exceeded", "job_tree_rss_mib": 788.22265625}
+{"time_utc": "2026-12-07T12:41:29.174543+00:00", "elapsed_seconds": 507.82172389602056, "event": "rss_target_exceeded", "job_tree_rss_mib": 798.84765625}
+{"time_utc": "2026-12-07T12:41:30.187914+00:00", "elapsed_seconds": 508.8355026190111, "event": "rss_target_exceeded", "job_tree_rss_mib": 813.84765625}
+{"time_utc": "2026-12-07T12:41:31.192445+00:00", "elapsed_seconds": 509.8396344440116, "event": "rss_target_exceeded", "job_tree_rss_mib": 821.59765625}
+{"time_utc": "2026-12-07T12:41:32.217142+00:00", "elapsed_seconds": 510.86433696502354, "event": "rss_target_exceeded", "job_tree_rss_mib": 822.09765625}
+{"time_utc": "2026-12-07T12:41:33.227004+00:00", "elapsed_seconds": 511.8937388860213, "event": "rss_target_exceeded", "job_tree_rss_mib": 822.47265625}
+{"time_utc": "2026-12-07T12:41:34.272701+00:00", "elapsed_seconds": 512.9198717070103, "event": "rss_target_exceeded", "job_tree_rss_mib": 822.97265625}
+{"time_utc": "2026-12-07T12:41:35.275959+00:00", "elapsed_seconds": 513.947475827008, "event": "rss_target_exceeded", "job_tree_rss_mib": 830.09765625}
+{"time_utc": "2026-12-07T12:41:36.308053+00:00", "elapsed_seconds": 515.0112945850124, "event": "rss_target_exceeded", "job_tree_rss_mib": 831.72265625}
+{"time_utc": "2026-12-07T12:41:37.371344+00:00", "elapsed_seconds": 516.0185309840017, "event": "rss_target_exceeded", "job_tree_rss_mib": 806.14453125}
+{"time_utc": "2026-12-07T12:41:38.380183+00:00", "elapsed_seconds": 517.0273658830265, "event": "rss_target_exceeded", "job_tree_rss_mib": 816.51953125}
+{"time_utc": "2026-12-07T12:41:39.388428+00:00", "elapsed_seconds": 518.0356082810031, "event": "rss_target_exceeded", "job_tree_rss_mib": 851.89453125}
+{"time_utc": "2026-12-07T12:41:40.394907+00:00", "elapsed_seconds": 519.0422448800236, "event": "rss_target_exceeded", "job_tree_rss_mib": 856.26953125}
+{"time_utc": "2026-12-07T12:41:41.399768+00:00", "elapsed_seconds": 520.0469534790027, "event": "rss_target_exceeded", "job_tree_rss_mib": 867.76953125}
+{"time_utc": "2026-12-07T12:41:42.407248+00:00", "elapsed_seconds": 521.0564600780199, "event": "rss_target_exceeded", "job_tree_rss_mib": 878.51953125}
+{"time_utc": "2026-12-07T12:41:43.425174+00:00", "elapsed_seconds": 522.0724311759986, "event": "rss_target_exceeded", "job_tree_rss_mib": 888.14453125}
+{"time_utc": "2026-12-07T12:41:44.428744+00:00", "elapsed_seconds": 523.0759148720244, "event": "rss_target_exceeded", "job_tree_rss_mib": 891.26953125}
+{"time_utc": "2026-12-07T12:41:45.440270+00:00", "elapsed_seconds": 524.0874715590035, "event": "rss_target_exceeded", "job_tree_rss_mib": 892.14453125}
+{"time_utc": "2026-12-07T12:41:46.445569+00:00", "elapsed_seconds": 525.0971740460081, "event": "rss_target_exceeded", "job_tree_rss_mib": 892.89453125}
+{"time_utc": "2026-12-07T12:41:48.471052+00:00", "elapsed_seconds": 527.1250591200078, "event": "rss_target_exceeded", "job_tree_rss_mib": 918.28515625}
+{"time_utc": "2026-12-07T12:41:49.496377+00:00", "elapsed_seconds": 528.1441937070049, "event": "rss_target_exceeded", "job_tree_rss_mib": 938.66015625}
+{"time_utc": "2026-12-07T12:41:50.507205+00:00", "elapsed_seconds": 529.1544618940097, "event": "rss_target_exceeded", "job_tree_rss_mib": 958.41015625}
+{"time_utc": "2026-12-07T12:41:53.543434+00:00", "elapsed_seconds": 532.1906812630186, "event": "process_exit", "return_code": 0, "duration_seconds": 46.51156921000802, "worker_peak_rss_mib": 923.2421875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:41:53.546881+00:00", "elapsed_seconds": 532.1941350630077, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000040_detector.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "detector", "--row", "40"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000040_detector.log"}
+{"time_utc": "2026-12-07T12:41:56.573003+00:00", "elapsed_seconds": 535.2201850420097, "event": "resource", "job_tree_rss_mib": 82.8671875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:42:57.564354+00:00", "elapsed_seconds": 596.2184059499996, "event": "resource", "job_tree_rss_mib": 413.765625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:43:57.980926+00:00", "elapsed_seconds": 656.6297145510034, "event": "resource", "job_tree_rss_mib": 495.70703125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:44:58.792258+00:00", "elapsed_seconds": 717.4422711630177, "event": "resource", "job_tree_rss_mib": 702.03125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:45:22.685699+00:00", "elapsed_seconds": 741.3331063490186, "event": "rss_target_exceeded", "job_tree_rss_mib": 769.53125}
+{"time_utc": "2026-12-07T12:45:23.695912+00:00", "elapsed_seconds": 742.3455407860165, "event": "rss_target_exceeded", "job_tree_rss_mib": 771.78125}
+{"time_utc": "2026-12-07T12:45:24.709780+00:00", "elapsed_seconds": 743.3586167200119, "event": "rss_target_exceeded", "job_tree_rss_mib": 772.65625}
+{"time_utc": "2026-12-07T12:45:25.719649+00:00", "elapsed_seconds": 744.4057252519997, "event": "rss_target_exceeded", "job_tree_rss_mib": 773.28125}
+{"time_utc": "2026-12-07T12:45:26.778838+00:00", "elapsed_seconds": 745.426054385025, "event": "rss_target_exceeded", "job_tree_rss_mib": 773.78125}
+{"time_utc": "2026-12-07T12:45:27.799333+00:00", "elapsed_seconds": 746.4465243190061, "event": "rss_target_exceeded", "job_tree_rss_mib": 776.65625}
+{"time_utc": "2026-12-07T12:45:28.820749+00:00", "elapsed_seconds": 747.4900888510165, "event": "rss_target_exceeded", "job_tree_rss_mib": 777.65625}
+{"time_utc": "2026-12-07T12:45:29.861652+00:00", "elapsed_seconds": 748.514268384024, "event": "rss_target_exceeded", "job_tree_rss_mib": 780.53125}
+{"time_utc": "2026-12-07T12:45:30.875335+00:00", "elapsed_seconds": 749.67702950901, "event": "rss_target_exceeded", "job_tree_rss_mib": 783.15625}
+{"time_utc": "2026-12-07T12:45:32.042251+00:00", "elapsed_seconds": 750.6919747430074, "event": "rss_target_exceeded", "job_tree_rss_mib": 786.28125}
+{"time_utc": "2026-12-07T12:45:33.080093+00:00", "elapsed_seconds": 751.7412786750065, "event": "rss_target_exceeded", "job_tree_rss_mib": 787.65625}
+{"time_utc": "2026-12-07T12:45:34.130943+00:00", "elapsed_seconds": 752.7781410090101, "event": "rss_target_exceeded", "job_tree_rss_mib": 789.03125}
+{"time_utc": "2026-12-07T12:45:35.152794+00:00", "elapsed_seconds": 753.7999915430264, "event": "rss_target_exceeded", "job_tree_rss_mib": 790.65625}
+{"time_utc": "2026-12-07T12:45:36.160851+00:00", "elapsed_seconds": 754.8080315780244, "event": "rss_target_exceeded", "job_tree_rss_mib": 791.40625}
+{"time_utc": "2026-12-07T12:45:37.169038+00:00", "elapsed_seconds": 755.8162183130044, "event": "rss_target_exceeded", "job_tree_rss_mib": 792.03125}
+{"time_utc": "2026-12-07T12:45:38.177828+00:00", "elapsed_seconds": 756.8258609480108, "event": "rss_target_exceeded", "job_tree_rss_mib": 792.53125}
+{"time_utc": "2026-12-07T12:45:39.222912+00:00", "elapsed_seconds": 757.9860247739998, "event": "rss_target_exceeded", "job_tree_rss_mib": 792.90625}
+{"time_utc": "2026-12-07T12:45:40.349216+00:00", "elapsed_seconds": 759.0073278920026, "event": "rss_target_exceeded", "job_tree_rss_mib": 793.90625}
+{"time_utc": "2026-12-07T12:45:41.379069+00:00", "elapsed_seconds": 760.0269992960093, "event": "rss_target_exceeded", "job_tree_rss_mib": 795.03125}
+{"time_utc": "2026-12-07T12:45:42.392768+00:00", "elapsed_seconds": 761.0522801990155, "event": "rss_target_exceeded", "job_tree_rss_mib": 796.28125}
+{"time_utc": "2026-12-07T12:45:43.437180+00:00", "elapsed_seconds": 762.0843704020081, "event": "rss_target_exceeded", "job_tree_rss_mib": 797.40625}
+{"time_utc": "2026-12-07T12:45:44.454027+00:00", "elapsed_seconds": 763.1012098060164, "event": "rss_target_exceeded", "job_tree_rss_mib": 798.03125}
+{"time_utc": "2026-12-07T12:45:45.461096+00:00", "elapsed_seconds": 764.1092865100072, "event": "rss_target_exceeded", "job_tree_rss_mib": 799.53125}
+{"time_utc": "2026-12-07T12:45:46.471642+00:00", "elapsed_seconds": 765.1188226150116, "event": "rss_target_exceeded", "job_tree_rss_mib": 800.53125}
+{"time_utc": "2026-12-07T12:45:47.479962+00:00", "elapsed_seconds": 766.1271639199986, "event": "rss_target_exceeded", "job_tree_rss_mib": 802.78125}
+{"time_utc": "2026-12-07T12:45:48.492209+00:00", "elapsed_seconds": 767.1412706260162, "event": "rss_target_exceeded", "job_tree_rss_mib": 804.40625}
+{"time_utc": "2026-12-07T12:45:49.499178+00:00", "elapsed_seconds": 768.1464437350223, "event": "rss_target_exceeded", "job_tree_rss_mib": 805.15625}
+{"time_utc": "2026-12-07T12:45:50.523960+00:00", "elapsed_seconds": 769.1711471430026, "event": "rss_target_exceeded", "job_tree_rss_mib": 805.78125}
+{"time_utc": "2026-12-07T12:45:51.533199+00:00", "elapsed_seconds": 770.1814228510193, "event": "rss_target_exceeded", "job_tree_rss_mib": 810.65625}
+{"time_utc": "2026-12-07T12:45:52.551818+00:00", "elapsed_seconds": 771.2063987590082, "event": "rss_target_exceeded", "job_tree_rss_mib": 816.15625}
+{"time_utc": "2026-12-07T12:45:53.566597+00:00", "elapsed_seconds": 772.2228444670036, "event": "rss_target_exceeded", "job_tree_rss_mib": 822.15625}
+{"time_utc": "2026-12-07T12:45:54.589572+00:00", "elapsed_seconds": 773.236751776014, "event": "rss_target_exceeded", "job_tree_rss_mib": 827.40625}
+{"time_utc": "2026-12-07T12:45:55.597915+00:00", "elapsed_seconds": 774.2450956840185, "event": "rss_target_exceeded", "job_tree_rss_mib": 831.40625}
+{"time_utc": "2026-12-07T12:45:56.608903+00:00", "elapsed_seconds": 775.2655484950228, "event": "rss_target_exceeded", "job_tree_rss_mib": 835.90625}
+{"time_utc": "2026-12-07T12:45:57.635093+00:00", "elapsed_seconds": 776.3428579020256, "event": "rss_target_exceeded", "job_tree_rss_mib": 839.78125}
+{"time_utc": "2026-12-07T12:45:58.720907+00:00", "elapsed_seconds": 777.3684882140078, "event": "rss_target_exceeded", "job_tree_rss_mib": 845.65625}
+{"time_utc": "2026-12-07T12:45:59.765501+00:00", "elapsed_seconds": 778.5351985140005, "event": "resource", "job_tree_rss_mib": 855.03125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:45:59.888907+00:00", "elapsed_seconds": 778.7638304940192, "event": "rss_target_exceeded", "job_tree_rss_mib": 855.03125}
+{"time_utc": "2026-12-07T12:46:01.142104+00:00", "elapsed_seconds": 779.7893241060083, "event": "rss_target_exceeded", "job_tree_rss_mib": 855.78125}
+{"time_utc": "2026-12-07T12:46:02.151426+00:00", "elapsed_seconds": 780.7986175200203, "event": "rss_target_exceeded", "job_tree_rss_mib": 864.78125}
+{"time_utc": "2026-12-07T12:46:03.158357+00:00", "elapsed_seconds": 781.8055507329991, "event": "rss_target_exceeded", "job_tree_rss_mib": 873.78125}
+{"time_utc": "2026-12-07T12:46:04.171008+00:00", "elapsed_seconds": 782.8182083459978, "event": "rss_target_exceeded", "job_tree_rss_mib": 890.28125}
+{"time_utc": "2026-12-07T12:46:05.269854+00:00", "elapsed_seconds": 783.9333363560145, "event": "rss_target_exceeded", "job_tree_rss_mib": 905.65625}
+{"time_utc": "2026-12-07T12:46:06.321209+00:00", "elapsed_seconds": 784.9684008720214, "event": "rss_target_exceeded", "job_tree_rss_mib": 892.83203125}
+{"time_utc": "2026-12-07T12:46:07.329463+00:00", "elapsed_seconds": 785.9766843900143, "event": "rss_target_exceeded", "job_tree_rss_mib": 875.12890625}
+{"time_utc": "2026-12-07T12:46:08.337011+00:00", "elapsed_seconds": 786.9869133090251, "event": "rss_target_exceeded", "job_tree_rss_mib": 817.25390625}
+{"time_utc": "2026-12-07T12:46:29.804918+00:00", "elapsed_seconds": 808.4521127370244, "event": "rss_target_exceeded", "job_tree_rss_mib": 798.66796875}
+{"time_utc": "2026-12-07T12:46:30.811310+00:00", "elapsed_seconds": 809.6312227510207, "event": "rss_target_exceeded", "job_tree_rss_mib": 801.48828125}
+{"time_utc": "2026-12-07T12:47:00.664347+00:00", "elapsed_seconds": 839.3404077680025, "event": "resource", "job_tree_rss_mib": 661.7578125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:47:12.976129+00:00", "elapsed_seconds": 851.6233459640061, "event": "rss_target_exceeded", "job_tree_rss_mib": 770.8828125}
+{"time_utc": "2026-12-07T12:47:14.076307+00:00", "elapsed_seconds": 852.76752188502, "event": "rss_target_exceeded", "job_tree_rss_mib": 788.2578125}
+{"time_utc": "2026-12-07T12:47:15.175899+00:00", "elapsed_seconds": 853.8438814110123, "event": "rss_target_exceeded", "job_tree_rss_mib": 799.3828125}
+{"time_utc": "2026-12-07T12:47:16.204157+00:00", "elapsed_seconds": 854.9048536379996, "event": "rss_target_exceeded", "job_tree_rss_mib": 806.1328125}
+{"time_utc": "2026-12-07T12:47:17.265543+00:00", "elapsed_seconds": 855.9327085679979, "event": "rss_target_exceeded", "job_tree_rss_mib": 814.1328125}
+{"time_utc": "2026-12-07T12:47:18.375233+00:00", "elapsed_seconds": 857.0224238960072, "event": "rss_target_exceeded", "job_tree_rss_mib": 817.3828125}
+{"time_utc": "2026-12-07T12:47:19.405468+00:00", "elapsed_seconds": 858.0526508270123, "event": "rss_target_exceeded", "job_tree_rss_mib": 827.3828125}
+{"time_utc": "2026-12-07T12:47:20.456689+00:00", "elapsed_seconds": 859.1038844569994, "event": "rss_target_exceeded", "job_tree_rss_mib": 847.0078125}
+{"time_utc": "2026-12-07T12:47:21.477745+00:00", "elapsed_seconds": 860.2050462840125, "event": "rss_target_exceeded", "job_tree_rss_mib": 865.8828125}
+{"time_utc": "2026-12-07T12:47:22.568409+00:00", "elapsed_seconds": 861.2156783160171, "event": "rss_target_exceeded", "job_tree_rss_mib": 874.0078125}
+{"time_utc": "2026-12-07T12:47:23.598915+00:00", "elapsed_seconds": 862.2461233480135, "event": "rss_target_exceeded", "job_tree_rss_mib": 894.3828125}
+{"time_utc": "2026-12-07T12:47:24.614355+00:00", "elapsed_seconds": 863.261643780017, "event": "rss_target_exceeded", "job_tree_rss_mib": 908.0078125}
+{"time_utc": "2026-12-07T12:47:25.630809+00:00", "elapsed_seconds": 864.3011895990057, "event": "rss_target_exceeded", "job_tree_rss_mib": 914.5078125}
+{"time_utc": "2026-12-07T12:47:26.672117+00:00", "elapsed_seconds": 865.3338451040036, "event": "rss_target_exceeded", "job_tree_rss_mib": 829.984375}
+{"time_utc": "2026-12-07T12:47:51.776615+00:00", "elapsed_seconds": 890.4260959070234, "event": "rss_target_exceeded", "job_tree_rss_mib": 774.60546875}
+{"time_utc": "2026-12-07T12:47:52.787970+00:00", "elapsed_seconds": 891.4373529790028, "event": "rss_target_exceeded", "job_tree_rss_mib": 794.10546875}
+{"time_utc": "2026-12-07T12:47:53.805854+00:00", "elapsed_seconds": 892.5322363630112, "event": "rss_target_exceeded", "job_tree_rss_mib": 821.48046875}
+{"time_utc": "2026-12-07T12:47:55.036275+00:00", "elapsed_seconds": 893.6836556250055, "event": "rss_target_exceeded", "job_tree_rss_mib": 818.0}
+{"time_utc": "2026-12-07T12:48:01.207895+00:00", "elapsed_seconds": 899.8553007210139, "event": "resource", "job_tree_rss_mib": 670.29296875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:48:05.285074+00:00", "elapsed_seconds": 903.9322859950189, "event": "rss_target_exceeded", "job_tree_rss_mib": 799.79296875}
+{"time_utc": "2026-12-07T12:48:06.304094+00:00", "elapsed_seconds": 904.9557815510198, "event": "rss_target_exceeded", "job_tree_rss_mib": 830.66796875}
+{"time_utc": "2026-12-07T12:48:07.317108+00:00", "elapsed_seconds": 905.964316543017, "event": "rss_target_exceeded", "job_tree_rss_mib": 847.54296875}
+{"time_utc": "2026-12-07T12:48:08.334574+00:00", "elapsed_seconds": 907.024606240011, "event": "rss_target_exceeded", "job_tree_rss_mib": 863.16796875}
+{"time_utc": "2026-12-07T12:48:09.413836+00:00", "elapsed_seconds": 908.0610380340077, "event": "rss_target_exceeded", "job_tree_rss_mib": 876.66796875}
+{"time_utc": "2026-12-07T12:48:10.431006+00:00", "elapsed_seconds": 909.0844437270134, "event": "rss_target_exceeded", "job_tree_rss_mib": 884.29296875}
+{"time_utc": "2026-12-07T12:48:11.527042+00:00", "elapsed_seconds": 910.1753093270236, "event": "rss_target_exceeded", "job_tree_rss_mib": 900.29296875}
+{"time_utc": "2026-12-07T12:48:12.534794+00:00", "elapsed_seconds": 911.1819909190235, "event": "rss_target_exceeded", "job_tree_rss_mib": 912.54296875}
+{"time_utc": "2026-12-07T12:48:13.556930+00:00", "elapsed_seconds": 912.2041283120052, "event": "rss_target_exceeded", "job_tree_rss_mib": 923.54296875}
+{"time_utc": "2026-12-07T12:48:14.576748+00:00", "elapsed_seconds": 913.2239435430092, "event": "rss_target_exceeded", "job_tree_rss_mib": 932.79296875}
+{"time_utc": "2026-12-07T12:48:15.584146+00:00", "elapsed_seconds": 914.2315198400174, "event": "rss_target_exceeded", "job_tree_rss_mib": 842.17578125}
+{"time_utc": "2026-12-07T12:48:21.822004+00:00", "elapsed_seconds": 920.4692548570165, "event": "rss_target_exceeded", "job_tree_rss_mib": 777.25}
+{"time_utc": "2026-12-07T12:48:25.908799+00:00", "elapsed_seconds": 924.5560109100188, "event": "rss_target_exceeded", "job_tree_rss_mib": 797.1640625}
+{"time_utc": "2026-12-07T12:48:26.934124+00:00", "elapsed_seconds": 925.5813230550266, "event": "rss_target_exceeded", "job_tree_rss_mib": 773.28515625}
+{"time_utc": "2026-12-07T12:48:27.963412+00:00", "elapsed_seconds": 926.610653901007, "event": "rss_target_exceeded", "job_tree_rss_mib": 777.78515625}
+{"time_utc": "2026-12-07T12:48:31.134253+00:00", "elapsed_seconds": 929.7814506520226, "event": "rss_target_exceeded", "job_tree_rss_mib": 802.796875}
+{"time_utc": "2026-12-07T12:48:32.146283+00:00", "elapsed_seconds": 930.8164667079982, "event": "rss_target_exceeded", "job_tree_rss_mib": 822.796875}
+{"time_utc": "2026-12-07T12:48:33.195619+00:00", "elapsed_seconds": 931.8428161570046, "event": "rss_target_exceeded", "job_tree_rss_mib": 817.2109375}
+{"time_utc": "2026-12-07T12:49:01.604967+00:00", "elapsed_seconds": 960.2521739299991, "event": "resource", "job_tree_rss_mib": 682.01171875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:50:02.611642+00:00", "elapsed_seconds": 1021.2588458620012, "event": "resource", "job_tree_rss_mib": 682.01171875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:50:31.339119+00:00", "elapsed_seconds": 1049.9863184620044, "event": "process_exit", "return_code": 0, "duration_seconds": 517.7224759670207, "worker_peak_rss_mib": 898.9375, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:50:31.531322+00:00", "elapsed_seconds": 1050.1785608510254, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000040_decode.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "decode", "--row", "40"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000040_decode.log"}
+{"time_utc": "2026-12-07T12:51:02.910945+00:00", "elapsed_seconds": 1081.588278299023, "event": "resource", "job_tree_rss_mib": 189.65234375, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:52:03.459901+00:00", "elapsed_seconds": 1142.1299620350183, "event": "resource", "job_tree_rss_mib": 347.046875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:53:03.867040+00:00", "elapsed_seconds": 1202.6487402810017, "event": "resource", "job_tree_rss_mib": 396.546875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:54:04.006843+00:00", "elapsed_seconds": 1262.6917296850006, "event": "resource", "job_tree_rss_mib": 37.6640625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:54:04.064948+00:00", "elapsed_seconds": 1262.712270877004, "event": "process_exit", "return_code": 0, "duration_seconds": 212.52192803099751, "worker_peak_rss_mib": 417.62890625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:54:15.188495+00:00", "elapsed_seconds": 1273.8356928499998, "event": "row_complete", "index": 40, "position": 5, "row_seconds": 788.1661655970092, "cache_reused": false}
+{"time_utc": "2026-12-07T12:54:15.367600+00:00", "elapsed_seconds": 1274.0148134530173, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000050_generator.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "generator", "--row", "50"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000050_generator.log"}
+{"time_utc": "2026-12-07T12:55:04.306227+00:00", "elapsed_seconds": 1322.9534143390192, "event": "resource", "job_tree_rss_mib": 316.37109375, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:56:04.333863+00:00", "elapsed_seconds": 1382.981067077024, "event": "resource", "job_tree_rss_mib": 600.890625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:56:17.552888+00:00", "elapsed_seconds": 1396.237781399017, "event": "rss_target_exceeded", "job_tree_rss_mib": 783.3203125}
+{"time_utc": "2026-12-07T12:56:18.607124+00:00", "elapsed_seconds": 1397.2791167219984, "event": "rss_target_exceeded", "job_tree_rss_mib": 789.9453125}
+{"time_utc": "2026-12-07T12:56:19.638937+00:00", "elapsed_seconds": 1398.3017176600115, "event": "rss_target_exceeded", "job_tree_rss_mib": 801.4453125}
+{"time_utc": "2026-12-07T12:56:20.677427+00:00", "elapsed_seconds": 1399.3389726270107, "event": "rss_target_exceeded", "job_tree_rss_mib": 806.1953125}
+{"time_utc": "2026-12-07T12:56:21.713527+00:00", "elapsed_seconds": 1400.3608130920038, "event": "rss_target_exceeded", "job_tree_rss_mib": 818.9453125}
+{"time_utc": "2026-12-07T12:56:22.742348+00:00", "elapsed_seconds": 1401.3980052590196, "event": "rss_target_exceeded", "job_tree_rss_mib": 827.1953125}
+{"time_utc": "2026-12-07T12:56:23.760309+00:00", "elapsed_seconds": 1402.4163885250164, "event": "rss_target_exceeded", "job_tree_rss_mib": 833.1953125}
+{"time_utc": "2026-12-07T12:56:24.776972+00:00", "elapsed_seconds": 1403.4256901900226, "event": "rss_target_exceeded", "job_tree_rss_mib": 844.4453125}
+{"time_utc": "2026-12-07T12:56:25.796892+00:00", "elapsed_seconds": 1404.4440895560256, "event": "rss_target_exceeded", "job_tree_rss_mib": 851.1328125}
+{"time_utc": "2026-12-07T12:56:26.804213+00:00", "elapsed_seconds": 1405.4513972210116, "event": "rss_target_exceeded", "job_tree_rss_mib": 858.2578125}
+{"time_utc": "2026-12-07T12:56:27.822256+00:00", "elapsed_seconds": 1406.4787751750264, "event": "rss_target_exceeded", "job_tree_rss_mib": 863.6328125}
+{"time_utc": "2026-12-07T12:56:28.839388+00:00", "elapsed_seconds": 1407.5490049000073, "event": "rss_target_exceeded", "job_tree_rss_mib": 869.1328125}
+{"time_utc": "2026-12-07T12:56:29.920074+00:00", "elapsed_seconds": 1408.5672565240238, "event": "rss_target_exceeded", "job_tree_rss_mib": 871.1328125}
+{"time_utc": "2026-12-07T12:56:30.957143+00:00", "elapsed_seconds": 1409.676657450007, "event": "rss_target_exceeded", "job_tree_rss_mib": 872.6328125}
+{"time_utc": "2026-12-07T12:56:32.060668+00:00", "elapsed_seconds": 1410.7078565740085, "event": "rss_target_exceeded", "job_tree_rss_mib": 874.7578125}
+{"time_utc": "2026-12-07T12:56:33.078544+00:00", "elapsed_seconds": 1411.7257253980206, "event": "rss_target_exceeded", "job_tree_rss_mib": 877.1328125}
+{"time_utc": "2026-12-07T12:56:34.120706+00:00", "elapsed_seconds": 1412.7678980220226, "event": "rss_target_exceeded", "job_tree_rss_mib": 881.5078125}
+{"time_utc": "2026-12-07T12:56:35.130697+00:00", "elapsed_seconds": 1413.7778776460036, "event": "rss_target_exceeded", "job_tree_rss_mib": 884.2578125}
+{"time_utc": "2026-12-07T12:56:36.155841+00:00", "elapsed_seconds": 1414.8031878900074, "event": "rss_target_exceeded", "job_tree_rss_mib": 885.2578125}
+{"time_utc": "2026-12-07T12:56:37.163638+00:00", "elapsed_seconds": 1415.8108183580043, "event": "rss_target_exceeded", "job_tree_rss_mib": 886.7578125}
+{"time_utc": "2026-12-07T12:56:38.172239+00:00", "elapsed_seconds": 1416.8194490260212, "event": "rss_target_exceeded", "job_tree_rss_mib": 887.8828125}
+{"time_utc": "2026-12-07T12:56:39.192477+00:00", "elapsed_seconds": 1417.8396563950228, "event": "rss_target_exceeded", "job_tree_rss_mib": 889.6328125}
+{"time_utc": "2026-12-07T12:56:40.196322+00:00", "elapsed_seconds": 1418.8434945630142, "event": "rss_target_exceeded", "job_tree_rss_mib": 891.1328125}
+{"time_utc": "2026-12-07T12:56:41.204197+00:00", "elapsed_seconds": 1419.8513873310003, "event": "rss_target_exceeded", "job_tree_rss_mib": 893.1328125}
+{"time_utc": "2026-12-07T12:56:42.234534+00:00", "elapsed_seconds": 1420.8840888010163, "event": "rss_target_exceeded", "job_tree_rss_mib": 895.8828125}
+{"time_utc": "2026-12-07T12:56:43.243868+00:00", "elapsed_seconds": 1421.8910579690128, "event": "rss_target_exceeded", "job_tree_rss_mib": 897.3828125}
+{"time_utc": "2026-12-07T12:56:44.280550+00:00", "elapsed_seconds": 1422.9277545210207, "event": "rss_target_exceeded", "job_tree_rss_mib": 898.7578125}
+{"time_utc": "2026-12-07T12:56:45.296558+00:00", "elapsed_seconds": 1423.9437278950063, "event": "rss_target_exceeded", "job_tree_rss_mib": 900.0078125}
+{"time_utc": "2026-12-07T12:56:46.315325+00:00", "elapsed_seconds": 1424.9625342700165, "event": "rss_target_exceeded", "job_tree_rss_mib": 901.2578125}
+{"time_utc": "2026-12-07T12:56:47.323353+00:00", "elapsed_seconds": 1425.9705379400111, "event": "rss_target_exceeded", "job_tree_rss_mib": 901.5078125}
+{"time_utc": "2026-12-07T12:56:48.352012+00:00", "elapsed_seconds": 1426.9992422200157, "event": "rss_target_exceeded", "job_tree_rss_mib": 903.1328125}
+{"time_utc": "2026-12-07T12:56:49.373045+00:00", "elapsed_seconds": 1428.020636997011, "event": "rss_target_exceeded", "job_tree_rss_mib": 904.6328125}
+{"time_utc": "2026-12-07T12:56:50.381083+00:00", "elapsed_seconds": 1429.0291239670187, "event": "rss_target_exceeded", "job_tree_rss_mib": 905.8828125}
+{"time_utc": "2026-12-07T12:56:51.400560+00:00", "elapsed_seconds": 1430.0477698430186, "event": "rss_target_exceeded", "job_tree_rss_mib": 907.1328125}
+{"time_utc": "2026-12-07T12:56:52.461289+00:00", "elapsed_seconds": 1431.1084858050162, "event": "rss_target_exceeded", "job_tree_rss_mib": 907.7578125}
+{"time_utc": "2026-12-07T12:56:53.478693+00:00", "elapsed_seconds": 1432.1354877020058, "event": "rss_target_exceeded", "job_tree_rss_mib": 788.59375}
+{"time_utc": "2026-12-07T12:56:55.551994+00:00", "elapsed_seconds": 1434.2060724990151, "event": "rss_target_exceeded", "job_tree_rss_mib": 790.34375}
+{"time_utc": "2026-12-07T12:56:56.580621+00:00", "elapsed_seconds": 1435.2278441960225, "event": "rss_target_exceeded", "job_tree_rss_mib": 801.59375}
+{"time_utc": "2026-12-07T12:56:57.602567+00:00", "elapsed_seconds": 1436.2497806930041, "event": "rss_target_exceeded", "job_tree_rss_mib": 811.84375}
+{"time_utc": "2026-12-07T12:56:58.627199+00:00", "elapsed_seconds": 1437.2743868899997, "event": "rss_target_exceeded", "job_tree_rss_mib": 826.46875}
+{"time_utc": "2026-12-07T12:56:59.635375+00:00", "elapsed_seconds": 1438.2825735860097, "event": "rss_target_exceeded", "job_tree_rss_mib": 840.96875}
+{"time_utc": "2026-12-07T12:57:00.643406+00:00", "elapsed_seconds": 1439.2906286920188, "event": "rss_target_exceeded", "job_tree_rss_mib": 883.21875}
+{"time_utc": "2026-12-07T12:57:01.667397+00:00", "elapsed_seconds": 1440.3146090740047, "event": "rss_target_exceeded", "job_tree_rss_mib": 899.59375}
+{"time_utc": "2026-12-07T12:57:02.689634+00:00", "elapsed_seconds": 1441.4007416240056, "event": "rss_target_exceeded", "job_tree_rss_mib": 907.96875}
+{"time_utc": "2026-12-07T12:57:03.775135+00:00", "elapsed_seconds": 1442.4223370079999, "event": "rss_target_exceeded", "job_tree_rss_mib": 912.59375}
+{"time_utc": "2026-12-07T12:57:04.794804+00:00", "elapsed_seconds": 1443.4454909900087, "event": "resource", "job_tree_rss_mib": 913.84375, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:57:04.798864+00:00", "elapsed_seconds": 1443.446049990016, "event": "rss_target_exceeded", "job_tree_rss_mib": 913.84375}
+{"time_utc": "2026-12-07T12:57:05.809206+00:00", "elapsed_seconds": 1444.4564175790001, "event": "rss_target_exceeded", "job_tree_rss_mib": 914.96875}
+{"time_utc": "2026-12-07T12:57:06.974890+00:00", "elapsed_seconds": 1445.622917989007, "event": "rss_target_exceeded", "job_tree_rss_mib": 916.21875}
+{"time_utc": "2026-12-07T12:57:07.986981+00:00", "elapsed_seconds": 1446.6500186690246, "event": "rss_target_exceeded", "job_tree_rss_mib": 917.84375}
+{"time_utc": "2026-12-07T12:57:09.013363+00:00", "elapsed_seconds": 1447.667375849007, "event": "rss_target_exceeded", "job_tree_rss_mib": 918.84375}
+{"time_utc": "2026-12-07T12:57:10.075908+00:00", "elapsed_seconds": 1448.7238923640107, "event": "rss_target_exceeded", "job_tree_rss_mib": 920.71875}
+{"time_utc": "2026-12-07T12:57:11.099592+00:00", "elapsed_seconds": 1449.7467901790224, "event": "rss_target_exceeded", "job_tree_rss_mib": 922.21875}
+{"time_utc": "2026-12-07T12:57:12.120685+00:00", "elapsed_seconds": 1450.767955494026, "event": "rss_target_exceeded", "job_tree_rss_mib": 923.46875}
+{"time_utc": "2026-12-07T12:57:13.188910+00:00", "elapsed_seconds": 1451.8361012100067, "event": "rss_target_exceeded", "job_tree_rss_mib": 923.96875}
+{"time_utc": "2026-12-07T12:57:14.289712+00:00", "elapsed_seconds": 1452.9369098260067, "event": "rss_target_exceeded", "job_tree_rss_mib": 924.34375}
+{"time_utc": "2026-12-07T12:57:15.302264+00:00", "elapsed_seconds": 1453.9494996410212, "event": "rss_target_exceeded", "job_tree_rss_mib": 924.84375}
+{"time_utc": "2026-12-07T12:57:16.323344+00:00", "elapsed_seconds": 1454.9705987560155, "event": "rss_target_exceeded", "job_tree_rss_mib": 925.59375}
+{"time_utc": "2026-12-07T12:57:17.344200+00:00", "elapsed_seconds": 1455.9913871340104, "event": "rss_target_exceeded", "job_tree_rss_mib": 927.96875}
+{"time_utc": "2026-12-07T12:57:18.351073+00:00", "elapsed_seconds": 1456.9982899800234, "event": "rss_target_exceeded", "job_tree_rss_mib": 929.84375}
+{"time_utc": "2026-12-07T12:57:19.363188+00:00", "elapsed_seconds": 1458.0104156250018, "event": "rss_target_exceeded", "job_tree_rss_mib": 931.84375}
+{"time_utc": "2026-12-07T12:57:20.386662+00:00", "elapsed_seconds": 1459.0338622700074, "event": "rss_target_exceeded", "job_tree_rss_mib": 932.96875}
+{"time_utc": "2026-12-07T12:57:21.422344+00:00", "elapsed_seconds": 1460.0697787130193, "event": "rss_target_exceeded", "job_tree_rss_mib": 933.71875}
+{"time_utc": "2026-12-07T12:57:22.430914+00:00", "elapsed_seconds": 1461.0788591590244, "event": "rss_target_exceeded", "job_tree_rss_mib": 935.09375}
+{"time_utc": "2026-12-07T12:57:23.438274+00:00", "elapsed_seconds": 1462.0854773040046, "event": "rss_target_exceeded", "job_tree_rss_mib": 936.21875}
+{"time_utc": "2026-12-07T12:57:24.638727+00:00", "elapsed_seconds": 1463.2859124390234, "event": "rss_target_exceeded", "job_tree_rss_mib": 937.46875}
+{"time_utc": "2026-12-07T12:57:25.720587+00:00", "elapsed_seconds": 1464.3711173190095, "event": "rss_target_exceeded", "job_tree_rss_mib": 938.59375}
+{"time_utc": "2026-12-07T12:57:26.785188+00:00", "elapsed_seconds": 1465.4323695140192, "event": "rss_target_exceeded", "job_tree_rss_mib": 939.46875}
+{"time_utc": "2026-12-07T12:57:27.803839+00:00", "elapsed_seconds": 1466.5493927080242, "event": "rss_target_exceeded", "job_tree_rss_mib": 940.21875}
+{"time_utc": "2026-12-07T12:57:28.910404+00:00", "elapsed_seconds": 1467.5576343030261, "event": "rss_target_exceeded", "job_tree_rss_mib": 940.96875}
+{"time_utc": "2026-12-07T12:57:29.928521+00:00", "elapsed_seconds": 1468.5757075980073, "event": "rss_target_exceeded", "job_tree_rss_mib": 942.21875}
+{"time_utc": "2026-12-07T12:57:30.954892+00:00", "elapsed_seconds": 1469.6021064930246, "event": "rss_target_exceeded", "job_tree_rss_mib": 943.09375}
+{"time_utc": "2026-12-07T12:57:31.961303+00:00", "elapsed_seconds": 1470.6084875880042, "event": "rss_target_exceeded", "job_tree_rss_mib": 943.71875}
+{"time_utc": "2026-12-07T12:57:33.033019+00:00", "elapsed_seconds": 1471.6802200820239, "event": "rss_target_exceeded", "job_tree_rss_mib": 944.46875}
+{"time_utc": "2026-12-07T12:57:34.093667+00:00", "elapsed_seconds": 1472.740861385013, "event": "rss_target_exceeded", "job_tree_rss_mib": 944.59375}
+{"time_utc": "2026-12-07T12:57:35.108679+00:00", "elapsed_seconds": 1473.755898088013, "event": "rss_target_exceeded", "job_tree_rss_mib": 945.71875}
+{"time_utc": "2026-12-07T12:57:36.127654+00:00", "elapsed_seconds": 1474.8068332910188, "event": "rss_target_exceeded", "job_tree_rss_mib": 947.21875}
+{"time_utc": "2026-12-07T12:57:37.180145+00:00", "elapsed_seconds": 1475.8285462940112, "event": "rss_target_exceeded", "job_tree_rss_mib": 948.59375}
+{"time_utc": "2026-12-07T12:57:38.208799+00:00", "elapsed_seconds": 1476.8580552970234, "event": "rss_target_exceeded", "job_tree_rss_mib": 949.84375}
+{"time_utc": "2026-12-07T12:57:39.250375+00:00", "elapsed_seconds": 1477.8976182000188, "event": "rss_target_exceeded", "job_tree_rss_mib": 951.84375}
+{"time_utc": "2026-12-07T12:57:40.308919+00:00", "elapsed_seconds": 1478.960395203001, "event": "rss_target_exceeded", "job_tree_rss_mib": 952.84375}
+{"time_utc": "2026-12-07T12:57:41.322739+00:00", "elapsed_seconds": 1479.9699459060212, "event": "rss_target_exceeded", "job_tree_rss_mib": 954.46875}
+{"time_utc": "2026-12-07T12:57:42.332960+00:00", "elapsed_seconds": 1480.981930312002, "event": "rss_target_exceeded", "job_tree_rss_mib": 955.21875}
+{"time_utc": "2026-12-07T12:57:43.587076+00:00", "elapsed_seconds": 1482.2802484210115, "event": "rss_target_exceeded", "job_tree_rss_mib": 956.09375}
+{"time_utc": "2026-12-07T12:57:44.656766+00:00", "elapsed_seconds": 1483.3039548270172, "event": "rss_target_exceeded", "job_tree_rss_mib": 957.59375}
+{"time_utc": "2026-12-07T12:57:45.730086+00:00", "elapsed_seconds": 1484.4238362340257, "event": "rss_target_exceeded", "job_tree_rss_mib": 959.46875}
+{"time_utc": "2026-12-07T12:57:46.925021+00:00", "elapsed_seconds": 1485.6576293420221, "event": "rss_target_exceeded", "job_tree_rss_mib": 960.96875}
+{"time_utc": "2026-12-07T12:57:48.057617+00:00", "elapsed_seconds": 1486.7049065480242, "event": "rss_target_exceeded", "job_tree_rss_mib": 962.09375}
+{"time_utc": "2026-12-07T12:57:49.155575+00:00", "elapsed_seconds": 1487.8173908550234, "event": "rss_target_exceeded", "job_tree_rss_mib": 962.46875}
+{"time_utc": "2026-12-07T12:57:50.181196+00:00", "elapsed_seconds": 1488.8284125600185, "event": "rss_target_exceeded", "job_tree_rss_mib": 962.71875}
+{"time_utc": "2026-12-07T12:57:51.219356+00:00", "elapsed_seconds": 1489.8818461620249, "event": "rss_target_exceeded", "job_tree_rss_mib": 962.71875}
+{"time_utc": "2026-12-07T12:57:52.254146+00:00", "elapsed_seconds": 1490.9343932650227, "event": "rss_target_exceeded", "job_tree_rss_mib": 963.34375}
+{"time_utc": "2026-12-07T12:57:53.296962+00:00", "elapsed_seconds": 1491.9441707670048, "event": "rss_target_exceeded", "job_tree_rss_mib": 961.21875}
+{"time_utc": "2026-12-07T12:57:54.316852+00:00", "elapsed_seconds": 1492.9641048690246, "event": "rss_target_exceeded", "job_tree_rss_mib": 961.71875}
+{"time_utc": "2026-12-07T12:57:55.357912+00:00", "elapsed_seconds": 1494.0051253710117, "event": "rss_target_exceeded", "job_tree_rss_mib": 962.84375}
+{"time_utc": "2026-12-07T12:57:56.405548+00:00", "elapsed_seconds": 1495.0527403730084, "event": "rss_target_exceeded", "job_tree_rss_mib": 963.84375}
+{"time_utc": "2026-12-07T12:57:57.426005+00:00", "elapsed_seconds": 1496.0731968760083, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.34375}
+{"time_utc": "2026-12-07T12:57:58.456703+00:00", "elapsed_seconds": 1497.1038931799994, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:57:59.521581+00:00", "elapsed_seconds": 1498.168805289024, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:00.531889+00:00", "elapsed_seconds": 1499.1790742970188, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:01.584849+00:00", "elapsed_seconds": 1500.2677455060184, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:02.654993+00:00", "elapsed_seconds": 1501.3021760140255, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:03.740684+00:00", "elapsed_seconds": 1502.3878736230254, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:04.791120+00:00", "elapsed_seconds": 1503.438401831023, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:05.816891+00:00", "elapsed_seconds": 1504.4741159400146, "event": "resource", "job_tree_rss_mib": 964.71875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T12:58:05.827775+00:00", "elapsed_seconds": 1504.4752128400141, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:06.843428+00:00", "elapsed_seconds": 1505.4910967520264, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:08.029660+00:00", "elapsed_seconds": 1506.676864768, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:09.270109+00:00", "elapsed_seconds": 1507.9180604850117, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:10.296363+00:00", "elapsed_seconds": 1508.94355180001, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:11.361662+00:00", "elapsed_seconds": 1510.0089646140113, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:12.518136+00:00", "elapsed_seconds": 1511.1653651300003, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:13.556425+00:00", "elapsed_seconds": 1512.2036722440098, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:14.613158+00:00", "elapsed_seconds": 1513.260960558022, "event": "rss_target_exceeded", "job_tree_rss_mib": 964.71875}
+{"time_utc": "2026-12-07T12:58:15.623273+00:00", "elapsed_seconds": 1514.271447667008, "event": "rss_target_exceeded", "job_tree_rss_mib": 894.6328125}
+{"time_utc": "2026-12-07T12:58:16.943515+00:00", "elapsed_seconds": 1515.602273580007, "event": "rss_target_exceeded", "job_tree_rss_mib": 836.87109375}
+{"time_utc": "2026-12-07T12:58:18.124720+00:00", "elapsed_seconds": 1516.7740214900114, "event": "rss_target_exceeded", "job_tree_rss_mib": 836.87109375}
+{"time_utc": "2026-12-07T12:58:19.543089+00:00", "elapsed_seconds": 1518.1948736040213, "event": "rss_target_exceeded", "job_tree_rss_mib": 837.046875}
+{"time_utc": "2026-12-07T12:59:06.402770+00:00", "elapsed_seconds": 1565.0571619530092, "event": "resource", "job_tree_rss_mib": 517.23828125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:00:07.363307+00:00", "elapsed_seconds": 1626.0121357419994, "event": "resource", "job_tree_rss_mib": 517.23828125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:01:08.656997+00:00", "elapsed_seconds": 1687.6121223299997, "event": "resource", "job_tree_rss_mib": 517.23828125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:02:09.191629+00:00", "elapsed_seconds": 1747.844595128001, "event": "resource", "job_tree_rss_mib": 453.1875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:03:09.422367+00:00", "elapsed_seconds": 1808.078961154999, "event": "resource", "job_tree_rss_mib": 452.5, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:03:21.013276+00:00", "elapsed_seconds": 1819.662990677025, "event": "process_exit", "return_code": 0, "duration_seconds": 545.4786576979968, "worker_peak_rss_mib": 917.73828125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:03:21.071502+00:00", "elapsed_seconds": 1819.7188433860138, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000050_detector.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "detector", "--row", "50"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000050_detector.log"}
+{"time_utc": "2026-12-07T13:04:10.129045+00:00", "elapsed_seconds": 1868.7762798900076, "event": "resource", "job_tree_rss_mib": 177.50390625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:05:10.305272+00:00", "elapsed_seconds": 1928.952553153009, "event": "resource", "job_tree_rss_mib": 391.9140625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:06:10.747770+00:00", "elapsed_seconds": 1989.3962431700202, "event": "resource", "job_tree_rss_mib": 442.13671875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:07:11.469743+00:00", "elapsed_seconds": 2050.152339430002, "event": "resource", "job_tree_rss_mib": 513.30859375, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:08:08.086807+00:00", "elapsed_seconds": 2106.7484257900214, "event": "rss_target_exceeded", "job_tree_rss_mib": 777.35546875}
+{"time_utc": "2026-12-07T13:08:09.170943+00:00", "elapsed_seconds": 2107.818138503004, "event": "rss_target_exceeded", "job_tree_rss_mib": 789.10546875}
+{"time_utc": "2026-12-07T13:08:10.178019+00:00", "elapsed_seconds": 2108.8252110160247, "event": "rss_target_exceeded", "job_tree_rss_mib": 793.23046875}
+{"time_utc": "2026-12-07T13:08:11.186690+00:00", "elapsed_seconds": 2109.8642588290095, "event": "rss_target_exceeded", "job_tree_rss_mib": 795.35546875}
+{"time_utc": "2026-12-07T13:08:12.225122+00:00", "elapsed_seconds": 2110.8723198410007, "event": "resource", "job_tree_rss_mib": 803.35546875, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:08:12.228472+00:00", "elapsed_seconds": 2110.8756633420126, "event": "rss_target_exceeded", "job_tree_rss_mib": 803.35546875}
+{"time_utc": "2026-12-07T13:08:13.451691+00:00", "elapsed_seconds": 2112.0988767570234, "event": "rss_target_exceeded", "job_tree_rss_mib": 807.35546875}
+{"time_utc": "2026-12-07T13:08:14.470203+00:00", "elapsed_seconds": 2113.117490149016, "event": "rss_target_exceeded", "job_tree_rss_mib": 813.98046875}
+{"time_utc": "2026-12-07T13:08:15.491840+00:00", "elapsed_seconds": 2114.140013924014, "event": "rss_target_exceeded", "job_tree_rss_mib": 822.23046875}
+{"time_utc": "2026-12-07T13:08:16.497870+00:00", "elapsed_seconds": 2115.1451194000256, "event": "rss_target_exceeded", "job_tree_rss_mib": 833.23046875}
+{"time_utc": "2026-12-07T13:08:17.521260+00:00", "elapsed_seconds": 2116.168438575027, "event": "rss_target_exceeded", "job_tree_rss_mib": 834.10546875}
+{"time_utc": "2026-12-07T13:08:18.528313+00:00", "elapsed_seconds": 2117.1779538500123, "event": "rss_target_exceeded", "job_tree_rss_mib": 842.23046875}
+{"time_utc": "2026-12-07T13:08:19.542313+00:00", "elapsed_seconds": 2118.192511326022, "event": "rss_target_exceeded", "job_tree_rss_mib": 848.10546875}
+{"time_utc": "2026-12-07T13:08:20.556147+00:00", "elapsed_seconds": 2119.207774901006, "event": "rss_target_exceeded", "job_tree_rss_mib": 849.35546875}
+{"time_utc": "2026-12-07T13:08:21.577492+00:00", "elapsed_seconds": 2120.224732676026, "event": "rss_target_exceeded", "job_tree_rss_mib": 855.23046875}
+{"time_utc": "2026-12-07T13:08:22.585015+00:00", "elapsed_seconds": 2121.232206976012, "event": "rss_target_exceeded", "job_tree_rss_mib": 858.23046875}
+{"time_utc": "2026-12-07T13:08:23.662804+00:00", "elapsed_seconds": 2122.315089436015, "event": "rss_target_exceeded", "job_tree_rss_mib": 864.23046875}
+{"time_utc": "2026-12-07T13:08:24.749070+00:00", "elapsed_seconds": 2123.396267097007, "event": "rss_target_exceeded", "job_tree_rss_mib": 871.48046875}
+{"time_utc": "2026-12-07T13:08:27.146046+00:00", "elapsed_seconds": 2125.7940858300135, "event": "rss_target_exceeded", "job_tree_rss_mib": 883.73046875}
+{"time_utc": "2026-12-07T13:08:28.156565+00:00", "elapsed_seconds": 2126.8038806859986, "event": "rss_target_exceeded", "job_tree_rss_mib": 884.98046875}
+{"time_utc": "2026-12-07T13:08:29.396395+00:00", "elapsed_seconds": 2128.0436021550267, "event": "rss_target_exceeded", "job_tree_rss_mib": 885.98046875}
+{"time_utc": "2026-12-07T13:08:30.407966+00:00", "elapsed_seconds": 2129.055154512025, "event": "rss_target_exceeded", "job_tree_rss_mib": 886.48046875}
+{"time_utc": "2026-12-07T13:08:35.767670+00:00", "elapsed_seconds": 2134.416954113025, "event": "rss_target_exceeded", "job_tree_rss_mib": 895.10546875}
+{"time_utc": "2026-12-07T13:08:36.786852+00:00", "elapsed_seconds": 2135.4340375630127, "event": "rss_target_exceeded", "job_tree_rss_mib": 898.98046875}
+{"time_utc": "2026-12-07T13:08:37.801213+00:00", "elapsed_seconds": 2136.448401713016, "event": "rss_target_exceeded", "job_tree_rss_mib": 902.85546875}
+{"time_utc": "2026-12-07T13:08:38.810659+00:00", "elapsed_seconds": 2137.4578488640254, "event": "rss_target_exceeded", "job_tree_rss_mib": 907.10546875}
+{"time_utc": "2026-12-07T13:08:39.818336+00:00", "elapsed_seconds": 2138.4655279150174, "event": "rss_target_exceeded", "job_tree_rss_mib": 910.73046875}
+{"time_utc": "2026-12-07T13:08:40.835634+00:00", "elapsed_seconds": 2139.4828225650126, "event": "rss_target_exceeded", "job_tree_rss_mib": 889.21484375}
+{"time_utc": "2026-12-07T13:08:41.842931+00:00", "elapsed_seconds": 2140.490117820009, "event": "rss_target_exceeded", "job_tree_rss_mib": 813.953125}
+{"time_utc": "2026-12-07T13:08:42.851838+00:00", "elapsed_seconds": 2141.4990274770244, "event": "rss_target_exceeded", "job_tree_rss_mib": 822.203125}
+{"time_utc": "2026-12-07T13:08:43.874056+00:00", "elapsed_seconds": 2142.521247132012, "event": "rss_target_exceeded", "job_tree_rss_mib": 822.203125}
+{"time_utc": "2026-12-07T13:08:50.966071+00:00", "elapsed_seconds": 2149.6153168920137, "event": "rss_target_exceeded", "job_tree_rss_mib": 781.9765625}
+{"time_utc": "2026-12-07T13:08:55.063080+00:00", "elapsed_seconds": 2153.7119048550085, "event": "rss_target_exceeded", "job_tree_rss_mib": 779.80078125}
+{"time_utc": "2026-12-07T13:08:56.085481+00:00", "elapsed_seconds": 2154.732665046002, "event": "rss_target_exceeded", "job_tree_rss_mib": 800.05078125}
+{"time_utc": "2026-12-07T13:08:57.128170+00:00", "elapsed_seconds": 2155.7753544320003, "event": "rss_target_exceeded", "job_tree_rss_mib": 820.17578125}
+{"time_utc": "2026-12-07T13:09:09.273799+00:00", "elapsed_seconds": 2167.921611400001, "event": "rss_target_exceeded", "job_tree_rss_mib": 780.7578125}
+{"time_utc": "2026-12-07T13:09:10.292921+00:00", "elapsed_seconds": 2168.940107574017, "event": "rss_target_exceeded", "job_tree_rss_mib": 799.2578125}
+{"time_utc": "2026-12-07T13:09:11.297732+00:00", "elapsed_seconds": 2169.9449155470065, "event": "rss_target_exceeded", "job_tree_rss_mib": 820.1328125}
+{"time_utc": "2026-12-07T13:09:12.305561+00:00", "elapsed_seconds": 2170.9527570200153, "event": "resource", "job_tree_rss_mib": 849.0078125, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:09:12.306609+00:00", "elapsed_seconds": 2170.9537910200015, "event": "rss_target_exceeded", "job_tree_rss_mib": 849.0078125}
+{"time_utc": "2026-12-07T13:09:13.314547+00:00", "elapsed_seconds": 2171.9617413650267, "event": "rss_target_exceeded", "job_tree_rss_mib": 871.7578125}
+{"time_utc": "2026-12-07T13:09:14.390615+00:00", "elapsed_seconds": 2173.0405887509987, "event": "rss_target_exceeded", "job_tree_rss_mib": 900.8828125}
+{"time_utc": "2026-12-07T13:09:15.938122+00:00", "elapsed_seconds": 2174.5882617740135, "event": "rss_target_exceeded", "job_tree_rss_mib": 884.546875}
+{"time_utc": "2026-12-07T13:09:17.293110+00:00", "elapsed_seconds": 2175.941976414004, "event": "rss_target_exceeded", "job_tree_rss_mib": 834.546875}
+{"time_utc": "2026-12-07T13:09:18.316452+00:00", "elapsed_seconds": 2176.9636543710076, "event": "rss_target_exceeded", "job_tree_rss_mib": 826.625}
+{"time_utc": "2026-12-07T13:09:21.353072+00:00", "elapsed_seconds": 2180.001784765016, "event": "rss_target_exceeded", "job_tree_rss_mib": 769.50390625}
+{"time_utc": "2026-12-07T13:09:24.607125+00:00", "elapsed_seconds": 2183.2555201130162, "event": "rss_target_exceeded", "job_tree_rss_mib": 785.703125}
+{"time_utc": "2026-12-07T13:09:25.623022+00:00", "elapsed_seconds": 2184.270220795006, "event": "rss_target_exceeded", "job_tree_rss_mib": 770.6875}
+{"time_utc": "2026-12-07T13:09:30.666031+00:00", "elapsed_seconds": 2189.313213055022, "event": "rss_target_exceeded", "job_tree_rss_mib": 806.171875}
+{"time_utc": "2026-12-07T13:09:31.676821+00:00", "elapsed_seconds": 2190.324005636008, "event": "rss_target_exceeded", "job_tree_rss_mib": 822.296875}
+{"time_utc": "2026-12-07T13:09:32.685636+00:00", "elapsed_seconds": 2191.3328599230153, "event": "rss_target_exceeded", "job_tree_rss_mib": 850.921875}
+{"time_utc": "2026-12-07T13:09:33.700605+00:00", "elapsed_seconds": 2192.347798677016, "event": "rss_target_exceeded", "job_tree_rss_mib": 924.171875}
+{"time_utc": "2026-12-07T13:09:36.759167+00:00", "elapsed_seconds": 2195.406351884012, "event": "rss_target_exceeded", "job_tree_rss_mib": 769.35546875}
+{"time_utc": "2026-12-07T13:09:38.767238+00:00", "elapsed_seconds": 2197.4144176410045, "event": "rss_target_exceeded", "job_tree_rss_mib": 772.33203125}
+{"time_utc": "2026-12-07T13:10:13.075768+00:00", "elapsed_seconds": 2231.7229631890077, "event": "resource", "job_tree_rss_mib": 44.2890625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:10:13.122196+00:00", "elapsed_seconds": 2231.769380047015, "event": "process_exit", "return_code": 0, "duration_seconds": 412.0397506469744, "worker_peak_rss_mib": 900.50390625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:10:13.149828+00:00", "elapsed_seconds": 2231.7970127820154, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000050_decode.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "decode", "--row", "50"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000050_decode.log"}
+{"time_utc": "2026-12-07T13:10:52.616696+00:00", "elapsed_seconds": 2271.264480341022, "event": "process_exit", "return_code": 0, "duration_seconds": 39.46219595699222, "worker_peak_rss_mib": 507.7109375, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:10:52.966603+00:00", "elapsed_seconds": 2271.613785294001, "event": "row_complete", "index": 50, "position": 6, "row_seconds": 997.5989931410004, "cache_reused": false}
+{"time_utc": "2026-12-07T13:10:53.004256+00:00", "elapsed_seconds": 2271.6514259100077, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000060_generator.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "generator", "--row", "60"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000060_generator.log"}
+{"time_utc": "2026-12-07T13:11:06.073143+00:00", "elapsed_seconds": 2284.7203243740078, "event": "rss_target_exceeded", "job_tree_rss_mib": 781.51171875}
+{"time_utc": "2026-12-07T13:11:07.081671+00:00", "elapsed_seconds": 2285.72886115202, "event": "rss_target_exceeded", "job_tree_rss_mib": 807.13671875}
+{"time_utc": "2026-12-07T13:11:08.086275+00:00", "elapsed_seconds": 2286.733450628002, "event": "rss_target_exceeded", "job_tree_rss_mib": 817.01171875}
+{"time_utc": "2026-12-07T13:11:09.091106+00:00", "elapsed_seconds": 2287.7384229050076, "event": "rss_target_exceeded", "job_tree_rss_mib": 824.88671875}
+{"time_utc": "2026-12-07T13:11:10.098751+00:00", "elapsed_seconds": 2288.745933683007, "event": "rss_target_exceeded", "job_tree_rss_mib": 814.41015625}
+{"time_utc": "2026-12-07T13:11:11.106012+00:00", "elapsed_seconds": 2289.7531851600215, "event": "rss_target_exceeded", "job_tree_rss_mib": 831.78515625}
+{"time_utc": "2026-12-07T13:11:12.113316+00:00", "elapsed_seconds": 2290.760504637001, "event": "rss_target_exceeded", "job_tree_rss_mib": 875.91015625}
+{"time_utc": "2026-12-07T13:11:13.118601+00:00", "elapsed_seconds": 2291.765772914019, "event": "resource", "job_tree_rss_mib": 897.91015625, "peak_rss_mib": 969.39453125}
+{"time_utc": "2026-12-07T13:11:13.118901+00:00", "elapsed_seconds": 2291.7660691140045, "event": "rss_target_exceeded", "job_tree_rss_mib": 897.91015625}
+{"time_utc": "2026-12-07T13:11:14.122974+00:00", "elapsed_seconds": 2292.770147465024, "event": "rss_target_exceeded", "job_tree_rss_mib": 829.53125}
+{"time_utc": "2026-12-07T13:11:15.133065+00:00", "elapsed_seconds": 2293.780268167, "event": "rss_target_exceeded", "job_tree_rss_mib": 925.78125}
+{"time_utc": "2026-12-07T13:11:16.140022+00:00", "elapsed_seconds": 2294.787194470002, "event": "rss_target_exceeded", "job_tree_rss_mib": 943.28125}
+{"time_utc": "2026-12-07T13:11:17.145534+00:00", "elapsed_seconds": 2295.7927502730163, "event": "rss_target_exceeded", "job_tree_rss_mib": 966.40625}
+{"time_utc": "2026-12-07T13:11:19.158594+00:00", "elapsed_seconds": 2297.805787278019, "event": "process_exit", "return_code": 0, "duration_seconds": 26.149626068014186, "worker_peak_rss_mib": 923.11328125, "peak_rss_mib": 970.40234375}
+{"time_utc": "2026-12-07T13:11:19.160463+00:00", "elapsed_seconds": 2297.8076593780133, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000060_detector.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "detector", "--row", "60"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000060_detector.log"}
+{"time_utc": "2026-12-07T13:11:39.502851+00:00", "elapsed_seconds": 2318.1500357500045, "event": "rss_target_exceeded", "job_tree_rss_mib": 846.3515625}
+{"time_utc": "2026-12-07T13:11:40.509960+00:00", "elapsed_seconds": 2319.157154058019, "event": "rss_target_exceeded", "job_tree_rss_mib": 826.5625}
+{"time_utc": "2026-12-07T13:11:44.539924+00:00", "elapsed_seconds": 2323.187104288023, "event": "rss_target_exceeded", "job_tree_rss_mib": 823.22265625}
+{"time_utc": "2026-12-07T13:11:48.575305+00:00", "elapsed_seconds": 2327.2224977890146, "event": "rss_target_exceeded", "job_tree_rss_mib": 856.40234375}
+{"time_utc": "2026-12-07T13:11:49.581698+00:00", "elapsed_seconds": 2328.228887245001, "event": "rss_target_exceeded", "job_tree_rss_mib": 873.40234375}
+{"time_utc": "2026-12-07T13:11:50.606513+00:00", "elapsed_seconds": 2329.253705900017, "event": "rss_target_exceeded", "job_tree_rss_mib": 906.27734375}
+{"time_utc": "2026-12-07T13:11:51.615789+00:00", "elapsed_seconds": 2330.2629767559993, "event": "rss_target_exceeded", "job_tree_rss_mib": 812.62109375}
+{"time_utc": "2026-12-07T13:11:55.648597+00:00", "elapsed_seconds": 2334.29593360101, "event": "rss_target_exceeded", "job_tree_rss_mib": 776.10546875}
+{"time_utc": "2026-12-07T13:11:56.665249+00:00", "elapsed_seconds": 2335.3124257090094, "event": "rss_target_exceeded", "job_tree_rss_mib": 775.65625}
+{"time_utc": "2026-12-07T13:12:00.692837+00:00", "elapsed_seconds": 2339.34003435701, "event": "rss_target_exceeded", "job_tree_rss_mib": 872.40234375}
+{"time_utc": "2026-12-07T13:12:01.705116+00:00", "elapsed_seconds": 2340.3523003520095, "event": "rss_target_exceeded", "job_tree_rss_mib": 951.15234375}
+{"time_utc": "2026-12-07T13:12:04.737899+00:00", "elapsed_seconds": 2343.385245165002, "event": "rss_target_exceeded", "job_tree_rss_mib": 770.9921875}
+{"time_utc": "2026-12-07T13:12:13.792843+00:00", "elapsed_seconds": 2352.4400216020003, "event": "resource", "job_tree_rss_mib": 49.04296875, "peak_rss_mib": 970.40234375}
+{"time_utc": "2026-12-07T13:12:14.816403+00:00", "elapsed_seconds": 2353.464259900007, "event": "process_exit", "return_code": 0, "duration_seconds": 55.645355622982606, "worker_peak_rss_mib": 902.484375, "peak_rss_mib": 970.40234375}
+{"time_utc": "2026-12-07T13:12:14.822127+00:00", "elapsed_seconds": 2353.469518999016, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000060_decode.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "decode", "--row", "60"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000060_decode.log"}
+{"time_utc": "2026-12-07T13:12:47.082341+00:00", "elapsed_seconds": 2385.72962003501, "event": "process_exit", "return_code": 0, "duration_seconds": 32.25846623300458, "worker_peak_rss_mib": 634.87109375, "peak_rss_mib": 970.40234375}
+{"time_utc": "2026-12-07T13:12:50.139191+00:00", "elapsed_seconds": 2388.786461778014, "event": "row_complete", "index": 60, "position": 7, "row_seconds": 117.13783346899436, "cache_reused": false}
+{"time_utc": "2026-12-07T13:12:50.264851+00:00", "elapsed_seconds": 2388.91202051501, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000070_generator.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "generator", "--row", "70"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000070_generator.log"}
+{"time_utc": "2026-12-07T13:13:04.376469+00:00", "elapsed_seconds": 2403.023656420002, "event": "rss_target_exceeded", "job_tree_rss_mib": 792.76171875}
+{"time_utc": "2026-12-07T13:13:05.388425+00:00", "elapsed_seconds": 2404.035597326001, "event": "rss_target_exceeded", "job_tree_rss_mib": 813.13671875}
+{"time_utc": "2026-12-07T13:13:06.394242+00:00", "elapsed_seconds": 2405.041422530019, "event": "rss_target_exceeded", "job_tree_rss_mib": 836.38671875}
+{"time_utc": "2026-12-07T13:13:07.405689+00:00", "elapsed_seconds": 2406.0528718140267, "event": "rss_target_exceeded", "job_tree_rss_mib": 841.23828125}
+{"time_utc": "2026-12-07T13:13:08.412276+00:00", "elapsed_seconds": 2407.059448117012, "event": "rss_target_exceeded", "job_tree_rss_mib": 876.23828125}
+{"time_utc": "2026-12-07T13:13:09.416740+00:00", "elapsed_seconds": 2408.063907556003, "event": "rss_target_exceeded", "job_tree_rss_mib": 902.11328125}
+{"time_utc": "2026-12-07T13:13:10.420644+00:00", "elapsed_seconds": 2409.0678205970034, "event": "rss_target_exceeded", "job_tree_rss_mib": 788.1640625}
+{"time_utc": "2026-12-07T13:13:11.424637+00:00", "elapsed_seconds": 2410.0718133390183, "event": "rss_target_exceeded", "job_tree_rss_mib": 821.5390625}
+{"time_utc": "2026-12-07T13:13:12.428222+00:00", "elapsed_seconds": 2411.075392580009, "event": "rss_target_exceeded", "job_tree_rss_mib": 905.9140625}
+{"time_utc": "2026-12-07T13:13:13.435777+00:00", "elapsed_seconds": 2412.0829640220036, "event": "rss_target_exceeded", "job_tree_rss_mib": 956.7890625}
+{"time_utc": "2026-12-07T13:13:14.439943+00:00", "elapsed_seconds": 2413.087114744005, "event": "resource", "job_tree_rss_mib": 838.96875, "peak_rss_mib": 970.40234375}
+{"time_utc": "2026-12-07T13:13:14.440239+00:00", "elapsed_seconds": 2413.0874033440195, "event": "rss_target_exceeded", "job_tree_rss_mib": 838.96875}
+{"time_utc": "2026-12-07T13:13:16.459439+00:00", "elapsed_seconds": 2415.1066156120214, "event": "process_exit", "return_code": 0, "duration_seconds": 26.191605902015, "worker_peak_rss_mib": 915.37109375, "peak_rss_mib": 970.40234375}
+{"time_utc": "2026-12-07T13:13:16.460375+00:00", "elapsed_seconds": 2415.1075409110053, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000070_detector.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "detector", "--row", "70"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000070_detector.log"}
+{"time_utc": "2026-12-07T13:13:36.629232+00:00", "elapsed_seconds": 2435.2764209940215, "event": "rss_target_exceeded", "job_tree_rss_mib": 859.625}
+{"time_utc": "2026-12-07T13:13:40.667487+00:00", "elapsed_seconds": 2439.314667976025, "event": "rss_target_exceeded", "job_tree_rss_mib": 783.703125}
+{"time_utc": "2026-12-07T13:13:41.675181+00:00", "elapsed_seconds": 2440.322383824998, "event": "rss_target_exceeded", "job_tree_rss_mib": 781.578125}
+{"time_utc": "2026-12-07T13:13:46.715359+00:00", "elapsed_seconds": 2445.362609036005, "event": "rss_target_exceeded", "job_tree_rss_mib": 909.31640625}
+{"time_utc": "2026-12-07T13:13:47.759730+00:00", "elapsed_seconds": 2446.40691150201, "event": "rss_target_exceeded", "job_tree_rss_mib": 967.44140625}
+{"time_utc": "2026-12-07T13:13:50.855776+00:00", "elapsed_seconds": 2449.502963135019, "event": "rss_target_exceeded", "job_tree_rss_mib": 768.30078125}
+{"time_utc": "2026-12-07T13:13:52.867920+00:00", "elapsed_seconds": 2451.5150981550105, "event": "rss_target_exceeded", "job_tree_rss_mib": 856.80859375}
+{"time_utc": "2026-12-07T13:13:55.891774+00:00", "elapsed_seconds": 2454.5389560410113, "event": "rss_target_exceeded", "job_tree_rss_mib": 863.546875}
+{"time_utc": "2026-12-07T13:13:56.900211+00:00", "elapsed_seconds": 2455.547413359018, "event": "rss_target_exceeded", "job_tree_rss_mib": 932.296875}
+{"time_utc": "2026-12-07T13:13:57.919088+00:00", "elapsed_seconds": 2456.566270475014, "event": "rss_target_exceeded", "job_tree_rss_mib": 965.796875}
+{"time_utc": "2026-12-07T13:13:58.934353+00:00", "elapsed_seconds": 2457.581540791027, "event": "rss_target_exceeded", "job_tree_rss_mib": 852.3828125}
+{"time_utc": "2026-12-07T13:13:59.943039+00:00", "elapsed_seconds": 2458.5902271090017, "event": "rss_target_exceeded", "job_tree_rss_mib": 858.1328125}
+{"time_utc": "2026-12-07T13:14:01.954503+00:00", "elapsed_seconds": 2460.601700843021, "event": "rss_target_exceeded", "job_tree_rss_mib": 790.46875}
+{"time_utc": "2026-12-07T13:14:04.996217+00:00", "elapsed_seconds": 2463.6434154419985, "event": "rss_target_exceeded", "job_tree_rss_mib": 860.35546875}
+{"time_utc": "2026-12-07T13:14:11.051125+00:00", "elapsed_seconds": 2469.698313564004, "event": "process_exit", "return_code": 0, "duration_seconds": 54.5775144569925, "worker_peak_rss_mib": 924.00390625, "peak_rss_mib": 973.54296875}
+{"time_utc": "2026-12-07T13:14:11.058786+00:00", "elapsed_seconds": 2469.7060065609985, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000070_decode.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "decode", "--row", "70"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000070_decode.log"}
+{"time_utc": "2026-12-07T13:14:15.127461+00:00", "elapsed_seconds": 2473.7746337820136, "event": "resource", "job_tree_rss_mib": 329.9609375, "peak_rss_mib": 973.54296875}
+{"time_utc": "2026-12-07T13:14:40.301734+00:00", "elapsed_seconds": 2498.9489107750123, "event": "process_exit", "return_code": 0, "duration_seconds": 29.240269414003706, "worker_peak_rss_mib": 718.06640625, "peak_rss_mib": 973.54296875}
+{"time_utc": "2026-12-07T13:14:40.772420+00:00", "elapsed_seconds": 2499.4196110410267, "event": "row_complete", "index": 70, "position": 8, "row_seconds": 110.507408726, "cache_reused": false}
+{"time_utc": "2026-12-07T13:14:40.790385+00:00", "elapsed_seconds": 2499.4375541390036, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000080_generator.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "generator", "--row", "80"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000080_generator.log"}
+{"time_utc": "2026-12-07T13:14:53.912182+00:00", "elapsed_seconds": 2512.559378831007, "event": "rss_target_exceeded", "job_tree_rss_mib": 802.1484375}
+{"time_utc": "2026-12-07T13:14:54.917489+00:00", "elapsed_seconds": 2513.564661889017, "event": "rss_target_exceeded", "job_tree_rss_mib": 832.6484375}
+{"time_utc": "2026-12-07T13:14:55.923882+00:00", "elapsed_seconds": 2514.571066747012, "event": "rss_target_exceeded", "job_tree_rss_mib": 848.52734375}
+{"time_utc": "2026-12-07T13:14:56.927181+00:00", "elapsed_seconds": 2515.574349604023, "event": "rss_target_exceeded", "job_tree_rss_mib": 856.27734375}
+{"time_utc": "2026-12-07T13:14:57.930068+00:00", "elapsed_seconds": 2516.5772350620246, "event": "rss_target_exceeded", "job_tree_rss_mib": 863.90234375}
+{"time_utc": "2026-12-07T13:14:58.933464+00:00", "elapsed_seconds": 2517.5806358940026, "event": "rss_target_exceeded", "job_tree_rss_mib": 870.52734375}
+{"time_utc": "2026-12-07T13:14:59.937168+00:00", "elapsed_seconds": 2518.584338715009, "event": "rss_target_exceeded", "job_tree_rss_mib": 896.27734375}
+{"time_utc": "2026-12-07T13:15:00.941821+00:00", "elapsed_seconds": 2519.5889897360175, "event": "rss_target_exceeded", "job_tree_rss_mib": 917.3984375}
+{"time_utc": "2026-12-07T13:15:01.946110+00:00", "elapsed_seconds": 2520.5932888580137, "event": "rss_target_exceeded", "job_tree_rss_mib": 940.1484375}
+{"time_utc": "2026-12-07T13:15:02.956609+00:00", "elapsed_seconds": 2521.603794278024, "event": "rss_target_exceeded", "job_tree_rss_mib": 961.8984375}
+{"time_utc": "2026-12-07T13:15:04.991280+00:00", "elapsed_seconds": 2523.638466816017, "event": "process_exit", "return_code": 0, "duration_seconds": 24.194269077997888, "worker_peak_rss_mib": 915.671875, "peak_rss_mib": 973.54296875}
+{"time_utc": "2026-12-07T13:15:04.994908+00:00", "elapsed_seconds": 2523.6420839150087, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000080_detector.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "detector", "--row", "80"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000080_detector.log"}
+{"time_utc": "2026-12-07T13:15:16.082244+00:00", "elapsed_seconds": 2534.7294138150173, "event": "resource", "job_tree_rss_mib": 461.5, "peak_rss_mib": 973.54296875}
+{"time_utc": "2026-12-07T13:15:25.149868+00:00", "elapsed_seconds": 2543.797049285, "event": "rss_target_exceeded", "job_tree_rss_mib": 881.0859375}
+{"time_utc": "2026-12-07T13:15:27.164282+00:00", "elapsed_seconds": 2545.8114532440086, "event": "rss_target_exceeded", "job_tree_rss_mib": 785.265625}
+{"time_utc": "2026-12-07T13:15:32.203822+00:00", "elapsed_seconds": 2550.8509990030143, "event": "rss_target_exceeded", "job_tree_rss_mib": 892.0703125}
+{"time_utc": "2026-12-07T13:15:34.226909+00:00", "elapsed_seconds": 2552.8740918530093, "event": "rss_target_exceeded", "job_tree_rss_mib": 793.6953125}
+{"time_utc": "2026-12-07T13:15:35.232420+00:00", "elapsed_seconds": 2553.8796226780105, "event": "rss_target_exceeded", "job_tree_rss_mib": 786.4296875}
+{"time_utc": "2026-12-07T13:15:36.239757+00:00", "elapsed_seconds": 2554.8871778030007, "event": "rss_target_exceeded", "job_tree_rss_mib": 820.8359375}
+{"time_utc": "2026-12-07T13:15:38.249391+00:00", "elapsed_seconds": 2556.896572853002, "event": "rss_target_exceeded", "job_tree_rss_mib": 839.19140625}
+{"time_utc": "2026-12-07T13:15:40.260929+00:00", "elapsed_seconds": 2558.908110960998, "event": "rss_target_exceeded", "job_tree_rss_mib": 797.828125}
+{"time_utc": "2026-12-07T13:15:48.356447+00:00", "elapsed_seconds": 2567.0036353660107, "event": "process_exit", "return_code": 0, "duration_seconds": 43.35888285099645, "worker_peak_rss_mib": 904.0234375, "peak_rss_mib": 973.54296875}
+{"time_utc": "2026-12-07T13:15:48.357890+00:00", "elapsed_seconds": 2567.005108366022, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000080_decode.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "decode", "--row", "80"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000080_decode.log"}
+{"time_utc": "2026-12-07T13:16:16.556928+00:00", "elapsed_seconds": 2595.2041153050086, "event": "resource", "job_tree_rss_mib": 499.36328125, "peak_rss_mib": 973.54296875}
+{"time_utc": "2026-12-07T13:16:20.577027+00:00", "elapsed_seconds": 2599.2241970180185, "event": "process_exit", "return_code": 0, "duration_seconds": 32.21717195099336, "worker_peak_rss_mib": 671.515625, "peak_rss_mib": 973.54296875}
+{"time_utc": "2026-12-07T13:16:20.941242+00:00", "elapsed_seconds": 2599.588419368025, "event": "row_complete", "index": 80, "position": 9, "row_seconds": 100.15127212900552, "cache_reused": false}
+{"time_utc": "2026-12-07T13:16:20.958667+00:00", "elapsed_seconds": 2599.6058380700124, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000090_generator.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "generator", "--row", "90"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000090_generator.log"}
+{"time_utc": "2026-12-07T13:16:30.041678+00:00", "elapsed_seconds": 2608.688996120007, "event": "rss_target_exceeded", "job_tree_rss_mib": 794.19140625}
+{"time_utc": "2026-12-07T13:16:31.051187+00:00", "elapsed_seconds": 2609.698363522999, "event": "rss_target_exceeded", "job_tree_rss_mib": 851.81640625}
+{"time_utc": "2026-12-07T13:16:32.059480+00:00", "elapsed_seconds": 2610.70666202702, "event": "rss_target_exceeded", "job_tree_rss_mib": 889.89453125}
+{"time_utc": "2026-12-07T13:16:33.071978+00:00", "elapsed_seconds": 2611.7191531300195, "event": "rss_target_exceeded", "job_tree_rss_mib": 916.10546875}
+{"time_utc": "2026-12-07T13:16:34.075010+00:00", "elapsed_seconds": 2612.7221771320037, "event": "rss_target_exceeded", "job_tree_rss_mib": 954.85546875}
+{"time_utc": "2026-12-07T13:16:35.082923+00:00", "elapsed_seconds": 2613.730107029027, "event": "rss_target_exceeded", "job_tree_rss_mib": 958.85546875}
+{"time_utc": "2026-12-07T13:16:36.092439+00:00", "elapsed_seconds": 2614.7396232680185, "event": "rss_target_exceeded", "job_tree_rss_mib": 973.23046875}
+{"time_utc": "2026-12-07T13:16:38.118784+00:00", "elapsed_seconds": 2616.769331547024, "event": "process_exit", "return_code": 0, "duration_seconds": 17.15089587602415, "worker_peak_rss_mib": 923.3125, "peak_rss_mib": 978.1015625}
+{"time_utc": "2026-12-07T13:16:38.122993+00:00", "elapsed_seconds": 2616.7701803470263, "event": "process_start", "command": ["/usr/bin/time", "-v", "-o", "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000090_detector.time", "/home/bikash/.venvs/he-dapi-eval/bin/python", "/home/bikash/he-dapi-translator/scripts/research/s4_dar.py", "--worker", "detector", "--row", "90"], "stdout": "/home/bikash/he-dapi-translator/docs/research/s4/forward/dar/processes_20261205/row_000090_detector.log"}
+{"time_utc": "2026-12-07T13:16:52.239732+00:00", "elapsed_seconds": 2630.8869047840126, "event": "rss_target_exceeded", "job_tree_rss_mib": 815.67578125}
+{"time_utc": "2026-12-07T13:16:55.267321+00:00", "elapsed_seconds": 2633.914493753022, "event": "rss_target_exceeded", "job_tree_rss_mib": 802.40234375}

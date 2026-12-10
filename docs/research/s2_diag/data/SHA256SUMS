@@ -1,0 +1,4 @@
+70db10c4452bb3c2f8faa5000c497a36901fc759a3c6caedb32718f785383cfc  docs/research/s2_diag/data/TARGET_AUDIT.md
+782b1b81399539a1bd31d7235dc3866a385af2c148b9b6ded183c8609382dd32  docs/research/s2_diag/data/manifest.json
+969993a766500bd9cdfc7fecd2708d3ea7eb376b2d3300152f858735deb0e17a  docs/research/s2_diag/data/audit_targets.py
+1f0af9c0bda737e638ae225ecfca1e135dab7b651780fe6abf41f1319642d1ed  docs/research/s2_diag/data/target_stats_progress.jsonl

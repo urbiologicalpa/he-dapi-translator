@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "task": "S3-035 / R2",
+  "created_utc": "2026-12-05",
+  "protocol": "docs/research/s4/research/BIDIRECTIONAL_RESEARCH_PLAN.md section 3.2",
+  "decision": "docs/research/s4/S4_EXECUTION_DECISION.md",
+  "rule_sha256": "7dbe63cbafc141cd0fce6073d71ce01fe567ae16acd65a268d52f906687f1f2c",
+  "rule": "S3-032-R2-v1|selected_generator_sha256=8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c|control=manifest_grayscale_preserved_and_RGB_blue_channel_2_normalized_to_minus1_plus1|change=input_container_encoding_only_on_identical_underlying_pixels|fixtures=grayscale_replicated_RGB_blue_only_RGB_and_luma_discordant_RGB|gate=bitwise_tensor_and_output_range_parity_for_equivalent_encodings_and_luma_discordance_detected|model_load=false|RSS<=512MiB|wall_stop=30min|budget=0_T4h|stop=one_fixed_fixture_matrix_or_technical_stop|test945=sealed",
+  "source_sha256": {
+    "src/models/infer.py": "937b673602c3b061caa27ad473536194bf68b31be0eb62c305b611e802b9acb0",
+    "resources/models/manifest.json": "3649bab71a45cfc77ff3e9a7bdd146eeeda69365c7f00620d097b6246be9727f",
+    "tests/test_reverse_preprocessing_parity.py": "017bab62736a4abd36f0742da5510eacb2c209ef9f5a5e5706140b9b4d647767",
+    "docs/research/s4/research/BIDIRECTIONAL_RESEARCH_PLAN.md": "86708eea894f538c7da83966b503a8d3fdcc152043cfc98204c524afa28a49f2",
+    "docs/research/s4/S4_EXECUTION_DECISION.md": "dc517f77faf998511552af49e59cc5639798d3c311cb9314040dbbc1d57d2c40"
+  },
+  "control": {
+    "grayscale": "preserve HxW uint8 pixels",
+    "rgb": "select RGB channel 2 (blue), never Rec.601 luma",
+    "normalization": "float32 tensor = uint8 / 255 * 2 - 1",
+    "tensor_layout": "NCHW with N=C=1",
+    "accepted_range": [-1.0, 1.0],
+    "equivalence": "bitwise tensor bytes plus identical shape, dtype, min, and max",
+    "luma_negative_control": "Rec.601 luma must differ from blue and its tensor must not equal the manifest tensor"
+  },
+  "model": {
+    "model_id": "dapi2he-unet-stage25b-epoch20",
+    "revision": "epoch20",
+    "selected_generator_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+    "model_load": false,
+    "detector": "none"
+  },
+  "threshold": "exact bitwise parity; luma discordance requires at least one differing input pixel and unequal normalized tensor bytes",
+  "patch_size": "2x4 fixture only; no resize or tiling; manifest model patch size 512 is not exercised",
+  "dropped_rows": 0,
+  "test945": "sealed_not_accessed",
+  "build_command": "timeout 30m /usr/bin/time -v env PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 R2_MATRIX_OUT=docs/research/s4/reverse/r2/matrix.json .venv/bin/python -m pytest -q -s tests/test_reverse_preprocessing_parity.py",
+  "fixtures": {
+    "grayscale": {
+      "encoding": "HxW uint8",
+      "shape": [2, 4],
+      "pixels_sha256": "bfce3b93ab4c6045deb7d1170b19fdc19755c7354987b5c42052d0f32a449a14",
+      "data": [[0, 1, 127, 128], [254, 255, 64, 192]]
+    },
+    "replicated_rgb": {
+      "encoding": "HxWx3 uint8; R=G=B=grayscale",
+      "shape": [2, 4, 3],
+      "pixels_sha256": "6957834b9969d38f9a73629e8dab6ffb38de30dad0b80fa6133961fb78533aee",
+      "data": [
+        [[0, 0, 0], [1, 1, 1], [127, 127, 127], [128, 128, 128]],
+        [[254, 254, 254], [255, 255, 255], [64, 64, 64], [192, 192, 192]]
+      ]
+    },
+    "blue_only_rgb": {
+      "encoding": "HxWx3 uint8; R=G=0, B=grayscale",
+      "shape": [2, 4, 3],
+      "pixels_sha256": "66921c4749e8c9a574928afaca2654f71949e57319c0b4a8ebe2a8f8c5604523",
+      "data": [
+        [[0, 0, 0], [0, 0, 1], [0, 0, 127], [0, 0, 128]],
+        [[0, 0, 254], [0, 0, 255], [0, 0, 64], [0, 0, 192]]
+      ]
+    },
+    "luma_discordant_rgb": {
+      "encoding": "HxWx3 uint8; R=255, G=0, B=grayscale",
+      "shape": [2, 4, 3],
+      "pixels_sha256": "1f340e9495d2be99d3d08aa1a3d1d72f8f706da95343eb707a4a251dda8b7d31",
+      "data": [
+        [[255, 0, 0], [255, 0, 1], [255, 0, 127], [255, 0, 128]],
+        [[255, 0, 254], [255, 0, 255], [255, 0, 64], [255, 0, 192]]
+      ]
+    }
+  },
+  "expected_grayscale_normalized": [
+    [-1.0, -0.9921568632125854, -0.003921568393707275, 0.003921627998352051],
+    [0.9921568632125854, 1.0, -0.498039186000824, 0.5058823823928833]
+  ]
+}

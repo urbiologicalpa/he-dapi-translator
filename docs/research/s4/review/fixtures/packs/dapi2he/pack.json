@@ -1,0 +1,11 @@
+{
+  "pack_id": "dapi2he-20261208",
+  "direction": "dapi2he",
+  "seed": 20261208,
+  "created_utc": "2026-12-08T07:21:32Z",
+  "n_cases": 6,
+  "n_readers": 3,
+  "copy_files": true,
+  "washout_days": 21,
+  "key_sha256": "053c73488d169bdf96a347740fdec86c330bfa0e3ab0c71552bf3bb24d830d46"
+}

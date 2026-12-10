@@ -10,18 +10,14 @@ from pathlib import Path
 
 import torch
 import torch.nn as nn
-
-HF_REPO_ID = "urbiologicalpa/he-dapi-translator"
-
-# direction -> weight filename in the Hugging Face model repo
-WEIGHT_FILES = {
-    "he2dapi": "he2dapi_unet_epoch200.pt",
-    # "dapi2he": "dapi2he_cyclegan_G.pt",  # added when unpaired training completes
-}
-
-WEIGHT_SHA256 = {
-    "he2dapi": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
-}
+from he_dapi_release import (
+    HF_REPO_ID,
+    MODEL_IDS,
+    PREPROCESSING,
+    WEIGHT_FILES,
+    WEIGHT_SHA256,
+    sha256_file,
+)
 
 INPUT_CHANNELS = {"he2dapi": 3, "dapi2he": 1}
 OUTPUT_CHANNELS = {"he2dapi": 1, "dapi2he": 3}
@@ -67,26 +63,31 @@ def build_model(direction: str = "he2dapi", ngf: int = 64) -> nn.Module:
 
 
 def resolve_weights(direction: str = "he2dapi", weights: str | os.PathLike | None = None) -> Path:
-    """Return a local path to the weights, downloading from the HF Hub if needed."""
+    """Return the selected weights only after their exact SHA-256 is verified.
+
+    ``weights`` selects a local copy of the selected artifact; it never overrides
+    its identity. Hub downloads and explicit local paths follow the same check.
+    """
+    if direction not in WEIGHT_FILES:
+        raise ValueError(f"Unknown/unavailable direction {direction!r}; have {sorted(WEIGHT_FILES)}")
     if weights is not None:
-        p = Path(weights)
-        if not p.exists():
-            raise FileNotFoundError(p)
-        return p
-    filename = WEIGHT_FILES[direction]
-    from huggingface_hub import hf_hub_download
+        path = Path(weights)
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    else:
+        from huggingface_hub import hf_hub_download
 
-    return Path(hf_hub_download(repo_id=HF_REPO_ID, filename=filename))
-
-
-def _sha256(path: Path) -> str:
-    import hashlib
-
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        path = Path(hf_hub_download(repo_id=HF_REPO_ID, filename=WEIGHT_FILES[direction]))
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    actual = sha256_file(path)
+    expected = WEIGHT_SHA256[direction]
+    if actual != expected:
+        raise ValueError(
+            f"SHA-256 mismatch for {direction} weights: {path}; "
+            f"expected {expected}, got {actual}"
+        )
+    return path
 
 
 def load_generator(
@@ -95,19 +96,22 @@ def load_generator(
     device: str = "cpu",
     ngf: int = 64,
 ) -> nn.Module:
-    """Build the generator for ``direction`` and load its published weights.
+    """Build ``direction`` and load only its exact selected checkpoint.
 
-    Default Hub weights are pinned by SHA-256; a mismatch fails closed.
-    Explicit local ``weights`` are verified only for file existence.
+    Local ``weights`` are an alternate location, not an identity override.
+    SHA verification always completes before ``torch.load`` is called.
     """
-    model = build_model(direction, ngf=ngf)
     path = resolve_weights(direction, weights)
-    expected = WEIGHT_SHA256.get(direction)
-    if weights is None and expected and _sha256(path) != expected:
-        raise ValueError(f"SHA-256 mismatch for {direction} weights: {path}")
+    model = build_model(direction, ngf=ngf)
     state = torch.load(path, map_location=device)
-    if isinstance(state, dict) and direction == "he2dapi" and "G" in state:
-        state = state["G"]
+    if isinstance(state, dict) and ("G" in state or "generator" in state):
+        state = state.get("G", state.get("generator"))
     model.load_state_dict(state)
     model.to(device).eval()
+    model._he_dapi_provenance = {
+        "direction": direction,
+        "model_id": MODEL_IDS[direction],
+        "model_sha256": WEIGHT_SHA256[direction],
+        "preprocessing": PREPROCESSING[direction],
+    }
     return model

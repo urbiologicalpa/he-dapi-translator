@@ -4,6 +4,7 @@ These are intentionally lightweight (no napari/Qt import) so they can run in the
 fast guards job. The widget import is checked separately and skipped when napari
 is not installed.
 """
+import ast
 import tomllib
 from pathlib import Path
 
@@ -27,6 +28,20 @@ def test_entry_point_declared():
     cfg = tomllib.loads((PKG / "pyproject.toml").read_text())
     eps = cfg["project"]["entry-points"]["napari.manifest"]
     assert eps["napari-he-dapi"] == "napari_he_dapi:napari.yaml"
+
+
+def test_reverse_widget_option_is_hidden_until_hf_distribution_exists():
+    tree = ast.parse((SRC / "_widget.py").read_text())
+    assignments = {
+        target.id: ast.literal_eval(node.value)
+        for node in tree.body
+        if isinstance(node, ast.Assign)
+        for target in node.targets
+        if isinstance(target, ast.Name) and target.id == "DIRECTION_CHOICES"
+    }
+    assert assignments == {"DIRECTION_CHOICES": ["he2dapi"]}
+    cfg = tomllib.loads((PKG / "pyproject.toml").read_text())
+    assert "he-dapi>=0.1.4,<0.2" in cfg["project"]["dependencies"]
 
 
 def test_widget_importable():

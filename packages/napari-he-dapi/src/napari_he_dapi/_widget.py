@@ -6,9 +6,15 @@ from magicgui import magicgui
 from napari.types import ImageData
 
 
+# Reverse remains hidden until its pinned HF artifact is published. The repaired
+# he-dapi API supports an exact local reverse checkpoint, but this widget has no
+# local-artifact picker and must not offer a choice that fails by default.
+DIRECTION_CHOICES = ["he2dapi"]
+
+
 @magicgui(
     call_button="Run virtual staining",
-    direction={"choices": ["he2dapi", "dapi2he"], "label": "Direction"},
+    direction={"choices": DIRECTION_CHOICES, "label": "Direction"},
 )
 def translate(image: ImageData, direction: str = "he2dapi") -> ImageData:
     """Translate the active image with the he-dapi model.

@@ -1,0 +1,4 @@
+rater_id,role,session_1_slot,session_2_slot,washout_days,session_1_utc,session_2_utc
+R01,pathologist,A,B,21,,
+R02,pathologist,B,A,21,,
+R03,pathologist,A,B,21,,

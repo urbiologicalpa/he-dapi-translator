@@ -1,0 +1,356 @@
+{
+  "created_utc": "2026-11-23T06:15:00+00:00",
+  "detector_model": "n/a (registration provenance)",
+  "eval63_prior": {
+    "checks": {
+      "all_eval_rows_populated": true,
+      "no_failed_indices": true,
+      "non_empty_rate_matches_manifest": true,
+      "patch_matches_manifest": true,
+      "populated_indices_match_eval_rows": true,
+      "row_space_prior_rows_match": true,
+      "rows_match_manifest": true,
+      "rows_match_val_registered": true,
+      "sha256_matches_manifest": true,
+      "source_is_val_registered": true,
+      "source_sha256_matches_manifest": true
+    },
+    "eval_row_indices": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200,
+      210,
+      220,
+      230,
+      240,
+      250,
+      260,
+      270,
+      280,
+      290,
+      300,
+      310,
+      320,
+      330,
+      340,
+      350,
+      360,
+      370,
+      380,
+      390,
+      400,
+      410,
+      420,
+      430,
+      440,
+      450,
+      460,
+      470,
+      480,
+      490,
+      500,
+      510,
+      520,
+      530,
+      540,
+      550,
+      560,
+      570,
+      580,
+      590,
+      600,
+      610,
+      620
+    ],
+    "manifest_path": "docs/research/artifacts/hemit_val_registered_he_nuclei_1024_eval63.manifest.json",
+    "manifest_sha256": "f29e796e8622c3a68960eba8dbae9d27a9dd06d8db87cc41a3fc78e085ce8b43",
+    "mismatches": [],
+    "n_populated": 63,
+    "non_empty_rate": 0.1,
+    "ok": true,
+    "patch": [
+      1024,
+      1024
+    ],
+    "path": "data/processed/hemit_val_registered_he_nuclei_1024_eval63.h5",
+    "populated_indices": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200,
+      210,
+      220,
+      230,
+      240,
+      250,
+      260,
+      270,
+      280,
+      290,
+      300,
+      310,
+      320,
+      330,
+      340,
+      350,
+      360,
+      370,
+      380,
+      390,
+      400,
+      410,
+      420,
+      430,
+      440,
+      450,
+      460,
+      470,
+      480,
+      490,
+      500,
+      510,
+      520,
+      530,
+      540,
+      550,
+      560,
+      570,
+      580,
+      590,
+      600,
+      610,
+      620
+    ],
+    "row_space_prior": {
+      "manifest_path": "docs/research/artifacts/hemit_val_registered_he_nuclei_512.manifest.json",
+      "manifest_sha256": "47e07f286a0f61f41be775a31113e49992e5751dbc66d78ac311dc3a44fcbb3d",
+      "non_empty_rate": 1.0,
+      "note": "Full 630-row val prior is 512x512; eval63 is 1024x1024. Row space matches 1:1 but pixel hashes are not comparable across scales. eval63 is a populated 63/630 subset on the 1024 grid.",
+      "patch": 512,
+      "path": "data/processed/hemit_val_registered_he_nuclei_512.h5",
+      "row_count_matches": true,
+      "rows": 630,
+      "sha256": "b918c7052ccc9aa22bbbba0178a1248055aad9f1b5f1360add5bfe8252df4399"
+    },
+    "rows": 630,
+    "sha256": "0f44524c74dbf88d5c0db65aab0d5285b05d1d21e9003f2cb0e6d33758d7b6eb",
+    "source_path": "data/processed/hemit_val_registered_1024.h5",
+    "source_sha256_manifest": "2f339c4cf2d17d3bd349492acd6bbd719a353a293191f15e93cd341cf762443a"
+  },
+  "patch_size": {
+    "train": 512,
+    "val": 1024
+  },
+  "summary": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "threshold": {
+    "max_patch_shift": 64.0,
+    "min_post_ncc": 0.2
+  },
+  "train": {
+    "checks": {
+      "dropped_patches_arithmetic": true,
+      "group_patch_counts_match_manifest": true,
+      "out_rows_matches_n_selected": true,
+      "out_sha256_matches": true,
+      "shift_groups_match_manifest_groups": true,
+      "shift_positions_contiguous": true,
+      "shifts_rows_matches_out_rows": true,
+      "source_indices_valid_subset": true,
+      "source_rows_matches_n_source": true,
+      "source_sha256_matches": true
+    },
+    "drop_groups": [
+      "[15379,58805]",
+      "[15769,56500]"
+    ],
+    "label": "train_registered_512",
+    "manifest_path": "docs/research/registration_manifests/hemit_train_registered_512.json",
+    "manifest_sha256": "6c96dabb5992861cc9a44d2e61da94ebcbbb4a0c5159a2628bb26d9cba004010",
+    "mismatches": [],
+    "n_groups": 57,
+    "ok": true,
+    "out_h5": {
+      "match": true,
+      "path": "data/processed/hemit_train_registered_512.h5",
+      "rows_actual": 3591,
+      "sha256_manifest": "f78d9a2f2bd609980d6edc721c39d40c5e92bf5700f96da50ccae88223c9bc61",
+      "sha256_recomputed": "f78d9a2f2bd609980d6edc721c39d40c5e92bf5700f96da50ccae88223c9bc61"
+    },
+    "patch_size": 512,
+    "row_counts": {
+      "dropped_patches_manifest": 126,
+      "dropped_patches_recomputed": 126,
+      "n_selected_manifest": 3591,
+      "n_source_manifest": 3717,
+      "out_rows_actual": 3591,
+      "shifts_rows_actual": 3591,
+      "source_index_missing_count": 126,
+      "source_index_missing_ranges": [
+        [
+          1638,
+          1700
+        ],
+        [
+          1827,
+          1889
+        ]
+      ],
+      "source_rows_actual": 3717
+    },
+    "shift_stats": {
+      "chosen_by": {
+        "group": 2925,
+        "patch": 666
+      },
+      "n": 3591,
+      "ncc_chosen": {
+        "frac_lt_0.2": 0.011974380395433026,
+        "mean": 0.8361821800958834,
+        "median": 0.9128678425669976,
+        "min": -0.10676739836874792
+      },
+      "ncc_improvement": {
+        "frac_chosen_gt_zero": 0.2781954887218045,
+        "mean_delta": 0.06554613445455834,
+        "median_delta_chosen_minus_zero": -0.0013927828897511985
+      },
+      "ncc_zero": {
+        "mean": 0.7706360456413252,
+        "median": 0.9169298295296556,
+        "min": -0.12756258975435972
+      },
+      "shift_magnitude_px": {
+        "frac_gt_2px": 0.19298245614035087,
+        "frac_gt_5px": 0.18518518518518517,
+        "max": 63.401263342982496,
+        "mean": 2.564176564274067,
+        "median": 0.20000000298023224,
+        "p90": 12.348278979027667
+      }
+    },
+    "source_h5": {
+      "match": true,
+      "path": "data/processed/hemit_train_512.h5",
+      "rows_actual": 3717,
+      "sha256_manifest": "6ac3f697e7cd447861978205416265879e8823e5d17d3372a5e1b2c9f884fe8c",
+      "sha256_recomputed": "6ac3f697e7cd447861978205416265879e8823e5d17d3372a5e1b2c9f884fe8c"
+    }
+  },
+  "val": {
+    "checks": {
+      "dropped_patches_arithmetic": true,
+      "group_patch_counts_match_manifest": true,
+      "out_rows_matches_n_selected": true,
+      "out_sha256_matches": true,
+      "shift_groups_match_manifest_groups": true,
+      "shift_positions_contiguous": true,
+      "shifts_rows_matches_out_rows": true,
+      "source_indices_valid_subset": true,
+      "source_rows_matches_n_source": true,
+      "source_sha256_matches": true
+    },
+    "drop_groups": [],
+    "label": "val_registered_1024",
+    "manifest_path": "docs/research/registration_manifests/hemit_val_registered_1024.json",
+    "manifest_sha256": "91a4bfc38964076c34666ba6d7704a4cd79fd9d890c8474d1d6f5e896e81aff8",
+    "mismatches": [],
+    "n_groups": 10,
+    "ok": true,
+    "out_h5": {
+      "match": true,
+      "path": "data/processed/hemit_val_registered_1024.h5",
+      "rows_actual": 630,
+      "sha256_manifest": "2f339c4cf2d17d3bd349492acd6bbd719a353a293191f15e93cd341cf762443a",
+      "sha256_recomputed": "2f339c4cf2d17d3bd349492acd6bbd719a353a293191f15e93cd341cf762443a"
+    },
+    "patch_size": 1024,
+    "row_counts": {
+      "dropped_patches_manifest": 0,
+      "dropped_patches_recomputed": 0,
+      "n_selected_manifest": 630,
+      "n_source_manifest": 630,
+      "out_rows_actual": 630,
+      "shifts_rows_actual": 630,
+      "source_index_missing_count": 0,
+      "source_index_missing_ranges": [],
+      "source_rows_actual": 630
+    },
+    "shift_stats": {
+      "chosen_by": {
+        "group": 52,
+        "patch": 578
+      },
+      "n": 630,
+      "ncc_chosen": {
+        "frac_lt_0.2": 0.006349206349206349,
+        "mean": 0.5863592107267958,
+        "median": 0.6002561080205928,
+        "min": -0.012830987734169304
+      },
+      "ncc_improvement": {
+        "frac_chosen_gt_zero": 0.9492063492063492,
+        "mean_delta": 0.17819538664061893,
+        "median_delta_chosen_minus_zero": 0.16165803196553397
+      },
+      "ncc_zero": {
+        "mean": 0.40816382408617685,
+        "median": 0.41964857918822374,
+        "min": -0.010797712525372871
+      },
+      "shift_magnitude_px": {
+        "frac_gt_2px": 0.9507936507936507,
+        "frac_gt_5px": 0.719047619047619,
+        "max": 27.672369270756867,
+        "mean": 7.693429460920722,
+        "median": 7.6105189412538365,
+        "p90": 12.885334208096381
+      }
+    },
+    "source_h5": {
+      "match": true,
+      "path": "data/processed/hemit_val_1024.h5",
+      "rows_actual": 630,
+      "sha256_manifest": "6039e5aa6073d905e0cb7c9fe5c106fae6c2c8f44662d8495828c93bba7066f4",
+      "sha256_recomputed": "6039e5aa6073d905e0cb7c9fe5c106fae6c2c8f44662d8495828c93bba7066f4"
+    }
+  }
+}

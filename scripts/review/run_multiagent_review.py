@@ -9,12 +9,14 @@ Examples:
         --out /tmp/review_dryrun
     python -m scripts.review.run_multiagent_review analyze \
         --scores /tmp/review_pack/scoring_sheet.csv --key /tmp/review_pack/key.json \
-        --out /tmp/review_stats.json --unblind
+        --out /tmp/review_stats.json --unblind --score-lock /tmp/score_lock.json \
+        --human-unblind-attestation /tmp/human_unblind_attestation.json
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import sys
 from collections import defaultdict
@@ -118,11 +120,52 @@ def _numeric(value: str) -> float | None:
         return None
 
 
+def _verify_score_lock(args: argparse.Namespace) -> list[dict]:
+    if not args.score_lock or not args.human_unblind_attestation:
+        raise ValueError("analysis requires --score-lock and --human-unblind-attestation")
+    scores_path = Path(args.scores)
+    lock_bytes = Path(args.score_lock).read_bytes()
+    attestation_bytes = Path(args.human_unblind_attestation).read_bytes()
+    scores_bytes = scores_path.read_bytes()
+    scores_sha256 = hashlib.sha256(scores_bytes).hexdigest()
+    score_lock_sha256 = hashlib.sha256(lock_bytes).hexdigest()
+    lock = json.loads(lock_bytes)
+    attestation = json.loads(attestation_bytes)
+    if not isinstance(lock, dict) or not isinstance(attestation, dict):
+        raise ValueError("score lock and human unblind attestation must be JSON objects")
+    if lock.get("status") != "LOCKED" or lock.get("score_completeness_verified") is not True:
+        raise ValueError("scores must be complete and LOCKED before analysis")
+    locked_by = lock.get("locked_by")
+    if not isinstance(locked_by, dict) or locked_by.get("attestor_type") != "human" or locked_by.get("authorized") is not True or not locked_by.get("id"):
+        raise ValueError("score lock requires an authorized human lock record")
+    if lock.get("scores_sha256") != scores_sha256:
+        raise ValueError("score hash does not match the score lock")
+    if attestation.get("attestor_type") != "human" or not attestation.get("attestor_id"):
+        raise ValueError("unblind attestation must identify a human attestor")
+    if attestation.get("authorized_to_unblind") is not True or attestation.get("unblind_attested") is not True:
+        raise ValueError("explicit authorized-human unblind attestation is required")
+    if attestation.get("scores_sha256") != scores_sha256 or attestation.get("score_lock_sha256") != score_lock_sha256:
+        raise ValueError("human unblind attestation does not match the score and lock hashes")
+    scores = _read_csv(scores_path)
+    if not scores:
+        raise ValueError("score completeness verification failed: no score rows")
+    for index, row in enumerate(scores, start=1):
+        if any(not str(row.get(field, "")).strip() for field in ("rater_id", "session", "case_uid", "slot", "action")):
+            raise ValueError(f"score completeness verification failed at row {index}")
+        if str(row.get("action", "")).strip().upper() != "ABSTAIN" and _numeric(row.get(args.column, "")) is None:
+            raise ValueError(f"score completeness verification failed at row {index}: missing {args.column}")
+    return scores
+
+
 def cmd_analyze(args: argparse.Namespace) -> int:
     if not args.unblind:
         _print({"status": "REFUSED", "reason": "pass --unblind only after scores are locked"})
         return 2
-    scores = _read_csv(Path(args.scores))
+    try:
+        scores = _verify_score_lock(args)
+    except (OSError, ValueError, csv.Error) as exc:
+        _print({"status": "REFUSED", "reason": str(exc)})
+        return 2
     key = json.loads(Path(args.key).read_text())
     labels = {
         case["case_uid"]: {"A": case["A"], "B": case["B"]}
@@ -166,6 +209,8 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     synth_raters, synth_uids, synth_matrix = matrix_for("synthetic")
     result: dict = {
         "column": column,
+        "score_lock_verified": True,
+        "human_unblind_attestation_verified": True,
         "scores_rows": len(scores),
         "unmatched_rows": missing,
         "real": {"raters": real_raters, "cases": len(real_uids)},
@@ -245,6 +290,8 @@ def build_parser() -> argparse.ArgumentParser:
     analyze.add_argument("--column", default="nuclear_visibility_1to7")
     analyze.add_argument("--bootstrap", type=int, default=2000)
     analyze.add_argument("--unblind", action="store_true")
+    analyze.add_argument("--score-lock", help="human-created lock manifest with completeness and score SHA-256")
+    analyze.add_argument("--human-unblind-attestation", help="authorized-human attestation bound to score and lock SHA-256")
     analyze.set_defaults(func=cmd_analyze)
     return parser
 

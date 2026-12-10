@@ -1,13 +1,15 @@
 # Kaggle Budget — S1-008
 
-- Date: 2026-11-17 (UTC)
+- Date: 2026-11-30 (UTC; refreshed against `TASKS.json`/board)
 - Account: `bikasash` (values not recorded)
 - Auth method: token file `~/.kaggle/api_token` (mode 600) passed via
   `KAGGLE_API_TOKEN` env var for each call; `~/.kaggle/kaggle.json` also present
   (mode 600). No `KAGGLE_*` shell env vars set persistently.
 - Stage cap: **9 T4h**
-- Used: **3.82 T4h**
-- Remaining: **5.18 T4h**
+- Used: **4.36 T4h**
+- Remaining: **4.64 T4h**
+- Active run: **none**; no new GPU arm authorized. A <=1.5 T4h future arm must
+  retain the >=3.14 T4h reserve and requires S3-021, H8, and SAFE preflight.
 
 ## Per-run budget
 
@@ -16,10 +18,11 @@
 | R-008 | M0 | 0 T4h (CPU) | 0 | planned |
 | R-009 | M1 | <= 3 T4h | **2.08** | COMPLETE — 16/16 epochs, gate FAIL |
 | R-010 | M2-CAL | <= 2 T4h | **0.99** | COMPLETE — 8/8 epochs, gate FAIL (count/split/merge) |
-| R-011 | M2b-SEP | <= 1.5 T4h | **0.75** | COMPLETE — 6/6 epochs; eval running |
-| D1 | micro-sam diagnostic | <= 0.25 T4h | 0 | planned after M2b; no gate change |
-| conditional | micro-sam prior/target | <= 1.0 T4h each | 0 | held; separate arm only |
-| reserve | M3 | remaining 5.18 T4h | 0 | held; no launch without a new pre-registration |
+| R-011 | M2b-SEP | <= 1.5 T4h | **0.75** | COMPLETE — 6/6 epochs, gate FAIL |
+| R-012 | M2c-COUNT | <= 2.0 T4h (H7) | **0.54** | COMPLETE — 4/4 epochs, gate FAIL |
+| D1 | micro-sam diagnostic | <= 0.25 T4h | 0 | not authorized; no gate change |
+| conditional | future decisive arm | <= 1.5 T4h | 0 | S3-022 blocked; no full-gate prediction or H8 |
+| reserve | unallocated | remaining 4.64 T4h | 0 | held; >=3.14 T4h must remain after any arm |
 
 ## Kernels observed (read-only `kernels list --user bikasash --page-size 20`)
 

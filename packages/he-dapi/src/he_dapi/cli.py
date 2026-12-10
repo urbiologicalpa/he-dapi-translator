@@ -42,7 +42,11 @@ def main(argv=None) -> int:
     p.add_argument("--input", "-i", required=True, help="input image path")
     p.add_argument("--out", "-o", required=True, help="output image path")
     p.add_argument("--direction", "-d", default="he2dapi", choices=["he2dapi", "dapi2he"])
-    p.add_argument("--weights", default=None, help="optional local weights file")
+    p.add_argument(
+        "--weights",
+        default=None,
+        help="optional local copy of the selected weights (SHA-256 is always enforced)",
+    )
     p.add_argument("--device", default="cpu")
     p.set_defaults(func=_cmd_translate)
 

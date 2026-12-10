@@ -1,0 +1,316 @@
+{
+  "arm": "reverse_R4",
+  "artifacts_sha256": {
+    "docs/research/s4/review/fixtures/dry_run/dapi2he/agent_trace.jsonl": "915182c8a8a90ff8b2a666af93de3612f20500b2251074c31b3885506c84b097",
+    "docs/research/s4/review/fixtures/dry_run/dapi2he/audit_log.jsonl": "31638d8cfeace16d6f656adb5ae235b80414523a3c11fb541f6e99bbdbfd8e74",
+    "docs/research/s4/review/fixtures/dry_run/dapi2he/review_summary.json": "ec29f83d263408237a678f42dce17d6e448d2e6279fc48ac360f5f29df59d000",
+    "docs/research/s4/review/fixtures/dry_run/he2dapi/agent_trace.jsonl": "c3349cf4db115778c72e7499065d3bf45fe7b9fb2af320c51b7d9ab995e12331",
+    "docs/research/s4/review/fixtures/dry_run/he2dapi/audit_log.jsonl": "5c27546c9932623a1cf125c637092263ee996948e0068f826899ac8eea8d09b4",
+    "docs/research/s4/review/fixtures/dry_run/he2dapi/review_summary.json": "2637cfc5368aebb97aa59f17899899c1f3cd9d12f3ba250d558c304925b00031",
+    "docs/research/s4/review/fixtures/fixture_manifest.json": "d7bb07eff38f71a1c5d4ed950e5d0280ddcaa969648e84f8cba74e8d7a318553",
+    "docs/research/s4/review/fixtures/instructions_dapi2he.txt": "6ca8ff1fe495459a607b727826627900af072b057465c2051cc9442b44e2c4d4",
+    "docs/research/s4/review/fixtures/instructions_he2dapi.txt": "2ef8de1fe08576606c712f50d55fdf11cba6f0c37a25aacc2ef8f13f1dd20cfd",
+    "docs/research/s4/review/fixtures/packs/dapi2he/pack.json": "1112282c47efa0542f1dfea6049938e1c3981d0a685580ec1b4067c7126bcd45",
+    "docs/research/s4/review/fixtures/packs/dapi2he/readers.csv": "c42626c5622f0de582f8f8cea967681e3e4e5c1be64c7ae0c02f94d6ce3ff4b7",
+    "docs/research/s4/review/fixtures/packs/dapi2he/schedule.csv": "237e38215c4fce1c30efd015d12e339ee18b944699faf4d9f8880e3816ef1921",
+    "docs/research/s4/review/fixtures/packs/dapi2he/scoring_sheet.csv": "7c285afe2dd9912a5bf45c65940a2b472d712090c01127ebd243f8ca8c2b934a",
+    "docs/research/s4/review/fixtures/packs/he2dapi/pack.json": "b8de3cf72cb74bbff820501f6eb7520848380522ee51e9546af93c0cbefe1414",
+    "docs/research/s4/review/fixtures/packs/he2dapi/readers.csv": "c42626c5622f0de582f8f8cea967681e3e4e5c1be64c7ae0c02f94d6ce3ff4b7",
+    "docs/research/s4/review/fixtures/packs/he2dapi/schedule.csv": "e1c47ac931176a069f62c8fd4d83b7154ba909bea3bbe055760f355598e25b71",
+    "docs/research/s4/review/fixtures/packs/he2dapi/scoring_sheet.csv": "81fb8ace6acfb72e93696b9c4445cdb1715fe6067c7f858eeed2ce83add55014",
+    "docs/research/s4/review/fixtures/prepare_synthetic.py": "5d8981e0ce41213b88a5df0f225e8844604f75c9a0b7dfd6cb4574eb4180f3ab",
+    "docs/research/s4/review/fixtures/test_r4_synthetic.py": "cfc2f913ff5673ec7958bea39c9044864037dc0b3e7f420d0748f3f32075d394",
+    "docs/research/s4/review/fixtures/validate_synthetic.py": "dd6995edcccb2205ca78de7acae0528eee587e5959e610ee4da3413264aa1728"
+  },
+  "checks": [
+    {
+      "detail": "41db7af8e5c41edcea62f9507f27095c647461592ae51b09a99993df92cf3c28",
+      "name": "frozen_rule_sha256",
+      "scope": "both",
+      "status": "PASS"
+    },
+    {
+      "detail": "d89755038035ee5f91a2e4a0865b2a2012bf1f98c938671e55b4eb7209b8bdec",
+      "name": "parent_protocol_sha256",
+      "scope": "both",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "signoffs": "empty",
+        "status": "DRAFT"
+      },
+      "name": "protocol_stays_draft_unsigned",
+      "scope": "both",
+      "status": "PASS"
+    },
+    {
+      "detail": "no test945 access",
+      "name": "test945_sealed",
+      "scope": "both",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "cases": 6,
+        "readers": 3,
+        "rows": 36
+      },
+      "name": "pack_shape",
+      "scope": "he2dapi",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "key_sha256": "07089960cc2a57be269e9a6c0e7507183bfc5aa29bda9d1a6ee02e23c73935c5"
+      },
+      "name": "blinding",
+      "scope": "he2dapi",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "abstentions": 36,
+        "audit_flags": 0,
+        "pre_reads": 36
+      },
+      "name": "dry_run_offline_abstention",
+      "scope": "he2dapi",
+      "status": "PASS"
+    },
+    {
+      "detail": "one slot and six unique cases per reader/session; complementary session slots",
+      "name": "independent_first_read_no_paired_adjacency",
+      "scope": "he2dapi",
+      "status": "PASS"
+    },
+    {
+      "detail": "fields exist; enforcement tested separately",
+      "name": "washout_timestamp_schema",
+      "scope": "he2dapi",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "found": [
+          "None"
+        ],
+        "required": [
+          "blank",
+          "in_domain",
+          "invalid",
+          "ood"
+        ]
+      },
+      "name": "sealed_control_type_preservation",
+      "scope": "he2dapi",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "audit_entries": 42,
+        "traces": 36
+      },
+      "name": "audit_log_and_trace",
+      "scope": "he2dapi",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "cases": 6,
+        "readers": 3,
+        "rows": 36
+      },
+      "name": "pack_shape",
+      "scope": "dapi2he",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "key_sha256": "053c73488d169bdf96a347740fdec86c330bfa0e3ab0c71552bf3bb24d830d46"
+      },
+      "name": "blinding",
+      "scope": "dapi2he",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "abstentions": 36,
+        "audit_flags": 0,
+        "pre_reads": 36
+      },
+      "name": "dry_run_offline_abstention",
+      "scope": "dapi2he",
+      "status": "PASS"
+    },
+    {
+      "detail": "one slot and six unique cases per reader/session; complementary session slots",
+      "name": "independent_first_read_no_paired_adjacency",
+      "scope": "dapi2he",
+      "status": "PASS"
+    },
+    {
+      "detail": "fields exist; enforcement tested separately",
+      "name": "washout_timestamp_schema",
+      "scope": "dapi2he",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "found": [
+          "None"
+        ],
+        "required": [
+          "blank",
+          "in_domain",
+          "invalid",
+          "ood"
+        ]
+      },
+      "name": "sealed_control_type_preservation",
+      "scope": "dapi2he",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "audit_entries": 42,
+        "traces": 36
+      },
+      "name": "audit_log_and_trace",
+      "scope": "dapi2he",
+      "status": "PASS"
+    },
+    {
+      "detail": "H&E-like visualization only; recovered-H&E wording prohibited",
+      "name": "reverse_he_like_wording",
+      "scope": "dapi2he",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "failed_tests": [
+          "test_pack_rejects_short_washout",
+          "test_populated_short_washout_timestamps_fail_closed"
+        ],
+        "observed": "20-day setting and populated 20-day timestamps were accepted"
+      },
+      "name": "short_washout_rejected",
+      "scope": "both",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "observed": "analyze has --unblind but no score-lock/hash or human-attestation input",
+        "unblinding_executed": false
+      },
+      "name": "verified_score_lock_and_human_only_unblinding",
+      "scope": "both",
+      "status": "FAIL"
+    },
+    {
+      "detail": "synthetic CLI test returned REFUSED before any key read; no unblinding executed",
+      "name": "unblind_without_flag_refused",
+      "scope": "both",
+      "status": "PASS"
+    },
+    {
+      "detail": "minority distribution retained, UNRESOLVED, forced=false; no human consensus performed",
+      "name": "numeric_dissent_preservation",
+      "scope": "both",
+      "status": "PASS"
+    }
+  ],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python docs/research/s4/review/fixtures/prepare_synthetic.py",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m scripts.review.run_multiagent_review pack --manifest docs/research/s4/review/fixtures/manifest_he2dapi.json --out docs/research/s4/review/fixtures/packs/he2dapi --seed 20261208 --direction he2dapi --readers 3 --washout-days 21 --copy-files",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m scripts.review.run_multiagent_review pack --manifest docs/research/s4/review/fixtures/manifest_dapi2he.json --out docs/research/s4/review/fixtures/packs/dapi2he --seed 20261208 --direction dapi2he --readers 3 --washout-days 21 --copy-files",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m scripts.review.run_multiagent_review verify --pack docs/research/s4/review/fixtures/packs/he2dapi",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m scripts.review.run_multiagent_review verify --pack docs/research/s4/review/fixtures/packs/dapi2he",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m scripts.review.run_multiagent_review dry-run --protocol docs/research/s4/review/fixtures/protocol_he2dapi.json --pack docs/research/s4/review/fixtures/packs/he2dapi --out docs/research/s4/review/fixtures/dry_run/he2dapi --max-cases 6",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m scripts.review.run_multiagent_review dry-run --protocol docs/research/s4/review/fixtures/protocol_dapi2he.json --pack docs/research/s4/review/fixtures/packs/dapi2he --out docs/research/s4/review/fixtures/dry_run/dapi2he --max-cases 6",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m pytest tests/test_review_harness.py -q -p no:cacheprovider --basetemp=docs/research/s4/review/fixtures/test_tmp/legacy",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m pytest docs/research/s4/review/fixtures/test_r4_synthetic.py -q -p no:cacheprovider --basetemp=docs/research/s4/review/fixtures/test_tmp/synthetic"
+  ],
+  "dry_run_status": "PASS_BOTH_DIRECTIONS",
+  "dry_runs": {
+    "dapi2he": {
+      "abstentions": 36,
+      "audit_flags": 0,
+      "cases": 6,
+      "human_gate": "PENDING",
+      "placeholder_readers": 3,
+      "pre_reads": 36,
+      "status": "DRY_RUN_COMPLETE"
+    },
+    "he2dapi": {
+      "abstentions": 36,
+      "audit_flags": 0,
+      "cases": 6,
+      "human_gate": "PENDING",
+      "placeholder_readers": 3,
+      "pre_reads": 36,
+      "status": "DRY_RUN_COMPLETE"
+    }
+  },
+  "failed_checks": [
+    "sealed_control_type_preservation:he2dapi",
+    "sealed_control_type_preservation:dapi2he",
+    "short_washout_rejected:both",
+    "verified_score_lock_and_human_only_unblinding:both"
+  ],
+  "human_review_status": "NOT_PERMITTED",
+  "recruitment": {
+    "H1": "PENDING",
+    "note": "R01-R03 are synthetic placeholders, not people or enrolled readers",
+    "readers": 0,
+    "status": "NOT_CONTACTED_NOT_ENROLLED"
+  },
+  "remaining_human_actions": [
+    "Resolve native fail-closed gaps before any non-dry run",
+    "H1 protocol-owner and human-pathologist review/signatures; only humans may set APPROVED",
+    "OSF registration and frozen endpoints/margins/statistics/release rule",
+    "Ethics/DUA/no-PHI/redistribution and compensation determinations",
+    "Human-led reader contact, eligibility/COI, enrollment, training, and scheduling",
+    "Human verification of timestamp washout, score completeness/lock/hash, then human-only key unblinding"
+  ],
+  "rule_sha256": "41db7af8e5c41edcea62f9507f27095c647461592ae51b09a99993df92cf3c28",
+  "scope": {
+    "heavy_inference": false,
+    "ledger_tracker_claims_live_state_git_edits": false,
+    "model_or_checkpoint_load": false,
+    "network_gpu_kaggle": false,
+    "patient_cases": 0,
+    "reader_contact_or_enrollment": false,
+    "real_key_access_or_unblinding": false,
+    "synthetic_only": true,
+    "test945_access": false
+  },
+  "source_changes": [],
+  "task": "S3-043",
+  "tests": {
+    "initial_invocation_note": "Before the final counted runs, missing --basetemp parent caused legacy 7 passed/9 setup errors and synthetic 4 passed/1 failed/15 setup errors; creating that fixture parent fixed setup only. No scientific result was rerun.",
+    "legacy": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 16
+    },
+    "synthetic_contract": {
+      "errors": 0,
+      "failed": 5,
+      "failed_tests": [
+        "test_sealed_key_retains_blank_invalid_ood_control_types[he2dapi]",
+        "test_sealed_key_retains_blank_invalid_ood_control_types[dapi2he]",
+        "test_pack_rejects_short_washout",
+        "test_populated_short_washout_timestamps_fail_closed",
+        "test_analyze_requires_verified_score_lock_and_human_unblind_attestation"
+      ],
+      "passed": 15
+    },
+    "total": {
+      "errors": 0,
+      "failed": 5,
+      "passed": 31
+    }
+  },
+  "verdict": "BLOCKED_FAIL_CLOSED_GAPS"
+}

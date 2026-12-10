@@ -1,0 +1,4399 @@
+{
+  "task": "S3-014",
+  "title": "Forensic error decomposition on M1/M2/M2b/M2c existing artifacts",
+  "generated_utc": "2026-12-02T00:00:00+00:00",
+  "reproducer": {
+    "path": "scripts/research/s2_eval_forensics.py",
+    "sha256": "2296aa8f07bc7e091516f47d0f1f8dd047b69af7bd99f5c25d72316bbd6d3821",
+    "command": "PYTHONPATH=. .venv/bin/python scripts/research/s2_eval_forensics.py"
+  },
+  "output": {
+    "path": "docs/research/s2_diag/eval/error_forensics.json",
+    "sha256_note": "SHA-256 is printed by the reproducer and recorded in ERROR_FORENSICS.md; a file cannot contain its own hash."
+  },
+  "scope": {
+    "gpu": false,
+    "network": false,
+    "kaggle": false,
+    "test945": false,
+    "checkpoint_load": false,
+    "rerun_stardist": false,
+    "artifacts_only": true,
+    "protocol": "registered val1024, StarDist 2D_versatile_fluo, 63 patches, --num 630 --sample-stride 10, Hungarian IoU>=0.5"
+  },
+  "gate_v2": {
+    "rule": "micro_F1 >= 1.25*legacy_registered_F1; density_r >= 0.90; count_error <= 0.30; split <= legacy_registered_split; merge <= legacy_registered_merge; mean_p99 <= 80; no blank regression",
+    "sha256": "15497d67aaf61d6e96f301cb27592eaf9af519fb897cbf087fb9052662ba2702",
+    "computed_thresholds": {
+      "f1": 0.32558310827399956,
+      "split": 0.06395197481358746,
+      "merge": 0.06273756187006314,
+      "gate_v2_sha256": "15497d67aaf61d6e96f301cb27592eaf9af519fb897cbf087fb9052662ba2702"
+    },
+    "legacy_control_metrics": {
+      "n": 63,
+      "gt_total": 48373,
+      "pred_total": 53452,
+      "tp_total": 13261,
+      "fp_total": 40191,
+      "fn_total": 35112,
+      "net_overcount": 5079,
+      "micro_precision": 0.24809174586544938,
+      "micro_recall": 0.2741405329419304,
+      "micro_F1": 0.26046648661919963,
+      "mean_F1": 0.24384238619642726,
+      "mean_location_F1": 0.36603772725707295,
+      "mean_count_error": 0.29508981293601894,
+      "pooled_count_error": 0.2187790709693424,
+      "count_density_pearson": 0.7905199550742749,
+      "mean_split_rate": 0.06395197481358746,
+      "pooled_split_rate": 0.06733094908316622,
+      "split_gt_total": 3257,
+      "mean_merge_rate": 0.06273756187006314,
+      "pooled_merge_rate": 0.0667140612137993,
+      "merge_pred_total": 3566,
+      "mean_pred_p99": 40.77777777777778,
+      "blank_output_rate": 0.0
+    }
+  },
+  "control_matrix": {
+    "required": [
+      "legacy_e200",
+      "f1_e12",
+      "stage25b_e17"
+    ],
+    "complete": true,
+    "rows": [
+      {
+        "arm": "legacy_e200",
+        "label": "legacy e200 (control)",
+        "kind": "control",
+        "micro_F1": 0.26046648661919963,
+        "mean_location_F1": 0.36603772725707295,
+        "mean_count_error": 0.29508981293601894,
+        "count_density_pearson": 0.7905199550742749,
+        "mean_split_rate": 0.06395197481358746,
+        "mean_merge_rate": 0.06273756187006314,
+        "mean_pred_p99": 40.77777777777778,
+        "blank_output_rate": 0.0,
+        "failed_gate_items": [
+          "micro_F1",
+          "density_r"
+        ],
+        "verdict": "DO_NOT_PROMOTE"
+      },
+      {
+        "arm": "f1_e12",
+        "label": "F1 e12 (control)",
+        "kind": "control",
+        "micro_F1": 0.3010597392853793,
+        "mean_location_F1": 0.4379105783429555,
+        "mean_count_error": 0.3164389026635633,
+        "count_density_pearson": 0.8705941778259223,
+        "mean_split_rate": 0.07763208013907018,
+        "mean_merge_rate": 0.08020815196078758,
+        "mean_pred_p99": 39.34920634920635,
+        "blank_output_rate": 0.0,
+        "failed_gate_items": [
+          "micro_F1",
+          "density_r",
+          "count_error",
+          "split",
+          "merge"
+        ],
+        "verdict": "DO_NOT_PROMOTE"
+      },
+      {
+        "arm": "stage25b_e17",
+        "label": "Stage 2.5b e17 (control)",
+        "kind": "control",
+        "micro_F1": 0.18631361893199205,
+        "mean_location_F1": 0.30052583633013497,
+        "mean_count_error": 0.4149886556738001,
+        "count_density_pearson": 0.6113176465792457,
+        "mean_split_rate": 0.07984044111874827,
+        "mean_merge_rate": 0.06953100855863294,
+        "mean_pred_p99": 28.650793650793652,
+        "blank_output_rate": 0.0,
+        "failed_gate_items": [
+          "micro_F1",
+          "density_r",
+          "count_error",
+          "split",
+          "merge"
+        ],
+        "verdict": "DO_NOT_PROMOTE"
+      }
+    ]
+  },
+  "protocol_validation": {
+    "all_ok": true,
+    "checks": [
+      {
+        "arm": "M1_e1",
+        "n_rows": 63,
+        "n_expected": 63,
+        "n_ok": true,
+        "indices_ok": true,
+        "n_groups": 10,
+        "gt_and_source_match_reference": true
+      },
+      {
+        "arm": "M2_e1",
+        "n_rows": 63,
+        "n_expected": 63,
+        "n_ok": true,
+        "indices_ok": true,
+        "n_groups": 10,
+        "gt_and_source_match_reference": true
+      },
+      {
+        "arm": "M2b_e6",
+        "n_rows": 63,
+        "n_expected": 63,
+        "n_ok": true,
+        "indices_ok": true,
+        "n_groups": 10,
+        "gt_and_source_match_reference": true
+      },
+      {
+        "arm": "M2c_e4",
+        "n_rows": 63,
+        "n_expected": 63,
+        "n_ok": true,
+        "indices_ok": true,
+        "n_groups": 10,
+        "gt_and_source_match_reference": true
+      },
+      {
+        "arm": "legacy_e200",
+        "n_rows": 63,
+        "n_expected": 63,
+        "n_ok": true,
+        "indices_ok": true,
+        "n_groups": 10,
+        "gt_and_source_match_reference": true
+      },
+      {
+        "arm": "f1_e12",
+        "n_rows": 63,
+        "n_expected": 63,
+        "n_ok": true,
+        "indices_ok": true,
+        "n_groups": 10,
+        "gt_and_source_match_reference": true
+      },
+      {
+        "arm": "stage25b_e17",
+        "n_rows": 63,
+        "n_expected": 63,
+        "n_ok": true,
+        "indices_ok": true,
+        "n_groups": 10,
+        "gt_and_source_match_reference": true
+      }
+    ],
+    "recompute_vs_stored": {
+      "M1_e1": {
+        "max_abs_diff_vs_stored": 3.3306690738754696e-16,
+        "diffs": {
+          "micro_F1": 0.0,
+          "mean_count_error": 0.0,
+          "count_density_pearson": 3.3306690738754696e-16,
+          "mean_split_rate": 0.0,
+          "mean_merge_rate": 0.0,
+          "mean_pred_p99": 0.0
+        }
+      },
+      "M2_e1": {
+        "max_abs_diff_vs_stored": 4.440892098500626e-16,
+        "diffs": {
+          "micro_F1": 5.551115123125783e-17,
+          "mean_count_error": 0.0,
+          "count_density_pearson": 4.440892098500626e-16,
+          "mean_split_rate": 0.0,
+          "mean_merge_rate": 0.0,
+          "mean_pred_p99": 0.0
+        }
+      },
+      "M2b_e6": {
+        "max_abs_diff_vs_stored": 6.661338147750939e-16,
+        "diffs": {
+          "micro_F1": 5.551115123125783e-17,
+          "mean_count_error": 0.0,
+          "count_density_pearson": 6.661338147750939e-16,
+          "mean_split_rate": 0.0,
+          "mean_merge_rate": 0.0,
+          "mean_pred_p99": 0.0
+        }
+      },
+      "M2c_e4": {
+        "max_abs_diff_vs_stored": 9.992007221626409e-16,
+        "diffs": {
+          "micro_F1": 5.551115123125783e-17,
+          "mean_count_error": 0.0,
+          "count_density_pearson": 9.992007221626409e-16,
+          "mean_split_rate": 0.0,
+          "mean_merge_rate": 0.0,
+          "mean_pred_p99": 0.0
+        }
+      },
+      "legacy_e200": {
+        "max_abs_diff_vs_stored": 5.551115123125783e-17,
+        "diffs": {
+          "micro_F1": 5.551115123125783e-17,
+          "mean_count_error": 0.0,
+          "count_density_pearson": 0.0,
+          "mean_split_rate": 0.0,
+          "mean_merge_rate": 0.0,
+          "mean_pred_p99": 0.0
+        }
+      },
+      "f1_e12": {
+        "max_abs_diff_vs_stored": 3.3306690738754696e-16,
+        "diffs": {
+          "micro_F1": 0.0,
+          "mean_count_error": 0.0,
+          "count_density_pearson": 3.3306690738754696e-16,
+          "mean_split_rate": 0.0,
+          "mean_merge_rate": 0.0,
+          "mean_pred_p99": 0.0
+        }
+      },
+      "stage25b_e17": {
+        "max_abs_diff_vs_stored": 1.1102230246251565e-16,
+        "diffs": {
+          "micro_F1": 2.7755575615628914e-17,
+          "mean_count_error": 0.0,
+          "count_density_pearson": 1.1102230246251565e-16,
+          "mean_split_rate": 0.0,
+          "mean_merge_rate": 0.0,
+          "mean_pred_p99": 0.0
+        }
+      }
+    }
+  },
+  "input_artifacts": [
+    {
+      "path": "docs/research/m1/sp1_e1_object_val1024_per_image.jsonl",
+      "role": "per-image rows: M1_e1",
+      "exists": true,
+      "sha256": "a1f4f60576d39a3d3c789a102c572118e77338e6f4b0bcffffcf82e234d46e6c",
+      "bytes": 72238
+    },
+    {
+      "path": "docs/research/m1/sp1_e1_object_val1024.json",
+      "role": "stored aggregate: M1_e1",
+      "exists": true,
+      "sha256": "aa4d95519f7885b89027849b4572d05e90e1b0ea986185e7fc4415d6d919d104",
+      "bytes": 13278
+    },
+    {
+      "path": "docs/research/m2/m2_e1_fullprior_val1024_per_image.jsonl",
+      "role": "per-image rows: M2_e1",
+      "exists": true,
+      "sha256": "30093385e12fbf91134c33020ef396a02e223dd78629f8e38f804482824d99b2",
+      "bytes": 72078
+    },
+    {
+      "path": "docs/research/m2/m2_e1_fullprior_val1024.json",
+      "role": "stored aggregate: M2_e1",
+      "exists": true,
+      "sha256": "05182b0c05b829d27357a70ccf8d439c5b638c87bfba876f4246eda71e70e164",
+      "bytes": 13270
+    },
+    {
+      "path": "docs/research/m2b/m2b_e6_fullprior_val1024_per_image.jsonl",
+      "role": "per-image rows: M2b_e6",
+      "exists": true,
+      "sha256": "045ebde7aa05376d7b0a1c8d05ae42dea8eafbfb6ecb8e1500e8d0dc68fdb1a5",
+      "bytes": 72288
+    },
+    {
+      "path": "docs/research/m2b/m2b_e6_fullprior_val1024.json",
+      "role": "stored aggregate: M2b_e6",
+      "exists": true,
+      "sha256": "c47611c08cf73bfde762bce04a0457f6cbb0ab03ac2c319b6354fb03a744dfc0",
+      "bytes": 13299
+    },
+    {
+      "path": "docs/research/m2c/m2c_e4_fullprior_val1024_per_image.jsonl",
+      "role": "per-image rows: M2c_e4",
+      "exists": true,
+      "sha256": "4f2bb5e1445a6081aed95897dd207c8f2d7d9b0b93e8a677e7c4b8011eca1797",
+      "bytes": 72249
+    },
+    {
+      "path": "docs/research/m2c/m2c_e4_fullprior_val1024.json",
+      "role": "stored aggregate: M2c_e4",
+      "exists": true,
+      "sha256": "afa7485a2413e25e5296da828641508683e0f1bf6b2ef0e74c1e78acfa511d97",
+      "bytes": 13342
+    },
+    {
+      "path": "docs/research/control_matrix/legacy_e200_registered_val1024_stardist_per_image.jsonl",
+      "role": "per-image rows: legacy_e200",
+      "exists": true,
+      "sha256": "580fd74be361d50c785eceedb749eba296f492defd96841787e0c070bc2afa6c",
+      "bytes": 72284
+    },
+    {
+      "path": "docs/research/control_matrix/legacy_e200_registered_val1024_stardist.json",
+      "role": "stored aggregate: legacy_e200",
+      "exists": true,
+      "sha256": "a5b815cd8e02adcd269141c40254c2a70aeab00b11fe0edcf520d900147fe93a",
+      "bytes": 13334
+    },
+    {
+      "path": "docs/research/control_matrix/f1_e12_registered_val1024_stardist_per_image.jsonl",
+      "role": "per-image rows: f1_e12",
+      "exists": true,
+      "sha256": "1c0641ce5f920bad0fe244f9573cda635a74bcda4ddd479d63cf189639d1ecb3",
+      "bytes": 72301
+    },
+    {
+      "path": "docs/research/control_matrix/f1_e12_registered_val1024_stardist.json",
+      "role": "stored aggregate: f1_e12",
+      "exists": true,
+      "sha256": "a5e6a4b560ce0c8b7038b8a4a086c65c461d77d59b59feef312bb5304bde16c4",
+      "bytes": 13209
+    },
+    {
+      "path": "docs/research/control_matrix/stage25b_e17_registered_val1024_stardist_per_image.jsonl",
+      "role": "per-image rows: stage25b_e17",
+      "exists": true,
+      "sha256": "a171fcb9960822b83df69971db46db691f1ab45c0bba3cedfbd6210b5b799e80",
+      "bytes": 72336
+    },
+    {
+      "path": "docs/research/control_matrix/stage25b_e17_registered_val1024_stardist.json",
+      "role": "stored aggregate: stage25b_e17",
+      "exists": true,
+      "sha256": "63a038b1327388c3678c9f86198fe43872d2e39f4ae9990b744e6ab6116efdda",
+      "bytes": 13325
+    },
+    {
+      "path": "docs/research/m2/threshold_diagnosis.json",
+      "role": "operating-point sweep",
+      "exists": true,
+      "sha256": "145c11ae2b4075073dc6963b9bfc6dc1fc61d06a3ea406d82a8da70a7fbabe29",
+      "bytes": 2981
+    },
+    {
+      "path": "docs/research/m2/threshold_nms_diagnosis.json",
+      "role": "operating-point sweep",
+      "exists": true,
+      "sha256": "2fc747d9c6cf748378eb52851bee651a3f6a8615f1219c687241be3a89c26fde",
+      "bytes": 2140
+    },
+    {
+      "path": "docs/research/control_matrix/SUMMARY.txt",
+      "role": "protocol/control-matrix reference",
+      "exists": true,
+      "sha256": "f473dd0340b3514b7e790724a32e176c00d137b09aed9c19d03a57fb73e9a658",
+      "bytes": 883
+    },
+    {
+      "path": "docs/research/control_matrix/gate_v2.txt",
+      "role": "protocol/control-matrix reference",
+      "exists": true,
+      "sha256": "a51cb0232a11f9c9e7815b348071bcf7c98f52ff46d7700f07d3d13592fe7e7f",
+      "bytes": 299
+    },
+    {
+      "path": "docs/research/control_matrix/gate_v2.sha256",
+      "role": "protocol/control-matrix reference",
+      "exists": true,
+      "sha256": "d1221a0c19d70105dfc7d8235cc02830e5049e975257c30e6f7812ed39de8694",
+      "bytes": 65
+    },
+    {
+      "path": "docs/research/m1/CORRECTION_FULLPRIOR.md",
+      "role": "invalid-M1 exclusion rule",
+      "exists": true,
+      "sha256": "f43b525f0a7c58404255d34ec2223689536cca3b47b5a7e9748199d672a00ac6",
+      "bytes": 923
+    },
+    {
+      "path": "docs/research/m1/sp1_e1_fullprior_object_val1024.json",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "b93ab8b5f130d9a01336a2fdf8edba1b55534fe3b107eda01223d882bcab563a",
+      "bytes": 13293
+    },
+    {
+      "path": "docs/research/m1/sp1_e1_fullprior_object_val1024_per_image.jsonl",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "59dc81505062436cd2f7353e04646e05964e26e842e451657699470cdfe8ee4d",
+      "bytes": 72356
+    },
+    {
+      "path": "docs/research/m1/sp1_e2_fullprior_object_val1024.json",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "4d3e9c581d35be3b067ed19bac30364c9d70a04124f19957246478044d445db2",
+      "bytes": 13354
+    },
+    {
+      "path": "docs/research/m1/sp1_e2_fullprior_object_val1024_per_image.jsonl",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "df568226bf793c8ed943ae91bf4cb40ba62e539be5fc6a5d8db1141d329dde56",
+      "bytes": 72335
+    },
+    {
+      "path": "docs/research/m1/sp1_e3_fullprior_object_val1024.json",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "e3027419dcad0f7b570f9033b555c921698252a022a3d1f0c051cc1a28cd8aec",
+      "bytes": 13282
+    },
+    {
+      "path": "docs/research/m1/sp1_e3_fullprior_object_val1024_per_image.jsonl",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "7de991c01dffe4aeff18f0ff3e8828cd1a1be177625c793245f336f8c3eed5eb",
+      "bytes": 72279
+    },
+    {
+      "path": "docs/research/m1/sp1_e4_fullprior_object_val1024.json",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "a184673c02e3aa0527253f38e90fe96723687ef97500cce336a8fb4b27dec8c6",
+      "bytes": 13329
+    },
+    {
+      "path": "docs/research/m1/sp1_e4_fullprior_object_val1024_per_image.jsonl",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "f3dbf4c0fcb54ff8a7ade5266e7729fc8e89831f2675fde68a9f9005884c95cc",
+      "bytes": 72253
+    },
+    {
+      "path": "docs/research/m1/sp1_e5_fullprior_object_val1024.json",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "251dc7af5404354fe8eb3fd64a9de43c4f5c762915eee825db66924bb3c11bea",
+      "bytes": 13298
+    },
+    {
+      "path": "docs/research/m1/sp1_e5_fullprior_object_val1024_per_image.jsonl",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "bd84354f79510c0072f37762cbd32ae96c8903d95c504c012d33e5809953932a",
+      "bytes": 72385
+    },
+    {
+      "path": "docs/research/m1/sp1_e14_fullprior_object_val1024.json",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "70a75a0a736b3cbbb9bc34c5e91ff2b888907b2ffeb45ef5f50675ec723f4ad3",
+      "bytes": 13378
+    },
+    {
+      "path": "docs/research/m1/sp1_e14_fullprior_object_val1024_per_image.jsonl",
+      "role": "EXCLUDED invalid M1 full-prior artifact",
+      "exists": true,
+      "sha256": "04826ac22c993d362661fd00704926e0313a3e9558afcaef48eea6b61bc0de19",
+      "bytes": 72356
+    }
+  ],
+  "arms": {
+    "M1_e1": {
+      "label": "M1 e1 (center-prior registered val1024)",
+      "kind": "experimental",
+      "input_jsonl": "docs/research/m1/sp1_e1_object_val1024_per_image.jsonl",
+      "note": "Valid M1 e1 uses the center-padded 512 prior; full-prior M1 files are invalid per CORRECTION_FULLPRIOR.md.",
+      "metrics": {
+        "n": 63,
+        "gt_total": 48373,
+        "pred_total": 61337,
+        "tp_total": 16946,
+        "fp_total": 44391,
+        "fn_total": 31427,
+        "net_overcount": 12964,
+        "micro_precision": 0.27627696170337646,
+        "micro_recall": 0.35031939304984183,
+        "micro_F1": 0.30892352565855435,
+        "mean_F1": 0.2925155296845346,
+        "mean_location_F1": 0.42536415758139096,
+        "mean_count_error": 0.4340455227053466,
+        "pooled_count_error": 0.2973559630372315,
+        "count_density_pearson": 0.7864855036285662,
+        "mean_split_rate": 0.07298773944599732,
+        "pooled_split_rate": 0.07487648068137184,
+        "split_gt_total": 3622,
+        "mean_merge_rate": 0.06251505825248532,
+        "pooled_merge_rate": 0.06615908831537246,
+        "merge_pred_total": 4058,
+        "mean_pred_p99": 36.55555555555556,
+        "blank_output_rate": 0.0
+      },
+      "bootstrap": {
+        "micro_F1": {
+          "ci_low": 0.2786764656037577,
+          "ci_high": 0.33620830961694037,
+          "boot_mean": 0.30892277488494685,
+          "boot_sd": 0.014925507783239535
+        },
+        "mean_location_F1": {
+          "ci_low": 0.38378068902827506,
+          "ci_high": 0.464816151113944,
+          "boot_mean": 0.4261189971590578,
+          "boot_sd": 0.021274102760249478
+        },
+        "mean_count_error": {
+          "ci_low": 0.2728868349193325,
+          "ci_high": 0.6113885833359045,
+          "boot_mean": 0.43420388229742424,
+          "boot_sd": 0.08786952561369409
+        },
+        "count_density_pearson": {
+          "ci_low": 0.5128797414322297,
+          "ci_high": 0.8913068650274851,
+          "boot_mean": 0.769555304588671,
+          "boot_sd": 0.09627713436737054
+        },
+        "mean_split_rate": {
+          "ci_low": 0.06741878337710577,
+          "ci_high": 0.0788309470799557,
+          "boot_mean": 0.07305915635152067,
+          "boot_sd": 0.0029205503110618517
+        },
+        "mean_merge_rate": {
+          "ci_low": 0.05178857890705532,
+          "ci_high": 0.07534164783274971,
+          "boot_mean": 0.06253117137759036,
+          "boot_sd": 0.006019494889668163
+        },
+        "mean_pred_p99": {
+          "ci_low": 35.49230769230769,
+          "ci_high": 37.59693420378904,
+          "boot_mean": 36.562174072339594,
+          "boot_sd": 0.548833466560829
+        },
+        "method": {
+          "resamples": 2000,
+          "clusters": "source-prefix group_id (10 clusters)",
+          "seed": 20261202,
+          "interval": "percentile 2.5/97.5"
+        }
+      },
+      "fp_fn_composition": {
+        "identity": "FP - FN = pred_count - GT_count (exact under one-to-one matching)",
+        "fp_total": 44391,
+        "fn_total": 31427,
+        "net_overcount_fp_minus_fn": 12964,
+        "net_overcount_share_of_fp": 0.29204117951837083,
+        "fn_mirror_share_of_fp": 0.7079588204816292,
+        "split_gt_total": 3622,
+        "split_lower_bound_share_of_fp": 0.08159311572165528,
+        "merge_pred_total": 4058,
+        "merge_lower_bound_share_of_fn": 0.1291246380500843,
+        "whole_extra_upper_bound_share_of_fp": 0.29204117951837083,
+        "object_area_fields_available": false,
+        "object_level_share_identifiable": false,
+        "answer": "Not a whole-nucleus-vs-fragment dichotomy. FP-FN=net overcount is only 12.6-33.5% of FP, so most FP are the count counterpart of FN (localization/matching failures), not extra nuclei. Split-attributable FP is at least split_gt (7.8-8.7% of FP); exact split-vs-whole and object-size composition are UNKNOWN because no per-object area/lineage fields exist.",
+        "required_evaluator_fields": [
+          "gt_object_id",
+          "pred_object_id",
+          "gt_area_px",
+          "pred_area_px",
+          "match_status (TP/FP/FN)",
+          "n_significant_preds_per_gt",
+          "n_significant_gts_per_pred",
+          "best_iou",
+          "matched_gt_id",
+          "matched_pred_id"
+        ]
+      },
+      "density_bins": [
+        {
+          "bin": "<400",
+          "gt_lo": 0,
+          "gt_hi": 399,
+          "n": 10,
+          "gt_min": 56,
+          "gt_max": 360,
+          "micro_F1": 0.218942849476791,
+          "mean_count_error": 1.1758731063390608,
+          "mean_split_rate": 0.06345104251825204,
+          "mean_merge_rate": 0.024988598794217384,
+          "share_of_gt": 0.048291402228515905,
+          "share_of_abs_count_error": 0.19591212458286986,
+          "share_of_split_gt": 0.04307012700165654,
+          "share_of_merge_pred": 0.029078363725973385,
+          "share_of_fp": 0.09691153612218693,
+          "share_of_fn": 0.04836605466636968
+        },
+        {
+          "bin": "400-599",
+          "gt_lo": 400,
+          "gt_hi": 599,
+          "n": 7,
+          "gt_min": 417,
+          "gt_max": 599,
+          "micro_F1": 0.27014894919404203,
+          "mean_count_error": 0.6424457642337159,
+          "mean_split_rate": 0.0851352529473877,
+          "mean_merge_rate": 0.04610110311050429,
+          "share_of_gt": 0.07655096851549419,
+          "share_of_abs_count_error": 0.16657397107897665,
+          "share_of_split_gt": 0.08724461623412479,
+          "share_of_merge_pred": 0.0645638245441104,
+          "share_of_fp": 0.10756684913608615,
+          "share_of_fn": 0.07569923950742992
+        },
+        {
+          "bin": "600-799",
+          "gt_lo": 600,
+          "gt_hi": 799,
+          "n": 10,
+          "gt_min": 605,
+          "gt_max": 799,
+          "micro_F1": 0.28697413895840784,
+          "mean_count_error": 0.3740119070226209,
+          "mean_split_rate": 0.06691113504615331,
+          "mean_merge_rate": 0.05327884607006478,
+          "share_of_gt": 0.1508279412068716,
+          "share_of_abs_count_error": 0.18200778642936596,
+          "share_of_split_gt": 0.13335173937051353,
+          "share_of_merge_pred": 0.11680630852636767,
+          "share_of_fp": 0.15944673469847492,
+          "share_of_fn": 0.15553504947974672
+        },
+        {
+          "bin": "800-999",
+          "gt_lo": 800,
+          "gt_hi": 999,
+          "n": 24,
+          "gt_min": 803,
+          "gt_max": 998,
+          "micro_F1": 0.3143258666212418,
+          "mean_count_error": 0.2613706099245178,
+          "mean_split_rate": 0.07252956571993327,
+          "mean_merge_rate": 0.06998113753607753,
+          "share_of_gt": 0.4330101502904513,
+          "share_of_abs_count_error": 0.3733314794215795,
+          "share_of_split_gt": 0.41827719491993376,
+          "share_of_merge_pred": 0.4406111384918679,
+          "share_of_fp": 0.41983735441868847,
+          "share_of_fn": 0.4316352181245426
+        },
+        {
+          "bin": ">=1000",
+          "gt_lo": 1000,
+          "gt_hi": null,
+          "n": 12,
+          "gt_min": 1015,
+          "gt_max": 1471,
+          "micro_F1": 0.34951929775672286,
+          "mean_count_error": 0.08966690074963078,
+          "mean_split_rate": 0.07982912179530542,
+          "mean_merge_rate": 0.0961265998853636,
+          "share_of_gt": 0.29131953775866704,
+          "share_of_abs_count_error": 0.082174638487208,
+          "share_of_split_gt": 0.3180563224737714,
+          "share_of_merge_pred": 0.3489403647116806,
+          "share_of_fp": 0.21623752562456353,
+          "share_of_fn": 0.2887644382219111
+        }
+      ],
+      "per_source": [
+        {
+          "group_id": "[12146,53552]",
+          "n": 7,
+          "gt_total": 3323,
+          "tp": 916,
+          "fp": 4358,
+          "fn": 2407,
+          "micro_F1": 0.21309759218331975,
+          "mean_location_F1": 0.44247350048612555,
+          "mean_count_error": 0.612708866120034,
+          "mean_split_rate": 0.07542165470071385,
+          "mean_merge_rate": 0.046867446288240674,
+          "share_of_fp_plus_fn": 0.08922683267825582
+        },
+        {
+          "group_id": "[15379,50610]",
+          "n": 6,
+          "gt_total": 2817,
+          "tp": 943,
+          "fp": 2456,
+          "fn": 1874,
+          "micro_F1": 0.3034105534105534,
+          "mean_location_F1": 0.3673295239849003,
+          "mean_count_error": 0.5072168026621584,
+          "mean_split_rate": 0.06310962535002526,
+          "mean_merge_rate": 0.045269938640092273,
+          "share_of_fp_plus_fn": 0.057110448706112
+        },
+        {
+          "group_id": "[15407,49420]",
+          "n": 6,
+          "gt_total": 4317,
+          "tp": 1516,
+          "fp": 4793,
+          "fn": 2801,
+          "micro_F1": 0.28533785055524186,
+          "mean_location_F1": 0.39290554131122385,
+          "mean_count_error": 0.5498730635741799,
+          "mean_split_rate": 0.06354886144755233,
+          "mean_merge_rate": 0.04434586078808422,
+          "share_of_fp_plus_fn": 0.10016091165686249
+        },
+        {
+          "group_id": "[16374,46927]",
+          "n": 7,
+          "gt_total": 8522,
+          "tp": 3103,
+          "fp": 5946,
+          "fn": 5419,
+          "micro_F1": 0.353195606396904,
+          "mean_location_F1": 0.4629892716422475,
+          "mean_count_error": 0.0971875237377041,
+          "mean_split_rate": 0.08832422874909253,
+          "mean_merge_rate": 0.09858412865201885,
+          "share_of_fp_plus_fn": 0.14989844100345565
+        },
+        {
+          "group_id": "[16589,45753]",
+          "n": 6,
+          "gt_total": 4373,
+          "tp": 1904,
+          "fp": 4109,
+          "fn": 2469,
+          "micro_F1": 0.3666474099749663,
+          "mean_location_F1": 0.49605308740990256,
+          "mean_count_error": 0.7381970308638944,
+          "mean_split_rate": 0.07400587133825239,
+          "mean_merge_rate": 0.06058480368591455,
+          "share_of_fp_plus_fn": 0.08676039990503574
+        },
+        {
+          "group_id": "[16770,48227]",
+          "n": 6,
+          "gt_total": 3903,
+          "tp": 1574,
+          "fp": 4864,
+          "fn": 2329,
+          "micro_F1": 0.30441930180833576,
+          "mean_location_F1": 0.4493643265204199,
+          "mean_count_error": 0.9561642646065259,
+          "mean_split_rate": 0.07136671459195155,
+          "mean_merge_rate": 0.04647139022753676,
+          "share_of_fp_plus_fn": 0.09487193014851354
+        },
+        {
+          "group_id": "[17118,50662]",
+          "n": 7,
+          "gt_total": 5801,
+          "tp": 1368,
+          "fp": 4587,
+          "fn": 4433,
+          "micro_F1": 0.23273222184416467,
+          "mean_location_F1": 0.30005685713607594,
+          "mean_count_error": 0.10495300052417368,
+          "mean_split_rate": 0.05863116921327834,
+          "mean_merge_rate": 0.07199173142827446,
+          "share_of_fp_plus_fn": 0.11896911023767442
+        },
+        {
+          "group_id": "[17177,49472]",
+          "n": 6,
+          "gt_total": 5411,
+          "tp": 2118,
+          "fp": 5325,
+          "fn": 3293,
+          "micro_F1": 0.32954722265442665,
+          "mean_location_F1": 0.5382257443085816,
+          "mean_count_error": 0.3907760464390267,
+          "mean_split_rate": 0.07437934437140654,
+          "mean_merge_rate": 0.05756559949398724,
+          "share_of_fp_plus_fn": 0.11366693924925479
+        },
+        {
+          "group_id": "[17681,52463]",
+          "n": 6,
+          "gt_total": 5776,
+          "tp": 1934,
+          "fp": 4016,
+          "fn": 3842,
+          "micro_F1": 0.329865256694525,
+          "mean_location_F1": 0.36504041982538515,
+          "mean_count_error": 0.09292289823777415,
+          "mean_split_rate": 0.07544541717848448,
+          "mean_merge_rate": 0.09148368181876515,
+          "share_of_fp_plus_fn": 0.10364293439552613
+        },
+        {
+          "group_id": "[17780,53623]",
+          "n": 6,
+          "gt_total": 4130,
+          "tp": 1570,
+          "fp": 3937,
+          "fn": 2560,
+          "micro_F1": 0.32582753969077516,
+          "mean_location_F1": 0.4509654437690007,
+          "mean_count_error": 0.37167025991034813,
+          "mean_split_rate": 0.08507553513170046,
+          "mean_merge_rate": 0.05700297956675938,
+          "share_of_fp_plus_fn": 0.08569205201930939
+        }
+      ],
+      "split_merge_coupling": {
+        "pearson_split_rate_merge_rate": 0.34203746363056586,
+        "pearson_perm_p": 0.005497251374312844,
+        "spearman_split_rate_merge_rate": 0.2299347158218126,
+        "spearman_perm_p": 0.07446276861569215,
+        "partial_pearson_given_gt_count": 0.18003138623929313,
+        "pearson_split_gt_merge_pred_counts": 0.939530558280323,
+        "pearson_fp_fn": 0.5401768949003813,
+        "images_both_fail": 26,
+        "images_split_only_fail": 19,
+        "images_merge_only_fail": 6,
+        "images_neither_fail": 12,
+        "mean_merge_rate_when_split_fails": 0.06781873400315717,
+        "mean_merge_rate_when_split_passes": 0.04925586887580565,
+        "mean_split_rate_when_merge_fails": 0.07606328359449695,
+        "mean_split_rate_when_merge_passes": 0.0698129841959332,
+        "any_image_where_fixing_split_fixes_merge": false,
+        "answer": "Split and merge rates positively covary across images (Pearson 0.34-0.52; partial r given GT count 0.11-0.37), and merge is strongly density-driven (r with GT count ~0.80). They co-fail in 25-29/63 images, but 6-10 images per arm fail merge while split passes, so split is not a necessary cause of merge failure. Object-level lineage is UNKNOWN; no image-level evidence supports 'fix split -> fix merge'."
+      },
+      "gate": {
+        "items": {
+          "micro_F1": {
+            "value": 0.30892352565855435,
+            "target": 0.32558310827399956,
+            "op": ">=",
+            "pass": false
+          },
+          "density_r": {
+            "value": 0.7864855036285662,
+            "target": 0.9,
+            "op": ">=",
+            "pass": false
+          },
+          "count_error": {
+            "value": 0.4340455227053466,
+            "target": 0.3,
+            "op": "<=",
+            "pass": false
+          },
+          "split": {
+            "value": 0.07298773944599732,
+            "target": 0.06395197481358746,
+            "op": "<=",
+            "pass": false
+          },
+          "merge": {
+            "value": 0.06251505825248532,
+            "target": 0.06273756187006314,
+            "op": "<=",
+            "pass": true
+          },
+          "mean_p99": {
+            "value": 36.55555555555556,
+            "target": 80.0,
+            "op": "<=",
+            "pass": true
+          },
+          "blank": {
+            "value": 0.0,
+            "target": 0.0,
+            "op": "==",
+            "pass": true
+          }
+        },
+        "failed_items": [
+          "micro_F1",
+          "density_r",
+          "count_error",
+          "split"
+        ],
+        "verdict": "DO_NOT_PROMOTE"
+      }
+    },
+    "M2_e1": {
+      "label": "M2-CAL e1 (full-field prior)",
+      "kind": "experimental",
+      "input_jsonl": "docs/research/m2/m2_e1_fullprior_val1024_per_image.jsonl",
+      "note": "Best F1 epoch of M2-CAL; full-field 1024 prior.",
+      "metrics": {
+        "n": 63,
+        "gt_total": 48373,
+        "pred_total": 60921,
+        "tp_total": 19604,
+        "fp_total": 41317,
+        "fn_total": 28769,
+        "net_overcount": 12548,
+        "micro_precision": 0.32179379852595985,
+        "micro_recall": 0.40526740123622684,
+        "micro_F1": 0.3587388145735356,
+        "mean_F1": 0.342774481086274,
+        "mean_location_F1": 0.5176174513986599,
+        "mean_count_error": 0.36947199468479625,
+        "pooled_count_error": 0.2596489777355136,
+        "count_density_pearson": 0.9160839524048976,
+        "mean_split_rate": 0.07144091187796725,
+        "pooled_split_rate": 0.07460773572033987,
+        "split_gt_total": 3609,
+        "mean_merge_rate": 0.06653063515049472,
+        "pooled_merge_rate": 0.07119055826398123,
+        "merge_pred_total": 4337,
+        "mean_pred_p99": 47.63492063492063,
+        "blank_output_rate": 0.0
+      },
+      "bootstrap": {
+        "micro_F1": {
+          "ci_low": 0.3285410541650337,
+          "ci_high": 0.3836101473131884,
+          "boot_mean": 0.3591225802867293,
+          "boot_sd": 0.014059420134929265
+        },
+        "mean_location_F1": {
+          "ci_low": 0.494139268876238,
+          "ci_high": 0.5423146315092308,
+          "boot_mean": 0.5180788356630985,
+          "boot_sd": 0.01265090251115011
+        },
+        "mean_count_error": {
+          "ci_low": 0.22951449677267333,
+          "ci_high": 0.5199220897783327,
+          "boot_mean": 0.36847796368880836,
+          "boot_sd": 0.07399027421444108
+        },
+        "count_density_pearson": {
+          "ci_low": 0.8049795520489925,
+          "ci_high": 0.9665172059410514,
+          "boot_mean": 0.9097147929287432,
+          "boot_sd": 0.040962108445108864
+        },
+        "mean_split_rate": {
+          "ci_low": 0.06540621764623077,
+          "ci_high": 0.07755902647547573,
+          "boot_mean": 0.0713403041743974,
+          "boot_sd": 0.003110854267627116
+        },
+        "mean_merge_rate": {
+          "ci_low": 0.05542266587411464,
+          "ci_high": 0.07893950673896981,
+          "boot_mean": 0.0665819014302217,
+          "boot_sd": 0.005815962720494358
+        },
+        "mean_pred_p99": {
+          "ci_low": 46.515625,
+          "ci_high": 48.73104538690475,
+          "boot_mean": 47.63760633905401,
+          "boot_sd": 0.5838987885672937
+        },
+        "method": {
+          "resamples": 2000,
+          "clusters": "source-prefix group_id (10 clusters)",
+          "seed": 20261202,
+          "interval": "percentile 2.5/97.5"
+        }
+      },
+      "fp_fn_composition": {
+        "identity": "FP - FN = pred_count - GT_count (exact under one-to-one matching)",
+        "fp_total": 41317,
+        "fn_total": 28769,
+        "net_overcount_fp_minus_fn": 12548,
+        "net_overcount_share_of_fp": 0.3037006559043493,
+        "fn_mirror_share_of_fp": 0.6962993440956508,
+        "split_gt_total": 3609,
+        "split_lower_bound_share_of_fp": 0.08734903308565481,
+        "merge_pred_total": 4337,
+        "merge_lower_bound_share_of_fn": 0.15075254614341826,
+        "whole_extra_upper_bound_share_of_fp": 0.3037006559043493,
+        "object_area_fields_available": false,
+        "object_level_share_identifiable": false,
+        "answer": "Not a whole-nucleus-vs-fragment dichotomy. FP-FN=net overcount is only 12.6-33.5% of FP, so most FP are the count counterpart of FN (localization/matching failures), not extra nuclei. Split-attributable FP is at least split_gt (7.8-8.7% of FP); exact split-vs-whole and object-size composition are UNKNOWN because no per-object area/lineage fields exist.",
+        "required_evaluator_fields": [
+          "gt_object_id",
+          "pred_object_id",
+          "gt_area_px",
+          "pred_area_px",
+          "match_status (TP/FP/FN)",
+          "n_significant_preds_per_gt",
+          "n_significant_gts_per_pred",
+          "best_iou",
+          "matched_gt_id",
+          "matched_pred_id"
+        ]
+      },
+      "density_bins": [
+        {
+          "bin": "<400",
+          "gt_lo": 0,
+          "gt_hi": 399,
+          "n": 10,
+          "gt_min": 56,
+          "gt_max": 360,
+          "micro_F1": 0.24940250246028398,
+          "mean_count_error": 1.0181973639694857,
+          "mean_split_rate": 0.0596552323604687,
+          "mean_merge_rate": 0.029469477809961765,
+          "share_of_gt": 0.048291402228515905,
+          "share_of_abs_count_error": 0.19530254777070064,
+          "share_of_split_gt": 0.04045441950678858,
+          "share_of_merge_pred": 0.02467143186534471,
+          "share_of_fp": 0.09415010770385071,
+          "share_of_fn": 0.05036671417150405
+        },
+        {
+          "bin": "400-599",
+          "gt_lo": 400,
+          "gt_hi": 599,
+          "n": 7,
+          "gt_min": 417,
+          "gt_max": 599,
+          "micro_F1": 0.326111487248928,
+          "mean_count_error": 0.3919551621463276,
+          "mean_split_rate": 0.06687311032540048,
+          "mean_merge_rate": 0.051516456775332994,
+          "share_of_gt": 0.07655096851549419,
+          "share_of_abs_count_error": 0.1159235668789809,
+          "share_of_split_gt": 0.06788584095317263,
+          "share_of_merge_pred": 0.05833525478441319,
+          "share_of_fp": 0.08989035990028317,
+          "share_of_fn": 0.0784872605929994
+        },
+        {
+          "bin": "600-799",
+          "gt_lo": 600,
+          "gt_hi": 799,
+          "n": 10,
+          "gt_min": 605,
+          "gt_max": 799,
+          "micro_F1": 0.34861961418505255,
+          "mean_count_error": 0.37978014991459635,
+          "mean_split_rate": 0.07246602498177909,
+          "mean_merge_rate": 0.05541530444471472,
+          "share_of_gt": 0.1508279412068716,
+          "share_of_abs_count_error": 0.21671974522292994,
+          "share_of_split_gt": 0.14630091438071488,
+          "share_of_merge_pred": 0.12750749365921143,
+          "share_of_fp": 0.16942178764189075,
+          "share_of_fn": 0.14870172755396432
+        },
+        {
+          "bin": "800-999",
+          "gt_lo": 800,
+          "gt_hi": 999,
+          "n": 24,
+          "gt_min": 803,
+          "gt_max": 998,
+          "micro_F1": 0.3663156088457991,
+          "mean_count_error": 0.22987345270545237,
+          "mean_split_rate": 0.07168073853866237,
+          "mean_merge_rate": 0.07504212939165135,
+          "share_of_gt": 0.4330101502904513,
+          "share_of_abs_count_error": 0.37651273885350317,
+          "share_of_split_gt": 0.41618176780271543,
+          "share_of_merge_pred": 0.44062716163246485,
+          "share_of_fp": 0.4147445361473486,
+          "share_of_fn": 0.43126281761618407
+        },
+        {
+          "bin": ">=1000",
+          "gt_lo": 1000,
+          "gt_hi": null,
+          "n": 12,
+          "gt_min": 1015,
+          "gt_max": 1471,
+          "micro_F1": 0.38898720392050096,
+          "mean_count_error": 0.08635929386218254,
+          "mean_split_rate": 0.08259294814031311,
+          "mean_merge_rate": 0.09841299075895321,
+          "share_of_gt": 0.29131953775866704,
+          "share_of_abs_count_error": 0.09554140127388536,
+          "share_of_split_gt": 0.32917705735660846,
+          "share_of_merge_pred": 0.3488586580585658,
+          "share_of_fp": 0.2317932086066268,
+          "share_of_fn": 0.2911814800653481
+        }
+      ],
+      "per_source": [
+        {
+          "group_id": "[12146,53552]",
+          "n": 7,
+          "gt_total": 3323,
+          "tp": 958,
+          "fp": 3741,
+          "fn": 2365,
+          "micro_F1": 0.2388431812515582,
+          "mean_location_F1": 0.47435114441401555,
+          "mean_count_error": 0.4488567467919768,
+          "mean_split_rate": 0.06533772946680476,
+          "mean_merge_rate": 0.0490432509133805,
+          "share_of_fp_plus_fn": 0.08712153639813942
+        },
+        {
+          "group_id": "[15379,50610]",
+          "n": 6,
+          "gt_total": 2817,
+          "tp": 1177,
+          "fp": 2472,
+          "fn": 1640,
+          "micro_F1": 0.36405815032477573,
+          "mean_location_F1": 0.44831472029919256,
+          "mean_count_error": 0.4372278482870875,
+          "mean_split_rate": 0.06768907166419805,
+          "mean_merge_rate": 0.05834518686705092,
+          "share_of_fp_plus_fn": 0.058670775903889506
+        },
+        {
+          "group_id": "[15407,49420]",
+          "n": 6,
+          "gt_total": 4317,
+          "tp": 1917,
+          "fp": 4686,
+          "fn": 2400,
+          "micro_F1": 0.3510989010989011,
+          "mean_location_F1": 0.5286267571439659,
+          "mean_count_error": 0.5468691751772291,
+          "mean_split_rate": 0.07252437085291913,
+          "mean_merge_rate": 0.043588804972354143,
+          "share_of_fp_plus_fn": 0.10110435750363839
+        },
+        {
+          "group_id": "[16374,46927]",
+          "n": 7,
+          "gt_total": 8522,
+          "tp": 3361,
+          "fp": 6113,
+          "fn": 5161,
+          "micro_F1": 0.37352745054456543,
+          "mean_location_F1": 0.5671262887525479,
+          "mean_count_error": 0.12092435618605603,
+          "mean_split_rate": 0.08687949671019168,
+          "mean_merge_rate": 0.0960521677149058,
+          "share_of_fp_plus_fn": 0.16085951545244415
+        },
+        {
+          "group_id": "[16589,45753]",
+          "n": 6,
+          "gt_total": 4373,
+          "tp": 2044,
+          "fp": 3695,
+          "fn": 2329,
+          "micro_F1": 0.40427215189873417,
+          "mean_location_F1": 0.552903216081779,
+          "mean_count_error": 0.6529371854255129,
+          "mean_split_rate": 0.06281141193928132,
+          "mean_merge_rate": 0.05787128625785215,
+          "share_of_fp_plus_fn": 0.08595154524441401
+        },
+        {
+          "group_id": "[16770,48227]",
+          "n": 6,
+          "gt_total": 3903,
+          "tp": 1760,
+          "fp": 4362,
+          "fn": 2143,
+          "micro_F1": 0.35112219451371574,
+          "mean_location_F1": 0.5111546491727368,
+          "mean_count_error": 0.8420853340881905,
+          "mean_split_rate": 0.06713576084784574,
+          "mean_merge_rate": 0.0469387085110296,
+          "share_of_fp_plus_fn": 0.09281454213394971
+        },
+        {
+          "group_id": "[17118,50662]",
+          "n": 7,
+          "gt_total": 5801,
+          "tp": 1926,
+          "fp": 5182,
+          "fn": 3875,
+          "micro_F1": 0.2983964675807576,
+          "mean_location_F1": 0.484317244121427,
+          "mean_count_error": 0.23035290826668656,
+          "mean_split_rate": 0.08405313287812632,
+          "mean_merge_rate": 0.0754023210786354,
+          "share_of_fp_plus_fn": 0.12922694974745313
+        },
+        {
+          "group_id": "[17177,49472]",
+          "n": 6,
+          "gt_total": 5411,
+          "tp": 2320,
+          "fp": 4045,
+          "fn": 3091,
+          "micro_F1": 0.39402173913043476,
+          "mean_location_F1": 0.585257944903882,
+          "mean_count_error": 0.18576694106625813,
+          "mean_split_rate": 0.05745455255752188,
+          "mean_merge_rate": 0.06870239851687648,
+          "share_of_fp_plus_fn": 0.10181776674371487
+        },
+        {
+          "group_id": "[17681,52463]",
+          "n": 6,
+          "gt_total": 5776,
+          "tp": 2405,
+          "fp": 3953,
+          "fn": 3371,
+          "micro_F1": 0.3964067908356684,
+          "mean_location_F1": 0.5260300150254803,
+          "mean_count_error": 0.10297634402035993,
+          "mean_split_rate": 0.08292695695042972,
+          "mean_merge_rate": 0.09688844824203972,
+          "share_of_fp_plus_fn": 0.10450018548640241
+        },
+        {
+          "group_id": "[17780,53623]",
+          "n": 6,
+          "gt_total": 4130,
+          "tp": 1736,
+          "fp": 3068,
+          "fn": 2394,
+          "micro_F1": 0.3886277143496754,
+          "mean_location_F1": 0.5026021468895703,
+          "mean_count_error": 0.17810343634021575,
+          "mean_split_rate": 0.06393869767548356,
+          "mean_merge_rate": 0.06898947272158279,
+          "share_of_fp_plus_fn": 0.0779328253859544
+        }
+      ],
+      "split_merge_coupling": {
+        "pearson_split_rate_merge_rate": 0.4661868357600988,
+        "pearson_perm_p": 0.0004997501249375312,
+        "spearman_split_rate_merge_rate": 0.4204589093701997,
+        "spearman_perm_p": 0.0014992503748125937,
+        "partial_pearson_given_gt_count": 0.20515321610253584,
+        "pearson_split_gt_merge_pred_counts": 0.9315029960155112,
+        "pearson_fp_fn": 0.7924228952133346,
+        "images_both_fail": 28,
+        "images_split_only_fail": 16,
+        "images_merge_only_fail": 6,
+        "images_neither_fail": 13,
+        "mean_merge_rate_when_split_fails": 0.07258242785698764,
+        "mean_merge_rate_when_split_passes": 0.052515957303879514,
+        "mean_split_rate_when_merge_fails": 0.07751682761294344,
+        "mean_split_rate_when_merge_passes": 0.06431742446454687,
+        "any_image_where_fixing_split_fixes_merge": false,
+        "answer": "Split and merge rates positively covary across images (Pearson 0.34-0.52; partial r given GT count 0.11-0.37), and merge is strongly density-driven (r with GT count ~0.80). They co-fail in 25-29/63 images, but 6-10 images per arm fail merge while split passes, so split is not a necessary cause of merge failure. Object-level lineage is UNKNOWN; no image-level evidence supports 'fix split -> fix merge'."
+      },
+      "gate": {
+        "items": {
+          "micro_F1": {
+            "value": 0.3587388145735356,
+            "target": 0.32558310827399956,
+            "op": ">=",
+            "pass": true
+          },
+          "density_r": {
+            "value": 0.9160839524048976,
+            "target": 0.9,
+            "op": ">=",
+            "pass": true
+          },
+          "count_error": {
+            "value": 0.36947199468479625,
+            "target": 0.3,
+            "op": "<=",
+            "pass": false
+          },
+          "split": {
+            "value": 0.07144091187796725,
+            "target": 0.06395197481358746,
+            "op": "<=",
+            "pass": false
+          },
+          "merge": {
+            "value": 0.06653063515049472,
+            "target": 0.06273756187006314,
+            "op": "<=",
+            "pass": false
+          },
+          "mean_p99": {
+            "value": 47.63492063492063,
+            "target": 80.0,
+            "op": "<=",
+            "pass": true
+          },
+          "blank": {
+            "value": 0.0,
+            "target": 0.0,
+            "op": "==",
+            "pass": true
+          }
+        },
+        "failed_items": [
+          "count_error",
+          "split",
+          "merge"
+        ],
+        "verdict": "DO_NOT_PROMOTE"
+      }
+    },
+    "M2b_e6": {
+      "label": "M2b-SEP e6 (full-field prior)",
+      "kind": "experimental",
+      "input_jsonl": "docs/research/m2b/m2b_e6_fullprior_val1024_per_image.jsonl",
+      "note": "Closest M2b candidate: split passes, count and merge narrowly miss.",
+      "metrics": {
+        "n": 63,
+        "gt_total": 48373,
+        "pred_total": 58990,
+        "tp_total": 17895,
+        "fp_total": 41095,
+        "fn_total": 30478,
+        "net_overcount": 10617,
+        "micro_precision": 0.30335650110188167,
+        "micro_recall": 0.36993777520517646,
+        "micro_F1": 0.3333550664567868,
+        "mean_F1": 0.31922271492802456,
+        "mean_location_F1": 0.5037374652778815,
+        "mean_count_error": 0.3277098212664572,
+        "pooled_count_error": 0.22068095838587642,
+        "count_density_pearson": 0.9242414853936122,
+        "mean_split_rate": 0.0637505431930005,
+        "pooled_split_rate": 0.06596655158869617,
+        "split_gt_total": 3191,
+        "mean_merge_rate": 0.06621814181164645,
+        "pooled_merge_rate": 0.07046957111374809,
+        "merge_pred_total": 4157,
+        "mean_pred_p99": 45.96825396825397,
+        "blank_output_rate": 0.0
+      },
+      "bootstrap": {
+        "micro_F1": {
+          "ci_low": 0.3054820383148383,
+          "ci_high": 0.3575130417386233,
+          "boot_mean": 0.3338419380492536,
+          "boot_sd": 0.01350656240477733
+        },
+        "mean_location_F1": {
+          "ci_low": 0.48421135873698645,
+          "ci_high": 0.5232518380272888,
+          "boot_mean": 0.5041069491500751,
+          "boot_sd": 0.010337252960265268
+        },
+        "mean_count_error": {
+          "ci_low": 0.19444998078977177,
+          "ci_high": 0.47413039966614007,
+          "boot_mean": 0.3265700726969387,
+          "boot_sd": 0.0712524256086686
+        },
+        "count_density_pearson": {
+          "ci_low": 0.8283411771455769,
+          "ci_high": 0.9674235905244266,
+          "boot_mean": 0.917968707753649,
+          "boot_sd": 0.036248429407190544
+        },
+        "mean_split_rate": {
+          "ci_low": 0.05884330322117544,
+          "ci_high": 0.06859868422274976,
+          "boot_mean": 0.06367786414138013,
+          "boot_sd": 0.002490233634776501
+        },
+        "mean_merge_rate": {
+          "ci_low": 0.056306777639621865,
+          "ci_high": 0.07699989786813505,
+          "boot_mean": 0.06630119852081884,
+          "boot_sd": 0.00523220535509463
+        },
+        "mean_pred_p99": {
+          "ci_low": 44.64504788306452,
+          "ci_high": 47.322712850343734,
+          "boot_mean": 45.97239729031039,
+          "boot_sd": 0.6979132459989856
+        },
+        "method": {
+          "resamples": 2000,
+          "clusters": "source-prefix group_id (10 clusters)",
+          "seed": 20261202,
+          "interval": "percentile 2.5/97.5"
+        }
+      },
+      "fp_fn_composition": {
+        "identity": "FP - FN = pred_count - GT_count (exact under one-to-one matching)",
+        "fp_total": 41095,
+        "fn_total": 30478,
+        "net_overcount_fp_minus_fn": 10617,
+        "net_overcount_share_of_fp": 0.25835259763961554,
+        "fn_mirror_share_of_fp": 0.7416474023603845,
+        "split_gt_total": 3191,
+        "split_lower_bound_share_of_fp": 0.07764934906922984,
+        "merge_pred_total": 4157,
+        "merge_lower_bound_share_of_fn": 0.1363934641380668,
+        "whole_extra_upper_bound_share_of_fp": 0.25835259763961554,
+        "object_area_fields_available": false,
+        "object_level_share_identifiable": false,
+        "answer": "Not a whole-nucleus-vs-fragment dichotomy. FP-FN=net overcount is only 12.6-33.5% of FP, so most FP are the count counterpart of FN (localization/matching failures), not extra nuclei. Split-attributable FP is at least split_gt (7.8-8.7% of FP); exact split-vs-whole and object-size composition are UNKNOWN because no per-object area/lineage fields exist.",
+        "required_evaluator_fields": [
+          "gt_object_id",
+          "pred_object_id",
+          "gt_area_px",
+          "pred_area_px",
+          "match_status (TP/FP/FN)",
+          "n_significant_preds_per_gt",
+          "n_significant_gts_per_pred",
+          "best_iou",
+          "matched_gt_id",
+          "matched_pred_id"
+        ]
+      },
+      "density_bins": [
+        {
+          "bin": "<400",
+          "gt_lo": 0,
+          "gt_hi": 399,
+          "n": 10,
+          "gt_min": 56,
+          "gt_max": 360,
+          "micro_F1": 0.22761931657723808,
+          "mean_count_error": 0.9892186864037587,
+          "mean_split_rate": 0.053350825646088874,
+          "mean_merge_rate": 0.03175225490087772,
+          "share_of_gt": 0.048291402228515905,
+          "share_of_abs_count_error": 0.22576112412177987,
+          "share_of_split_gt": 0.038232528987778125,
+          "share_of_merge_pred": 0.025018041857108493,
+          "share_of_fp": 0.09587541063389707,
+          "share_of_fn": 0.050200144366428244
+        },
+        {
+          "bin": "400-599",
+          "gt_lo": 400,
+          "gt_hi": 599,
+          "n": 7,
+          "gt_min": 417,
+          "gt_max": 599,
+          "micro_F1": 0.30425211447109257,
+          "mean_count_error": 0.32933809886851123,
+          "mean_split_rate": 0.06206910895775685,
+          "mean_merge_rate": 0.052508129161377766,
+          "share_of_gt": 0.07655096851549419,
+          "share_of_abs_count_error": 0.11475409836065574,
+          "share_of_split_gt": 0.07207771858351614,
+          "share_of_merge_pred": 0.06062063988453211,
+          "share_of_fp": 0.08796690594962892,
+          "share_of_fn": 0.0784172189776232
+        },
+        {
+          "bin": "600-799",
+          "gt_lo": 600,
+          "gt_hi": 799,
+          "n": 10,
+          "gt_min": 605,
+          "gt_max": 799,
+          "micro_F1": 0.3236918690978203,
+          "mean_count_error": 0.31352565310289354,
+          "mean_split_rate": 0.06447166046234665,
+          "mean_merge_rate": 0.05665108473357857,
+          "share_of_gt": 0.1508279412068716,
+          "share_of_abs_count_error": 0.21030444964871195,
+          "share_of_split_gt": 0.14666248824819805,
+          "share_of_merge_pred": 0.13062304546547993,
+          "share_of_fp": 0.16585959362452854,
+          "share_of_fn": 0.14997703261368855
+        },
+        {
+          "bin": "800-999",
+          "gt_lo": 800,
+          "gt_hi": 999,
+          "n": 24,
+          "gt_min": 803,
+          "gt_max": 998,
+          "micro_F1": 0.3436823104693141,
+          "mean_count_error": 0.18867089391665096,
+          "mean_split_rate": 0.06511816358787102,
+          "mean_merge_rate": 0.07421143726763736,
+          "share_of_gt": 0.4330101502904513,
+          "share_of_abs_count_error": 0.3626229508196721,
+          "share_of_split_gt": 0.42745220933876527,
+          "share_of_merge_pred": 0.43925908106807793,
+          "share_of_fp": 0.4113639128847792,
+          "share_of_fn": 0.42955574512763306
+        },
+        {
+          "bin": ">=1000",
+          "gt_lo": 1000,
+          "gt_hi": null,
+          "n": 12,
+          "gt_min": 1015,
+          "gt_max": 1471,
+          "micro_F1": 0.35708396317163665,
+          "mean_count_error": 0.06540059988675691,
+          "mean_split_rate": 0.0700616392717895,
+          "mean_merge_rate": 0.09492317826968522,
+          "share_of_gt": 0.29131953775866704,
+          "share_of_abs_count_error": 0.08655737704918033,
+          "share_of_split_gt": 0.3155750548417424,
+          "share_of_merge_pred": 0.3444791917248015,
+          "share_of_fp": 0.2389341769071663,
+          "share_of_fn": 0.29184985891462695
+        }
+      ],
+      "per_source": [
+        {
+          "group_id": "[12146,53552]",
+          "n": 7,
+          "gt_total": 3323,
+          "tp": 900,
+          "fp": 3683,
+          "fn": 2423,
+          "micro_F1": 0.22767518340500886,
+          "mean_location_F1": 0.4781040828657333,
+          "mean_count_error": 0.41320449259586295,
+          "mean_split_rate": 0.05861182915885264,
+          "mean_merge_rate": 0.045293476615645235,
+          "share_of_fp_plus_fn": 0.08531150014670337
+        },
+        {
+          "group_id": "[15379,50610]",
+          "n": 6,
+          "gt_total": 2817,
+          "tp": 1078,
+          "fp": 2502,
+          "fn": 1739,
+          "micro_F1": 0.3370329842113491,
+          "mean_location_F1": 0.44130842752393473,
+          "mean_count_error": 0.38875885632497176,
+          "mean_split_rate": 0.06750837376685993,
+          "mean_merge_rate": 0.06286093693418916,
+          "share_of_fp_plus_fn": 0.0592541880317997
+        },
+        {
+          "group_id": "[15407,49420]",
+          "n": 6,
+          "gt_total": 4317,
+          "tp": 1705,
+          "fp": 4391,
+          "fn": 2612,
+          "micro_F1": 0.32747527129549603,
+          "mean_location_F1": 0.523779359220694,
+          "mean_count_error": 0.4266502229667159,
+          "mean_split_rate": 0.061990819096991,
+          "mean_merge_rate": 0.049911781506577796,
+          "share_of_fp_plus_fn": 0.09784415911027902
+        },
+        {
+          "group_id": "[16374,46927]",
+          "n": 7,
+          "gt_total": 8522,
+          "tp": 3033,
+          "fp": 6275,
+          "fn": 5489,
+          "micro_F1": 0.3402131239484016,
+          "mean_location_F1": 0.5393404319763581,
+          "mean_count_error": 0.0984310771549245,
+          "mean_split_rate": 0.07503555064068186,
+          "mean_merge_rate": 0.09312516121220471,
+          "share_of_fp_plus_fn": 0.16436365668618055
+        },
+        {
+          "group_id": "[16589,45753]",
+          "n": 6,
+          "gt_total": 4373,
+          "tp": 1893,
+          "fp": 3696,
+          "fn": 2480,
+          "micro_F1": 0.38004416783778355,
+          "mean_location_F1": 0.5304773527893111,
+          "mean_count_error": 0.6195722568630969,
+          "mean_split_rate": 0.05627402412107729,
+          "mean_merge_rate": 0.05986413091742682,
+          "share_of_fp_plus_fn": 0.08628952258533246
+        },
+        {
+          "group_id": "[16770,48227]",
+          "n": 6,
+          "gt_total": 3903,
+          "tp": 1655,
+          "fp": 4277,
+          "fn": 2248,
+          "micro_F1": 0.3365531265887138,
+          "mean_location_F1": 0.5043970365312985,
+          "mean_count_error": 0.8063711732619252,
+          "mean_split_rate": 0.056541428973997394,
+          "mean_merge_rate": 0.046503719914535536,
+          "share_of_fp_plus_fn": 0.09116566302935465
+        },
+        {
+          "group_id": "[17118,50662]",
+          "n": 7,
+          "gt_total": 5801,
+          "tp": 1721,
+          "fp": 5259,
+          "fn": 4080,
+          "micro_F1": 0.26930600109537595,
+          "mean_location_F1": 0.4724873299690552,
+          "mean_count_error": 0.20821044799508034,
+          "mean_split_rate": 0.07339053868585792,
+          "mean_merge_rate": 0.07067279447045838,
+          "share_of_fp_plus_fn": 0.13048216506224414
+        },
+        {
+          "group_id": "[17177,49472]",
+          "n": 6,
+          "gt_total": 5411,
+          "tp": 2158,
+          "fp": 3902,
+          "fn": 3253,
+          "micro_F1": 0.3762531601429692,
+          "mean_location_F1": 0.5578950536932061,
+          "mean_count_error": 0.1287779862285232,
+          "mean_split_rate": 0.05172452547314709,
+          "mean_merge_rate": 0.07046814470006275,
+          "share_of_fp_plus_fn": 0.09996786497701647
+        },
+        {
+          "group_id": "[17681,52463]",
+          "n": 6,
+          "gt_total": 5776,
+          "tp": 2221,
+          "fp": 4049,
+          "fn": 3555,
+          "micro_F1": 0.3687531130665781,
+          "mean_location_F1": 0.5084565543652163,
+          "mean_count_error": 0.08867096378911292,
+          "mean_split_rate": 0.0720745290909242,
+          "mean_merge_rate": 0.09170367381941662,
+          "share_of_fp_plus_fn": 0.10624118033336594
+        },
+        {
+          "group_id": "[17780,53623]",
+          "n": 6,
+          "gt_total": 4130,
+          "tp": 1531,
+          "fp": 3061,
+          "fn": 2599,
+          "micro_F1": 0.35106626920431094,
+          "mean_location_F1": 0.48467578234775804,
+          "mean_count_error": 0.14233130982660935,
+          "mean_split_rate": 0.06172276477055055,
+          "mean_merge_rate": 0.07003809688205269,
+          "share_of_fp_plus_fn": 0.07908010003772373
+        }
+      ],
+      "split_merge_coupling": {
+        "pearson_split_rate_merge_rate": 0.5207738026967492,
+        "pearson_perm_p": 0.0009995002498750624,
+        "spearman_split_rate_merge_rate": 0.49198348694316435,
+        "spearman_perm_p": 0.0009995002498750624,
+        "partial_pearson_given_gt_count": 0.37164741715432364,
+        "pearson_split_gt_merge_pred_counts": 0.9252907864338871,
+        "pearson_fp_fn": 0.8266479763611763,
+        "images_both_fail": 25,
+        "images_split_only_fail": 8,
+        "images_merge_only_fail": 10,
+        "images_neither_fail": 20,
+        "mean_merge_rate_when_split_fails": 0.07664145843132195,
+        "mean_merge_rate_when_split_passes": 0.054752493530003415,
+        "mean_split_rate_when_merge_fails": 0.069275465483114,
+        "mean_split_rate_when_merge_passes": 0.05684439033035862,
+        "any_image_where_fixing_split_fixes_merge": false,
+        "answer": "Split and merge rates positively covary across images (Pearson 0.34-0.52; partial r given GT count 0.11-0.37), and merge is strongly density-driven (r with GT count ~0.80). They co-fail in 25-29/63 images, but 6-10 images per arm fail merge while split passes, so split is not a necessary cause of merge failure. Object-level lineage is UNKNOWN; no image-level evidence supports 'fix split -> fix merge'."
+      },
+      "gate": {
+        "items": {
+          "micro_F1": {
+            "value": 0.3333550664567868,
+            "target": 0.32558310827399956,
+            "op": ">=",
+            "pass": true
+          },
+          "density_r": {
+            "value": 0.9242414853936122,
+            "target": 0.9,
+            "op": ">=",
+            "pass": true
+          },
+          "count_error": {
+            "value": 0.3277098212664572,
+            "target": 0.3,
+            "op": "<=",
+            "pass": false
+          },
+          "split": {
+            "value": 0.0637505431930005,
+            "target": 0.06395197481358746,
+            "op": "<=",
+            "pass": true
+          },
+          "merge": {
+            "value": 0.06621814181164645,
+            "target": 0.06273756187006314,
+            "op": "<=",
+            "pass": false
+          },
+          "mean_p99": {
+            "value": 45.96825396825397,
+            "target": 80.0,
+            "op": "<=",
+            "pass": true
+          },
+          "blank": {
+            "value": 0.0,
+            "target": 0.0,
+            "op": "==",
+            "pass": true
+          }
+        },
+        "failed_items": [
+          "count_error",
+          "merge"
+        ],
+        "verdict": "DO_NOT_PROMOTE"
+      }
+    },
+    "M2c_e4": {
+      "label": "M2c-COUNT e4 (full-field prior)",
+      "kind": "experimental",
+      "input_jsonl": "docs/research/m2c/m2c_e4_fullprior_val1024_per_image.jsonl",
+      "note": "Best F1 epoch of M2c; count error is the worst of the arm.",
+      "metrics": {
+        "n": 63,
+        "gt_total": 48373,
+        "pred_total": 62966,
+        "tp_total": 19450,
+        "fp_total": 43516,
+        "fn_total": 28923,
+        "net_overcount": 14593,
+        "micro_precision": 0.3088968649747483,
+        "micro_recall": 0.4020838070824634,
+        "micro_F1": 0.3493834146166213,
+        "mean_F1": 0.33414815977857726,
+        "mean_location_F1": 0.5232586045031318,
+        "mean_count_error": 0.4191645598548235,
+        "pooled_count_error": 0.302172699646497,
+        "count_density_pearson": 0.9184388142854114,
+        "mean_split_rate": 0.07243167962572515,
+        "pooled_split_rate": 0.07560002480722718,
+        "split_gt_total": 3657,
+        "mean_merge_rate": 0.06577933276193414,
+        "pooled_merge_rate": 0.06970428485214243,
+        "merge_pred_total": 4389,
+        "mean_pred_p99": 42.76190476190476,
+        "blank_output_rate": 0.0
+      },
+      "bootstrap": {
+        "micro_F1": {
+          "ci_low": 0.3200921502667628,
+          "ci_high": 0.37440780450312217,
+          "boot_mean": 0.3497726658178572,
+          "boot_sd": 0.014019389682477993
+        },
+        "mean_location_F1": {
+          "ci_low": 0.49963243626256426,
+          "ci_high": 0.5482091006130548,
+          "boot_mean": 0.523857447214614,
+          "boot_sd": 0.012663445757747284
+        },
+        "mean_count_error": {
+          "ci_low": 0.2785907788932859,
+          "ci_high": 0.5722157070477538,
+          "boot_mean": 0.4182460495922305,
+          "boot_sd": 0.0752962006631364
+        },
+        "count_density_pearson": {
+          "ci_low": 0.8258643685715988,
+          "ci_high": 0.96825868460798,
+          "boot_mean": 0.9141158024574279,
+          "boot_sd": 0.03638276074884044
+        },
+        "mean_split_rate": {
+          "ci_low": 0.06637788877039782,
+          "ci_high": 0.07865707212130628,
+          "boot_mean": 0.0723745545020798,
+          "boot_sd": 0.0030841169593313015
+        },
+        "mean_merge_rate": {
+          "ci_low": 0.054974307824090865,
+          "ci_high": 0.07726595006658002,
+          "boot_mean": 0.06582171167646007,
+          "boot_sd": 0.005590148958690382
+        },
+        "mean_pred_p99": {
+          "ci_low": 41.70955843469064,
+          "ci_high": 43.857142857142854,
+          "boot_mean": 42.76406289348891,
+          "boot_sd": 0.5584782404061817
+        },
+        "method": {
+          "resamples": 2000,
+          "clusters": "source-prefix group_id (10 clusters)",
+          "seed": 20261202,
+          "interval": "percentile 2.5/97.5"
+        }
+      },
+      "fp_fn_composition": {
+        "identity": "FP - FN = pred_count - GT_count (exact under one-to-one matching)",
+        "fp_total": 43516,
+        "fn_total": 28923,
+        "net_overcount_fp_minus_fn": 14593,
+        "net_overcount_share_of_fp": 0.3353479180071698,
+        "fn_mirror_share_of_fp": 0.6646520819928302,
+        "split_gt_total": 3657,
+        "split_lower_bound_share_of_fp": 0.08403805496828752,
+        "merge_pred_total": 4389,
+        "merge_lower_bound_share_of_fn": 0.15174774400995747,
+        "whole_extra_upper_bound_share_of_fp": 0.3353479180071698,
+        "object_area_fields_available": false,
+        "object_level_share_identifiable": false,
+        "answer": "Not a whole-nucleus-vs-fragment dichotomy. FP-FN=net overcount is only 12.6-33.5% of FP, so most FP are the count counterpart of FN (localization/matching failures), not extra nuclei. Split-attributable FP is at least split_gt (7.8-8.7% of FP); exact split-vs-whole and object-size composition are UNKNOWN because no per-object area/lineage fields exist.",
+        "required_evaluator_fields": [
+          "gt_object_id",
+          "pred_object_id",
+          "gt_area_px",
+          "pred_area_px",
+          "match_status (TP/FP/FN)",
+          "n_significant_preds_per_gt",
+          "n_significant_gts_per_pred",
+          "best_iou",
+          "matched_gt_id",
+          "matched_pred_id"
+        ]
+      },
+      "density_bins": [
+        {
+          "bin": "<400",
+          "gt_lo": 0,
+          "gt_hi": 399,
+          "n": 10,
+          "gt_min": 56,
+          "gt_max": 360,
+          "micro_F1": 0.2450657894736842,
+          "mean_count_error": 1.1023970488571462,
+          "mean_split_rate": 0.059103490812070295,
+          "mean_merge_rate": 0.032885671446805785,
+          "share_of_gt": 0.048291402228515905,
+          "share_of_abs_count_error": 0.18115892453991927,
+          "share_of_split_gt": 0.0404703308722997,
+          "share_of_merge_pred": 0.025518341307814992,
+          "share_of_fp": 0.09343689677360051,
+          "share_of_fn": 0.0498565155758393
+        },
+        {
+          "bin": "400-599",
+          "gt_lo": 400,
+          "gt_hi": 599,
+          "n": 7,
+          "gt_min": 417,
+          "gt_max": 599,
+          "micro_F1": 0.3166776243699321,
+          "mean_count_error": 0.4627185123150432,
+          "mean_split_rate": 0.07028541990952479,
+          "mean_merge_rate": 0.05053494560953058,
+          "share_of_gt": 0.07655096851549419,
+          "share_of_abs_count_error": 0.11767120476157898,
+          "share_of_split_gt": 0.07054963084495489,
+          "share_of_merge_pred": 0.059466848940533154,
+          "share_of_fp": 0.09141465208199283,
+          "share_of_fn": 0.07806935656743767
+        },
+        {
+          "bin": "600-799",
+          "gt_lo": 600,
+          "gt_hi": 799,
+          "n": 10,
+          "gt_min": 605,
+          "gt_max": 799,
+          "micro_F1": 0.33864360491579426,
+          "mean_count_error": 0.4159385112889836,
+          "mean_split_rate": 0.07244517719258241,
+          "mean_merge_rate": 0.055452048251276566,
+          "share_of_gt": 0.1508279412068716,
+          "share_of_abs_count_error": 0.20414585756311143,
+          "share_of_split_gt": 0.1443806398687449,
+          "share_of_merge_pred": 0.1291866028708134,
+          "share_of_fp": 0.1678463094034378,
+          "share_of_fn": 0.14936209936728556
+        },
+        {
+          "bin": "800-999",
+          "gt_lo": 800,
+          "gt_hi": 999,
+          "n": 24,
+          "gt_min": 803,
+          "gt_max": 998,
+          "micro_F1": 0.3571097925346126,
+          "mean_count_error": 0.2731513722614463,
+          "mean_split_rate": 0.07385100598758086,
+          "mean_merge_rate": 0.07325269790156204,
+          "share_of_gt": 0.4330101502904513,
+          "share_of_abs_count_error": 0.3854416090853116,
+          "share_of_split_gt": 0.42329778506972926,
+          "share_of_merge_pred": 0.4404192298929141,
+          "share_of_fp": 0.4158010846585164,
+          "share_of_fn": 0.4307990180824949
+        },
+        {
+          "bin": ">=1000",
+          "gt_lo": 1000,
+          "gt_hi": null,
+          "n": 12,
+          "gt_min": 1015,
+          "gt_max": 1471,
+          "micro_F1": 0.37893677679020626,
+          "mean_count_error": 0.11911242907604687,
+          "mean_split_rate": 0.08194058777546195,
+          "mean_merge_rate": 0.09574261650973535,
+          "share_of_gt": 0.29131953775866704,
+          "share_of_abs_count_error": 0.11158240405007867,
+          "share_of_split_gt": 0.32130161334427126,
+          "share_of_merge_pred": 0.34540897698792433,
+          "share_of_fp": 0.23150105708245244,
+          "share_of_fn": 0.29191301040694256
+        }
+      ],
+      "per_source": [
+        {
+          "group_id": "[12146,53552]",
+          "n": 7,
+          "gt_total": 3323,
+          "tp": 971,
+          "fp": 3927,
+          "fn": 2352,
+          "micro_F1": 0.2362243036126992,
+          "mean_location_F1": 0.4778445888342238,
+          "mean_count_error": 0.5088864723421687,
+          "mean_split_rate": 0.07054551892265801,
+          "mean_merge_rate": 0.04815553667111354,
+          "share_of_fp_plus_fn": 0.08667982716492498
+        },
+        {
+          "group_id": "[15379,50610]",
+          "n": 6,
+          "gt_total": 2817,
+          "tp": 1160,
+          "fp": 2621,
+          "fn": 1657,
+          "micro_F1": 0.3516217035465293,
+          "mean_location_F1": 0.4590286223314193,
+          "mean_count_error": 0.49747220036147066,
+          "mean_split_rate": 0.06724403380990222,
+          "mean_merge_rate": 0.06199781501815917,
+          "share_of_fp_plus_fn": 0.05905658554093789
+        },
+        {
+          "group_id": "[15407,49420]",
+          "n": 6,
+          "gt_total": 4317,
+          "tp": 1890,
+          "fp": 4879,
+          "fn": 2427,
+          "micro_F1": 0.3409705935414036,
+          "mean_location_F1": 0.525166466869604,
+          "mean_count_error": 0.585713052707302,
+          "mean_split_rate": 0.06927938593561428,
+          "mean_merge_rate": 0.04336068778992828,
+          "share_of_fp_plus_fn": 0.10085727301591683
+        },
+        {
+          "group_id": "[16374,46927]",
+          "n": 7,
+          "gt_total": 8522,
+          "tp": 3319,
+          "fp": 6297,
+          "fn": 5203,
+          "micro_F1": 0.36597199250192963,
+          "mean_location_F1": 0.5668099818895809,
+          "mean_count_error": 0.13732947262489506,
+          "mean_split_rate": 0.08444378630863807,
+          "mean_merge_rate": 0.09482333690755122,
+          "share_of_fp_plus_fn": 0.1587542622068223
+        },
+        {
+          "group_id": "[16589,45753]",
+          "n": 6,
+          "gt_total": 4373,
+          "tp": 2052,
+          "fp": 3804,
+          "fn": 2321,
+          "micro_F1": 0.40121223971062664,
+          "mean_location_F1": 0.555967947848729,
+          "mean_count_error": 0.6944725168618379,
+          "mean_split_rate": 0.06398977225221268,
+          "mean_merge_rate": 0.05827556569510483,
+          "share_of_fp_plus_fn": 0.08455390052319883
+        },
+        {
+          "group_id": "[16770,48227]",
+          "n": 6,
+          "gt_total": 3903,
+          "tp": 1758,
+          "fp": 4520,
+          "fn": 2145,
+          "micro_F1": 0.34534917984480895,
+          "mean_location_F1": 0.5046892650255201,
+          "mean_count_error": 0.9064005513844098,
+          "mean_split_rate": 0.06258819486428001,
+          "mean_merge_rate": 0.044874796888334435,
+          "share_of_fp_plus_fn": 0.09200844848769309
+        },
+        {
+          "group_id": "[17118,50662]",
+          "n": 7,
+          "gt_total": 5801,
+          "tp": 1877,
+          "fp": 5478,
+          "fn": 3924,
+          "micro_F1": 0.2853450896929158,
+          "mean_location_F1": 0.48470639695217266,
+          "mean_count_error": 0.2728130380828903,
+          "mean_split_rate": 0.08479707215913261,
+          "mean_merge_rate": 0.07477010569576324,
+          "share_of_fp_plus_fn": 0.1297919628929168
+        },
+        {
+          "group_id": "[17177,49472]",
+          "n": 6,
+          "gt_total": 5411,
+          "tp": 2292,
+          "fp": 4336,
+          "fn": 3119,
+          "micro_F1": 0.38076252180413656,
+          "mean_location_F1": 0.5947033805297337,
+          "mean_count_error": 0.2334635449442368,
+          "mean_split_rate": 0.06009050490853355,
+          "mean_merge_rate": 0.06791381876690966,
+          "share_of_fp_plus_fn": 0.10291417606537914
+        },
+        {
+          "group_id": "[17681,52463]",
+          "n": 6,
+          "gt_total": 5776,
+          "tp": 2417,
+          "fp": 4270,
+          "fn": 3359,
+          "micro_F1": 0.38786808954505336,
+          "mean_location_F1": 0.5423581093609761,
+          "mean_count_error": 0.16051877131707812,
+          "mean_split_rate": 0.08802942012232168,
+          "mean_merge_rate": 0.0927240427202316,
+          "share_of_fp_plus_fn": 0.10531619707616063
+        },
+        {
+          "group_id": "[17780,53623]",
+          "n": 6,
+          "gt_total": 4130,
+          "tp": 1714,
+          "fp": 3384,
+          "fn": 2416,
+          "micro_F1": 0.37147811009969656,
+          "mean_location_F1": 0.5280470930282611,
+          "mean_count_error": 0.2509867606743643,
+          "mean_split_rate": 0.06956055055508281,
+          "mean_merge_rate": 0.06749579130147441,
+          "share_of_fp_plus_fn": 0.08006736702604951
+        }
+      ],
+      "split_merge_coupling": {
+        "pearson_split_rate_merge_rate": 0.36976939881992127,
+        "pearson_perm_p": 0.004497751124437781,
+        "spearman_split_rate_merge_rate": 0.37399193548387094,
+        "spearman_perm_p": 0.0024987506246876563,
+        "partial_pearson_given_gt_count": 0.10987861606879984,
+        "pearson_split_gt_merge_pred_counts": 0.9354301926532653,
+        "pearson_fp_fn": 0.8052902249682833,
+        "images_both_fail": 29,
+        "images_split_only_fail": 12,
+        "images_merge_only_fail": 7,
+        "images_neither_fail": 15,
+        "mean_merge_rate_when_split_fails": 0.073585388477602,
+        "mean_merge_rate_when_split_passes": 0.05123168347364399,
+        "mean_split_rate_when_merge_fails": 0.07687032851570096,
+        "mean_split_rate_when_merge_passes": 0.06651348110575744,
+        "any_image_where_fixing_split_fixes_merge": false,
+        "answer": "Split and merge rates positively covary across images (Pearson 0.34-0.52; partial r given GT count 0.11-0.37), and merge is strongly density-driven (r with GT count ~0.80). They co-fail in 25-29/63 images, but 6-10 images per arm fail merge while split passes, so split is not a necessary cause of merge failure. Object-level lineage is UNKNOWN; no image-level evidence supports 'fix split -> fix merge'."
+      },
+      "gate": {
+        "items": {
+          "micro_F1": {
+            "value": 0.3493834146166213,
+            "target": 0.32558310827399956,
+            "op": ">=",
+            "pass": true
+          },
+          "density_r": {
+            "value": 0.9184388142854114,
+            "target": 0.9,
+            "op": ">=",
+            "pass": true
+          },
+          "count_error": {
+            "value": 0.4191645598548235,
+            "target": 0.3,
+            "op": "<=",
+            "pass": false
+          },
+          "split": {
+            "value": 0.07243167962572515,
+            "target": 0.06395197481358746,
+            "op": "<=",
+            "pass": false
+          },
+          "merge": {
+            "value": 0.06577933276193414,
+            "target": 0.06273756187006314,
+            "op": "<=",
+            "pass": false
+          },
+          "mean_p99": {
+            "value": 42.76190476190476,
+            "target": 80.0,
+            "op": "<=",
+            "pass": true
+          },
+          "blank": {
+            "value": 0.0,
+            "target": 0.0,
+            "op": "==",
+            "pass": true
+          }
+        },
+        "failed_items": [
+          "count_error",
+          "split",
+          "merge"
+        ],
+        "verdict": "DO_NOT_PROMOTE"
+      }
+    }
+  },
+  "controls": {
+    "legacy_e200": {
+      "label": "legacy e200 (control)",
+      "kind": "control",
+      "input_jsonl": "docs/research/control_matrix/legacy_e200_registered_val1024_stardist_per_image.jsonl",
+      "note": null,
+      "metrics": {
+        "n": 63,
+        "gt_total": 48373,
+        "pred_total": 53452,
+        "tp_total": 13261,
+        "fp_total": 40191,
+        "fn_total": 35112,
+        "net_overcount": 5079,
+        "micro_precision": 0.24809174586544938,
+        "micro_recall": 0.2741405329419304,
+        "micro_F1": 0.26046648661919963,
+        "mean_F1": 0.24384238619642726,
+        "mean_location_F1": 0.36603772725707295,
+        "mean_count_error": 0.29508981293601894,
+        "pooled_count_error": 0.2187790709693424,
+        "count_density_pearson": 0.7905199550742749,
+        "mean_split_rate": 0.06395197481358746,
+        "pooled_split_rate": 0.06733094908316622,
+        "split_gt_total": 3257,
+        "mean_merge_rate": 0.06273756187006314,
+        "pooled_merge_rate": 0.0667140612137993,
+        "merge_pred_total": 3566,
+        "mean_pred_p99": 40.77777777777778,
+        "blank_output_rate": 0.0
+      },
+      "bootstrap": {
+        "micro_F1": {
+          "ci_low": 0.22963335041047375,
+          "ci_high": 0.2883133242477321,
+          "boot_mean": 0.2601035504152122,
+          "boot_sd": 0.015410001185717719
+        },
+        "mean_location_F1": {
+          "ci_low": 0.32208877354786236,
+          "ci_high": 0.40943388631291205,
+          "boot_mean": 0.36668513135090114,
+          "boot_sd": 0.02215506828395956
+        },
+        "mean_count_error": {
+          "ci_low": 0.20027512237761136,
+          "ci_high": 0.3896692626087442,
+          "boot_mean": 0.2952647692510085,
+          "boot_sd": 0.04788406130501296
+        },
+        "count_density_pearson": {
+          "ci_low": 0.5708018422720015,
+          "ci_high": 0.9060282278575638,
+          "boot_mean": 0.7782996926221004,
+          "boot_sd": 0.08630948288123265
+        },
+        "mean_split_rate": {
+          "ci_low": 0.05583578075629289,
+          "ci_high": 0.0731062101949873,
+          "boot_mean": 0.06411045095624981,
+          "boot_sd": 0.0045891322553368
+        },
+        "mean_merge_rate": {
+          "ci_low": 0.052886849623152286,
+          "ci_high": 0.07457266326007514,
+          "boot_mean": 0.06274402542398541,
+          "boot_sd": 0.0054394457291585836
+        },
+        "mean_pred_p99": {
+          "ci_low": 39.84368799603175,
+          "ci_high": 41.74603174603175,
+          "boot_mean": 40.781185088426454,
+          "boot_sd": 0.5013262264593116
+        },
+        "method": {
+          "resamples": 2000,
+          "clusters": "source-prefix group_id (10 clusters)",
+          "seed": 20261202,
+          "interval": "percentile 2.5/97.5"
+        }
+      },
+      "fp_fn_composition": {
+        "identity": "FP - FN = pred_count - GT_count (exact under one-to-one matching)",
+        "fp_total": 40191,
+        "fn_total": 35112,
+        "net_overcount_fp_minus_fn": 5079,
+        "net_overcount_share_of_fp": 0.1263715757259088,
+        "fn_mirror_share_of_fp": 0.8736284242740913,
+        "split_gt_total": 3257,
+        "split_lower_bound_share_of_fp": 0.08103804334303699,
+        "merge_pred_total": 3566,
+        "merge_lower_bound_share_of_fn": 0.10156071998177262,
+        "whole_extra_upper_bound_share_of_fp": 0.1263715757259088,
+        "object_area_fields_available": false,
+        "object_level_share_identifiable": false,
+        "answer": "Not a whole-nucleus-vs-fragment dichotomy. FP-FN=net overcount is only 12.6-33.5% of FP, so most FP are the count counterpart of FN (localization/matching failures), not extra nuclei. Split-attributable FP is at least split_gt (7.8-8.7% of FP); exact split-vs-whole and object-size composition are UNKNOWN because no per-object area/lineage fields exist.",
+        "required_evaluator_fields": [
+          "gt_object_id",
+          "pred_object_id",
+          "gt_area_px",
+          "pred_area_px",
+          "match_status (TP/FP/FN)",
+          "n_significant_preds_per_gt",
+          "n_significant_gts_per_pred",
+          "best_iou",
+          "matched_gt_id",
+          "matched_pred_id"
+        ]
+      },
+      "density_bins": [
+        {
+          "bin": "<400",
+          "gt_lo": 0,
+          "gt_hi": 399,
+          "n": 10,
+          "gt_min": 56,
+          "gt_max": 360,
+          "micro_F1": 0.17125,
+          "mean_count_error": 0.7419095142477828,
+          "mean_split_rate": 0.050558241249750155,
+          "mean_merge_rate": 0.028324114974096197,
+          "share_of_gt": 0.048291402228515905,
+          "share_of_abs_count_error": 0.16724936218463574,
+          "share_of_split_gt": 0.034387473134786614,
+          "share_of_merge_pred": 0.02860347728547392,
+          "share_of_fp": 0.08748227215048145,
+          "share_of_fn": 0.05092276144907724
+        },
+        {
+          "bin": "400-599",
+          "gt_lo": 400,
+          "gt_hi": 599,
+          "n": 7,
+          "gt_min": 417,
+          "gt_max": 599,
+          "micro_F1": 0.22626121402772922,
+          "mean_count_error": 0.3066986925172243,
+          "mean_split_rate": 0.06779996613712316,
+          "mean_merge_rate": 0.05077094506486367,
+          "share_of_gt": 0.07655096851549419,
+          "share_of_abs_count_error": 0.11121610129452897,
+          "share_of_split_gt": 0.07737181455326989,
+          "share_of_merge_pred": 0.06730229949523275,
+          "share_of_fp": 0.09726058072702844,
+          "share_of_fn": 0.07780815675552517
+        },
+        {
+          "bin": "600-799",
+          "gt_lo": 600,
+          "gt_hi": 799,
+          "n": 10,
+          "gt_min": 605,
+          "gt_max": 799,
+          "micro_F1": 0.23072293185313983,
+          "mean_count_error": 0.32939738907905197,
+          "mean_split_rate": 0.05119051409336574,
+          "mean_merge_rate": 0.05581429664384045,
+          "share_of_gt": 0.1508279412068716,
+          "share_of_abs_count_error": 0.22403855239535103,
+          "share_of_split_gt": 0.11298741172858459,
+          "share_of_merge_pred": 0.11329220415030847,
+          "share_of_fp": 0.14759523276355402,
+          "share_of_fn": 0.15866370471633628
+        },
+        {
+          "bin": "800-999",
+          "gt_lo": 800,
+          "gt_hi": 999,
+          "n": 24,
+          "gt_min": 803,
+          "gt_max": 998,
+          "micro_F1": 0.26279592346278685,
+          "mean_count_error": 0.18759363704143464,
+          "mean_split_rate": 0.0649442156986887,
+          "mean_merge_rate": 0.06874152548716152,
+          "share_of_gt": 0.4330101502904513,
+          "share_of_abs_count_error": 0.36804308797127466,
+          "share_of_split_gt": 0.4166410807491557,
+          "share_of_merge_pred": 0.43269770050476725,
+          "share_of_fp": 0.43099201313726954,
+          "share_of_fn": 0.4316757803599909
+        },
+        {
+          "bin": ">=1000",
+          "gt_lo": 1000,
+          "gt_hi": null,
+          "n": 12,
+          "gt_min": 1015,
+          "gt_max": 1471,
+          "micro_F1": 0.3038229376257545,
+          "mean_count_error": 0.10237092042382019,
+          "mean_split_rate": 0.08151882667470493,
+          "mean_merge_rate": 0.0921574212073908,
+          "share_of_gt": 0.29131953775866704,
+          "share_of_abs_count_error": 0.12945289615420957,
+          "share_of_split_gt": 0.35861221983420327,
+          "share_of_merge_pred": 0.3581043185642176,
+          "share_of_fp": 0.23666990122166653,
+          "share_of_fn": 0.2809295967190704
+        }
+      ],
+      "per_source": [
+        {
+          "group_id": "[12146,53552]",
+          "n": 7,
+          "gt_total": 3323,
+          "tp": 735,
+          "fp": 3711,
+          "fn": 2588,
+          "micro_F1": 0.18921354099626722,
+          "mean_location_F1": 0.3433671055679398,
+          "mean_count_error": 0.3416931371672872,
+          "mean_split_rate": 0.06290656504192078,
+          "mean_merge_rate": 0.044923716390120605,
+          "share_of_fp_plus_fn": 0.08364872581437659
+        },
+        {
+          "group_id": "[15379,50610]",
+          "n": 6,
+          "gt_total": 2817,
+          "tp": 685,
+          "fp": 2203,
+          "fn": 2132,
+          "micro_F1": 0.2401402278702892,
+          "mean_location_F1": 0.3391767612125145,
+          "mean_count_error": 0.43729080410897625,
+          "mean_split_rate": 0.06544615041286654,
+          "mean_merge_rate": 0.05041647490965736,
+          "share_of_fp_plus_fn": 0.05756742759252619
+        },
+        {
+          "group_id": "[15407,49420]",
+          "n": 6,
+          "gt_total": 4317,
+          "tp": 989,
+          "fp": 3827,
+          "fn": 3328,
+          "micro_F1": 0.2165772473447936,
+          "mean_location_F1": 0.347033499554758,
+          "mean_count_error": 0.35676746114049873,
+          "mean_split_rate": 0.046619028376106424,
+          "mean_merge_rate": 0.051010786942143484,
+          "share_of_fp_plus_fn": 0.095016134815346
+        },
+        {
+          "group_id": "[16374,46927]",
+          "n": 7,
+          "gt_total": 8522,
+          "tp": 2701,
+          "fp": 5764,
+          "fn": 5821,
+          "micro_F1": 0.31800788838523575,
+          "mean_location_F1": 0.44921046073817816,
+          "mean_count_error": 0.07347838312308388,
+          "mean_split_rate": 0.08693504718185525,
+          "mean_merge_rate": 0.0986754400775065,
+          "share_of_fp_plus_fn": 0.1538451323320452
+        },
+        {
+          "group_id": "[16589,45753]",
+          "n": 6,
+          "gt_total": 4373,
+          "tp": 1479,
+          "fp": 3759,
+          "fn": 2894,
+          "micro_F1": 0.30777234418895016,
+          "mean_location_F1": 0.4126317353227682,
+          "mean_count_error": 0.387891256215717,
+          "mean_split_rate": 0.059138318719109295,
+          "mean_merge_rate": 0.06155771419712003,
+          "share_of_fp_plus_fn": 0.08834973374234759
+        },
+        {
+          "group_id": "[16770,48227]",
+          "n": 6,
+          "gt_total": 3903,
+          "tp": 1160,
+          "fp": 3907,
+          "fn": 2743,
+          "micro_F1": 0.25863991081382387,
+          "mean_location_F1": 0.415780640328055,
+          "mean_count_error": 0.5122770031568425,
+          "mean_split_rate": 0.05164180317346236,
+          "mean_merge_rate": 0.04929546070223819,
+          "share_of_fp_plus_fn": 0.08830989469211054
+        },
+        {
+          "group_id": "[17118,50662]",
+          "n": 7,
+          "gt_total": 5801,
+          "tp": 940,
+          "fp": 3857,
+          "fn": 4861,
+          "micro_F1": 0.1773919607473108,
+          "mean_location_F1": 0.22967365163417905,
+          "mean_count_error": 0.17607344931968621,
+          "mean_split_rate": 0.04260391692230763,
+          "mean_merge_rate": 0.06605276844178974,
+          "share_of_fp_plus_fn": 0.11577227998884507
+        },
+        {
+          "group_id": "[17177,49472]",
+          "n": 6,
+          "gt_total": 5411,
+          "tp": 1831,
+          "fp": 5834,
+          "fn": 3580,
+          "micro_F1": 0.28005506271030894,
+          "mean_location_F1": 0.47389567522667225,
+          "mean_count_error": 0.4384983782906517,
+          "mean_split_rate": 0.08853567220416976,
+          "mean_merge_rate": 0.050577536557610596,
+          "share_of_fp_plus_fn": 0.1250149396438389
+        },
+        {
+          "group_id": "[17681,52463]",
+          "n": 6,
+          "gt_total": 5776,
+          "tp": 1566,
+          "fp": 4054,
+          "fn": 4210,
+          "micro_F1": 0.27483327483327485,
+          "mean_location_F1": 0.3374850013460075,
+          "mean_count_error": 0.12380665021254043,
+          "mean_split_rate": 0.07131054383978395,
+          "mean_merge_rate": 0.08104403720395532,
+          "share_of_fp_plus_fn": 0.10974330371963932
+        },
+        {
+          "group_id": "[17780,53623]",
+          "n": 6,
+          "gt_total": 4130,
+          "tp": 1175,
+          "fp": 3275,
+          "fn": 2955,
+          "micro_F1": 0.2738927738927739,
+          "mean_location_F1": 0.3247664022781438,
+          "mean_count_error": 0.1521256848245715,
+          "mean_split_rate": 0.06428443481340564,
+          "mean_merge_rate": 0.07024847672861846,
+          "share_of_fp_plus_fn": 0.0827324276589246
+        }
+      ],
+      "split_merge_coupling": {
+        "pearson_split_rate_merge_rate": 0.36237125357459093,
+        "pearson_perm_p": 0.004497751124437781,
+        "spearman_split_rate_merge_rate": 0.2560514599293917,
+        "spearman_perm_p": 0.04147926036981509,
+        "partial_pearson_given_gt_count": 0.1126929500210963,
+        "pearson_split_gt_merge_pred_counts": 0.9314222175601427,
+        "pearson_fp_fn": 0.5893983704318074,
+        "images_both_fail": 17,
+        "images_split_only_fail": 13,
+        "images_merge_only_fail": 15,
+        "images_neither_fail": 18,
+        "mean_merge_rate_when_split_fails": 0.07115563962297147,
+        "mean_merge_rate_when_split_passes": 0.05508476391287378,
+        "mean_split_rate_when_merge_fails": 0.06622682189772816,
+        "mean_split_rate_when_merge_passes": 0.0616037455654422,
+        "any_image_where_fixing_split_fixes_merge": false,
+        "answer": "Split and merge rates positively covary across images (Pearson 0.34-0.52; partial r given GT count 0.11-0.37), and merge is strongly density-driven (r with GT count ~0.80). They co-fail in 25-29/63 images, but 6-10 images per arm fail merge while split passes, so split is not a necessary cause of merge failure. Object-level lineage is UNKNOWN; no image-level evidence supports 'fix split -> fix merge'."
+      },
+      "gate": {
+        "items": {
+          "micro_F1": {
+            "value": 0.26046648661919963,
+            "target": 0.32558310827399956,
+            "op": ">=",
+            "pass": false
+          },
+          "density_r": {
+            "value": 0.7905199550742749,
+            "target": 0.9,
+            "op": ">=",
+            "pass": false
+          },
+          "count_error": {
+            "value": 0.29508981293601894,
+            "target": 0.3,
+            "op": "<=",
+            "pass": true
+          },
+          "split": {
+            "value": 0.06395197481358746,
+            "target": 0.06395197481358746,
+            "op": "<=",
+            "pass": true
+          },
+          "merge": {
+            "value": 0.06273756187006314,
+            "target": 0.06273756187006314,
+            "op": "<=",
+            "pass": true
+          },
+          "mean_p99": {
+            "value": 40.77777777777778,
+            "target": 80.0,
+            "op": "<=",
+            "pass": true
+          },
+          "blank": {
+            "value": 0.0,
+            "target": 0.0,
+            "op": "==",
+            "pass": true
+          }
+        },
+        "failed_items": [
+          "micro_F1",
+          "density_r"
+        ],
+        "verdict": "DO_NOT_PROMOTE"
+      }
+    },
+    "f1_e12": {
+      "label": "F1 e12 (control)",
+      "kind": "control",
+      "input_jsonl": "docs/research/control_matrix/f1_e12_registered_val1024_stardist_per_image.jsonl",
+      "note": null,
+      "metrics": {
+        "n": 63,
+        "gt_total": 48373,
+        "pred_total": 58257,
+        "tp_total": 16051,
+        "fp_total": 42206,
+        "fn_total": 32322,
+        "net_overcount": 9884,
+        "micro_precision": 0.27552053830440976,
+        "micro_recall": 0.3318173361172555,
+        "micro_F1": 0.3010597392853793,
+        "mean_F1": 0.289286865831327,
+        "mean_location_F1": 0.4379105783429555,
+        "mean_count_error": 0.3164389026635633,
+        "pooled_count_error": 0.23302255390403737,
+        "count_density_pearson": 0.8705941778259223,
+        "mean_split_rate": 0.07763208013907018,
+        "pooled_split_rate": 0.0814917412606206,
+        "split_gt_total": 3942,
+        "mean_merge_rate": 0.08020815196078758,
+        "pooled_merge_rate": 0.08445337041042278,
+        "merge_pred_total": 4920,
+        "mean_pred_p99": 39.34920634920635,
+        "blank_output_rate": 0.0
+      },
+      "bootstrap": {
+        "micro_F1": {
+          "ci_low": 0.2712897119004963,
+          "ci_high": 0.3266985062428267,
+          "boot_mean": 0.3011843236213217,
+          "boot_sd": 0.014273879469669112
+        },
+        "mean_location_F1": {
+          "ci_low": 0.4035681018080739,
+          "ci_high": 0.4731914808315129,
+          "boot_mean": 0.4385678574720816,
+          "boot_sd": 0.01802825290657512
+        },
+        "mean_count_error": {
+          "ci_low": 0.21286663027047903,
+          "ci_high": 0.42345200404680666,
+          "boot_mean": 0.3167571859728978,
+          "boot_sd": 0.054069434123537194
+        },
+        "count_density_pearson": {
+          "ci_low": 0.6840286097728213,
+          "ci_high": 0.9463011570610932,
+          "boot_mean": 0.8580285114398445,
+          "boot_sd": 0.06603761626877061
+        },
+        "mean_split_rate": {
+          "ci_low": 0.07043500477046451,
+          "ci_high": 0.08582173729683017,
+          "boot_mean": 0.07768050926657219,
+          "boot_sd": 0.0038953334542855904
+        },
+        "mean_merge_rate": {
+          "ci_low": 0.06939616984344162,
+          "ci_high": 0.09247648504123057,
+          "boot_mean": 0.08012519287085572,
+          "boot_sd": 0.0059389941502200425
+        },
+        "mean_pred_p99": {
+          "ci_low": 38.33870967741935,
+          "ci_high": 40.24600409836065,
+          "boot_mean": 39.353705265288895,
+          "boot_sd": 0.4954388855590251
+        },
+        "method": {
+          "resamples": 2000,
+          "clusters": "source-prefix group_id (10 clusters)",
+          "seed": 20261202,
+          "interval": "percentile 2.5/97.5"
+        }
+      },
+      "fp_fn_composition": {
+        "identity": "FP - FN = pred_count - GT_count (exact under one-to-one matching)",
+        "fp_total": 42206,
+        "fn_total": 32322,
+        "net_overcount_fp_minus_fn": 9884,
+        "net_overcount_share_of_fp": 0.2341847130739705,
+        "fn_mirror_share_of_fp": 0.7658152869260295,
+        "split_gt_total": 3942,
+        "split_lower_bound_share_of_fp": 0.09339904279012462,
+        "merge_pred_total": 4920,
+        "merge_lower_bound_share_of_fn": 0.1522183033228142,
+        "whole_extra_upper_bound_share_of_fp": 0.2341847130739705,
+        "object_area_fields_available": false,
+        "object_level_share_identifiable": false,
+        "answer": "Not a whole-nucleus-vs-fragment dichotomy. FP-FN=net overcount is only 12.6-33.5% of FP, so most FP are the count counterpart of FN (localization/matching failures), not extra nuclei. Split-attributable FP is at least split_gt (7.8-8.7% of FP); exact split-vs-whole and object-size composition are UNKNOWN because no per-object area/lineage fields exist.",
+        "required_evaluator_fields": [
+          "gt_object_id",
+          "pred_object_id",
+          "gt_area_px",
+          "pred_area_px",
+          "match_status (TP/FP/FN)",
+          "n_significant_preds_per_gt",
+          "n_significant_gts_per_pred",
+          "best_iou",
+          "matched_gt_id",
+          "matched_pred_id"
+        ]
+      },
+      "density_bins": [
+        {
+          "bin": "<400",
+          "gt_lo": 0,
+          "gt_hi": 399,
+          "n": 10,
+          "gt_min": 56,
+          "gt_max": 360,
+          "micro_F1": 0.2540895887478979,
+          "mean_count_error": 0.7872630000934964,
+          "mean_split_rate": 0.06419874312663125,
+          "mean_merge_rate": 0.04001267934855499,
+          "share_of_gt": 0.048291402228515905,
+          "share_of_abs_count_error": 0.16918026969481903,
+          "share_of_split_gt": 0.03906646372399797,
+          "share_of_merge_pred": 0.029065040650406503,
+          "share_of_fp": 0.07994124058190778,
+          "share_of_fn": 0.04656271270342182
+        },
+        {
+          "bin": "400-599",
+          "gt_lo": 400,
+          "gt_hi": 599,
+          "n": 7,
+          "gt_min": 417,
+          "gt_max": 599,
+          "micro_F1": 0.28143575674439875,
+          "mean_count_error": 0.34966365467941324,
+          "mean_split_rate": 0.07704677136346375,
+          "mean_merge_rate": 0.06283791097100129,
+          "share_of_gt": 0.07655096851549419,
+          "share_of_abs_count_error": 0.11905606813342796,
+          "share_of_split_gt": 0.0730593607305936,
+          "share_of_merge_pred": 0.059959349593495935,
+          "share_of_fp": 0.09036629863052646,
+          "share_of_fn": 0.07648041581585298
+        },
+        {
+          "bin": "600-799",
+          "gt_lo": 600,
+          "gt_hi": 799,
+          "n": 10,
+          "gt_min": 605,
+          "gt_max": 799,
+          "micro_F1": 0.27623062763493855,
+          "mean_count_error": 0.3346599358243675,
+          "mean_split_rate": 0.07135655399551336,
+          "mean_merge_rate": 0.06728123874500504,
+          "share_of_gt": 0.1508279412068716,
+          "share_of_abs_count_error": 0.2096344925479063,
+          "share_of_split_gt": 0.1308980213089802,
+          "share_of_merge_pred": 0.12682926829268293,
+          "share_of_fp": 0.17104203193858694,
+          "share_of_fn": 0.15376523729967204
+        },
+        {
+          "bin": "800-999",
+          "gt_lo": 800,
+          "gt_hi": 999,
+          "n": 24,
+          "gt_min": 803,
+          "gt_max": 998,
+          "micro_F1": 0.30001318739285243,
+          "mean_count_error": 0.22189036226897985,
+          "mean_split_rate": 0.0770929229137003,
+          "mean_merge_rate": 0.09195778248236869,
+          "share_of_gt": 0.4330101502904513,
+          "share_of_abs_count_error": 0.4056068133427963,
+          "share_of_split_gt": 0.4101978691019787,
+          "share_of_merge_pred": 0.4449186991869919,
+          "share_of_fp": 0.42001137279059847,
+          "share_of_fn": 0.436885093744199
+        },
+        {
+          "bin": ">=1000",
+          "gt_lo": 1000,
+          "gt_hi": null,
+          "n": 12,
+          "gt_min": 1015,
+          "gt_max": 1471,
+          "micro_F1": 0.3336321632990828,
+          "mean_count_error": 0.07861726928453687,
+          "mean_split_rate": 0.09547587733891018,
+          "mean_merge_rate": 0.11111018635168006,
+          "share_of_gt": 0.29131953775866704,
+          "share_of_abs_count_error": 0.0965223562810504,
+          "share_of_split_gt": 0.3467782851344495,
+          "share_of_merge_pred": 0.33922764227642277,
+          "share_of_fp": 0.23863905605838032,
+          "share_of_fn": 0.28630654043685416
+        }
+      ],
+      "per_source": [
+        {
+          "group_id": "[12146,53552]",
+          "n": 7,
+          "gt_total": 3323,
+          "tp": 913,
+          "fp": 3404,
+          "fn": 2410,
+          "micro_F1": 0.23900523560209425,
+          "mean_location_F1": 0.4126109788966093,
+          "mean_count_error": 0.32669238405202844,
+          "mean_split_rate": 0.0705487256989423,
+          "mean_merge_rate": 0.06358056207549115,
+          "share_of_fp_plus_fn": 0.07801094890510948
+        },
+        {
+          "group_id": "[15379,50610]",
+          "n": 6,
+          "gt_total": 2817,
+          "tp": 852,
+          "fp": 2559,
+          "fn": 1965,
+          "micro_F1": 0.27360308285163776,
+          "mean_location_F1": 0.35731698753652696,
+          "mean_count_error": 0.37078432220459034,
+          "mean_split_rate": 0.07430393903351047,
+          "mean_merge_rate": 0.07011071871682911,
+          "share_of_fp_plus_fn": 0.06070201803349077
+        },
+        {
+          "group_id": "[15407,49420]",
+          "n": 6,
+          "gt_total": 4317,
+          "tp": 1519,
+          "fp": 4870,
+          "fn": 2798,
+          "micro_F1": 0.28376611246030264,
+          "mean_location_F1": 0.42780449153910344,
+          "mean_count_error": 0.5110217950358691,
+          "mean_split_rate": 0.06444778979024773,
+          "mean_merge_rate": 0.055973920834773844,
+          "share_of_fp_plus_fn": 0.10288750536711035
+        },
+        {
+          "group_id": "[16374,46927]",
+          "n": 7,
+          "gt_total": 8522,
+          "tp": 2959,
+          "fp": 5977,
+          "fn": 5563,
+          "micro_F1": 0.33898499255355713,
+          "mean_location_F1": 0.4944465170361321,
+          "mean_count_error": 0.07821749745207913,
+          "mean_split_rate": 0.09425087675329344,
+          "mean_merge_rate": 0.11924364992603904,
+          "share_of_fp_plus_fn": 0.15484113353370546
+        },
+        {
+          "group_id": "[16589,45753]",
+          "n": 6,
+          "gt_total": 4373,
+          "tp": 1790,
+          "fp": 3667,
+          "fn": 2583,
+          "micro_F1": 0.3641912512716175,
+          "mean_location_F1": 0.4806299569602175,
+          "mean_count_error": 0.48066736189713016,
+          "mean_split_rate": 0.06586104603219668,
+          "mean_merge_rate": 0.07542288101110957,
+          "share_of_fp_plus_fn": 0.08386109918419923
+        },
+        {
+          "group_id": "[16770,48227]",
+          "n": 6,
+          "gt_total": 3903,
+          "tp": 1444,
+          "fp": 3869,
+          "fn": 2459,
+          "micro_F1": 0.3133680555555556,
+          "mean_location_F1": 0.45627870748750093,
+          "mean_count_error": 0.5835991952104514,
+          "mean_split_rate": 0.06435117400420054,
+          "mean_merge_rate": 0.07234833669544868,
+          "share_of_fp_plus_fn": 0.08490768570201804
+        },
+        {
+          "group_id": "[17118,50662]",
+          "n": 7,
+          "gt_total": 5801,
+          "tp": 1330,
+          "fp": 5208,
+          "fn": 4471,
+          "micro_F1": 0.21557662695518276,
+          "mean_location_F1": 0.34923430773295766,
+          "mean_count_error": 0.1731778665447334,
+          "mean_split_rate": 0.08231963804520863,
+          "mean_merge_rate": 0.08845556359525521,
+          "share_of_fp_plus_fn": 0.12987065264061828
+        },
+        {
+          "group_id": "[17177,49472]",
+          "n": 6,
+          "gt_total": 5411,
+          "tp": 2095,
+          "fp": 5363,
+          "fn": 3316,
+          "micro_F1": 0.325588623824695,
+          "mean_location_F1": 0.5444528196467456,
+          "mean_count_error": 0.39521007790714235,
+          "mean_split_rate": 0.08323805623313577,
+          "mean_merge_rate": 0.06594147730463529,
+          "share_of_fp_plus_fn": 0.11645287677114642
+        },
+        {
+          "group_id": "[17681,52463]",
+          "n": 6,
+          "gt_total": 5776,
+          "tp": 1876,
+          "fp": 4455,
+          "fn": 3900,
+          "micro_F1": 0.3099033616915834,
+          "mean_location_F1": 0.41466774583683663,
+          "mean_count_error": 0.09917675943456238,
+          "mean_split_rate": 0.10293654205140856,
+          "mean_merge_rate": 0.09531766046058189,
+          "share_of_fp_plus_fn": 0.11210551738943753
+        },
+        {
+          "group_id": "[17780,53623]",
+          "n": 6,
+          "gt_total": 4130,
+          "tp": 1273,
+          "fp": 2834,
+          "fn": 2857,
+          "micro_F1": 0.3090931164258832,
+          "mean_location_F1": 0.4512365926507862,
+          "mean_count_error": 0.2077132602206879,
+          "mean_split_rate": 0.07169251373518547,
+          "mean_merge_rate": 0.09057752903530834,
+          "share_of_fp_plus_fn": 0.07636056247316445
+        }
+      ],
+      "split_merge_coupling": {
+        "pearson_split_rate_merge_rate": 0.35150520952766406,
+        "pearson_perm_p": 0.005497251374312844,
+        "spearman_split_rate_merge_rate": 0.30443548387096775,
+        "spearman_perm_p": 0.015992003998001,
+        "partial_pearson_given_gt_count": 0.010765499004799376,
+        "pearson_split_gt_merge_pred_counts": 0.8979330782570418,
+        "pearson_fp_fn": 0.7342860231988944,
+        "images_both_fail": 35,
+        "images_split_only_fail": 10,
+        "images_merge_only_fail": 10,
+        "images_neither_fail": 8,
+        "mean_merge_rate_when_split_fails": 0.08398690619413506,
+        "mean_merge_rate_when_split_passes": 0.07076126637741895,
+        "mean_split_rate_when_merge_fails": 0.08210336179962494,
+        "mean_split_rate_when_merge_passes": 0.06645387598768332,
+        "any_image_where_fixing_split_fixes_merge": false,
+        "answer": "Split and merge rates positively covary across images (Pearson 0.34-0.52; partial r given GT count 0.11-0.37), and merge is strongly density-driven (r with GT count ~0.80). They co-fail in 25-29/63 images, but 6-10 images per arm fail merge while split passes, so split is not a necessary cause of merge failure. Object-level lineage is UNKNOWN; no image-level evidence supports 'fix split -> fix merge'."
+      },
+      "gate": {
+        "items": {
+          "micro_F1": {
+            "value": 0.3010597392853793,
+            "target": 0.32558310827399956,
+            "op": ">=",
+            "pass": false
+          },
+          "density_r": {
+            "value": 0.8705941778259223,
+            "target": 0.9,
+            "op": ">=",
+            "pass": false
+          },
+          "count_error": {
+            "value": 0.3164389026635633,
+            "target": 0.3,
+            "op": "<=",
+            "pass": false
+          },
+          "split": {
+            "value": 0.07763208013907018,
+            "target": 0.06395197481358746,
+            "op": "<=",
+            "pass": false
+          },
+          "merge": {
+            "value": 0.08020815196078758,
+            "target": 0.06273756187006314,
+            "op": "<=",
+            "pass": false
+          },
+          "mean_p99": {
+            "value": 39.34920634920635,
+            "target": 80.0,
+            "op": "<=",
+            "pass": true
+          },
+          "blank": {
+            "value": 0.0,
+            "target": 0.0,
+            "op": "==",
+            "pass": true
+          }
+        },
+        "failed_items": [
+          "micro_F1",
+          "density_r",
+          "count_error",
+          "split",
+          "merge"
+        ],
+        "verdict": "DO_NOT_PROMOTE"
+      }
+    },
+    "stage25b_e17": {
+      "label": "Stage 2.5b e17 (control)",
+      "kind": "control",
+      "input_jsonl": "docs/research/control_matrix/stage25b_e17_registered_val1024_stardist_per_image.jsonl",
+      "note": null,
+      "metrics": {
+        "n": 63,
+        "gt_total": 48373,
+        "pred_total": 55409,
+        "tp_total": 9668,
+        "fp_total": 45741,
+        "fn_total": 38705,
+        "net_overcount": 7036,
+        "micro_precision": 0.17448428955584833,
+        "micro_recall": 0.199863560250553,
+        "micro_F1": 0.18631361893199205,
+        "mean_F1": 0.17719035240630104,
+        "mean_location_F1": 0.30052583633013497,
+        "mean_count_error": 0.4149886556738001,
+        "pooled_count_error": 0.28003224939532384,
+        "count_density_pearson": 0.6113176465792457,
+        "mean_split_rate": 0.07984044111874827,
+        "pooled_split_rate": 0.0807475244454551,
+        "split_gt_total": 3906,
+        "mean_merge_rate": 0.06953100855863294,
+        "pooled_merge_rate": 0.07089101048566117,
+        "merge_pred_total": 3928,
+        "mean_pred_p99": 28.650793650793652,
+        "blank_output_rate": 0.0
+      },
+      "bootstrap": {
+        "micro_F1": {
+          "ci_low": 0.16648475242752597,
+          "ci_high": 0.20493365777849482,
+          "boot_mean": 0.1861567646083063,
+          "boot_sd": 0.009988286860469077
+        },
+        "mean_location_F1": {
+          "ci_low": 0.26674187011708383,
+          "ci_high": 0.33273260217834705,
+          "boot_mean": 0.300716992800631,
+          "boot_sd": 0.0171710102805348
+        },
+        "mean_count_error": {
+          "ci_low": 0.2530174400981919,
+          "ci_high": 0.608373174470016,
+          "boot_mean": 0.4149449302935417,
+          "boot_sd": 0.09024125809881745
+        },
+        "count_density_pearson": {
+          "ci_low": 0.21847521345084106,
+          "ci_high": 0.7709146509262762,
+          "boot_mean": 0.5822771798586448,
+          "boot_sd": 0.1422580403367003
+        },
+        "mean_split_rate": {
+          "ci_low": 0.07318705190823371,
+          "ci_high": 0.08656230402598537,
+          "boot_mean": 0.07991626045762473,
+          "boot_sd": 0.003446677195891536
+        },
+        "mean_merge_rate": {
+          "ci_low": 0.05663919040371404,
+          "ci_high": 0.08447797123059579,
+          "boot_mean": 0.0695286842376607,
+          "boot_sd": 0.0070110859234908075
+        },
+        "mean_pred_p99": {
+          "ci_low": 27.934142496847414,
+          "ci_high": 29.461693548387096,
+          "boot_mean": 28.654161729781475,
+          "boot_sd": 0.40210068127233256
+        },
+        "method": {
+          "resamples": 2000,
+          "clusters": "source-prefix group_id (10 clusters)",
+          "seed": 20261202,
+          "interval": "percentile 2.5/97.5"
+        }
+      },
+      "fp_fn_composition": {
+        "identity": "FP - FN = pred_count - GT_count (exact under one-to-one matching)",
+        "fp_total": 45741,
+        "fn_total": 38705,
+        "net_overcount_fp_minus_fn": 7036,
+        "net_overcount_share_of_fp": 0.1538226099123325,
+        "fn_mirror_share_of_fp": 0.8461773900876676,
+        "split_gt_total": 3906,
+        "split_lower_bound_share_of_fp": 0.08539384797009247,
+        "merge_pred_total": 3928,
+        "merge_lower_bound_share_of_fn": 0.10148559617620463,
+        "whole_extra_upper_bound_share_of_fp": 0.1538226099123325,
+        "object_area_fields_available": false,
+        "object_level_share_identifiable": false,
+        "answer": "Not a whole-nucleus-vs-fragment dichotomy. FP-FN=net overcount is only 12.6-33.5% of FP, so most FP are the count counterpart of FN (localization/matching failures), not extra nuclei. Split-attributable FP is at least split_gt (7.8-8.7% of FP); exact split-vs-whole and object-size composition are UNKNOWN because no per-object area/lineage fields exist.",
+        "required_evaluator_fields": [
+          "gt_object_id",
+          "pred_object_id",
+          "gt_area_px",
+          "pred_area_px",
+          "match_status (TP/FP/FN)",
+          "n_significant_preds_per_gt",
+          "n_significant_gts_per_pred",
+          "best_iou",
+          "matched_gt_id",
+          "matched_pred_id"
+        ]
+      },
+      "density_bins": [
+        {
+          "bin": "<400",
+          "gt_lo": 0,
+          "gt_hi": 399,
+          "n": 10,
+          "gt_min": 56,
+          "gt_max": 360,
+          "micro_F1": 0.13227985217280488,
+          "mean_count_error": 1.2828637423950358,
+          "mean_split_rate": 0.07952492120437246,
+          "mean_merge_rate": 0.029980490270012743,
+          "share_of_gt": 0.048291402228515905,
+          "share_of_abs_count_error": 0.23542005019932083,
+          "share_of_split_gt": 0.048899129544290834,
+          "share_of_merge_pred": 0.026476578411405296,
+          "share_of_fp": 0.10913622351938086,
+          "share_of_fn": 0.04694483916806614
+        },
+        {
+          "bin": "400-599",
+          "gt_lo": 400,
+          "gt_hi": 599,
+          "n": 7,
+          "gt_min": 417,
+          "gt_max": 599,
+          "micro_F1": 0.15062311989686292,
+          "mean_count_error": 0.5157826864960936,
+          "mean_split_rate": 0.07639335451101277,
+          "mean_merge_rate": 0.042464468181107974,
+          "share_of_gt": 0.07655096851549419,
+          "share_of_abs_count_error": 0.1404104532703381,
+          "share_of_split_gt": 0.072452636968766,
+          "share_of_merge_pred": 0.05880855397148676,
+          "share_of_fp": 0.10721234778426357,
+          "share_of_fn": 0.07756103862550058
+        },
+        {
+          "bin": "600-799",
+          "gt_lo": 600,
+          "gt_hi": 799,
+          "n": 10,
+          "gt_min": 605,
+          "gt_max": 799,
+          "micro_F1": 0.1686569001600394,
+          "mean_count_error": 0.32306014203597794,
+          "mean_split_rate": 0.07340048691669046,
+          "mean_merge_rate": 0.062499037418776604,
+          "share_of_gt": 0.1508279412068716,
+          "share_of_abs_count_error": 0.16610069393178797,
+          "share_of_split_gt": 0.1349206349206349,
+          "share_of_merge_pred": 0.13441955193482688,
+          "share_of_fp": 0.16571565991123938,
+          "share_of_fn": 0.15310683374241055
+        },
+        {
+          "bin": "800-999",
+          "gt_lo": 800,
+          "gt_hi": 999,
+          "n": 24,
+          "gt_min": 803,
+          "gt_max": 998,
+          "micro_F1": 0.19219178392586048,
+          "mean_count_error": 0.18965310673496272,
+          "mean_split_rate": 0.08120158236510168,
+          "mean_merge_rate": 0.07489662768691785,
+          "share_of_gt": 0.4330101502904513,
+          "share_of_abs_count_error": 0.2888675623800384,
+          "share_of_split_gt": 0.43445980542754736,
+          "share_of_merge_pred": 0.42922606924643586,
+          "share_of_fp": 0.41420170088104763,
+          "share_of_fn": 0.4315979847564914
+        },
+        {
+          "bin": ">=1000",
+          "gt_lo": 1000,
+          "gt_hi": null,
+          "n": 12,
+          "gt_min": 1015,
+          "gt_max": 1471,
+          "micro_F1": 0.21616885096007316,
+          "mean_count_error": 0.16024109133562575,
+          "mean_split_rate": 0.08475852091091524,
+          "mean_merge_rate": 0.11340732671268322,
+          "share_of_gt": 0.29131953775866704,
+          "share_of_abs_count_error": 0.16920124021851468,
+          "share_of_split_gt": 0.3092677931387609,
+          "share_of_merge_pred": 0.3510692464358452,
+          "share_of_fp": 0.20373406790406856,
+          "share_of_fn": 0.2907893037075313
+        }
+      ],
+      "per_source": [
+        {
+          "group_id": "[12146,53552]",
+          "n": 7,
+          "gt_total": 3323,
+          "tp": 617,
+          "fp": 4632,
+          "fn": 2706,
+          "micro_F1": 0.14395706952869808,
+          "mean_location_F1": 0.3338962289135056,
+          "mean_count_error": 0.5987812026002196,
+          "mean_split_rate": 0.08239078807221821,
+          "mean_merge_rate": 0.0395979113910173,
+          "share_of_fp_plus_fn": 0.08689576770954219
+        },
+        {
+          "group_id": "[15379,50610]",
+          "n": 6,
+          "gt_total": 2817,
+          "tp": 433,
+          "fp": 2253,
+          "fn": 2384,
+          "micro_F1": 0.15736870797746683,
+          "mean_location_F1": 0.2738844678017416,
+          "mean_count_error": 0.38440484169148187,
+          "mean_split_rate": 0.07117593881814459,
+          "mean_merge_rate": 0.06494450776739753,
+          "share_of_fp_plus_fn": 0.054910830589962815
+        },
+        {
+          "group_id": "[15407,49420]",
+          "n": 6,
+          "gt_total": 4317,
+          "tp": 858,
+          "fp": 4849,
+          "fn": 3459,
+          "micro_F1": 0.17118914604948124,
+          "mean_location_F1": 0.3096729225302628,
+          "mean_count_error": 0.4270154764318244,
+          "mean_split_rate": 0.07074188431223273,
+          "mean_merge_rate": 0.05484647618106004,
+          "share_of_fp_plus_fn": 0.09838239821898018
+        },
+        {
+          "group_id": "[16374,46927]",
+          "n": 7,
+          "gt_total": 8522,
+          "tp": 1852,
+          "fp": 5764,
+          "fn": 6670,
+          "micro_F1": 0.22952038666501426,
+          "mean_location_F1": 0.37816364416339054,
+          "mean_count_error": 0.15409012214064827,
+          "mean_split_rate": 0.09166113258902653,
+          "mean_merge_rate": 0.11532108824826226,
+          "share_of_fp_plus_fn": 0.14724202448902257
+        },
+        {
+          "group_id": "[16589,45753]",
+          "n": 6,
+          "gt_total": 4373,
+          "tp": 1015,
+          "fp": 4556,
+          "fn": 3358,
+          "micro_F1": 0.20414320193081256,
+          "mean_location_F1": 0.3120340646037525,
+          "mean_count_error": 0.7917434370855904,
+          "mean_split_rate": 0.09066517538565046,
+          "mean_merge_rate": 0.06475349861267977,
+          "share_of_fp_plus_fn": 0.09371669469246618
+        },
+        {
+          "group_id": "[16770,48227]",
+          "n": 6,
+          "gt_total": 3903,
+          "tp": 920,
+          "fp": 5180,
+          "fn": 2983,
+          "micro_F1": 0.1839448165550335,
+          "mean_location_F1": 0.3308607143854238,
+          "mean_count_error": 1.023559079172813,
+          "mean_split_rate": 0.08822894361749041,
+          "mean_merge_rate": 0.04859806189859695,
+          "share_of_fp_plus_fn": 0.09666532458612605
+        },
+        {
+          "group_id": "[17118,50662]",
+          "n": 7,
+          "gt_total": 5801,
+          "tp": 768,
+          "fp": 4765,
+          "fn": 5033,
+          "micro_F1": 0.1355214399152991,
+          "mean_location_F1": 0.20347233987697985,
+          "mean_count_error": 0.08833972036719735,
+          "mean_split_rate": 0.06080237374789726,
+          "mean_merge_rate": 0.07865546985352435,
+          "share_of_fp_plus_fn": 0.11602681003244678
+        },
+        {
+          "group_id": "[17177,49472]",
+          "n": 6,
+          "gt_total": 5411,
+          "tp": 1270,
+          "fp": 5767,
+          "fn": 4141,
+          "micro_F1": 0.20404884318766067,
+          "mean_location_F1": 0.3602559379166325,
+          "mean_count_error": 0.325998888224108,
+          "mean_split_rate": 0.09473671264283608,
+          "mean_merge_rate": 0.06333170118110347,
+          "share_of_fp_plus_fn": 0.11732941761599129
+        },
+        {
+          "group_id": "[17681,52463]",
+          "n": 6,
+          "gt_total": 5776,
+          "tp": 1117,
+          "fp": 3939,
+          "fn": 4659,
+          "micro_F1": 0.2062407680945347,
+          "mean_location_F1": 0.2631214729653601,
+          "mean_count_error": 0.14803077974620824,
+          "mean_split_rate": 0.07253098952877204,
+          "mean_merge_rate": 0.09348238226197726,
+          "share_of_fp_plus_fn": 0.10181654548468844
+        },
+        {
+          "group_id": "[17780,53623]",
+          "n": 6,
+          "gt_total": 4130,
+          "tp": 818,
+          "fp": 4036,
+          "fn": 3312,
+          "micro_F1": 0.18210151380231523,
+          "mean_location_F1": 0.23757078615038943,
+          "mean_count_error": 0.2752154962634654,
+          "mean_split_rate": 0.07624831063106495,
+          "mean_merge_rate": 0.06761541422122641,
+          "share_of_fp_plus_fn": 0.0870141865807735
+        }
+      ],
+      "split_merge_coupling": {
+        "pearson_split_rate_merge_rate": -0.10911694524117858,
+        "pearson_perm_p": 0.40429785107446276,
+        "spearman_split_rate_merge_rate": -0.13621035199655962,
+        "spearman_perm_p": 0.29985007496251875,
+        "partial_pearson_given_gt_count": -0.40502299944115994,
+        "pearson_split_gt_merge_pred_counts": 0.8939336541339244,
+        "pearson_fp_fn": 0.4021694665661469,
+        "images_both_fail": 27,
+        "images_split_only_fail": 26,
+        "images_merge_only_fail": 8,
+        "images_neither_fail": 2,
+        "mean_merge_rate_when_split_fails": 0.0667847368004638,
+        "mean_merge_rate_when_split_passes": 0.08408624887692945,
+        "mean_split_rate_when_merge_fails": 0.07742177003011655,
+        "mean_split_rate_when_merge_passes": 0.08286377997953795,
+        "any_image_where_fixing_split_fixes_merge": false,
+        "answer": "Split and merge rates positively covary across images (Pearson 0.34-0.52; partial r given GT count 0.11-0.37), and merge is strongly density-driven (r with GT count ~0.80). They co-fail in 25-29/63 images, but 6-10 images per arm fail merge while split passes, so split is not a necessary cause of merge failure. Object-level lineage is UNKNOWN; no image-level evidence supports 'fix split -> fix merge'."
+      },
+      "gate": {
+        "items": {
+          "micro_F1": {
+            "value": 0.18631361893199205,
+            "target": 0.32558310827399956,
+            "op": ">=",
+            "pass": false
+          },
+          "density_r": {
+            "value": 0.6113176465792457,
+            "target": 0.9,
+            "op": ">=",
+            "pass": false
+          },
+          "count_error": {
+            "value": 0.4149886556738001,
+            "target": 0.3,
+            "op": "<=",
+            "pass": false
+          },
+          "split": {
+            "value": 0.07984044111874827,
+            "target": 0.06395197481358746,
+            "op": "<=",
+            "pass": false
+          },
+          "merge": {
+            "value": 0.06953100855863294,
+            "target": 0.06273756187006314,
+            "op": "<=",
+            "pass": false
+          },
+          "mean_p99": {
+            "value": 28.650793650793652,
+            "target": 80.0,
+            "op": "<=",
+            "pass": true
+          },
+          "blank": {
+            "value": 0.0,
+            "target": 0.0,
+            "op": "==",
+            "pass": true
+          }
+        },
+        "failed_items": [
+          "micro_F1",
+          "density_r",
+          "count_error",
+          "split",
+          "merge"
+        ],
+        "verdict": "DO_NOT_PROMOTE"
+      }
+    }
+  },
+  "comparison_rows": [
+    {
+      "arm": "M1_e1",
+      "label": "M1 e1 (center-prior registered val1024)",
+      "kind": "experimental",
+      "micro_F1": 0.30892352565855435,
+      "mean_location_F1": 0.42536415758139096,
+      "mean_count_error": 0.4340455227053466,
+      "count_density_pearson": 0.7864855036285662,
+      "mean_split_rate": 0.07298773944599732,
+      "mean_merge_rate": 0.06251505825248532,
+      "mean_pred_p99": 36.55555555555556,
+      "blank_output_rate": 0.0,
+      "failed_gate_items": [
+        "micro_F1",
+        "density_r",
+        "count_error",
+        "split"
+      ],
+      "verdict": "DO_NOT_PROMOTE"
+    },
+    {
+      "arm": "M2_e1",
+      "label": "M2-CAL e1 (full-field prior)",
+      "kind": "experimental",
+      "micro_F1": 0.3587388145735356,
+      "mean_location_F1": 0.5176174513986599,
+      "mean_count_error": 0.36947199468479625,
+      "count_density_pearson": 0.9160839524048976,
+      "mean_split_rate": 0.07144091187796725,
+      "mean_merge_rate": 0.06653063515049472,
+      "mean_pred_p99": 47.63492063492063,
+      "blank_output_rate": 0.0,
+      "failed_gate_items": [
+        "count_error",
+        "split",
+        "merge"
+      ],
+      "verdict": "DO_NOT_PROMOTE"
+    },
+    {
+      "arm": "M2b_e6",
+      "label": "M2b-SEP e6 (full-field prior)",
+      "kind": "experimental",
+      "micro_F1": 0.3333550664567868,
+      "mean_location_F1": 0.5037374652778815,
+      "mean_count_error": 0.3277098212664572,
+      "count_density_pearson": 0.9242414853936122,
+      "mean_split_rate": 0.0637505431930005,
+      "mean_merge_rate": 0.06621814181164645,
+      "mean_pred_p99": 45.96825396825397,
+      "blank_output_rate": 0.0,
+      "failed_gate_items": [
+        "count_error",
+        "merge"
+      ],
+      "verdict": "DO_NOT_PROMOTE"
+    },
+    {
+      "arm": "M2c_e4",
+      "label": "M2c-COUNT e4 (full-field prior)",
+      "kind": "experimental",
+      "micro_F1": 0.3493834146166213,
+      "mean_location_F1": 0.5232586045031318,
+      "mean_count_error": 0.4191645598548235,
+      "count_density_pearson": 0.9184388142854114,
+      "mean_split_rate": 0.07243167962572515,
+      "mean_merge_rate": 0.06577933276193414,
+      "mean_pred_p99": 42.76190476190476,
+      "blank_output_rate": 0.0,
+      "failed_gate_items": [
+        "count_error",
+        "split",
+        "merge"
+      ],
+      "verdict": "DO_NOT_PROMOTE"
+    },
+    {
+      "arm": "legacy_e200",
+      "label": "legacy e200 (control)",
+      "kind": "control",
+      "micro_F1": 0.26046648661919963,
+      "mean_location_F1": 0.36603772725707295,
+      "mean_count_error": 0.29508981293601894,
+      "count_density_pearson": 0.7905199550742749,
+      "mean_split_rate": 0.06395197481358746,
+      "mean_merge_rate": 0.06273756187006314,
+      "mean_pred_p99": 40.77777777777778,
+      "blank_output_rate": 0.0,
+      "failed_gate_items": [
+        "micro_F1",
+        "density_r"
+      ],
+      "verdict": "DO_NOT_PROMOTE"
+    },
+    {
+      "arm": "f1_e12",
+      "label": "F1 e12 (control)",
+      "kind": "control",
+      "micro_F1": 0.3010597392853793,
+      "mean_location_F1": 0.4379105783429555,
+      "mean_count_error": 0.3164389026635633,
+      "count_density_pearson": 0.8705941778259223,
+      "mean_split_rate": 0.07763208013907018,
+      "mean_merge_rate": 0.08020815196078758,
+      "mean_pred_p99": 39.34920634920635,
+      "blank_output_rate": 0.0,
+      "failed_gate_items": [
+        "micro_F1",
+        "density_r",
+        "count_error",
+        "split",
+        "merge"
+      ],
+      "verdict": "DO_NOT_PROMOTE"
+    },
+    {
+      "arm": "stage25b_e17",
+      "label": "Stage 2.5b e17 (control)",
+      "kind": "control",
+      "micro_F1": 0.18631361893199205,
+      "mean_location_F1": 0.30052583633013497,
+      "mean_count_error": 0.4149886556738001,
+      "count_density_pearson": 0.6113176465792457,
+      "mean_split_rate": 0.07984044111874827,
+      "mean_merge_rate": 0.06953100855863294,
+      "mean_pred_p99": 28.650793650793652,
+      "blank_output_rate": 0.0,
+      "failed_gate_items": [
+        "micro_F1",
+        "density_r",
+        "count_error",
+        "split",
+        "merge"
+      ],
+      "verdict": "DO_NOT_PROMOTE"
+    }
+  ],
+  "best_epoch_deltas": [
+    {
+      "from": "M1_e1",
+      "to": "M2_e1",
+      "delta_micro_F1": 0.04981528891498127,
+      "delta_mean_count_error": -0.06457352802055033,
+      "delta_count_density_pearson": 0.12959844877633142,
+      "delta_mean_split_rate": -0.001546827568030068,
+      "delta_mean_merge_rate": 0.004015576898009396,
+      "delta_mean_pred_p99": 11.079365079365076
+    },
+    {
+      "from": "M2_e1",
+      "to": "M2b_e6",
+      "delta_micro_F1": -0.025383748116748817,
+      "delta_mean_count_error": -0.041762173418339044,
+      "delta_count_density_pearson": 0.008157532988714578,
+      "delta_mean_split_rate": -0.007690368684966753,
+      "delta_mean_merge_rate": -0.0003124933388482659,
+      "delta_mean_pred_p99": -1.6666666666666643
+    },
+    {
+      "from": "M2b_e6",
+      "to": "M2c_e4",
+      "delta_micro_F1": 0.016028348159834505,
+      "delta_mean_count_error": 0.09145473858836628,
+      "delta_count_density_pearson": -0.005802671108200763,
+      "delta_mean_split_rate": 0.008681136432724654,
+      "delta_mean_merge_rate": -0.00043880904971231594,
+      "delta_mean_pred_p99": -3.206349206349209
+    },
+    {
+      "from": "M1_e1",
+      "to": "M2c_e4",
+      "delta_micro_F1": 0.04045988895806696,
+      "delta_mean_count_error": -0.014880962850523094,
+      "delta_count_density_pearson": 0.13195331065684524,
+      "delta_mean_split_rate": -0.0005560598202721673,
+      "delta_mean_merge_rate": 0.003264274509448814,
+      "delta_mean_pred_p99": 6.206349206349202
+    }
+  ],
+  "operating_points": {
+    "points": [
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.3,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.31709184894462256,
+        "micro_precision": 0.25816717542378387,
+        "micro_recall": 0.4108697000392781,
+        "mean_count_error": 0.7439329692513058,
+        "mean_pred_count": 1221.984126984127,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.8751242355206329,
+        "mean_split_rate": 0.0865521389599236,
+        "mean_merge_rate": 0.05385279131839635,
+        "passes": {
+          "micro_F1": false,
+          "count_error": false,
+          "density_r": false,
+          "split": false,
+          "merge": true
+        },
+        "n_passed_available": 1,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.5,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.36414482270032444,
+        "micro_precision": 0.33159601378537595,
+        "micro_recall": 0.4037789676058959,
+        "mean_count_error": 0.32188487569399277,
+        "mean_pred_count": 934.968253968254,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9195317724214234,
+        "mean_split_rate": 0.0691335263282186,
+        "mean_merge_rate": 0.06859243882923553,
+        "passes": {
+          "micro_F1": true,
+          "count_error": false,
+          "density_r": true,
+          "split": false,
+          "merge": false
+        },
+        "n_passed_available": 2,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.7,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.3994988769878444,
+        "micro_precision": 0.4399423287262603,
+        "micro_recall": 0.36586525541107645,
+        "mean_count_error": 0.20162144283951677,
+        "mean_pred_count": 638.5396825396825,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9553803900026803,
+        "mean_split_rate": 0.03643372097604443,
+        "mean_merge_rate": 0.08840012907327986,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch5.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.3,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.26831140350877186,
+        "micro_precision": 0.21598345669360838,
+        "micro_recall": 0.3541024951935997,
+        "mean_count_error": 0.7941132683220147,
+        "mean_pred_count": 1258.8412698412699,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.8996836756758606,
+        "mean_split_rate": 0.07495204584575077,
+        "mean_merge_rate": 0.047694724835933726,
+        "passes": {
+          "micro_F1": false,
+          "count_error": false,
+          "density_r": false,
+          "split": false,
+          "merge": true
+        },
+        "n_passed_available": 1,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch5.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.5,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.31609593263094005,
+        "micro_precision": 0.2919966360641951,
+        "micro_recall": 0.34453104004299917,
+        "mean_count_error": 0.2840840895072741,
+        "mean_pred_count": 905.968253968254,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9343722099744641,
+        "mean_split_rate": 0.05762253339022618,
+        "mean_merge_rate": 0.06267755926785568,
+        "passes": {
+          "micro_F1": false,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": true
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch5.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.7,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.3457476641090202,
+        "micro_precision": 0.4089138534492492,
+        "micro_recall": 0.2994852500361772,
+        "mean_count_error": 0.2738163573028473,
+        "mean_pred_count": 562.3492063492064,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9421150222657335,
+        "mean_split_rate": 0.027962126521914397,
+        "mean_merge_rate": 0.08335329762528898,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_nms_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.65,
+        "nms_thresh": 0.5,
+        "nms_label": "0.5",
+        "micro_f1": 0.393529573357564,
+        "micro_precision": 0.4024593175285804,
+        "micro_recall": 0.38498749302296736,
+        "mean_count_error": 0.15837582319601518,
+        "mean_pred_count": 734.4920634920635,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9487757308675251,
+        "mean_split_rate": 0.05258861868473648,
+        "mean_merge_rate": 0.08247320498387278,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_nms_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.65,
+        "nms_thresh": 0.7,
+        "nms_label": "0.7",
+        "micro_f1": 0.39033682932445724,
+        "micro_precision": 0.3953355242234708,
+        "micro_recall": 0.38546296487710086,
+        "mean_count_error": 0.1587057288687556,
+        "mean_pred_count": 748.6507936507936,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9484127267414701,
+        "mean_split_rate": 0.05741783725857553,
+        "mean_merge_rate": 0.0811382880996553,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_nms_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.7,
+        "nms_thresh": 0.5,
+        "nms_label": "0.5",
+        "micro_f1": 0.3984134276014297,
+        "micro_precision": 0.4349496036794207,
+        "micro_recall": 0.3675397432451988,
+        "mean_count_error": 0.19317403393187876,
+        "mean_pred_count": 648.8253968253969,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9549249097896073,
+        "mean_split_rate": 0.04086240601982559,
+        "mean_merge_rate": 0.08752537542754073,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_nms_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.7,
+        "nms_thresh": 0.7,
+        "nms_label": "0.7",
+        "micro_f1": 0.39649736522543194,
+        "micro_precision": 0.42995554266937275,
+        "micro_recall": 0.3678705062741612,
+        "mean_count_error": 0.18664844364463742,
+        "mean_pred_count": 656.952380952381,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9549545483811335,
+        "mean_split_rate": 0.043646678396960986,
+        "mean_merge_rate": 0.08671108604095076,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      }
+    ],
+    "n_points": 10,
+    "covers_arms": [
+      "M2-CAL e1",
+      "M2-CAL e5"
+    ],
+    "note": "Only M2-CAL e1/e5 were swept. No sweep exists for M1/M2b/M2c. p99/blank are UNKNOWN for sweep points.",
+    "pareto_front_4d_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pareto_front_4d": [
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.3,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.31709184894462256,
+        "micro_precision": 0.25816717542378387,
+        "micro_recall": 0.4108697000392781,
+        "mean_count_error": 0.7439329692513058,
+        "mean_pred_count": 1221.984126984127,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.8751242355206329,
+        "mean_split_rate": 0.0865521389599236,
+        "mean_merge_rate": 0.05385279131839635,
+        "passes": {
+          "micro_F1": false,
+          "count_error": false,
+          "density_r": false,
+          "split": false,
+          "merge": true
+        },
+        "n_passed_available": 1,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.5,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.36414482270032444,
+        "micro_precision": 0.33159601378537595,
+        "micro_recall": 0.4037789676058959,
+        "mean_count_error": 0.32188487569399277,
+        "mean_pred_count": 934.968253968254,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9195317724214234,
+        "mean_split_rate": 0.0691335263282186,
+        "mean_merge_rate": 0.06859243882923553,
+        "passes": {
+          "micro_F1": true,
+          "count_error": false,
+          "density_r": true,
+          "split": false,
+          "merge": false
+        },
+        "n_passed_available": 2,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.7,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.3994988769878444,
+        "micro_precision": 0.4399423287262603,
+        "micro_recall": 0.36586525541107645,
+        "mean_count_error": 0.20162144283951677,
+        "mean_pred_count": 638.5396825396825,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9553803900026803,
+        "mean_split_rate": 0.03643372097604443,
+        "mean_merge_rate": 0.08840012907327986,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch5.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.3,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.26831140350877186,
+        "micro_precision": 0.21598345669360838,
+        "micro_recall": 0.3541024951935997,
+        "mean_count_error": 0.7941132683220147,
+        "mean_pred_count": 1258.8412698412699,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.8996836756758606,
+        "mean_split_rate": 0.07495204584575077,
+        "mean_merge_rate": 0.047694724835933726,
+        "passes": {
+          "micro_F1": false,
+          "count_error": false,
+          "density_r": false,
+          "split": false,
+          "merge": true
+        },
+        "n_passed_available": 1,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch5.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.5,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.31609593263094005,
+        "micro_precision": 0.2919966360641951,
+        "micro_recall": 0.34453104004299917,
+        "mean_count_error": 0.2840840895072741,
+        "mean_pred_count": 905.968253968254,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9343722099744641,
+        "mean_split_rate": 0.05762253339022618,
+        "mean_merge_rate": 0.06267755926785568,
+        "passes": {
+          "micro_F1": false,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": true
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch5.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.7,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.3457476641090202,
+        "micro_precision": 0.4089138534492492,
+        "micro_recall": 0.2994852500361772,
+        "mean_count_error": 0.2738163573028473,
+        "mean_pred_count": 562.3492063492064,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9421150222657335,
+        "mean_split_rate": 0.027962126521914397,
+        "mean_merge_rate": 0.08335329762528898,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_nms_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.65,
+        "nms_thresh": 0.5,
+        "nms_label": "0.5",
+        "micro_f1": 0.393529573357564,
+        "micro_precision": 0.4024593175285804,
+        "micro_recall": 0.38498749302296736,
+        "mean_count_error": 0.15837582319601518,
+        "mean_pred_count": 734.4920634920635,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9487757308675251,
+        "mean_split_rate": 0.05258861868473648,
+        "mean_merge_rate": 0.08247320498387278,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_nms_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.65,
+        "nms_thresh": 0.7,
+        "nms_label": "0.7",
+        "micro_f1": 0.39033682932445724,
+        "micro_precision": 0.3953355242234708,
+        "micro_recall": 0.38546296487710086,
+        "mean_count_error": 0.1587057288687556,
+        "mean_pred_count": 748.6507936507936,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9484127267414701,
+        "mean_split_rate": 0.05741783725857553,
+        "mean_merge_rate": 0.0811382880996553,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_nms_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.7,
+        "nms_thresh": 0.5,
+        "nms_label": "0.5",
+        "micro_f1": 0.3984134276014297,
+        "micro_precision": 0.4349496036794207,
+        "micro_recall": 0.3675397432451988,
+        "mean_count_error": 0.19317403393187876,
+        "mean_pred_count": 648.8253968253969,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9549249097896073,
+        "mean_split_rate": 0.04086240601982559,
+        "mean_merge_rate": 0.08752537542754073,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_nms_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.7,
+        "nms_thresh": 0.7,
+        "nms_label": "0.7",
+        "micro_f1": 0.39649736522543194,
+        "micro_precision": 0.42995554266937275,
+        "micro_recall": 0.3678705062741612,
+        "mean_count_error": 0.18664844364463742,
+        "mean_pred_count": 656.952380952381,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9549545483811335,
+        "mean_split_rate": 0.043646678396960986,
+        "mean_merge_rate": 0.08671108604095076,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      }
+    ],
+    "pareto_front_count_merge_indices": [
+      0,
+      3,
+      4,
+      6,
+      7
+    ],
+    "pareto_front_count_merge": [
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.3,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.31709184894462256,
+        "micro_precision": 0.25816717542378387,
+        "micro_recall": 0.4108697000392781,
+        "mean_count_error": 0.7439329692513058,
+        "mean_pred_count": 1221.984126984127,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.8751242355206329,
+        "mean_split_rate": 0.0865521389599236,
+        "mean_merge_rate": 0.05385279131839635,
+        "passes": {
+          "micro_F1": false,
+          "count_error": false,
+          "density_r": false,
+          "split": false,
+          "merge": true
+        },
+        "n_passed_available": 1,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch5.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.3,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.26831140350877186,
+        "micro_precision": 0.21598345669360838,
+        "micro_recall": 0.3541024951935997,
+        "mean_count_error": 0.7941132683220147,
+        "mean_pred_count": 1258.8412698412699,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.8996836756758606,
+        "mean_split_rate": 0.07495204584575077,
+        "mean_merge_rate": 0.047694724835933726,
+        "passes": {
+          "micro_F1": false,
+          "count_error": false,
+          "density_r": false,
+          "split": false,
+          "merge": true
+        },
+        "n_passed_available": 1,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_diagnosis.json",
+        "checkpoint": "checkpoint_epoch5.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.5,
+        "nms_thresh": null,
+        "nms_label": "default (numeric value UNKNOWN)",
+        "micro_f1": 0.31609593263094005,
+        "micro_precision": 0.2919966360641951,
+        "micro_recall": 0.34453104004299917,
+        "mean_count_error": 0.2840840895072741,
+        "mean_pred_count": 905.968253968254,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9343722099744641,
+        "mean_split_rate": 0.05762253339022618,
+        "mean_merge_rate": 0.06267755926785568,
+        "passes": {
+          "micro_F1": false,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": true
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_nms_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.65,
+        "nms_thresh": 0.5,
+        "nms_label": "0.5",
+        "micro_f1": 0.393529573357564,
+        "micro_precision": 0.4024593175285804,
+        "micro_recall": 0.38498749302296736,
+        "mean_count_error": 0.15837582319601518,
+        "mean_pred_count": 734.4920634920635,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9487757308675251,
+        "mean_split_rate": 0.05258861868473648,
+        "mean_merge_rate": 0.08247320498387278,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      },
+      {
+        "source_file": "docs/research/m2/threshold_nms_diagnosis.json",
+        "checkpoint": "checkpoint_epoch1.pt",
+        "arm": "M2-CAL",
+        "prob_thresh": 0.65,
+        "nms_thresh": 0.7,
+        "nms_label": "0.7",
+        "micro_f1": 0.39033682932445724,
+        "micro_precision": 0.3953355242234708,
+        "micro_recall": 0.38546296487710086,
+        "mean_count_error": 0.1587057288687556,
+        "mean_pred_count": 748.6507936507936,
+        "mean_gt_count": 767.8253968253969,
+        "density_r": 0.9484127267414701,
+        "mean_split_rate": 0.05741783725857553,
+        "mean_merge_rate": 0.0811382880996553,
+        "passes": {
+          "micro_F1": true,
+          "count_error": true,
+          "density_r": true,
+          "split": true,
+          "merge": false
+        },
+        "n_passed_available": 4,
+        "all_available_pass": false,
+        "p99": "UNKNOWN",
+        "blank": "UNKNOWN"
+      }
+    ],
+    "points_passing_all_available": 0,
+    "any_single_point_passes_all_gate_items": false,
+    "best_count_split_merge_point": {
+      "source_file": "docs/research/m2/threshold_diagnosis.json",
+      "checkpoint": "checkpoint_epoch5.pt",
+      "arm": "M2-CAL",
+      "prob_thresh": 0.5,
+      "nms_thresh": null,
+      "nms_label": "default (numeric value UNKNOWN)",
+      "micro_f1": 0.31609593263094005,
+      "micro_precision": 0.2919966360641951,
+      "micro_recall": 0.34453104004299917,
+      "mean_count_error": 0.2840840895072741,
+      "mean_pred_count": 905.968253968254,
+      "mean_gt_count": 767.8253968253969,
+      "density_r": 0.9343722099744641,
+      "mean_split_rate": 0.05762253339022618,
+      "mean_merge_rate": 0.06267755926785568,
+      "passes": {
+        "micro_F1": false,
+        "count_error": true,
+        "density_r": true,
+        "split": true,
+        "merge": true
+      },
+      "n_passed_available": 4,
+      "all_available_pass": false,
+      "p99": "UNKNOWN",
+      "blank": "UNKNOWN"
+    },
+    "answer": "No single (prob_thresh, NMS) point passes all gate items. M2 e5/p0.50/default passes count, split and merge but fails F1 (0.3161 < 0.3256). M2 e1/p0.70/default passes F1, count, density and split but fails merge (0.0884 > 0.0627). NMS 0.5->0.7 changes merge by <0.002 and cannot rescue it."
+  },
+  "hypotheses": {
+    "H-A_decoder_operating_point": {
+      "verdict": "PARTIALLY_SUPPORTED",
+      "confidence": "medium",
+      "evidence": "Operating point changes count/split/F1 strongly (e1 p0.30->p0.70: count 0.744->0.202, split 0.0866->0.0364, F1 0.317->0.399) but merge worsens 0.0539->0.0884; NMS 0.5->0.7 changes merge <0.002. No point passes all. Raw-map oracle decode is UNKNOWN."
+    },
+    "H-B_target_eval_mismatch": {
+      "verdict": "NOT_TESTED_HERE",
+      "confidence": "unknown",
+      "evidence": "S3-015 owns target-vs-eval-GT audit. This task reads per-image eval rows only; M4 found labels/registration clean."
+    },
+    "H-C_objective_misalignment": {
+      "verdict": "NOT_SUFFICIENT",
+      "confidence": "medium",
+      "evidence": "M2c one-sided count loss raised F1 but count worsened 0.328->0.419 and split 0.0638->0.0724; M2/M2b count/separation changes moved count/split but not merge. Objective form is not the sole lever."
+    },
+    "H-D_representation_capacity": {
+      "verdict": "CONSISTENT_BUT_NOT_DECISIVE",
+      "confidence": "medium",
+      "evidence": "Merge rate rises ~3x from <400 to >=1000 GT objects and correlates r~0.80 with GT count; high-density bins carry ~73-79% of split/merge objects. No capacity/overfit test here; S3-016 owns it."
+    },
+    "H-E_train_eval_domain_gap": {
+      "verdict": "INCONCLUSIVE",
+      "confidence": "low-medium",
+      "evidence": "Errors are diffuse across 10 source groups (top-2 ~29% of FP+FN); density gradient is consistent with H-D or H-E but this task has no train/eval patch-statistic contrast. S3-015/016 must discriminate."
+    }
+  },
+  "unknowns": [
+    "Object-size/area distribution of FP and FN: per-image JSONL has no per-object area, object ID, or match table.",
+    "Exact number of extra predictions per split GT and GT objects per merge pred: only split_gt/merge_pred object counts are stored.",
+    "Object-level causal lineage between a split and a merge in the same image.",
+    "p99 and blank rate for threshold/NMS sweep points: sweep JSONs store only F1/count/density/split/merge.",
+    "M1 e1 full-field-prior behavior: the M1 full-prior files are invalid (rows 0..62, 56 blank priors); corrected M1-e1-seeded full-field is only available through M2-CAL e1.",
+    "Raw probability/separation maps and oracle decode: not in the analyzed artifacts.",
+    "Train-vs-eval patch-statistic contrast (H-E) and tiny-subset overfit (H-D): S3-015/S3-016."
+  ],
+  "verdict": {
+    "value": "DO_NOT_PROMOTE",
+    "rule": "15497d67aaf61d6e96f301cb27592eaf9af519fb897cbf087fb9052662ba2702",
+    "reason": "Every experimental best epoch misses at least one frozen gate v2 item; no threshold/NMS point passes all available gate metrics. Diagnostic evidence only; no threshold tuning or checkpoint selection."
+  },
+  "prior_artifact": {
+    "path": "docs/research/s2_diag/eval/error_forensics_20261130.json",
+    "role": "prior dated forensics JSON (retained, not edited)",
+    "exists": true,
+    "sha256": "92cb878fa684acf732e3c9a078723fc9a48c79b49907309be2e26037524f68f1",
+    "bytes": 414241
+  }
+}

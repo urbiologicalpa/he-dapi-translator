@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "napari-he-dapi"
-version = "0.1.2"
+version = "0.1.4"
 description = "napari plugin: H&E <-> DAPI virtual staining (runs the he-dapi model in the viewer) — early/alpha"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,7 +19,7 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Image Processing",
 ]
 dependencies = [
-  "he-dapi>=0.1.0",
+  "he-dapi>=0.1.4,<0.2",
   "napari>=0.4.18",
   "magicgui>=0.7",
   "qtpy>=2.0",

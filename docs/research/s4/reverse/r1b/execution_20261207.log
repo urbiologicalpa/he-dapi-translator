@@ -1,0 +1,5 @@
+[R1 phase] {"phase": "identity", "wall_seconds": 21.97456607100321, "worker_exit": 0, "peak_job_tree_rss_mib": 368.13671875, "gnu_time_maxrss_plus_parent_mib": 368.13671875, "stop_reason": "NONE"}
+[R1 phase] {"phase": "predict", "wall_seconds": 588.0277603139984, "worker_exit": 0, "peak_job_tree_rss_mib": 526.515625, "gnu_time_maxrss_plus_parent_mib": 522.2578125, "stop_reason": "NONE"}
+[R1 phase] {"phase": "fid", "wall_seconds": 535.8536407390202, "worker_exit": 0, "peak_job_tree_rss_mib": 782.20703125, "gnu_time_maxrss_plus_parent_mib": 780.31640625, "stop_reason": "NONE"}
+[R1 phase] {"phase": "lpips", "wall_seconds": 782.9274207089911, "worker_exit": 0, "peak_job_tree_rss_mib": 838.5234375, "gnu_time_maxrss_plus_parent_mib": 836.12109375, "stop_reason": "NONE"}
+[R1-B COMPLETE] /home/bikash/he-dapi-translator/docs/research/s4/reverse/r1b/r1b_20261207.json

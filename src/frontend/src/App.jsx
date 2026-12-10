@@ -67,6 +67,7 @@ export default function App() {
   const [previewResultUrl, setPreviewResultUrl] = useState(null)
   const [resultStats, setResultStats] = useState(null)
   const [resultDirection, setResultDirection] = useState(null)
+  const [resultMetadata, setResultMetadata] = useState(null)
   const [displayMode, setDisplayMode] = useState('window')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -104,6 +105,8 @@ export default function App() {
       setPreviewResultUrl(null)
       setResultStats(null)
       setResultDirection(null)
+    setResultMetadata(null)
+      setResultMetadata(null)
       setError(null)
       const src = URL.createObjectURL(f)
       urls.current.push(src)
@@ -133,6 +136,7 @@ export default function App() {
     setPreviewResultUrl(null)
     setResultStats(null)
     setResultDirection(null)
+    setResultMetadata(null)
     const endpoint = '/translate'
     const body = new FormData()
     body.append('file', file)
@@ -144,20 +148,36 @@ export default function App() {
       if (!res.ok) {
         let detail = `${res.status} ${res.statusText}`
         try {
-          detail = (await res.json()).detail || detail
+          const payload = await res.json()
+          detail = typeof payload.detail === 'string'
+            ? payload.detail
+            : payload.detail?.message || payload.detail?.code || detail
         } catch {
           /* non-JSON error */
         }
         throw new Error(detail)
+      }
+      const responseDirection = res.headers.get('X-Direction')
+      const metadata = {
+        direction: responseDirection,
+        modelId: res.headers.get('X-Model-Id'),
+        modelSha256: res.headers.get('X-Model-SHA256'),
+        inputSha256: res.headers.get('X-Input-SHA256'),
+        outputSha256: res.headers.get('X-Output-SHA256'),
+        generatedUtc: res.headers.get('X-Generated-UTC'),
+      }
+      if (Object.values(metadata).some((value) => !value)) {
+        throw new Error('Response is missing required output provenance headers')
       }
       const blob = await res.blob()
       const raw = URL.createObjectURL(blob)
       resultUrls.current.push(raw)
       setRawResultUrl(raw)
       setResultUrl(raw)
-      setResultDirection(direction)
+      setResultDirection(responseDirection)
+      setResultMetadata(metadata)
       setDisplayMode('window')
-      if (direction === 'he2dapi') {
+      if (responseDirection === 'he2dapi') {
         try {
           const preview = await makeDapiPreview(blob)
           resultUrls.current.push(preview.url)
@@ -184,6 +204,7 @@ export default function App() {
     setPreviewResultUrl(null)
     setResultStats(null)
     setResultDirection(null)
+    setResultMetadata(null)
     setError(null)
   }
 
@@ -215,7 +236,7 @@ export default function App() {
                 className={direction === 'dapi2he' ? 'active' : ''}
                 onClick={() => setDirection('dapi2he')}
               >
-                DAPI → H&amp;E
+                DAPI → H&amp;E-like
               </button>
             </div>
             <span className="hint">
@@ -250,7 +271,7 @@ export default function App() {
             </button>
             {resultUrl && (
               <a className="button" href={downloadUrl} download={`synthetic_${resultDirection}.png`}>
-                {isDapiResult ? 'Download raw DAPI PNG' : 'Download PNG'}
+                Download watermarked PNG + provenance
               </a>
             )}
           </div>
@@ -281,7 +302,7 @@ export default function App() {
                         setResultUrl(rawResultUrl)
                       }}
                     >
-                      Raw
+                      Original
                     </button>
                   </div>
                 )}
@@ -291,14 +312,26 @@ export default function App() {
             <CompareSlider before={originalUrl} after={visibleResultUrl} />
             {isDapiResult && resultStats && (
               <p className="hint">
-                Raw DAPI mean {resultStats.mean.toFixed(1)}/255, p99 {resultStats.p99}/255. Preview
-                uses a {resultStats.low}–{resultStats.high} percentile window; the download is raw.
+                DAPI mean {resultStats.mean.toFixed(1)}/255, p99 {resultStats.p99}/255. Preview uses
+                a {resultStats.low}–{resultStats.high} percentile window; download preserves the
+                watermarked PNG and embedded provenance.
               </p>
             )}
             <p className="disclaimer">
-              Predicted {resultDirection === 'he2dapi' ? 'DAPI' : 'H&amp;E'} is synthetic and must
-              not be used for clinical diagnosis.
+              Predicted {resultDirection === 'he2dapi' ? 'DAPI' : 'H&amp;E-like visualization'} is
+              synthetic and must not be used for clinical diagnosis.
             </p>
+            {resultMetadata && (
+              <p className="hint provenance">
+                Actual direction: <code>{resultMetadata.direction}</code>
+                <br />
+                Model: <code>{resultMetadata.modelId}</code>
+                <br />
+                Model SHA-256: <code>{resultMetadata.modelSha256}</code>
+                <br />
+                Generated UTC: <code>{resultMetadata.generatedUtc}</code>
+              </p>
+            )}
           </section>
         )}
 

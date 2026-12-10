@@ -4,7 +4,7 @@ from __future__ import annotations
 import csv
 import json
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -189,13 +189,43 @@ class ReviewOrchestrator:
                     "role": "offline-placeholder",
                     "session_1_slot": "A" if i % 2 else "B",
                     "session_2_slot": "B" if i % 2 else "A",
+                    "washout_days": 21,
+                    "session_1_utc": "",
+                    "session_2_utc": "",
                 }
                 for i in range(1, 4)
             ]
         return readers
 
+    def _validate_washout(self, readers: list[dict]) -> None:
+        for reader in readers:
+            rater_id = reader.get("rater_id", "unknown")
+            try:
+                washout_days = int(reader.get("washout_days", 0))
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"reader {rater_id}: washout_days must be >= 21") from exc
+            if washout_days < 21:
+                raise ValueError(f"reader {rater_id}: washout_days must be >= 21")
+            first_text = str(reader.get("session_1_utc", "")).strip()
+            second_text = str(reader.get("session_2_utc", "")).strip()
+            if not first_text and not second_text and self.dry_run:
+                continue
+            if not first_text or not second_text:
+                raise ValueError(f"reader {rater_id}: actual session timestamps are required for washout verification")
+            try:
+                first = datetime.fromisoformat(first_text.replace("Z", "+00:00"))
+                second = datetime.fromisoformat(second_text.replace("Z", "+00:00"))
+            except ValueError as exc:
+                raise ValueError(f"reader {rater_id}: invalid session timestamps for washout verification") from exc
+            if first.tzinfo is None or second.tzinfo is None:
+                raise ValueError(f"reader {rater_id}: session timestamps must include a timezone")
+            if second - first < timedelta(days=21):
+                raise ValueError(f"reader {rater_id}: washout must be >= 21 full days between actual session timestamps")
+
     def run(self) -> dict:
         self.protocol.require_approved(dry_run=self.dry_run)
+        readers = self._readers()
+        self._validate_washout(readers)
         self.out_dir.mkdir(parents=True, exist_ok=True)
         audit = AuditLog(self.out_dir / "audit_log.jsonl")
         audit.write(
@@ -210,7 +240,6 @@ class ReviewOrchestrator:
         cases = self._read_csv("cases.csv")
         if self.max_cases is not None:
             cases = cases[: self.max_cases]
-        readers = self._readers()
         audit.write("orchestrator", "LOAD", {"cases": len(cases), "readers": len(readers)})
 
         traces: list[dict] = []

@@ -1,0 +1,7 @@
+case_uid,A,B,stratum_code
+HE2-0001,cases/HE2-0001/A.png,cases/HE2-0001/B.png,S01
+HE2-0002,cases/HE2-0002/A.png,cases/HE2-0002/B.png,S01
+HE2-0003,cases/HE2-0003/A.png,cases/HE2-0003/B.png,S02
+HE2-0004,cases/HE2-0004/A.png,cases/HE2-0004/B.png,S02
+HE2-0005,cases/HE2-0005/A.png,cases/HE2-0005/B.png,S01
+HE2-0006,cases/HE2-0006/A.png,cases/HE2-0006/B.png,S02

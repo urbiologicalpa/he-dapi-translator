@@ -1,0 +1,71 @@
+{
+  "direction": "dapi2he",
+  "seed": 20261208,
+  "warning": "Sealed key. Do not open until all scoring is complete and locked.",
+  "created_utc": "2026-12-08T07:21:32Z",
+  "manifest_sha256": "fd1b9e51394dd1ff52cf4bb429096b287d22e9f004acc9674b0bd29f570dc87a",
+  "manifest_payload_sha256": "ff89ed52bd4664ae9276a5dc9c9aaa1e7f960a16d76ce206d8118f8414fea23c",
+  "model_identity": {},
+  "cases": [
+    {
+      "case_uid": "DAP-0001",
+      "case_id": "fixture_invalid",
+      "group_id": "group_1",
+      "stratum": "high",
+      "A": "synthetic",
+      "B": "real",
+      "real_path": "docs/research/s4/review/fixtures/sources/dapi2he/a3.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/dapi2he/b3.png"
+    },
+    {
+      "case_uid": "DAP-0002",
+      "case_id": "fixture_ood_low_signal",
+      "group_id": "group_1",
+      "stratum": "high",
+      "A": "real",
+      "B": "synthetic",
+      "real_path": "docs/research/s4/review/fixtures/sources/dapi2he/a5.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/dapi2he/b5.png"
+    },
+    {
+      "case_uid": "DAP-0003",
+      "case_id": "fixture_blank",
+      "group_id": "group_0",
+      "stratum": "low",
+      "A": "synthetic",
+      "B": "real",
+      "real_path": "docs/research/s4/review/fixtures/sources/dapi2he/a2.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/dapi2he/b2.png"
+    },
+    {
+      "case_uid": "DAP-0004",
+      "case_id": "fixture_in_domain_low",
+      "group_id": "group_0",
+      "stratum": "low",
+      "A": "synthetic",
+      "B": "real",
+      "real_path": "docs/research/s4/review/fixtures/sources/dapi2he/a0.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/dapi2he/b0.png"
+    },
+    {
+      "case_uid": "DAP-0005",
+      "case_id": "fixture_in_domain_high",
+      "group_id": "group_1",
+      "stratum": "high",
+      "A": "real",
+      "B": "synthetic",
+      "real_path": "docs/research/s4/review/fixtures/sources/dapi2he/a1.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/dapi2he/b1.png"
+    },
+    {
+      "case_uid": "DAP-0006",
+      "case_id": "fixture_ood_schematic",
+      "group_id": "group_0",
+      "stratum": "low",
+      "A": "real",
+      "B": "synthetic",
+      "real_path": "docs/research/s4/review/fixtures/sources/dapi2he/a4.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/dapi2he/b4.png"
+    }
+  ]
+}

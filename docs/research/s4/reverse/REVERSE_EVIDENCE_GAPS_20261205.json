@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0",
+  "task_id": "S3-029",
+  "audit_date_utc": "2026-12-05",
+  "direction": "dapi2he",
+  "output_label": "H&E-like visualization",
+  "verdict": "DO_NOT_PROMOTE",
+  "release_quality": false,
+  "constraints": {
+    "existing_artifacts_only": true,
+    "models_loaded": false,
+    "new_inference": false,
+    "gpu_or_kaggle": false,
+    "network": false,
+    "test945_accessed": false,
+    "result_json_modified": false,
+    "new_numeric_thresholds_proposed": false
+  },
+  "selected_baseline": {
+    "model_id": "dapi2he-unet-stage25b-epoch20",
+    "architecture": "unet-ngf64",
+    "revision": "epoch20",
+    "checkpoint": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+    "checkpoint_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+    "manifest": "resources/models/manifest.json",
+    "manifest_sha256": "3649bab71a45cfc77ff3e9a7bdd146eeeda69365c7f00620d097b6246be9727f",
+    "input_channel": "mihc[...,2] (DAPI)",
+    "patch_size": 512,
+    "training_resolution": 1024,
+    "status": "experimental research baseline; not recovered H&E; not clinical; not promoted",
+    "selection_rationale": "Manifest-selected generator with direct val630, P0.3, P0.5, and in-domain UAT identity. R1 control has higher proxy location F1 but is unmanifested, lacks full pixel/perceptual evidence, has severe saturation, and is DO_NOT_PROMOTE; no post-hoc replacement was made."
+  },
+  "checkpoint_identity": {
+    "selected_generator_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+    "val50_training_checkpoint": "/home/bikash/kaggle_out_stage25b_reverse/checkpoints/dapi2he_quality/checkpoint_best.pt",
+    "val50_training_checkpoint_sha256": "652438e1906a61994c1af8db5e8f0932b91184f2722deacdf1c751fd360fd108",
+    "corrected_ch2_seed": "resources/models/checkpoints/dapi2he_ch2_1024/checkpoint_last.pt",
+    "corrected_ch2_seed_sha256": "5f930960c6fd5a0adb3beb40e1a4d1d1d239e24908b7d38c2012af8cba870f98",
+    "selected_generator_vs_val50_container_tensor_equality": "UNKNOWN",
+    "identity_note": "Artifacts are byte-distinct. Their Stage2.5b epoch20 association is documented, but model loading/tensor comparison was prohibited; exact selected-generator val50 FID/LPIPS provenance is UNKNOWN.",
+    "metadata_discrepancies": [
+      "val630 JSON has file_epoch=0 for the generator-only file; manifest revision is epoch20.",
+      "val630 JSON says preprocessing=luma, while manifest and P0.3/P0.5 specify grayscale preservation/RGB blue channel. Grayscale H5 evaluation does not prove RGB-luma execution, but release preprocessing parity is open.",
+      "P0.5 says UNMANIFESTED_OR_MISMATCH despite matching selected SHA because requested 1024 evaluation differs from manifest patch_size=512.",
+      "RESULTS.md says Stage2.5 baseline counterfactual 1/7; immutable P0.5 JSON says 7/7. Artifact value is used."
+    ]
+  },
+  "validity": {
+    "valid_ch2_dapi_evidence": [
+      "corrected ch2 paired seed and its val50 metrics",
+      "Stage2.5/2.5b/extension lineage",
+      "selected Stage2.5b e20 generator val630/P0.3/P0.5/P0.6/UAT artifacts",
+      "R1 DAPI-only control proxy experiment",
+      "U-001 ch2-derived reverse experiment, rejected"
+    ],
+    "valid_but_not_dapi_only": [
+      "R1 panCK arm uses DAPI ch2 plus aligned panCK ch0",
+      "R1 sham arm uses DAPI ch2 plus index-shifted ch0 as a control"
+    ],
+    "invalid_for_selection": [
+      "R-007 ch2 CycleGAN: null FID/LPIPS and Tanh/[0,1] evaluation mismatch"
+    ],
+    "invalid_for_dapi": [
+      "old 1024 ch0 paired reverse and quality results",
+      "R-006 ch0 CycleGAN",
+      "ch0 full-split/test metrics and qualitative grids"
+    ],
+    "external_ood_reverse": "UNKNOWN",
+    "external_ood_forward_only": {
+      "maxpmx_legacy_micro_f1": 0.04782881466840263,
+      "maxpmx_f1_e12_micro_f1": 0.02560513313307254,
+      "reverse_inference_allowed": false
+    }
+  },
+  "pixel_perceptual": {
+    "comparison_warning": "val50 and val630 are different subsets; do not compare as identical. Val50 1024/512 names the full training checkpoint; val630 directly names the selected generator.",
+    "val50_1024": {
+      "n": 50,
+      "checkpoint_sha256": "652438e1906a61994c1af8db5e8f0932b91184f2722deacdf1c751fd360fd108",
+      "FID": 239.18,
+      "LPIPS": 0.4875,
+      "L1": 0.1447,
+      "PSNR_dB": 15.84,
+      "SSIM": 0.5181,
+      "Pearson": 0.6919,
+      "ci95": "UNKNOWN",
+      "artifact": "docs/metrics_stage25b_reverse_best_val50_local.json",
+      "artifact_sha256": "7bf038420cc9b8d67a02d860b5d3fcfd58573f752f620a238aac6519f1fce57d"
+    },
+    "val50_512": {
+      "n": 50,
+      "checkpoint_sha256": "652438e1906a61994c1af8db5e8f0932b91184f2722deacdf1c751fd360fd108",
+      "FID": "UNKNOWN",
+      "LPIPS": "UNKNOWN",
+      "L1": 0.1451,
+      "PSNR_dB": 15.89,
+      "SSIM": 0.5131,
+      "Pearson": 0.6505,
+      "ci95": "UNKNOWN",
+      "artifact": "docs/metrics_stage25b_reverse_best_512_val50.json",
+      "artifact_sha256": "644041e2eab65b9dc297cf2024d2d045cfa570675080c1726856ce0ffb16eced"
+    },
+    "val630_512": {
+      "n": 630,
+      "checkpoint_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "h5": "data/processed/hemit_val_512.h5",
+      "h5_sha256": "b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201",
+      "FID": "UNKNOWN",
+      "LPIPS": "UNKNOWN",
+      "metrics": {
+        "L1": {"mean": 0.10536139618664507, "ci95": [0.09677435949370856, 0.11371035254723023]},
+        "PSNR_dB": {"mean": 17.60097876097759, "ci95": [16.92879567286793, 18.308472132531605]},
+        "SSIM": {"mean": 0.4671747078261678, "ci95": [0.4278324142098427, 0.5077610056108188]},
+        "Pearson": {"mean": 0.6905547352314174, "ci95": [0.6463180175029591, 0.7356009301662256]}
+      },
+      "bootstrap": {"resamples": 10000, "seed": 20261102, "groups": 10, "scope": "source-prefix clusters, not verified patients"},
+      "test945": "UNKNOWN; sealed and not accessed",
+      "artifact": "docs/m2_dapi2he_val630.json",
+      "artifact_sha256": "7204a7a36af1cd0fe89c3ff6cbb815c563b14d0a6c80f6fee2e6b26b470a9763",
+      "per_image_artifact": "docs/m2_dapi2he_val630_per_image.jsonl",
+      "per_image_sha256": "983da049522cea69240826eb1cba72cc6cc1fdb1d0fa0293489cca471ab2bded"
+    }
+  },
+  "reverse_proxy": {
+    "common_warning": "StarDist fluorescence/H&E outputs are screening proxies, not pathology reference standards or release evidence.",
+    "registered_val1024_result": "UNKNOWN",
+    "p0_5_unregistered_val63_1024": {
+      "n": 63,
+      "indices": "0,10,...,620",
+      "h5_sha256": "6039e5aa6073d905e0cb7c9fe5c106fae6c2c8f44662d8495828c93bba7066f4",
+      "checkpoint_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "detectors": ["stardist_2D_versatile_fluo", "stardist_2D_versatile_he"],
+      "matching": "Hungarian centroid, max_distance_px=20",
+      "mean_location_precision": 0.9920123856381121,
+      "mean_location_recall": 0.3583673334665185,
+      "mean_location_F1": 0.5195650907296037,
+      "mean_location_F1_ci95": [0.47312547625955814, 0.5603364500542748],
+      "micro_location_precision": 0.9910972366747601,
+      "micro_location_recall": 0.3434019709959138,
+      "micro_location_F1": 0.5100711076730833,
+      "micro_location_F1_ci95": "UNKNOWN",
+      "mean_median_centroid_distance_px": 1.5006936760168488,
+      "mean_median_centroid_distance_px_ci95": [1.3665224178380058, 1.6614756995862214],
+      "mean_gt_he_location_F1": 0.5716056206400186,
+      "total_input_nuclei": 49924,
+      "total_pred_he_nuclei": 17298,
+      "mean_input_nuclei": 792.4444444444445,
+      "mean_pred_he_nuclei": 274.57142857142856,
+      "count_error": "UNKNOWN",
+      "density_r": "UNKNOWN",
+      "split_rate": "UNKNOWN",
+      "merge_rate": "UNKNOWN",
+      "mean_p99": 233.04761904761904,
+      "mean_saturated_fraction": 0.00017301872293785136,
+      "mean_saturated_fraction_ci95": [1.6937611831559077e-05, 0.0003811472157637275],
+      "mean_black_fraction": 0.0,
+      "blank_output_rate": 0.0,
+      "counterfactual_pass": "7/7",
+      "bootstrap": {"resamples": 2000, "seed": 20261102, "groups": 10, "scope": "source-prefix clusters, not verified patients"},
+      "by_source": [
+        {"group_id": "[12146,53552]", "n": 7, "mean_location_F1": 0.5044696182662526},
+        {"group_id": "[15379,50610]", "n": 6, "mean_location_F1": 0.5610721482288838},
+        {"group_id": "[15407,49420]", "n": 6, "mean_location_F1": 0.6110352488461832},
+        {"group_id": "[16374,46927]", "n": 7, "mean_location_F1": 0.36466968214407147},
+        {"group_id": "[16589,45753]", "n": 6, "mean_location_F1": 0.512632087096278},
+        {"group_id": "[16770,48227]", "n": 6, "mean_location_F1": 0.5829615815377682},
+        {"group_id": "[17118,50662]", "n": 7, "mean_location_F1": 0.5191337052696896},
+        {"group_id": "[17177,49472]", "n": 6, "mean_location_F1": 0.5903794184457674},
+        {"group_id": "[17681,52463]", "n": 6, "mean_location_F1": 0.47226965408314653},
+        {"group_id": "[17780,53623]", "n": 6, "mean_location_F1": 0.5054314744627949}
+      ],
+      "artifact": "docs/p0_5/reverse_stage25b_e20_1024.json",
+      "artifact_sha256": "3b34f99e24adbee6d2edadd5683400f35891133c1aa9e93e1ced1053e7f1f956",
+      "per_image_artifact": "docs/p0_5/reverse_stage25b_e20_1024_per_image.jsonl",
+      "per_image_sha256": "c4fb22bee2f261ed0bdd87af3e377dfca0bc5e01ef85080ea5a9361b7dcf737e"
+    },
+    "p0_3_unregistered_val63_512": {
+      "mean_location_F1": 0.48152678804786697,
+      "mean_location_F1_ci95": [0.42556050001450535, 0.5355390521327534],
+      "micro_location_F1": 0.48777279521674144,
+      "mean_location_recall": 0.32938074877903056,
+      "mean_median_centroid_distance_px": 1.6357833736491965,
+      "blank_output_rate": 0.0,
+      "counterfactual_pass": "7/7",
+      "artifact": "docs/p0_3_stardist_dapi2he_val63.json",
+      "artifact_sha256": "bd5a7d44784d22f915846276405fdfaa32312151cdd6dbc78432d2e2b00c1aa8",
+      "per_image_sha256": "081494a55efef9a320a523f07d2feb5034cf66796c1953cbae26b2f463ebf2e2"
+    }
+  },
+  "r1_experiments": {
+    "protocol": "Same unregistered val63/1024 indices and detector settings as P0.5; no registered-val or full pixel/perceptual results.",
+    "verdict": "DO_NOT_PROMOTE",
+    "paired_panck_minus_sham_effect_ci": "UNKNOWN",
+    "arms": {
+      "control": {
+        "input": "DAPI ch2 only",
+        "checkpoint_sha256": "0236e2290db7c1ebdca477b314734325d6eb31420eda55f1bd797eefb4020fda",
+        "mean_location_F1": 0.5878016080991848,
+        "ci95": [0.5639814857530584, 0.6113618717297548],
+        "micro_location_F1": 0.588546131684351,
+        "mean_saturated_fraction": 0.07255038508662469,
+        "patches_saturation_gt_50pct": 3,
+        "blank_output_rate": 0.0,
+        "counterfactual_pass": "7/7",
+        "artifact_sha256": "b0addb7a07f0d57d934e5eeb0b75ebfe32a760efb3fb553c1004c92d94547541",
+        "per_image_sha256": "a2c006d1e8ca31e62402c270624ac1b569432941299c770b47280a80a4f8cf27"
+      },
+      "panck": {
+        "input": "DAPI ch2 + aligned panCK ch0; not DAPI-only",
+        "checkpoint_sha256": "fe72add1a8b1a2daf9c7f0ce2c5493486b14096bd9fbdbfc7e03fd1004ddf54c",
+        "mean_location_F1": 0.5951756709259558,
+        "ci95": [0.5715038065183455, 0.6198257329978574],
+        "micro_location_F1": 0.5952474140341067,
+        "mean_saturated_fraction": 0.002102624802362351,
+        "blank_output_rate": 0.0,
+        "counterfactual_pass": "7/7",
+        "artifact_sha256": "c2b9db920f9d90b443ff4dd5506630576482804db2eaafa600a5469130be87cc",
+        "per_image_sha256": "5549c6851cf264682b31873bbe39cd83bbe5fe3d3303f32d0703a660ba2d5f89"
+      },
+      "sham": {
+        "input": "DAPI ch2 + index-shifted ch0",
+        "checkpoint_sha256": "7ad46d89968a3c72b434b55b6d7f367b631db427d4005d2f7bbd9b655617cf86",
+        "mean_location_F1": 0.5911767256498461,
+        "ci95": [0.5717842147759706, 0.61172482106629],
+        "micro_location_F1": 0.5925304003470327,
+        "mean_saturated_fraction": 0.008460832020593067,
+        "blank_output_rate": 0.0,
+        "counterfactual_pass": "7/7",
+        "artifact_sha256": "f10c7037e23fb4cd93a5dea3fd15742053f62bc4ed25d76c5c4835c60a6ff289",
+        "per_image_sha256": "e3d64db858ca86fabd70edd1be094c23c3433b65b1c420777dba0d8d1d1e9612"
+      }
+    },
+    "results_artifact_sha256": "89976d05a80629103cf229d106d651b078e950a345760ce6e8c38fce51e55d89"
+  },
+  "qualitative_hallucination_ood": {
+    "architecture_selection_qualitative_audit": "NOT_PERFORMED",
+    "blinded_m2_pack": "16 reverse A/B cases exist; unscored; key not opened",
+    "p0_6_atlas": "Four worst-selected cases; smoothing/nuclear under-detection and white-field artifact; manual sheet blank; not representative",
+    "p0_6_flags": {
+      "nuclear_displacement": "0/63 at >5 px screen",
+      "saturated_output": "0/63 at >=1% screen",
+      "blank_output": "0/63",
+      "possible_tissue_invention": "0/63 at GT-H&E-F1<0.3 screen",
+      "interpretation": "Automated zero flags do not prove absence of hallucination."
+    },
+    "quick_ood_uat": "External/schematic input; user reported recognizable but noisy/over-saturated output with limited eosin/tissue architecture; no aligned GT or quantitative reverse OOD result",
+    "in_domain_uat": "One 512 patch, mean=148.64126586914062, p99=242, synthetic/research-use metadata; not a quality pass",
+    "reverse_external_cohort_metrics": "UNKNOWN",
+    "reverse_ood_abstention_metrics": "UNKNOWN",
+    "review_protocol": {
+      "version": "0.3",
+      "status": "DRAFT",
+      "pre_registration": "NOT_SUBMITTED",
+      "signoffs": "EMPTY",
+      "readers_enrolled": false,
+      "pilot_release_evidence": false,
+      "reverse_reader_results": "UNKNOWN",
+      "artifact_sha256": "d89755038035ee5f91a2e4a0865b2a2012bf1f98c938671e55b4eb7209b8bdec"
+    }
+  },
+  "release_criteria": [
+    {"id": "V1a", "criterion": "Corrected release-quality reverse weights", "status": "FAIL", "evidence": "Exact ch2 generator exists but remains weak/artifact-prone and experimental."},
+    {"id": "V1b", "criterion": "Full val630 metrics", "status": "PRESENT_INSUFFICIENT", "evidence": "Val630 L1/PSNR/SSIM/Pearson and grouped CIs exist; full FID/LPIPS absent."},
+    {"id": "V1c", "criterion": "Full test945 metrics for selected artifact", "status": "MISSING", "evidence": "UNKNOWN; sealed and not accessed."},
+    {"id": "V1d", "criterion": "Checkpoint SHA-256 manifest", "status": "PRESENT_LOCAL", "evidence": "Selected path and SHA match recomputed local file."},
+    {"id": "V2", "criterion": "Same checkpoint SHA in API/UI/Docker/HF/packages", "status": "NOT_DEMONSTRATED", "evidence": "No reverse same-SHA release matrix; card describes one-way public release."},
+    {"id": "V3", "criterion": "Direction router + patch + WSI documented UAT", "status": "FAIL", "evidence": "Limited patch UAT only; complete router/patch matrix absent and web WSI disabled."},
+    {"id": "V4", "criterion": "CPU/ONNX inference benchmark within stated budget", "status": "MISSING", "evidence": "Latency, peak RSS, throughput, parity, tiling, and budget result UNKNOWN."},
+    {"id": "V5a", "criterion": "Card states data/channel/resolution/limitations/research-use-only", "status": "PRESENT", "evidence": "MODEL_CARD contains required documentation and non-release limitations."},
+    {"id": "V5b", "criterion": "Manual production approval", "status": "MISSING", "evidence": "Human gate not granted."},
+    {"id": "W1", "criterion": "Corrected H5 verified with DAPI channel", "status": "PRESENT", "evidence": "ch2=DAPI supersedes stale WORKPLAN ch0 text."},
+    {"id": "W2", "criterion": "Full val+test metrics record target channel", "status": "PARTIAL_FAIL", "evidence": "Val target present; test absent."},
+    {"id": "W3", "criterion": "Manifest includes target/resolution/split/git SHA", "status": "PARTIAL", "evidence": "Target/resolution in manifest; split/git SHA in eval JSON rather than all in manifest."},
+    {"id": "W4", "criterion": "Demo/package/HF/Docker load same corrected checkpoint", "status": "MISSING", "evidence": "No reverse same-SHA matrix."},
+    {"id": "W5", "criterion": "No panCK metrics or ONNX attached to DAPI release", "status": "UNKNOWN", "evidence": "No reverse release bundle audit."},
+    {"id": "L1", "criterion": "CIs before v0.2.0", "status": "PARTIAL", "evidence": "Val630 grouped CIs exist; val50 perceptual and test CIs absent."},
+    {"id": "A10", "criterion": "Synthetic/research-use labels and UI/API watermark/disclaimer; no diagnostic claim", "status": "PARTIAL", "evidence": "Card/UAT metadata present; cross-surface reverse watermark behavior UNKNOWN."},
+    {"id": "S3", "criterion": "Qualitative/blinded audit, failure analysis, limitations", "status": "PARTIAL_FAIL", "evidence": "Failure atlas/limitations exist; blinded human scoring absent."},
+    {"id": "RP1", "criterion": "Reverse nuclear preservation non-inferior to real reference", "status": "MISSING", "evidence": "DRAFT protocol; no reader result."},
+    {"id": "RP2", "criterion": "No hallucination increase", "status": "MISSING", "evidence": "Seven blank counterfactuals/automated screens do not close blinded audit."},
+    {"id": "RP3", "criterion": "Interpretable reader agreement", "status": "MISSING", "evidence": "ICC/kappa UNKNOWN."},
+    {"id": "RP4", "criterion": "Both directional gates and human release decision", "status": "FAIL", "evidence": "Independent forward failures and open reverse/human gates."}
+  ],
+  "gate_rule": {
+    "rule": "All v0.2.0 PLAN/ADR and fail-closed reverse review inputs must be closed; any missed item yields DO_NOT_PROMOTE. Documentation sub-items do not compensate for missing weight/test/UAT/resource/human/same-SHA evidence.",
+    "plan_sha256": "5104c4cb9e6f32d185fbac5f0b093aacb7f785634f60b3e6eb37f0c741c36e41",
+    "review_protocol_sha256": "d89755038035ee5f91a2e4a0865b2a2012bf1f98c938671e55b4eb7209b8bdec",
+    "selected_checkpoint_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c"
+  },
+  "proposed_gate_categories": [
+    {
+      "id": "G1",
+      "category": "pixel/perceptual",
+      "required_protocol": "Freeze SHA/H5/split/registration/crops/resolution/normalization/code and metric implementations; full val630 per-image L1/PSNR/SSIM/Pearson plus declared-n FID/LPIPS and prediction hashes; grouped CIs; same-subset/resolution comparisons; single sealed test945 only after selection and human authorization.",
+      "numeric_threshold": "PRE_REGISTER_BEFORE_RESULTS; not proposed in this audit"
+    },
+    {
+      "id": "G2",
+      "category": "color/morphology",
+      "required_protocol": "Paired real-reference color/stain/channel, contrast/saturation, texture/sharpness, nuclear count/location/shape and tissue-architecture analysis; source/density/intensity/size/worst-case strata with CIs; detector manual calibration; separate 512/1024 and WSI seam protocols.",
+      "numeric_threshold": "PRE_REGISTER_BEFORE_RESULTS; not proposed in this audit"
+    },
+    {
+      "id": "G3",
+      "category": "hallucination/failure audit",
+      "required_protocol": "Pre-register blank/negative/non-nuclear/OOD and deletion/insertion/shuffle controls plus random and worst-case fields; score invented nuclei/glands/stroma/tumor-like structures, omission/displacement/saturation/blur/color/tile artifacts; report rates and grouped CIs with exclusions locked before unblinding.",
+      "numeric_threshold": "PRE_REGISTER_BEFORE_RESULTS; not proposed in this audit"
+    },
+    {
+      "id": "G4",
+      "category": "human blinded review",
+      "required_protocol": "Human protocol/pathologist signoff, ethics/DUA, preregistration, reader COI/training; approved 24-case pilot for variance then full 80-120 case/direction MRMC; balanced sealed A/B, independent first read, >=21-day washout; frozen reverse endpoints/margins, two-way CIs, agreement/subgroups/dissent/abstention. Pilot is not release evidence.",
+      "numeric_threshold": "Existing DRAFT values require human approval/freeze; no relaxation or new threshold proposed"
+    },
+    {
+      "id": "G5",
+      "category": "resource/abstention",
+      "required_protocol": "Exact-SHA CPU/ONNX patch+WSI latency/throughput/peak-RSS/parity/seam/rollback benchmark; blank/corrupt/wrong-channel/low-signal/schematic/maxpmx OOD fail-closed tests; false-accept and abstention reporting; synthetic labels/watermark; same-SHA/preprocessing across API/UI/Docker/HF/packages and manual production approval.",
+      "numeric_threshold": "Freeze resource and abstention budgets before results; not proposed in this audit"
+    }
+  ],
+  "top_evidence_gaps": [
+    "Selected-generator test945, full-split FID/LPIPS, and registered-val reverse evidence are UNKNOWN.",
+    "No completed blinded pathologist nuclear-preservation/morphology/hallucination review or agreement analysis.",
+    "No reverse external-cohort metrics or validated OOD abstention behavior; maxpmx results are forward-only.",
+    "No complete reverse same-SHA API/UI/Docker/HF/package matrix, router/patch/WSI UAT, or CPU/ONNX resource result.",
+    "Val50 full-checkpoint versus selected-generator tensor identity and stale preprocessing metadata remain unresolved."
+  ],
+  "recommended_0_gpu_next_tests": [
+    "Offline artifact/preprocessing/same-SHA audit; optionally a separately authorized CPU tensor/state-dict equality check without inference.",
+    "Frozen JSONL aggregate/CI reproduction and pre-registered subgroup/worst-case and paired-R1 contrast analysis without new thresholds.",
+    "Cached-output color/saturation/blur/nuclear-omission/periodic-artifact audit with blind key sealed and no fabricated scores.",
+    "Synthetic/dry-run protocol and pack/blinding validation only; no enrollment, real review, or unblinding before human gates.",
+    "Freeze G1-G5 and resource/OOD protocols before any future CPU/ONNX inference or sealed test read."
+  ],
+  "recomputation": {
+    "val630": "630 rows, indices 0-629, 10 groups; all means and all 10000-resample default_rng(20261102) CI endpoints reproduce exactly.",
+    "p0_5": "63 rows, indices 0,10,...,620, 10 groups; means/micro metrics/blank/counterfactuals and all checked 2000-resample CI endpoints reproduce exactly.",
+    "p0_3": "63 rows; means/micro metrics/blank/counterfactuals reproduce exactly.",
+    "r1_control": "63 rows; means/micro metrics reproduce exactly.",
+    "method": "JSON/JSONL parsing and NumPy arithmetic only; no model imports or inference."
+  },
+  "source_hashes": {
+    "docs/selection_reverse.md": "1f71692213eab6e1dd902b32a72a6fe44a6b3300b61649fdbf9b83ec6c7ddd66",
+    "docs/RESULTS.md": "00a623579feabf5365a10d3b42cb53b5801ce19d6ba94261c764ee83244f1cc4",
+    "docs/MODEL_CARD.md": "df87f0fb8fc9df2465212dd34036311e1412be5984848de963014ead5a2d340f",
+    "docs/MODEL_CARD_LEGACY_ADDENDUM.md": "679e226654cde5bd28f7acf88cd88568f1e08245f37cc34aba9c4e70a96879f1",
+    "docs/PLAN.md": "5104c4cb9e6f32d185fbac5f0b093aacb7f785634f60b3e6eb37f0c741c36e41",
+    "docs/WORKPLAN.md": "84bc383d684ad3520b3c9e434ce7b456a7181b8ac8b0342505b6cf34712bba00",
+    "docs/LAUNCH_CHECKLIST.md": "ef3df5c9b1f8cb66018748bd30bb58799dbecb73a55bc751e556d928e7148eb1",
+    "docs/MAXPMX_AUDIT.md": "61ab8b5677f11f76fbc70041ef3c7366070316224a8256a24a64f335fac3a5f7",
+    "docs/maxpmx/legacy_forward_val_otsu.json": "094799657e1e8d08b825f9d509fc31f216d18530fda33675349680b30355d8d4",
+    "docs/maxpmx/f1_e12_forward_val_otsu.json": "81c488e2449cc915456d9233143317b27d8e40ce67b93b27ce59caa50ffd600a",
+    "docs/maxpmx_external_eval.json": "02c850e3037ac4652d4baad633d2176ce78b5384eed6961f93b247d806ae71ce",
+    "docs/p0_6/dapi2he_failure_map.json": "c9169885be2f8e468df664adcd8adac3826ef473f20091ad60fc3b2a0df60219",
+    "docs/p0_6/dapi2he_atlas.png": "4d94215cc5ba5b83c85fd69a9eba9e8276a4a4cebc542c96913c62027d1c8560",
+    "docs/p0_6/manual_review_sheet.csv": "ad6e9d226925c8123f615add05e156b1289f9f83642f50db7f7b6297adaddf7a",
+    "docs/p0_1_in_domain_uat.json": "8ff8371291c99a6566474342630f0f335417a6c2faad3961c31f6b26690198d7",
+    "docs/review_m2/dapi2he/contact_sheet.png": "59d762df9a522d45a2ae6c6a50d0548ddf47cb43200cf870d26f6d758f3fb1a7",
+    "docs/review_protocol/protocol.json": "d89755038035ee5f91a2e4a0865b2a2012bf1f98c938671e55b4eb7209b8bdec",
+    "docs/review_protocol/P0_CHECKLIST.md": "0c4212f5a262791a70f202230c4a172f1c0a01d8f660dc281aae97fd4f8a41c4",
+    "docs/review_protocol/PILOT_PACK_PLAN.md": "17e03109b6964fde9e733c0f0e3a5023abeb84fe900a5e6b8744360a46f78129",
+    "docs/metrics_ch2_1024_reverse_val50.json": "f90401cb9c7d926e4da0fe30123b60328d6dfc429c30e996f01c01d88f6e6935",
+    "docs/metrics_ch2_1024_reverse_256_val50.json": "957c41de929f74e3f6951e4168eb74b8d2882595b5fbc8f8218959de3bee4b10",
+    "docs/metrics_ch2_1024_reverse_pretrain512_val50.json": "e40a1e7f7a4894307a0a05a6b7ab712f408fec20b1ad34519a152e50ce8736a5",
+    "docs/metrics_stage25_reverse_best_val50_local.json": "191bfc4c62c9b1e9a629dddd28be575926aab11a6411a35c208f28b37666e417",
+    "docs/metrics_stage25_reverse_best_val50_local_fid.json": "e6e2b720734f9bd3dd5b0a442e916002e47f2b1736633385a3cc870e71808778",
+    "docs/metrics_stage25b_reverse_ext_best_val50_local.json": "93c8d7c5630414368ea50d31c4ecc938be3236fdef850cd4912d3ce8f77e35a1",
+    "docs/metrics_u001_best_dapi2he_512_val50.json": "f3af85fc2ec621dd884915c9922d79059052ab143253843b75651eb6e9cab9fa",
+    "docs/p0_5/reverse_stage25_baseline_1024.json": "e530ac1931b05c1d6ce401e666f420824f30a312fc3b4e35230fe880cdfb1154",
+    "docs/p0_5/reverse_stage25_baseline_1024_per_image.jsonl": "a661a3693df74908898d60f23cc8f34e755710684aedc638f592d6aa19c9dece",
+    "docs/p0_5/reverse_ch2_1024_1024.json": "cab8573e85d756b169ab189113d9754b156dbe160d0c9053877e42775278037f",
+    "docs/p0_5/reverse_ch2_1024_1024_per_image.jsonl": "e9c81791c3a4b04ce1a727c61d845828d05f1cd57490bf5f69c1091c2deaaf05"
+  }
+}

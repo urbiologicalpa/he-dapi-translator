@@ -255,17 +255,25 @@ class ForegroundMassLoss(nn.Module):
     """
 
     def __init__(self, thresh: float = 0.1, temperature: float = 0.05,
-                 eps: float = 1e-4):
+                 eps: float = 1e-4, mode: str = "symmetric"):
         super().__init__()
+        if mode not in {"symmetric", "one_sided"}:
+            raise ValueError(f"unknown ForegroundMassLoss mode: {mode}")
         self.thresh = float(thresh)
         self.temperature = float(temperature)
         self.eps = float(eps)
+        self.mode = str(mode)
 
     def forward(self, fake_dapi: torch.Tensor, fg: torch.Tensor) -> torch.Tensor:
         pred = torch.sigmoid((fake_dapi - self.thresh) / self.temperature)
         pred_mass = pred.mean(dim=(1, 2, 3))
         gt_mass = fg.float().mean(dim=(1, 2, 3))
-        return ((pred_mass - gt_mass).abs() / (gt_mass + self.eps)).mean()
+        diff = pred_mass - gt_mass
+        if self.mode == "one_sided":
+            diff = torch.clamp(diff, min=0.0)
+        else:
+            diff = diff.abs()
+        return (diff / (gt_mass + self.eps)).mean()
 
 
 class HENucleiPriorLoss(nn.Module):

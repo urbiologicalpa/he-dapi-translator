@@ -1,0 +1,37 @@
+{
+  "protocol_id": "he-dapi-review-2026-11-14-synthetic-he2dapi",
+  "protocol_status": "DRAFT",
+  "direction": "he2dapi",
+  "status": "DRY_RUN_COMPLETE",
+  "human_gate": "PENDING",
+  "dry_run": true,
+  "pack_dir": "docs/research/s4/review/fixtures/packs/he2dapi",
+  "cases": 6,
+  "readers": 3,
+  "pre_reads": 36,
+  "pre_read_abstentions": 36,
+  "blinding": {
+    "status": "PASS",
+    "case_uid_count": 6,
+    "reader_count": 3,
+    "key_sha256": "07089960cc2a57be269e9a6c0e7507183bfc5aa29bda9d1a6ee02e23c73935c5"
+  },
+  "consensus": {
+    "status": "NOT_RUN",
+    "reason": "no human scores yet"
+  },
+  "audit": {
+    "status": "PASS",
+    "flag_count": 0,
+    "counts": {},
+    "flags": []
+  },
+  "next_actions": [
+    "Recruit and register human pathologists with COI declarations.",
+    "Calibrate any LLM pre-read on a human-graded subset and a held-out set.",
+    "Open session 1 only after protocol approval and reader training.",
+    "Enforce >=21-day washout before session 2.",
+    "Lock scores before unblinding the sealed key.",
+    "Run the pre-registered statistics and preserve dissent in the report."
+  ]
+}

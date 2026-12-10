@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "he-dapi"
-version = "0.1.2"
+version = "0.1.4"
 description = "H&E <-> DAPI virtual staining: inference library + CLI (early/alpha)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -40,7 +40,7 @@ Repository = "https://github.com/urbiologicalpa/he-dapi-translator"
 HuggingFace = "https://huggingface.co/urbiologicalpa/he-dapi-translator"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/he_dapi"]
+packages = ["src/he_dapi", "src/he_dapi_release"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/he_dapi", "README.md"]
+include = ["src/he_dapi", "src/he_dapi_release", "README.md"]

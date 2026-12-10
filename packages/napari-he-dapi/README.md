@@ -3,8 +3,9 @@
 ![status](https://img.shields.io/badge/status-alpha%2Fbuilding-orange) ![PyPI](https://img.shields.io/pypi/v/napari-he-dapi)
 
 > ⚠️ **Alpha research software.** HEMIT stores DAPI in `ch2`; the pinned legacy
-> 512 `he2dapi` weights are the real H&E→DAPI model. `dapi2he` is not available.
-> **Do not use for clinical work.** Research demo only.
+> 512 `he2dapi` weights are the real H&E→DAPI model. Reverse is hidden in this
+> widget until its selected HF upload is published. **Do not use for clinical
+> work.** Research demo only.
 
 A [napari](https://napari.org) plugin for **H&E ↔ DAPI virtual staining**, powered by
 [`he-dapi`](https://pypi.org/project/he-dapi/).
@@ -27,7 +28,11 @@ Weights download automatically from
 
 ## Status
 `he2dapi` resolves the legacy 512 epoch200 DAPI checkpoint, pinned by SHA-256.
-`dapi2he` is not available. See the repository's `docs/MODEL_CARD.md` for exact
+The widget exposes only `he2dapi`; offering `dapi2he` without a published Hub
+artifact or a local-artifact picker would be a broken default. The `he-dapi`
+0.1.4 Python/CLI API supports reverse with the exact local Stage2.5b epoch20
+checkpoint (`8d275c83…f802c`). napari output pixels inherit the persistent
+`SYNTHETIC — RESEARCH USE ONLY` watermark. See `docs/MODEL_CARD.md` for
 limitations.
 
 ## License

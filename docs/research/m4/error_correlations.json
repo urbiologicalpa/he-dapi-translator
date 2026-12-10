@@ -1,0 +1,589 @@
+{
+  "created_utc": "2026-11-23T06:15:00+00:00",
+  "datasets": {
+    "legacy_e200": {
+      "confound_check": {
+        "ncc_chosen_vs_gt_count_spearman": {
+          "p": 0.17990132748361368,
+          "rho": 0.1711350599345655
+        },
+        "ncc_chosen_vs_shift_magnitude_spearman": {
+          "p": 0.3881960298150307,
+          "rho": 0.11059498696889648
+        },
+        "partial_F1_vs_ncc_chosen_given_gt_count": {
+          "controls": "gt_count (rank-residual partial Spearman)",
+          "n_permutations": 2000,
+          "p_permutation": 0.0004997501249375312,
+          "partial_rho": 0.5825005396823602
+        },
+        "partial_count_error_vs_ncc_chosen_given_gt_count": {
+          "controls": "gt_count (rank-residual partial Spearman)",
+          "n_permutations": 2000,
+          "p_permutation": 0.7276361819090454,
+          "partial_rho": 0.047000278651775224
+        }
+      },
+      "direct_shift_magnitude_flags": [
+        {
+          "p_perm": 0.004497751124437781,
+          "rho": 0.3782843075007317,
+          "target": "count_error",
+          "variable": "shift_magnitude_px"
+        }
+      ],
+      "group_level": {
+        "mean_ncc_chosen": {
+          "F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.6760651759978539,
+            "p_permutation": 0.6761619190404797,
+            "rho": 0.1515151515151515
+          },
+          "count_error": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.6514773427962428,
+            "p_permutation": 0.6581709145427287,
+            "rho": -0.16363636363636364
+          },
+          "location_F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.31037609170568026,
+            "p_permutation": 0.2988505747126437,
+            "rho": -0.35757575757575755
+          }
+        },
+        "mean_shift_magnitude_px": {
+          "F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.5563057751029299,
+            "p_permutation": 0.5707146426786607,
+            "rho": 0.2121212121212121
+          },
+          "count_error": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.011143446799694208,
+            "p_permutation": 0.017991004497751123,
+            "rho": 0.7575757575757575
+          },
+          "location_F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.16152292801745594,
+            "p_permutation": 0.1714142928535732,
+            "rho": 0.4787878787878787
+          }
+        }
+      },
+      "n": 63,
+      "ncc_chosen_flags": [
+        {
+          "p_perm": 0.0004997501249375312,
+          "rho": 0.5807891705069125,
+          "target": "F1",
+          "variable": "ncc_chosen"
+        }
+      ],
+      "pairs": {
+        "F1": {
+          "gt_count": {
+            "pearson_p": 6.505444971504017e-06,
+            "pearson_r": 0.5342070670159194,
+            "spearman_p_asymptotic": 1.883722572446768e-05,
+            "spearman_p_permutation": 0.0004997501249375312,
+            "spearman_rho": 0.5108849580234539
+          },
+          "ncc_chosen": {
+            "pearson_p": 6.874968480523259e-07,
+            "pearson_r": 0.5784121823462651,
+            "spearman_p_asymptotic": 6.034967254739752e-07,
+            "spearman_p_permutation": 0.0004997501249375312,
+            "spearman_rho": 0.5807891705069125
+          },
+          "ncc_zero": {
+            "pearson_p": 0.6325676203963131,
+            "pearson_r": 0.061409780959844604,
+            "spearman_p_asymptotic": 0.6657678399715122,
+            "spearman_p_permutation": 0.656671664167916,
+            "spearman_rho": 0.055491551459293395
+          },
+          "pred_p99": {
+            "pearson_p": 6.701410563078177e-05,
+            "pearson_r": 0.48060787419128614,
+            "spearman_p_asymptotic": 0.0005611623007416861,
+            "spearman_p_permutation": 0.0004997501249375312,
+            "spearman_rho": 0.4225385400190457
+          },
+          "shift_magnitude_px": {
+            "pearson_p": 0.9288369986705597,
+            "pearson_r": 0.01148131868985507,
+            "spearman_p_asymptotic": 0.7905469970878989,
+            "spearman_p_permutation": 0.7806096951524237,
+            "spearman_rho": 0.034136329817619014
+          }
+        },
+        "count_error": {
+          "gt_count": {
+            "pearson_p": 3.736889498353304e-07,
+            "pearson_r": -0.5893730713725613,
+            "spearman_p_asymptotic": 3.4083369132049807e-06,
+            "spearman_p_permutation": 0.0004997501249375312,
+            "spearman_rho": -0.5475841875662238
+          },
+          "ncc_chosen": {
+            "pearson_p": 0.04632055328966069,
+            "pearson_r": -0.2520054456302818,
+            "spearman_p_asymptotic": 0.6687625187275393,
+            "spearman_p_permutation": 0.6686656671664168,
+            "spearman_rho": -0.05496351766513057
+          },
+          "ncc_zero": {
+            "pearson_p": 0.0037467596337258813,
+            "pearson_r": -0.36008005685997874,
+            "spearman_p_asymptotic": 0.0034560166591311395,
+            "spearman_p_permutation": 0.0034982508745627187,
+            "spearman_rho": -0.3629992319508449
+          },
+          "pred_p99": {
+            "pearson_p": 0.3477413608648821,
+            "pearson_r": -0.12027862858942162,
+            "spearman_p_asymptotic": 0.49116035313028095,
+            "spearman_p_permutation": 0.49525237381309345,
+            "spearman_rho": 0.0883375233487738
+          },
+          "shift_magnitude_px": {
+            "pearson_p": 0.007831464268736266,
+            "pearson_r": 0.33211691396284854,
+            "spearman_p_asymptotic": 0.0022365528163256795,
+            "spearman_p_permutation": 0.004497751124437781,
+            "spearman_rho": 0.3782843075007317
+          }
+        }
+      },
+      "registration_quality_flags": [
+        {
+          "p_perm": 0.0004997501249375312,
+          "rho": 0.5807891705069125,
+          "target": "F1",
+          "variable": "ncc_chosen"
+        },
+        {
+          "p_perm": 0.004497751124437781,
+          "rho": 0.3782843075007317,
+          "target": "count_error",
+          "variable": "shift_magnitude_px"
+        },
+        {
+          "p_perm": 0.0034982508745627187,
+          "rho": -0.3629992319508449,
+          "target": "count_error",
+          "variable": "ncc_zero"
+        }
+      ],
+      "registration_quality_predicts_error": true
+    },
+    "m2b_e2": {
+      "confound_check": {
+        "ncc_chosen_vs_gt_count_spearman": {
+          "p": 0.17990132748361368,
+          "rho": 0.1711350599345655
+        },
+        "ncc_chosen_vs_shift_magnitude_spearman": {
+          "p": 0.3881960298150307,
+          "rho": 0.11059498696889648
+        },
+        "partial_F1_vs_ncc_chosen_given_gt_count": {
+          "controls": "gt_count (rank-residual partial Spearman)",
+          "n_permutations": 2000,
+          "p_permutation": 0.0004997501249375312,
+          "partial_rho": 0.7794804029260973
+        },
+        "partial_count_error_vs_ncc_chosen_given_gt_count": {
+          "controls": "gt_count (rank-residual partial Spearman)",
+          "n_permutations": 2000,
+          "p_permutation": 0.04247876061969016,
+          "partial_rho": -0.23925656177263277
+        }
+      },
+      "direct_shift_magnitude_flags": [],
+      "group_level": {
+        "mean_ncc_chosen": {
+          "F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.07387770688865808,
+            "p_permutation": 0.0814592703648176,
+            "rho": 0.5878787878787878
+          },
+          "count_error": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.22911284098281892,
+            "p_permutation": 0.23738130934532733,
+            "rho": -0.41818181818181815
+          },
+          "location_F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.6514773427962428,
+            "p_permutation": 0.6346826586706646,
+            "rho": 0.16363636363636364
+          }
+        },
+        "mean_shift_magnitude_px": {
+          "F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.38484123026128353,
+            "p_permutation": 0.37831084457771114,
+            "rho": 0.309090909090909
+          },
+          "count_error": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.1275528697032343,
+            "p_permutation": 0.12493753123438281,
+            "rho": 0.5151515151515151
+          },
+          "location_F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.46708905438634024,
+            "p_permutation": 0.4642678660669665,
+            "rho": 0.2606060606060606
+          }
+        }
+      },
+      "n": 63,
+      "ncc_chosen_flags": [
+        {
+          "p_perm": 0.0004997501249375312,
+          "rho": 0.7640168970814132,
+          "target": "F1",
+          "variable": "ncc_chosen"
+        }
+      ],
+      "pairs": {
+        "F1": {
+          "gt_count": {
+            "pearson_p": 3.500483060021653e-05,
+            "pearson_r": 0.4964582368658889,
+            "spearman_p_asymptotic": 0.0002628700076144076,
+            "spearman_p_permutation": 0.0004997501249375312,
+            "spearman_rho": 0.4444711135860145
+          },
+          "ncc_chosen": {
+            "pearson_p": 1.28583477919436e-13,
+            "pearson_r": 0.7720252431159172,
+            "spearman_p_asymptotic": 3.2419401412120206e-13,
+            "spearman_p_permutation": 0.0004997501249375312,
+            "spearman_rho": 0.7640168970814132
+          },
+          "ncc_zero": {
+            "pearson_p": 0.7058051821823044,
+            "pearson_r": 0.048503267558073944,
+            "spearman_p_asymptotic": 0.826479299339696,
+            "spearman_p_permutation": 0.8395802098950524,
+            "spearman_rho": 0.02817780337941628
+          },
+          "pred_p99": {
+            "pearson_p": 0.03634552838070155,
+            "pearson_r": 0.2642822404154007,
+            "spearman_p_asymptotic": 0.09841775514685562,
+            "spearman_p_permutation": 0.09695152423788106,
+            "spearman_rho": 0.2100808885513713
+          },
+          "shift_magnitude_px": {
+            "pearson_p": 0.45782849886767124,
+            "pearson_r": 0.09523115736204862,
+            "spearman_p_asymptotic": 0.3734446113652569,
+            "spearman_p_permutation": 0.37031484257871067,
+            "spearman_rho": 0.11405183049473133
+          }
+        },
+        "count_error": {
+          "gt_count": {
+            "pearson_p": 7.461223858480252e-07,
+            "pearson_r": -0.576909891521692,
+            "spearman_p_asymptotic": 5.860582974305028e-11,
+            "spearman_p_permutation": 0.0004997501249375312,
+            "spearman_rho": -0.712358687769701
+          },
+          "ncc_chosen": {
+            "pearson_p": 0.0012849765826018838,
+            "pearson_r": -0.3967542464711154,
+            "spearman_p_asymptotic": 0.022403392696865643,
+            "spearman_p_permutation": 0.020989505247376312,
+            "spearman_rho": -0.28734639016897084
+          },
+          "ncc_zero": {
+            "pearson_p": 0.009842015304946985,
+            "pearson_r": -0.3229202136202321,
+            "spearman_p_asymptotic": 0.04520416333864141,
+            "spearman_p_permutation": 0.044977511244377814,
+            "spearman_rho": -0.2532642089093702
+          },
+          "pred_p99": {
+            "pearson_p": 0.042529365951878666,
+            "pearson_r": 0.256387528292543,
+            "spearman_p_asymptotic": 0.011333495776063665,
+            "spearman_p_permutation": 0.010494752623688156,
+            "spearman_rho": 0.31710277207955434
+          },
+          "shift_magnitude_px": {
+            "pearson_p": 0.0791720953937296,
+            "pearson_r": 0.22284547880126987,
+            "spearman_p_asymptotic": 0.19020512559922445,
+            "spearman_p_permutation": 0.1984007996001999,
+            "spearman_rho": 0.16722480556226024
+          }
+        }
+      },
+      "registration_quality_flags": [
+        {
+          "p_perm": 0.0004997501249375312,
+          "rho": 0.7640168970814132,
+          "target": "F1",
+          "variable": "ncc_chosen"
+        }
+      ],
+      "registration_quality_predicts_error": false
+    },
+    "m2b_e6": {
+      "confound_check": {
+        "ncc_chosen_vs_gt_count_spearman": {
+          "p": 0.17990132748361368,
+          "rho": 0.1711350599345655
+        },
+        "ncc_chosen_vs_shift_magnitude_spearman": {
+          "p": 0.3881960298150307,
+          "rho": 0.11059498696889648
+        },
+        "partial_F1_vs_ncc_chosen_given_gt_count": {
+          "controls": "gt_count (rank-residual partial Spearman)",
+          "n_permutations": 2000,
+          "p_permutation": 0.0004997501249375312,
+          "partial_rho": 0.773046003383162
+        },
+        "partial_count_error_vs_ncc_chosen_given_gt_count": {
+          "controls": "gt_count (rank-residual partial Spearman)",
+          "n_permutations": 2000,
+          "p_permutation": 0.07396301849075462,
+          "partial_rho": -0.21655167969416297
+        }
+      },
+      "direct_shift_magnitude_flags": [],
+      "group_level": {
+        "mean_ncc_chosen": {
+          "F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.07387770688865808,
+            "p_permutation": 0.0814592703648176,
+            "rho": 0.5878787878787878
+          },
+          "count_error": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.21449233253280775,
+            "p_permutation": 0.23388305847076463,
+            "rho": -0.43030303030303024
+          },
+          "location_F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.6514773427962428,
+            "p_permutation": 0.6521739130434783,
+            "rho": 0.16363636363636364
+          }
+        },
+        "mean_shift_magnitude_px": {
+          "F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.38484123026128353,
+            "p_permutation": 0.37831084457771114,
+            "rho": 0.309090909090909
+          },
+          "count_error": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.25999776683488757,
+            "p_permutation": 0.24287856071964017,
+            "rho": 0.3939393939393939
+          },
+          "location_F1": {
+            "n_permutations": 2000,
+            "p_asymptotic": 0.46708905438634024,
+            "p_permutation": 0.46776611694152925,
+            "rho": 0.2606060606060606
+          }
+        }
+      },
+      "n": 63,
+      "ncc_chosen_flags": [
+        {
+          "p_perm": 0.0004997501249375312,
+          "rho": 0.7529761904761905,
+          "target": "F1",
+          "variable": "ncc_chosen"
+        }
+      ],
+      "pairs": {
+        "F1": {
+          "gt_count": {
+            "pearson_p": 3.0317564246374302e-05,
+            "pearson_r": 0.49986369150658166,
+            "spearman_p_asymptotic": 0.0001062885928326719,
+            "spearman_p_permutation": 0.0004997501249375312,
+            "spearman_rho": 0.46885725957388524
+          },
+          "ncc_chosen": {
+            "pearson_p": 1.267723505071159e-13,
+            "pearson_r": 0.7721456210268522,
+            "spearman_p_asymptotic": 1.0947052658827628e-12,
+            "spearman_p_permutation": 0.0004997501249375312,
+            "spearman_rho": 0.7529761904761905
+          },
+          "ncc_zero": {
+            "pearson_p": 0.698944592644316,
+            "pearson_r": 0.049690285663017614,
+            "spearman_p_asymptotic": 0.8035646056983141,
+            "spearman_p_permutation": 0.8110944527736131,
+            "spearman_rho": 0.03197004608294931
+          },
+          "pred_p99": {
+            "pearson_p": 0.22235676360893045,
+            "pearson_r": 0.15592144592097418,
+            "spearman_p_asymptotic": 0.29929548448121074,
+            "spearman_p_permutation": 0.296351824087956,
+            "spearman_rho": 0.1328483948355178
+          },
+          "shift_magnitude_px": {
+            "pearson_p": 0.4444561915045913,
+            "pearson_r": 0.098073195781609,
+            "spearman_p_asymptotic": 0.3747622669422324,
+            "spearman_p_permutation": 0.3758120939530235,
+            "spearman_rho": 0.11373975434309347
+          }
+        },
+        "count_error": {
+          "gt_count": {
+            "pearson_p": 4.060586408501084e-07,
+            "pearson_r": -0.5879029229384284,
+            "spearman_p_asymptotic": 6.907930261065755e-12,
+            "spearman_p_permutation": 0.0004997501249375312,
+            "spearman_rho": -0.7350886880162695
+          },
+          "ncc_chosen": {
+            "pearson_p": 0.0014624437326853459,
+            "pearson_r": -0.39253626656434926,
+            "spearman_p_asymptotic": 0.03205181732684543,
+            "spearman_p_permutation": 0.02948525737131434,
+            "spearman_rho": -0.2704493087557604
+          },
+          "ncc_zero": {
+            "pearson_p": 0.011104219882181155,
+            "pearson_r": -0.3179521586114303,
+            "spearman_p_asymptotic": 0.04507786446443202,
+            "spearman_p_permutation": 0.049475262368815595,
+            "spearman_rho": -0.2534082181259601
+          },
+          "pred_p99": {
+            "pearson_p": 0.0043383188602027925,
+            "pearson_r": 0.35471289847314996,
+            "spearman_p_asymptotic": 0.004484263103682414,
+            "spearman_p_permutation": 0.005997001499250375,
+            "spearman_rho": 0.3534888875681609
+          },
+          "shift_magnitude_px": {
+            "pearson_p": 0.08085796744833987,
+            "pearson_r": 0.2216350590892262,
+            "spearman_p_asymptotic": 0.1754103733278626,
+            "spearman_p_permutation": 0.18340829585207397,
+            "spearman_rho": 0.17289018800737846
+          }
+        }
+      },
+      "registration_quality_flags": [
+        {
+          "p_perm": 0.0004997501249375312,
+          "rho": 0.7529761904761905,
+          "target": "F1",
+          "variable": "ncc_chosen"
+        }
+      ],
+      "registration_quality_predicts_error": false
+    }
+  },
+  "detector_model": "stardist_2D_versatile_fluo",
+  "inputs": {
+    "legacy_e200": {
+      "path": "docs/research/control_matrix/legacy_e200_registered_val1024_stardist_per_image.jsonl",
+      "sha256": "580fd74be361d50c785eceedb749eba296f492defd96841787e0c070bc2afa6c"
+    },
+    "m2b_e2": {
+      "path": "docs/research/m2b/m2b_e2_fullprior_val1024_per_image.jsonl",
+      "sha256": "b53ac89b6a4c5cbd214a754ddb218da15623248cbdfe481872442f47f1418701"
+    },
+    "m2b_e6": {
+      "path": "docs/research/m2b/m2b_e6_fullprior_val1024_per_image.jsonl",
+      "sha256": "045ebde7aa05376d7b0a1c8d05ae42dea8eafbfb6ecb8e1500e8d0dc68fdb1a5"
+    }
+  },
+  "patch_size": 1024,
+  "permutations": 2000,
+  "primary_m2b_e2_high_low_shift": {
+    "high_shift": {
+      "mean_F1": 0.32490365643672325,
+      "mean_count_error": 0.4501425579773958,
+      "mean_location_F1": 0.5188770091167602,
+      "n": 31
+    },
+    "low_shift": {
+      "mean_F1": 0.3223914972059787,
+      "mean_count_error": 0.2387667297059074,
+      "mean_location_F1": 0.5171697465180473,
+      "n": 32
+    },
+    "split": "shift_magnitude_px median=7.6000"
+  },
+  "seed": 20261123,
+  "shifts_jsonl": {
+    "path": "data/processed/hemit_val_registered_1024.shifts.jsonl",
+    "sha256": "56c9d6ebd7939c788a7339f3cbd0870f77914e72f8b3ebe109c09f088fcbe3e8"
+  },
+  "summary": {
+    "direct_shift_magnitude_predicts_error_any_dataset": true,
+    "flags_by_dataset": {
+      "legacy_e200": [
+        {
+          "p_perm": 0.0004997501249375312,
+          "rho": 0.5807891705069125,
+          "target": "F1",
+          "variable": "ncc_chosen"
+        },
+        {
+          "p_perm": 0.004497751124437781,
+          "rho": 0.3782843075007317,
+          "target": "count_error",
+          "variable": "shift_magnitude_px"
+        },
+        {
+          "p_perm": 0.0034982508745627187,
+          "rho": -0.3629992319508449,
+          "target": "count_error",
+          "variable": "ncc_zero"
+        }
+      ],
+      "m2b_e2": [
+        {
+          "p_perm": 0.0004997501249375312,
+          "rho": 0.7640168970814132,
+          "target": "F1",
+          "variable": "ncc_chosen"
+        }
+      ],
+      "m2b_e6": [
+        {
+          "p_perm": 0.0004997501249375312,
+          "rho": 0.7529761904761905,
+          "target": "F1",
+          "variable": "ncc_chosen"
+        }
+      ]
+    },
+    "interpretation": "Direct shift magnitude does not robustly predict per-image error; ncc_chosen does, but it is a tissue/stain-correlation proxy rather than a pure registration metric and is reported with a density partial-correlation check. Group-level (n=10) effects are directionally positive for shift vs count_error but not significant.",
+    "ncc_chosen_predicts_error_any_dataset": true,
+    "registration_quality_predicts_error_any_dataset": true
+  },
+  "threshold": "Spearman |rho| >= 0.30 and permutation p < 0.05 flags registration-quality prediction"
+}

@@ -1,0 +1,2931 @@
+{
+  "audit_process_peak_rss_mib": 179.5234375,
+  "checked_absences": {
+    "Cast": 0,
+    "DepthToSpace": 0,
+    "Gather": 0,
+    "Pad": 0,
+    "Reshape": 0,
+    "Resize": 0,
+    "Scatter": 0,
+    "Slice": 0,
+    "SpaceToDepth": 0,
+    "Transpose": 0,
+    "Upsample": 0
+  },
+  "export_rewrite_evidence": {
+    "batchnorm_epsilon": 9.999999747378752e-06,
+    "batchnorm_training_mode": 0,
+    "constant_folding_enabled_in_runner": true,
+    "decoder_batchnorm_nodes_retained": [
+      9,
+      13,
+      17
+    ],
+    "encoder_batchnorm_nodes_exported": 0,
+    "encoder_conv_batchnorm_constant_folding_supported_by_initializer_names": [
+      "onnx::Conv_77",
+      "onnx::Conv_78",
+      "onnx::Conv_80",
+      "onnx::Conv_81",
+      "onnx::Conv_83",
+      "onnx::Conv_84"
+    ],
+    "semantic_defect_from_this_rewrite": "UNKNOWN; folded encoder and retained decoder BN forms match the exported structure, but static protobuf cannot establish numerical equivalence at the failing points"
+  },
+  "final_channel_and_spatial_trace": {
+    "bottom_padding_note": "both Conv and ConvTranspose nodes use symmetric pads [1,1,1,1]; the graph has no explicit Pad/Slice/crop. Static attrs alone do not explain why only y=504/506 cross tolerance.",
+    "channel_1_origin": "zero-based output channel 1 is the second output channel of reverse dec1.0 ConvTranspose (weight dims [128,3,4,4], bias dims [3]); Tanh, Add and Div then act elementwise on all channels",
+    "channel_specific_slice_resize_activation_or_postprocess": "none in graph; no channel-specific final branch detected",
+    "dec1_convtranspose_attributes": {
+      "dilations": [
+        1,
+        1
+      ],
+      "group": 1,
+      "kernel_shape": [
+        4,
+        4
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "strides": [
+        2,
+        2
+      ]
+    },
+    "direct_runner_path": "P0-2 calls model(example) directly; translate._infer_patch reflect padding, crop, clamp and tiled averaging are not in this comparison",
+    "even_failure_y_dependencies": {
+      "504": [
+        {
+          "dec1_input_y": 252,
+          "kernel_index": 1
+        },
+        {
+          "dec1_input_y": 251,
+          "kernel_index": 3
+        }
+      ],
+      "506": [
+        {
+          "dec1_input_y": 253,
+          "kernel_index": 1
+        },
+        {
+          "dec1_input_y": 252,
+          "kernel_index": 3
+        }
+      ]
+    },
+    "final_chain": [
+      {
+        "attributes": {
+          "axis": 1
+        },
+        "doc_string": "",
+        "domain": "",
+        "index": 19,
+        "inputs": [
+          "/dec2/dec2.2/Relu_output_0",
+          "/enc1/enc1.1/LeakyRelu_output_0"
+        ],
+        "name": "/Concat_2",
+        "op_type": "Concat",
+        "outputs": [
+          "/Concat_2_output_0"
+        ]
+      },
+      {
+        "attributes": {
+          "dilations": [
+            1,
+            1
+          ],
+          "group": 1,
+          "kernel_shape": [
+            4,
+            4
+          ],
+          "pads": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strides": [
+            2,
+            2
+          ]
+        },
+        "doc_string": "",
+        "domain": "",
+        "index": 20,
+        "inputs": [
+          "/Concat_2_output_0",
+          "dec1.0.weight",
+          "dec1.0.bias"
+        ],
+        "name": "/dec1/dec1.0/ConvTranspose",
+        "op_type": "ConvTranspose",
+        "outputs": [
+          "/dec1/dec1.0/ConvTranspose_output_0"
+        ]
+      },
+      {
+        "attributes": {},
+        "doc_string": "",
+        "domain": "",
+        "index": 21,
+        "inputs": [
+          "/dec1/dec1.0/ConvTranspose_output_0"
+        ],
+        "name": "/dec1/dec1.1/Tanh",
+        "op_type": "Tanh",
+        "outputs": [
+          "/dec1/dec1.1/Tanh_output_0"
+        ]
+      },
+      {
+        "attributes": {
+          "value": {
+            "data_location": "DEFAULT",
+            "data_type": "FLOAT",
+            "dims": [],
+            "elements": 1,
+            "external_data": [],
+            "name": "",
+            "raw_data_bytes": 4,
+            "raw_data_sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+            "scalar_value": 1.0
+          }
+        },
+        "doc_string": "",
+        "domain": "",
+        "index": 22,
+        "inputs": [],
+        "name": "/Constant",
+        "op_type": "Constant",
+        "outputs": [
+          "/Constant_output_0"
+        ]
+      },
+      {
+        "attributes": {},
+        "doc_string": "",
+        "domain": "",
+        "index": 23,
+        "inputs": [
+          "/dec1/dec1.1/Tanh_output_0",
+          "/Constant_output_0"
+        ],
+        "name": "/Add",
+        "op_type": "Add",
+        "outputs": [
+          "/Add_output_0"
+        ]
+      },
+      {
+        "attributes": {
+          "value": {
+            "data_location": "DEFAULT",
+            "data_type": "FLOAT",
+            "dims": [],
+            "elements": 1,
+            "external_data": [],
+            "name": "",
+            "raw_data_bytes": 4,
+            "raw_data_sha256": "d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d",
+            "scalar_value": 2.0
+          }
+        },
+        "doc_string": "",
+        "domain": "",
+        "index": 24,
+        "inputs": [],
+        "name": "/Constant_1",
+        "op_type": "Constant",
+        "outputs": [
+          "/Constant_1_output_0"
+        ]
+      },
+      {
+        "attributes": {},
+        "doc_string": "",
+        "domain": "",
+        "index": 25,
+        "inputs": [
+          "/Add_output_0",
+          "/Constant_1_output_0"
+        ],
+        "name": "/Div",
+        "op_type": "Div",
+        "outputs": [
+          "output"
+        ]
+      }
+    ],
+    "final_output_formula_from_source_and_graph": "output = (Tanh(dec1 ConvTranspose(Concat(d2,e1), axis=1)) + 1) / 2",
+    "output_coordinate_formula": "for each spatial axis, output o = stride*input_index - pad + kernel_index = 2*i - 1 + k, k in {0,1,2,3}; output_padding=0, dilation=1",
+    "periodic_x_compatibility": "all recorded failing x are even and their 8/16-pixel periods align with the stride-2 decoder lattice (4/8 positions at dec1 input); this is structural compatibility only, not evidence of a defective operator or backend kernel"
+  },
+  "forward_reverse_comparison": {
+    "identical_complete_node_topology_names_attributes_and_constant_scalars": true,
+    "initializer_comparison": [
+      {
+        "forward_dims": [
+          1
+        ],
+        "name": "dec1.0.bias",
+        "reverse_dims": [
+          3
+        ],
+        "same_dims": false,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          128,
+          1,
+          4,
+          4
+        ],
+        "name": "dec1.0.weight",
+        "reverse_dims": [
+          128,
+          3,
+          4,
+          4
+        ],
+        "same_dims": false,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          64
+        ],
+        "name": "dec2.0.bias",
+        "reverse_dims": [
+          64
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          256,
+          64,
+          4,
+          4
+        ],
+        "name": "dec2.0.weight",
+        "reverse_dims": [
+          256,
+          64,
+          4,
+          4
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          64
+        ],
+        "name": "dec2.1.bias",
+        "reverse_dims": [
+          64
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          64
+        ],
+        "name": "dec2.1.running_mean",
+        "reverse_dims": [
+          64
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          64
+        ],
+        "name": "dec2.1.running_var",
+        "reverse_dims": [
+          64
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          64
+        ],
+        "name": "dec2.1.weight",
+        "reverse_dims": [
+          64
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          128
+        ],
+        "name": "dec3.0.bias",
+        "reverse_dims": [
+          128
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          512,
+          128,
+          4,
+          4
+        ],
+        "name": "dec3.0.weight",
+        "reverse_dims": [
+          512,
+          128,
+          4,
+          4
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          128
+        ],
+        "name": "dec3.1.bias",
+        "reverse_dims": [
+          128
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          128
+        ],
+        "name": "dec3.1.running_mean",
+        "reverse_dims": [
+          128
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          128
+        ],
+        "name": "dec3.1.running_var",
+        "reverse_dims": [
+          128
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          128
+        ],
+        "name": "dec3.1.weight",
+        "reverse_dims": [
+          128
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          256
+        ],
+        "name": "dec4.0.bias",
+        "reverse_dims": [
+          256
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          512,
+          256,
+          4,
+          4
+        ],
+        "name": "dec4.0.weight",
+        "reverse_dims": [
+          512,
+          256,
+          4,
+          4
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          256
+        ],
+        "name": "dec4.1.bias",
+        "reverse_dims": [
+          256
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          256
+        ],
+        "name": "dec4.1.running_mean",
+        "reverse_dims": [
+          256
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          256
+        ],
+        "name": "dec4.1.running_var",
+        "reverse_dims": [
+          256
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          256
+        ],
+        "name": "dec4.1.weight",
+        "reverse_dims": [
+          256
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          64
+        ],
+        "name": "enc1.0.bias",
+        "reverse_dims": [
+          64
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          64,
+          3,
+          4,
+          4
+        ],
+        "name": "enc1.0.weight",
+        "reverse_dims": [
+          64,
+          1,
+          4,
+          4
+        ],
+        "same_dims": false,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          128,
+          64,
+          4,
+          4
+        ],
+        "name": "onnx::Conv_77",
+        "reverse_dims": [
+          128,
+          64,
+          4,
+          4
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          128
+        ],
+        "name": "onnx::Conv_78",
+        "reverse_dims": [
+          128
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          256,
+          128,
+          4,
+          4
+        ],
+        "name": "onnx::Conv_80",
+        "reverse_dims": [
+          256,
+          128,
+          4,
+          4
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          256
+        ],
+        "name": "onnx::Conv_81",
+        "reverse_dims": [
+          256
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          512,
+          256,
+          4,
+          4
+        ],
+        "name": "onnx::Conv_83",
+        "reverse_dims": [
+          512,
+          256,
+          4,
+          4
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      },
+      {
+        "forward_dims": [
+          512
+        ],
+        "name": "onnx::Conv_84",
+        "reverse_dims": [
+          512
+        ],
+        "same_dims": true,
+        "same_dtype": true,
+        "same_raw_data_sha256": false
+      }
+    ],
+    "input_channel_counts": [
+      3,
+      1
+    ],
+    "interpretation": "The forward control has the same checked graph skeleton but different checkpoint, fixture, and I/O channel widths. It does not isolate a causal direction-specific operator.",
+    "node_count": [
+      26,
+      26
+    ],
+    "output_channel_counts": [
+      1,
+      3
+    ],
+    "same_operator_counts": true
+  },
+  "generated_utc": "2026-12-07T14:02:31.630206+00:00",
+  "graphs": {
+    "dapi2he": {
+      "complete_checked_node_list": [
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 0,
+          "inputs": [
+            "input",
+            "enc1.0.weight",
+            "enc1.0.bias"
+          ],
+          "name": "/enc1/enc1.0/Conv",
+          "op_type": "Conv",
+          "outputs": [
+            "/enc1/enc1.0/Conv_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "alpha": 0.20000000298023224
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 1,
+          "inputs": [
+            "/enc1/enc1.0/Conv_output_0"
+          ],
+          "name": "/enc1/enc1.1/LeakyRelu",
+          "op_type": "LeakyRelu",
+          "outputs": [
+            "/enc1/enc1.1/LeakyRelu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 2,
+          "inputs": [
+            "/enc1/enc1.1/LeakyRelu_output_0",
+            "onnx::Conv_77",
+            "onnx::Conv_78"
+          ],
+          "name": "/enc2/enc2.0/Conv",
+          "op_type": "Conv",
+          "outputs": [
+            "/enc2/enc2.0/Conv_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "alpha": 0.20000000298023224
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 3,
+          "inputs": [
+            "/enc2/enc2.0/Conv_output_0"
+          ],
+          "name": "/enc2/enc2.2/LeakyRelu",
+          "op_type": "LeakyRelu",
+          "outputs": [
+            "/enc2/enc2.2/LeakyRelu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 4,
+          "inputs": [
+            "/enc2/enc2.2/LeakyRelu_output_0",
+            "onnx::Conv_80",
+            "onnx::Conv_81"
+          ],
+          "name": "/enc3/enc3.0/Conv",
+          "op_type": "Conv",
+          "outputs": [
+            "/enc3/enc3.0/Conv_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "alpha": 0.20000000298023224
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 5,
+          "inputs": [
+            "/enc3/enc3.0/Conv_output_0"
+          ],
+          "name": "/enc3/enc3.2/LeakyRelu",
+          "op_type": "LeakyRelu",
+          "outputs": [
+            "/enc3/enc3.2/LeakyRelu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 6,
+          "inputs": [
+            "/enc3/enc3.2/LeakyRelu_output_0",
+            "onnx::Conv_83",
+            "onnx::Conv_84"
+          ],
+          "name": "/enc4/enc4.0/Conv",
+          "op_type": "Conv",
+          "outputs": [
+            "/enc4/enc4.0/Conv_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "alpha": 0.20000000298023224
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 7,
+          "inputs": [
+            "/enc4/enc4.0/Conv_output_0"
+          ],
+          "name": "/enc4/enc4.2/LeakyRelu",
+          "op_type": "LeakyRelu",
+          "outputs": [
+            "/enc4/enc4.2/LeakyRelu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 8,
+          "inputs": [
+            "/enc4/enc4.2/LeakyRelu_output_0",
+            "dec4.0.weight",
+            "dec4.0.bias"
+          ],
+          "name": "/dec4/dec4.0/ConvTranspose",
+          "op_type": "ConvTranspose",
+          "outputs": [
+            "/dec4/dec4.0/ConvTranspose_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "epsilon": 9.999999747378752e-06,
+            "momentum": 0.8999999761581421,
+            "training_mode": 0
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 9,
+          "inputs": [
+            "/dec4/dec4.0/ConvTranspose_output_0",
+            "dec4.1.weight",
+            "dec4.1.bias",
+            "dec4.1.running_mean",
+            "dec4.1.running_var"
+          ],
+          "name": "/dec4/dec4.1/BatchNormalization",
+          "op_type": "BatchNormalization",
+          "outputs": [
+            "/dec4/dec4.1/BatchNormalization_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 10,
+          "inputs": [
+            "/dec4/dec4.1/BatchNormalization_output_0"
+          ],
+          "name": "/dec4/dec4.2/Relu",
+          "op_type": "Relu",
+          "outputs": [
+            "/dec4/dec4.2/Relu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "axis": 1
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 11,
+          "inputs": [
+            "/dec4/dec4.2/Relu_output_0",
+            "/enc3/enc3.2/LeakyRelu_output_0"
+          ],
+          "name": "/Concat",
+          "op_type": "Concat",
+          "outputs": [
+            "/Concat_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 12,
+          "inputs": [
+            "/Concat_output_0",
+            "dec3.0.weight",
+            "dec3.0.bias"
+          ],
+          "name": "/dec3/dec3.0/ConvTranspose",
+          "op_type": "ConvTranspose",
+          "outputs": [
+            "/dec3/dec3.0/ConvTranspose_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "epsilon": 9.999999747378752e-06,
+            "momentum": 0.8999999761581421,
+            "training_mode": 0
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 13,
+          "inputs": [
+            "/dec3/dec3.0/ConvTranspose_output_0",
+            "dec3.1.weight",
+            "dec3.1.bias",
+            "dec3.1.running_mean",
+            "dec3.1.running_var"
+          ],
+          "name": "/dec3/dec3.1/BatchNormalization",
+          "op_type": "BatchNormalization",
+          "outputs": [
+            "/dec3/dec3.1/BatchNormalization_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 14,
+          "inputs": [
+            "/dec3/dec3.1/BatchNormalization_output_0"
+          ],
+          "name": "/dec3/dec3.2/Relu",
+          "op_type": "Relu",
+          "outputs": [
+            "/dec3/dec3.2/Relu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "axis": 1
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 15,
+          "inputs": [
+            "/dec3/dec3.2/Relu_output_0",
+            "/enc2/enc2.2/LeakyRelu_output_0"
+          ],
+          "name": "/Concat_1",
+          "op_type": "Concat",
+          "outputs": [
+            "/Concat_1_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 16,
+          "inputs": [
+            "/Concat_1_output_0",
+            "dec2.0.weight",
+            "dec2.0.bias"
+          ],
+          "name": "/dec2/dec2.0/ConvTranspose",
+          "op_type": "ConvTranspose",
+          "outputs": [
+            "/dec2/dec2.0/ConvTranspose_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "epsilon": 9.999999747378752e-06,
+            "momentum": 0.8999999761581421,
+            "training_mode": 0
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 17,
+          "inputs": [
+            "/dec2/dec2.0/ConvTranspose_output_0",
+            "dec2.1.weight",
+            "dec2.1.bias",
+            "dec2.1.running_mean",
+            "dec2.1.running_var"
+          ],
+          "name": "/dec2/dec2.1/BatchNormalization",
+          "op_type": "BatchNormalization",
+          "outputs": [
+            "/dec2/dec2.1/BatchNormalization_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 18,
+          "inputs": [
+            "/dec2/dec2.1/BatchNormalization_output_0"
+          ],
+          "name": "/dec2/dec2.2/Relu",
+          "op_type": "Relu",
+          "outputs": [
+            "/dec2/dec2.2/Relu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "axis": 1
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 19,
+          "inputs": [
+            "/dec2/dec2.2/Relu_output_0",
+            "/enc1/enc1.1/LeakyRelu_output_0"
+          ],
+          "name": "/Concat_2",
+          "op_type": "Concat",
+          "outputs": [
+            "/Concat_2_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 20,
+          "inputs": [
+            "/Concat_2_output_0",
+            "dec1.0.weight",
+            "dec1.0.bias"
+          ],
+          "name": "/dec1/dec1.0/ConvTranspose",
+          "op_type": "ConvTranspose",
+          "outputs": [
+            "/dec1/dec1.0/ConvTranspose_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 21,
+          "inputs": [
+            "/dec1/dec1.0/ConvTranspose_output_0"
+          ],
+          "name": "/dec1/dec1.1/Tanh",
+          "op_type": "Tanh",
+          "outputs": [
+            "/dec1/dec1.1/Tanh_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "value": {
+              "data_location": "DEFAULT",
+              "data_type": "FLOAT",
+              "dims": [],
+              "elements": 1,
+              "external_data": [],
+              "name": "",
+              "raw_data_bytes": 4,
+              "raw_data_sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+              "scalar_value": 1.0
+            }
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 22,
+          "inputs": [],
+          "name": "/Constant",
+          "op_type": "Constant",
+          "outputs": [
+            "/Constant_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 23,
+          "inputs": [
+            "/dec1/dec1.1/Tanh_output_0",
+            "/Constant_output_0"
+          ],
+          "name": "/Add",
+          "op_type": "Add",
+          "outputs": [
+            "/Add_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "value": {
+              "data_location": "DEFAULT",
+              "data_type": "FLOAT",
+              "dims": [],
+              "elements": 1,
+              "external_data": [],
+              "name": "",
+              "raw_data_bytes": 4,
+              "raw_data_sha256": "d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d",
+              "scalar_value": 2.0
+            }
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 24,
+          "inputs": [],
+          "name": "/Constant_1",
+          "op_type": "Constant",
+          "outputs": [
+            "/Constant_1_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 25,
+          "inputs": [
+            "/Add_output_0",
+            "/Constant_1_output_0"
+          ],
+          "name": "/Div",
+          "op_type": "Div",
+          "outputs": [
+            "output"
+          ]
+        }
+      ],
+      "doc_string": "",
+      "domain": "",
+      "external_initializers": 0,
+      "graph_doc_string": "",
+      "graph_name": "main_graph",
+      "initializers": [
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64,
+            1,
+            4,
+            4
+          ],
+          "elements": 1024,
+          "external_data": [],
+          "name": "enc1.0.weight",
+          "raw_data_bytes": 4096,
+          "raw_data_sha256": "90ff628e44dd5f59a2550d53a56d96f907654909878684ad851646020dd1da21"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "enc1.0.bias",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "ed839d58eeb9b011d5267e6cb8ae3f0482df07a4720be654fe29f7c1d7cd932c"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            512,
+            256,
+            4,
+            4
+          ],
+          "elements": 2097152,
+          "external_data": [],
+          "name": "dec4.0.weight",
+          "raw_data_bytes": 8388608,
+          "raw_data_sha256": "9ca87f7d1be7fcef5cd2b1b2f03a16cad0a0ea5497e622e88cbacb62df3d7705"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "dec4.0.bias",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "02d5f393958390e3a4353bc10f87d9ed880c3b724c1c08c9fe492983c1dac722"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "dec4.1.weight",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "c339ce61583e124ba17c0febbd743a8b2f20561c075df75cfa323f6538aacebc"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "dec4.1.bias",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "7a730c78025fa19b88ddcff009ff1a4df90fdeffd6f0055e5bb64f2dd1f43bf4"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "dec4.1.running_mean",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "1b0f5044e92158376ee1c5bffc9d7328fa8fe476b4744dedd376f09d6e3be4aa"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "dec4.1.running_var",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "4f74fcb17dd2e5cab7baa923e209f3b10a586e7a269aa8f99cb6e8e545c7d6f5"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            512,
+            128,
+            4,
+            4
+          ],
+          "elements": 1048576,
+          "external_data": [],
+          "name": "dec3.0.weight",
+          "raw_data_bytes": 4194304,
+          "raw_data_sha256": "376b227dc16f5fa4c304450fe33a7e0aa4a99b7b9650463e8208728ea9125da7"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "dec3.0.bias",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "6e5ca0f5c08a1e6dfd53fa167914e6d85df0d05245c14601bb6c5ecc50d132ba"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "dec3.1.weight",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "c69a832035db305d6e7003c92ec625f92624be1cd7fce87b75b27b4dc4ebb0af"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "dec3.1.bias",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "934ae6a9adf6295e9a8103d88c32fd522403781ed5ce3347a69a4ec61df8da0d"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "dec3.1.running_mean",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "395cf586b6409090f7383ca85cc945ddc4a885b10499f89b640088703bf74813"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "dec3.1.running_var",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "15eb3dce805d3e77a9b7db5fc5788b90bbbf220ad65f8636bd09694795922206"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256,
+            64,
+            4,
+            4
+          ],
+          "elements": 262144,
+          "external_data": [],
+          "name": "dec2.0.weight",
+          "raw_data_bytes": 1048576,
+          "raw_data_sha256": "c12afbcb17430c5210979172f5b3f564fbd10a559607b5570d1f387f798b8256"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "dec2.0.bias",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "3d705319e5a119d96fe859a56dd585e32926ce4d49034caea8f748f721f5c2db"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "dec2.1.weight",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "634216391ef51cbe3b8c5c05713ea53bcc5445ba980b9c6ada1e8c69f1ea1390"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "dec2.1.bias",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "bb56910ae2c2ea39faeeef58853595436dd7a7c752497b27b9c494cc7cd0dc06"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "dec2.1.running_mean",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "11e3b60d6dccb915c9a0f76ca3541062d0c4de7e7469f528d881c424fddb84a3"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "dec2.1.running_var",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "5df0953d93c150635c59e03680791dafed63c97befb80ec9a2d41eca7b91f748"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128,
+            3,
+            4,
+            4
+          ],
+          "elements": 6144,
+          "external_data": [],
+          "name": "dec1.0.weight",
+          "raw_data_bytes": 24576,
+          "raw_data_sha256": "c263d8537e55e7964555439f984f0f06807453db7d5fee38d04096168e99e99a"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            3
+          ],
+          "elements": 3,
+          "external_data": [],
+          "name": "dec1.0.bias",
+          "raw_data_bytes": 12,
+          "raw_data_sha256": "d1cad5abb03f068070ddb1e4dbf5bc839c82b7d7dead91b6e8490c42157564cb"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128,
+            64,
+            4,
+            4
+          ],
+          "elements": 131072,
+          "external_data": [],
+          "name": "onnx::Conv_77",
+          "raw_data_bytes": 524288,
+          "raw_data_sha256": "bd77bb463bd5c4a972af2aeb59f6fd7ab9b80f1d3a37159ca09f60d15ad6016f"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "onnx::Conv_78",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "7d19d36520127b39cd989718da4153c4f30fccb9df8a5dba240fe05f7720e669"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256,
+            128,
+            4,
+            4
+          ],
+          "elements": 524288,
+          "external_data": [],
+          "name": "onnx::Conv_80",
+          "raw_data_bytes": 2097152,
+          "raw_data_sha256": "b29733d801266b4de63dd310fab29272f197524fea4a1a729578128b3f13f9b4"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "onnx::Conv_81",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "50459ec6fd3bd8006a52575cb7ce6144ea977ec50005dac29ffd3e9db0b020ea"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            512,
+            256,
+            4,
+            4
+          ],
+          "elements": 2097152,
+          "external_data": [],
+          "name": "onnx::Conv_83",
+          "raw_data_bytes": 8388608,
+          "raw_data_sha256": "3efdc72ecd75f33ce116d3b52efdc2431e2df7880232f2c9b18cdfa6b87f12a0"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            512
+          ],
+          "elements": 512,
+          "external_data": [],
+          "name": "onnx::Conv_84",
+          "raw_data_bytes": 2048,
+          "raw_data_sha256": "199729b78cb69e0ac81de80ae69752ac484ffc2902f64cc8851311f7f477f8bb"
+        }
+      ],
+      "inputs": [
+        {
+          "dims": [
+            1,
+            1,
+            512,
+            512
+          ],
+          "elem_type": "FLOAT",
+          "name": "input"
+        }
+      ],
+      "ir_version": 8,
+      "metadata_props": {},
+      "model_version": 0,
+      "node_count": 26,
+      "operator_counts": {
+        "Add": 1,
+        "BatchNormalization": 3,
+        "Concat": 3,
+        "Constant": 2,
+        "Conv": 4,
+        "ConvTranspose": 4,
+        "Div": 1,
+        "LeakyRelu": 4,
+        "Relu": 3,
+        "Tanh": 1
+      },
+      "opset_imports": [
+        {
+          "domain": "",
+          "version": 17
+        }
+      ],
+      "outputs": [
+        {
+          "dims": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "elem_type": "FLOAT",
+          "name": "output"
+        }
+      ],
+      "path": "docs/research/s4/product/onnx/dapi2he/selected_fp32.onnx",
+      "producer_name": "pytorch",
+      "producer_version": "2.14.0",
+      "sha256": "70450e01cbf413017d2230b405af2eff54a26cf7e76d6266505a69ed9fd1396b",
+      "sidecar_sha256_binding_matches": true,
+      "size_bytes": 24687922,
+      "static_checker_full_check": "PASS",
+      "value_info": []
+    },
+    "he2dapi": {
+      "complete_checked_node_list": [
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 0,
+          "inputs": [
+            "input",
+            "enc1.0.weight",
+            "enc1.0.bias"
+          ],
+          "name": "/enc1/enc1.0/Conv",
+          "op_type": "Conv",
+          "outputs": [
+            "/enc1/enc1.0/Conv_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "alpha": 0.20000000298023224
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 1,
+          "inputs": [
+            "/enc1/enc1.0/Conv_output_0"
+          ],
+          "name": "/enc1/enc1.1/LeakyRelu",
+          "op_type": "LeakyRelu",
+          "outputs": [
+            "/enc1/enc1.1/LeakyRelu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 2,
+          "inputs": [
+            "/enc1/enc1.1/LeakyRelu_output_0",
+            "onnx::Conv_77",
+            "onnx::Conv_78"
+          ],
+          "name": "/enc2/enc2.0/Conv",
+          "op_type": "Conv",
+          "outputs": [
+            "/enc2/enc2.0/Conv_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "alpha": 0.20000000298023224
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 3,
+          "inputs": [
+            "/enc2/enc2.0/Conv_output_0"
+          ],
+          "name": "/enc2/enc2.2/LeakyRelu",
+          "op_type": "LeakyRelu",
+          "outputs": [
+            "/enc2/enc2.2/LeakyRelu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 4,
+          "inputs": [
+            "/enc2/enc2.2/LeakyRelu_output_0",
+            "onnx::Conv_80",
+            "onnx::Conv_81"
+          ],
+          "name": "/enc3/enc3.0/Conv",
+          "op_type": "Conv",
+          "outputs": [
+            "/enc3/enc3.0/Conv_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "alpha": 0.20000000298023224
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 5,
+          "inputs": [
+            "/enc3/enc3.0/Conv_output_0"
+          ],
+          "name": "/enc3/enc3.2/LeakyRelu",
+          "op_type": "LeakyRelu",
+          "outputs": [
+            "/enc3/enc3.2/LeakyRelu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 6,
+          "inputs": [
+            "/enc3/enc3.2/LeakyRelu_output_0",
+            "onnx::Conv_83",
+            "onnx::Conv_84"
+          ],
+          "name": "/enc4/enc4.0/Conv",
+          "op_type": "Conv",
+          "outputs": [
+            "/enc4/enc4.0/Conv_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "alpha": 0.20000000298023224
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 7,
+          "inputs": [
+            "/enc4/enc4.0/Conv_output_0"
+          ],
+          "name": "/enc4/enc4.2/LeakyRelu",
+          "op_type": "LeakyRelu",
+          "outputs": [
+            "/enc4/enc4.2/LeakyRelu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 8,
+          "inputs": [
+            "/enc4/enc4.2/LeakyRelu_output_0",
+            "dec4.0.weight",
+            "dec4.0.bias"
+          ],
+          "name": "/dec4/dec4.0/ConvTranspose",
+          "op_type": "ConvTranspose",
+          "outputs": [
+            "/dec4/dec4.0/ConvTranspose_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "epsilon": 9.999999747378752e-06,
+            "momentum": 0.8999999761581421,
+            "training_mode": 0
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 9,
+          "inputs": [
+            "/dec4/dec4.0/ConvTranspose_output_0",
+            "dec4.1.weight",
+            "dec4.1.bias",
+            "dec4.1.running_mean",
+            "dec4.1.running_var"
+          ],
+          "name": "/dec4/dec4.1/BatchNormalization",
+          "op_type": "BatchNormalization",
+          "outputs": [
+            "/dec4/dec4.1/BatchNormalization_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 10,
+          "inputs": [
+            "/dec4/dec4.1/BatchNormalization_output_0"
+          ],
+          "name": "/dec4/dec4.2/Relu",
+          "op_type": "Relu",
+          "outputs": [
+            "/dec4/dec4.2/Relu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "axis": 1
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 11,
+          "inputs": [
+            "/dec4/dec4.2/Relu_output_0",
+            "/enc3/enc3.2/LeakyRelu_output_0"
+          ],
+          "name": "/Concat",
+          "op_type": "Concat",
+          "outputs": [
+            "/Concat_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 12,
+          "inputs": [
+            "/Concat_output_0",
+            "dec3.0.weight",
+            "dec3.0.bias"
+          ],
+          "name": "/dec3/dec3.0/ConvTranspose",
+          "op_type": "ConvTranspose",
+          "outputs": [
+            "/dec3/dec3.0/ConvTranspose_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "epsilon": 9.999999747378752e-06,
+            "momentum": 0.8999999761581421,
+            "training_mode": 0
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 13,
+          "inputs": [
+            "/dec3/dec3.0/ConvTranspose_output_0",
+            "dec3.1.weight",
+            "dec3.1.bias",
+            "dec3.1.running_mean",
+            "dec3.1.running_var"
+          ],
+          "name": "/dec3/dec3.1/BatchNormalization",
+          "op_type": "BatchNormalization",
+          "outputs": [
+            "/dec3/dec3.1/BatchNormalization_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 14,
+          "inputs": [
+            "/dec3/dec3.1/BatchNormalization_output_0"
+          ],
+          "name": "/dec3/dec3.2/Relu",
+          "op_type": "Relu",
+          "outputs": [
+            "/dec3/dec3.2/Relu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "axis": 1
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 15,
+          "inputs": [
+            "/dec3/dec3.2/Relu_output_0",
+            "/enc2/enc2.2/LeakyRelu_output_0"
+          ],
+          "name": "/Concat_1",
+          "op_type": "Concat",
+          "outputs": [
+            "/Concat_1_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 16,
+          "inputs": [
+            "/Concat_1_output_0",
+            "dec2.0.weight",
+            "dec2.0.bias"
+          ],
+          "name": "/dec2/dec2.0/ConvTranspose",
+          "op_type": "ConvTranspose",
+          "outputs": [
+            "/dec2/dec2.0/ConvTranspose_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "epsilon": 9.999999747378752e-06,
+            "momentum": 0.8999999761581421,
+            "training_mode": 0
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 17,
+          "inputs": [
+            "/dec2/dec2.0/ConvTranspose_output_0",
+            "dec2.1.weight",
+            "dec2.1.bias",
+            "dec2.1.running_mean",
+            "dec2.1.running_var"
+          ],
+          "name": "/dec2/dec2.1/BatchNormalization",
+          "op_type": "BatchNormalization",
+          "outputs": [
+            "/dec2/dec2.1/BatchNormalization_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 18,
+          "inputs": [
+            "/dec2/dec2.1/BatchNormalization_output_0"
+          ],
+          "name": "/dec2/dec2.2/Relu",
+          "op_type": "Relu",
+          "outputs": [
+            "/dec2/dec2.2/Relu_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "axis": 1
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 19,
+          "inputs": [
+            "/dec2/dec2.2/Relu_output_0",
+            "/enc1/enc1.1/LeakyRelu_output_0"
+          ],
+          "name": "/Concat_2",
+          "op_type": "Concat",
+          "outputs": [
+            "/Concat_2_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "dilations": [
+              1,
+              1
+            ],
+            "group": 1,
+            "kernel_shape": [
+              4,
+              4
+            ],
+            "pads": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "strides": [
+              2,
+              2
+            ]
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 20,
+          "inputs": [
+            "/Concat_2_output_0",
+            "dec1.0.weight",
+            "dec1.0.bias"
+          ],
+          "name": "/dec1/dec1.0/ConvTranspose",
+          "op_type": "ConvTranspose",
+          "outputs": [
+            "/dec1/dec1.0/ConvTranspose_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 21,
+          "inputs": [
+            "/dec1/dec1.0/ConvTranspose_output_0"
+          ],
+          "name": "/dec1/dec1.1/Tanh",
+          "op_type": "Tanh",
+          "outputs": [
+            "/dec1/dec1.1/Tanh_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "value": {
+              "data_location": "DEFAULT",
+              "data_type": "FLOAT",
+              "dims": [],
+              "elements": 1,
+              "external_data": [],
+              "name": "",
+              "raw_data_bytes": 4,
+              "raw_data_sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+              "scalar_value": 1.0
+            }
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 22,
+          "inputs": [],
+          "name": "/Constant",
+          "op_type": "Constant",
+          "outputs": [
+            "/Constant_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 23,
+          "inputs": [
+            "/dec1/dec1.1/Tanh_output_0",
+            "/Constant_output_0"
+          ],
+          "name": "/Add",
+          "op_type": "Add",
+          "outputs": [
+            "/Add_output_0"
+          ]
+        },
+        {
+          "attributes": {
+            "value": {
+              "data_location": "DEFAULT",
+              "data_type": "FLOAT",
+              "dims": [],
+              "elements": 1,
+              "external_data": [],
+              "name": "",
+              "raw_data_bytes": 4,
+              "raw_data_sha256": "d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d",
+              "scalar_value": 2.0
+            }
+          },
+          "doc_string": "",
+          "domain": "",
+          "index": 24,
+          "inputs": [],
+          "name": "/Constant_1",
+          "op_type": "Constant",
+          "outputs": [
+            "/Constant_1_output_0"
+          ]
+        },
+        {
+          "attributes": {},
+          "doc_string": "",
+          "domain": "",
+          "index": 25,
+          "inputs": [
+            "/Add_output_0",
+            "/Constant_1_output_0"
+          ],
+          "name": "/Div",
+          "op_type": "Div",
+          "outputs": [
+            "output"
+          ]
+        }
+      ],
+      "doc_string": "",
+      "domain": "",
+      "external_initializers": 0,
+      "graph_doc_string": "",
+      "graph_name": "main_graph",
+      "initializers": [
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64,
+            3,
+            4,
+            4
+          ],
+          "elements": 3072,
+          "external_data": [],
+          "name": "enc1.0.weight",
+          "raw_data_bytes": 12288,
+          "raw_data_sha256": "f5ffb6967dd792bf74f803edc6cf88be250daf3aa99d503b9dfd2c5474765c9f"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "enc1.0.bias",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "d3f484179247380b51e93e4ddfda8c54f48252e2ea97acf8c04c24ee174c4a17"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            512,
+            256,
+            4,
+            4
+          ],
+          "elements": 2097152,
+          "external_data": [],
+          "name": "dec4.0.weight",
+          "raw_data_bytes": 8388608,
+          "raw_data_sha256": "8236c2e7c36bd31d531fcfb341d74b620448bbd9810cb17e653b297e92237d54"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "dec4.0.bias",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "1c15bfff0406231b2c57b4e6bbf730eb3efe25c826ff4b92ea265027f89bd60b"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "dec4.1.weight",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "29be477e59cde9d7beaa0d4b317206dbb8b811088868811b6d914098ef48d207"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "dec4.1.bias",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "eff1a93c11fd5304a2cd9cdb013c7a48a3d72c8b1f9f19f7ea3081c5c9c64475"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "dec4.1.running_mean",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "050ccb253b52a08732e71bbff6371026971b1344a932e7c107c86c5641f38a4e"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "dec4.1.running_var",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "829cd43ace2ee6dd1f19eb8cd68954aba1b3dd53c03afb82d2b517840dfe0b3c"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            512,
+            128,
+            4,
+            4
+          ],
+          "elements": 1048576,
+          "external_data": [],
+          "name": "dec3.0.weight",
+          "raw_data_bytes": 4194304,
+          "raw_data_sha256": "b64bc597d3907a8375d24eaf5cdcfed8641f479ad60dc5b687467c8059b86591"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "dec3.0.bias",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "346a8aef751ff906a6b68104fd53bcb87b75d46690286a568e2ceef157359d01"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "dec3.1.weight",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "686d1f4aad37d70dd8c517e4831a5528bd702f5538f71d7b485d4cd2068cc696"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "dec3.1.bias",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "0d7dcadc2a7af0886e57b5437612aa9cbfed11f1db760821eeb1a1404e492f62"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "dec3.1.running_mean",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "ae908031af087469cc4cf622bf2980f4b33fae118793a191dbd0d4d0b0713d25"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "dec3.1.running_var",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "9a010611cf9e6dd699a6f200ecc134840ff84ccc56e68da38b337f850c0be222"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256,
+            64,
+            4,
+            4
+          ],
+          "elements": 262144,
+          "external_data": [],
+          "name": "dec2.0.weight",
+          "raw_data_bytes": 1048576,
+          "raw_data_sha256": "445935bd0b6ea1bfc3613154cf7f5b9bd7d2fc410e13a587eec13a20a954c7c7"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "dec2.0.bias",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "afd8e9f4e3784dd64035149a91f9625c5b7e4dbe7f459900276f71ce121f3873"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "dec2.1.weight",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "97f9b3da1b95950cd05de332a2df9414f1f3c9cd4ffc2e224c69994dc28f4b0b"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "dec2.1.bias",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "92a6d83b77ecc9d1822e5123bb9703a75102154ef14fdd415ddbb7f8bd1ebfc3"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "dec2.1.running_mean",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "42ca8142d363fc77209a68fca88b00711819524fa0172dd2188e359e664f7868"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            64
+          ],
+          "elements": 64,
+          "external_data": [],
+          "name": "dec2.1.running_var",
+          "raw_data_bytes": 256,
+          "raw_data_sha256": "6c762388db1fb6a13ce28da6c9c4b34c105c27a11e0c6dc741589f5041dbad0a"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128,
+            1,
+            4,
+            4
+          ],
+          "elements": 2048,
+          "external_data": [],
+          "name": "dec1.0.weight",
+          "raw_data_bytes": 8192,
+          "raw_data_sha256": "8954c0e5637d6e75f47d4f9b7f1cb3324e08b7c5fa7be0cf43d5c305d5f1b048"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            1
+          ],
+          "elements": 1,
+          "external_data": [],
+          "name": "dec1.0.bias",
+          "raw_data_bytes": 4,
+          "raw_data_sha256": "669d0fcf674ad328020eeac62a867b711896991a4123e76f1183c3cb1c93c4f5",
+          "scalar_value": -0.3055221438407898
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128,
+            64,
+            4,
+            4
+          ],
+          "elements": 131072,
+          "external_data": [],
+          "name": "onnx::Conv_77",
+          "raw_data_bytes": 524288,
+          "raw_data_sha256": "117480282a02bc637bef3df3cf1e825bdafd27cc0a8f89ef430988e7e17f9e4d"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            128
+          ],
+          "elements": 128,
+          "external_data": [],
+          "name": "onnx::Conv_78",
+          "raw_data_bytes": 512,
+          "raw_data_sha256": "38024259441b1875cc454d74fd02e9e10bedb5016305f444f2544ede6a3fe940"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256,
+            128,
+            4,
+            4
+          ],
+          "elements": 524288,
+          "external_data": [],
+          "name": "onnx::Conv_80",
+          "raw_data_bytes": 2097152,
+          "raw_data_sha256": "cb45870792cfa1d7313a9c540808b33d78fa61a369d3b4859089bfd2c3911f81"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            256
+          ],
+          "elements": 256,
+          "external_data": [],
+          "name": "onnx::Conv_81",
+          "raw_data_bytes": 1024,
+          "raw_data_sha256": "1c3e7e55f559b56fe9470c95a4f384acbad21824820d2a212662d713123406a4"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            512,
+            256,
+            4,
+            4
+          ],
+          "elements": 2097152,
+          "external_data": [],
+          "name": "onnx::Conv_83",
+          "raw_data_bytes": 8388608,
+          "raw_data_sha256": "3f600dc18f94c4eab7c6180d777f76c4c188a0bdbccf8c3d93eeff7569ced4b0"
+        },
+        {
+          "data_location": "DEFAULT",
+          "data_type": "FLOAT",
+          "dims": [
+            512
+          ],
+          "elements": 512,
+          "external_data": [],
+          "name": "onnx::Conv_84",
+          "raw_data_bytes": 2048,
+          "raw_data_sha256": "00e773bb13fbc94ac765d2609a9634d0e69b3150dfe46379cc9c22759de84260"
+        }
+      ],
+      "inputs": [
+        {
+          "dims": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "elem_type": "FLOAT",
+          "name": "input"
+        }
+      ],
+      "ir_version": 8,
+      "metadata_props": {},
+      "model_version": 0,
+      "node_count": 26,
+      "operator_counts": {
+        "Add": 1,
+        "BatchNormalization": 3,
+        "Concat": 3,
+        "Constant": 2,
+        "Conv": 4,
+        "ConvTranspose": 4,
+        "Div": 1,
+        "LeakyRelu": 4,
+        "Relu": 3,
+        "Tanh": 1
+      },
+      "opset_imports": [
+        {
+          "domain": "",
+          "version": 17
+        }
+      ],
+      "outputs": [
+        {
+          "dims": [
+            1,
+            1,
+            512,
+            512
+          ],
+          "elem_type": "FLOAT",
+          "name": "output"
+        }
+      ],
+      "path": "docs/research/s4/product/onnx/he2dapi/selected_fp32.onnx",
+      "producer_name": "pytorch",
+      "producer_version": "2.14.0",
+      "sha256": "2b74f1d9aa4430b9cd23f5b5dad1aafdf9203e2da29b3f5f454e19a1e3406fd2",
+      "sidecar_sha256_binding_matches": true,
+      "size_bytes": 24679720,
+      "static_checker_full_check": "PASS",
+      "value_info": []
+    }
+  },
+  "inputs": {
+    "analysis": {
+      "path": "docs/research/s4/product/onnx/REVERSE_PARITY_ANALYSIS.json",
+      "sha256": "800c3fa62df1c24e0b6552645dd98c04fa164e6f9fcbd6e9eb388ec2bd992419"
+    },
+    "diagnosis": {
+      "path": "docs/research/s4/product/onnx/REVERSE_PARITY_DIAGNOSIS.md",
+      "sha256": "f3dcb1cae1b897f56980559c4d13daf3ab482327163219319015215516c1cd73"
+    },
+    "export_runner": {
+      "path": "scripts/research/s4_p02_onnx.py",
+      "sha256": "bb8f9d4632955cd0456a13752706ab43b85a42cc15e685c957c4fe62b2797ccb"
+    },
+    "forward_sidecar": {
+      "path": "docs/research/s4/product/onnx/he2dapi/result.json",
+      "sha256": "b54a49151179898035ebc72cb60133f7b4766c96c32aa086500ee7cf1d14987b"
+    },
+    "reverse_sidecar": {
+      "path": "docs/research/s4/product/onnx/dapi2he/result.json",
+      "sha256": "b6926d7e800228fa3221841ef5d08d7f231f4b02d6a9b4c2ce125ddeadce0556"
+    },
+    "source_model": {
+      "ast_parse": "PASS",
+      "direction_channel_constants": {
+        "INPUT_CHANNELS": {
+          "dapi2he": 1,
+          "he2dapi": 3
+        },
+        "OUTPUT_CHANNELS": {
+          "dapi2he": 3,
+          "he2dapi": 1
+        }
+      },
+      "execution": "source text parsed with ast only; module not imported; no model constructed",
+      "forward_statements": [
+        "e1 = self.enc1(x)",
+        "e2 = self.enc2(e1)",
+        "e3 = self.enc3(e2)",
+        "e4 = self.enc4(e3)",
+        "d4 = self.dec4(e4)",
+        "d3 = self.dec3(torch.cat([d4, e3], 1))",
+        "d2 = self.dec2(torch.cat([d3, e2], 1))",
+        "d1 = self.dec1(torch.cat([d2, e1], 1))",
+        "return (d1 + 1) / 2"
+      ],
+      "init_sequential_assignments": [
+        "self.enc1 = nn.Sequential(nn.Conv2d(in_ch, ngf, 4, 2, 1), nn.LeakyReLU(0.2))",
+        "self.enc2 = nn.Sequential(nn.Conv2d(ngf, ngf * 2, 4, 2, 1), nn.BatchNorm2d(ngf * 2), nn.LeakyReLU(0.2))",
+        "self.enc3 = nn.Sequential(nn.Conv2d(ngf * 2, ngf * 4, 4, 2, 1), nn.BatchNorm2d(ngf * 4), nn.LeakyReLU(0.2))",
+        "self.enc4 = nn.Sequential(nn.Conv2d(ngf * 4, ngf * 8, 4, 2, 1), nn.BatchNorm2d(ngf * 8), nn.LeakyReLU(0.2))",
+        "self.dec4 = nn.Sequential(nn.ConvTranspose2d(ngf * 8, ngf * 4, 4, 2, 1), nn.BatchNorm2d(ngf * 4), nn.ReLU())",
+        "self.dec3 = nn.Sequential(nn.ConvTranspose2d(ngf * 8, ngf * 2, 4, 2, 1), nn.BatchNorm2d(ngf * 2), nn.ReLU())",
+        "self.dec2 = nn.Sequential(nn.ConvTranspose2d(ngf * 4, ngf, 4, 2, 1), nn.BatchNorm2d(ngf), nn.ReLU())",
+        "self.dec1 = nn.Sequential(nn.ConvTranspose2d(ngf * 2, out_ch, 4, 2, 1), nn.Tanh())"
+      ],
+      "path": "packages/he-dapi/src/he_dapi/model.py",
+      "sha256": "05353a7753a090c8bdc02686774c810e67040df9802e4df41119551f75c506f4"
+    }
+  },
+  "next_diagnostic_preregistration": {
+    "canonical_mapping_before_execution": [
+      {
+        "onnx_tensor": "/enc1/enc1.1/LeakyRelu_output_0",
+        "pytorch_capture": "enc1 sequential output",
+        "reverse_node_index": 1
+      },
+      {
+        "onnx_tensor": "/enc2/enc2.2/LeakyRelu_output_0",
+        "pytorch_capture": "enc2 sequential output (exported Conv+BN fused; no separate enc2.0/enc2.1 claim)",
+        "reverse_node_index": 3
+      },
+      {
+        "onnx_tensor": "/enc3/enc3.2/LeakyRelu_output_0",
+        "pytorch_capture": "enc3 sequential output (exported Conv+BN fused; no separate enc3.0/enc3.1 claim)",
+        "reverse_node_index": 5
+      },
+      {
+        "onnx_tensor": "/enc4/enc4.2/LeakyRelu_output_0",
+        "pytorch_capture": "enc4 sequential output (exported Conv+BN fused; no separate enc4.0/enc4.1 claim)",
+        "reverse_node_index": 7
+      },
+      {
+        "onnx_tensor": "/dec4/dec4.0/ConvTranspose_output_0",
+        "pytorch_capture": "dec4.0 output",
+        "reverse_node_index": 8
+      },
+      {
+        "onnx_tensor": "/dec4/dec4.1/BatchNormalization_output_0",
+        "pytorch_capture": "dec4.1 output",
+        "reverse_node_index": 9
+      },
+      {
+        "onnx_tensor": "/dec4/dec4.2/Relu_output_0",
+        "pytorch_capture": "dec4 sequential output",
+        "reverse_node_index": 10
+      },
+      {
+        "onnx_tensor": "/Concat_output_0",
+        "pytorch_capture": "dec3 forward pre-hook concatenated input",
+        "reverse_node_index": 11
+      },
+      {
+        "onnx_tensor": "/dec3/dec3.0/ConvTranspose_output_0",
+        "pytorch_capture": "dec3.0 output",
+        "reverse_node_index": 12
+      },
+      {
+        "onnx_tensor": "/dec3/dec3.1/BatchNormalization_output_0",
+        "pytorch_capture": "dec3.1 output",
+        "reverse_node_index": 13
+      },
+      {
+        "onnx_tensor": "/dec3/dec3.2/Relu_output_0",
+        "pytorch_capture": "dec3 sequential output",
+        "reverse_node_index": 14
+      },
+      {
+        "onnx_tensor": "/Concat_1_output_0",
+        "pytorch_capture": "dec2 forward pre-hook concatenated input",
+        "reverse_node_index": 15
+      },
+      {
+        "onnx_tensor": "/dec2/dec2.0/ConvTranspose_output_0",
+        "pytorch_capture": "dec2.0 output",
+        "reverse_node_index": 16
+      },
+      {
+        "onnx_tensor": "/dec2/dec2.1/BatchNormalization_output_0",
+        "pytorch_capture": "dec2.1 output",
+        "reverse_node_index": 17
+      },
+      {
+        "onnx_tensor": "/dec2/dec2.2/Relu_output_0",
+        "pytorch_capture": "dec2 sequential output",
+        "reverse_node_index": 18
+      },
+      {
+        "onnx_tensor": "/Concat_2_output_0",
+        "pytorch_capture": "dec1 forward pre-hook concatenated input",
+        "reverse_node_index": 19
+      },
+      {
+        "onnx_tensor": "/dec1/dec1.0/ConvTranspose_output_0",
+        "pytorch_capture": "dec1.0 output",
+        "reverse_node_index": 20
+      },
+      {
+        "onnx_tensor": "/dec1/dec1.1/Tanh_output_0",
+        "pytorch_capture": "dec1.1 and dec1 sequential output",
+        "reverse_node_index": 21
+      },
+      {
+        "onnx_tensor": "/Add_output_0",
+        "pytorch_capture": "exactly one post-Tanh aten.add.Tensor output captured by TorchDispatchMode",
+        "reverse_node_index": 23
+      },
+      {
+        "onnx_tensor": "output",
+        "pytorch_capture": "model output and exactly one post-Add aten.div.Tensor output captured by TorchDispatchMode",
+        "reverse_node_index": 25
+      }
+    ],
+    "checkpoint": {
+      "load": "strict; no weight/checkpoint change or shopping",
+      "path": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+      "sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c"
+    },
+    "comparison_contract": {
+      "atol": 1e-06,
+      "changed": false,
+      "equal_nan": false,
+      "max_abs_limit": 1e-05,
+      "mean_abs_limit": 1e-06,
+      "require_same_shape_float32_finite": true,
+      "rtol": 1e-05
+    },
+    "decision_rule": "Report the first failing mapped boundary in topological order and retain all mapped max/mean diagnostics. If mapping or instrumented-graph provenance is ambiguous, stop INCONCLUSIVE. A PASS or localized boundary does not alter original reverse FAIL or authorize integration.",
+    "diagnostic_runner_requirement": "Use a new separate diagnostic script; freeze and record its SHA-256 before execution. Keep the original runner and shared source byte-identical.",
+    "execution_limit": "one export and one paired CPU diagnostic run; no retry/resume/exporter tuning/fixture or checkpoint shopping; fresh host/owner gates; no network/GPU/Kaggle/test945",
+    "export_runtime": "At most one separate diagnostic export, FP32 opset17, dynamo=False, external_data=False, same static 1x1x512x512 input; CPUExecutionProvider, sequential, one thread; preserve original artifacts and create only new audit outputs.",
+    "fixture": {
+      "file_sha256": "af0feb349fb43641b35a70c8f6220cccad37e8bcd4c3a4a193d69707f6991d7f",
+      "normalized_tensor_sha256": "e6604fd0b7f1ecdfa89d455de9a9dfbf4ec5685b715828af4cbf9e0a2a7ef3e7",
+      "path": "data/examples/hemit_dapi_ch2_example.png",
+      "preprocessing": "unchanged grayscale/channel-2 /255*2-1; no detector/prior/additional fixture",
+      "saved_input_npy_sha256": "633c0b1dfcb5573f8e48fb630bffee2f88a9b2551a4da6c6fe4dd6346e9a1f3e"
+    },
+    "fresh_owner_approval_required_before_checkpoint_load_export_or_inference": true,
+    "instrumented_provenance_rule": "The diagnostic export must retain the original 26-node backbone names, wiring, attributes and initializer bytes plus only declared outputs. For direct localization of the original event, new ordinary PyTorch and ONNX final outputs must be bitwise identical to their respective saved original NPY outputs; otherwise stop INCONCLUSIVE for original-event localization. This bitwise reproducibility check is diagnostic validity, not a changed parity tolerance.",
+    "mapping_rule": "Only the predeclared exact module-sequential/pre-hook/dispatch/final mappings above are eligible. Encoder Conv and BN cannot be separately compared because export folded them. TorchDispatchMode must capture exactly one post-Tanh Add and one post-Add Div with output shape 1x3x512x512. Ambiguity is INCONCLUSIVE, never remapped after seeing results.",
+    "purpose": "Locate the first divergent predeclared PyTorch/ONNX mapped boundary; not a P0-2 retry and not a replacement parity result.",
+    "source_and_runner_sha256": {
+      "packages/he-dapi/src/he_dapi/model.py": "05353a7753a090c8bdc02686774c810e67040df9802e4df41119551f75c506f4",
+      "scripts/research/s4_p02_onnx.py": "bb8f9d4632955cd0456a13752706ab43b85a42cc15e685c957c4fe62b2797ccb"
+    },
+    "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTED"
+  },
+  "schema_version": 1,
+  "scope": {
+    "inference_export_or_checkpoint_deserialization": false,
+    "memory_limit_mib_exclusive": 512,
+    "mode": "FROZEN_STATIC_GRAPH_AUDIT_ONLY",
+    "network_gpu_kaggle_test945": false,
+    "onnx_protobuf_and_metadata_parsed": true,
+    "onnxruntime_imported_or_executed": false,
+    "source_ast_parsed": true,
+    "torch_imported_or_executed": false,
+    "weights_tolerances_checkpoints_or_integration_changed": false
+  },
+  "supported_findings": [
+    "Both graphs pass ONNX full static checking and exactly match their sidecar SHA-256 bindings.",
+    "Forward and reverse have identical 26-node topology, node names, tensor wiring, operator attributes and scalar constants; only I/O channel widths and initializer shapes/data differ.",
+    "The reverse graph contains no Pad, Resize, Upsample, Slice, Transpose, Reshape, Cast, Gather or Scatter node; upsampling is four ConvTranspose operators and skip joins are three axis-1 Concat operators.",
+    "Final channel 1 is produced by the second output channel of dec1.0 ConvTranspose followed by shared elementwise Tanh, Add(1) and Div(2); there is no final channel-specific graph branch.",
+    "The final dec1 stride-2/kernel-4/pad-1 geometry maps y=504 to input rows 251/252 and y=506 to rows 252/253. The 8/16 x periodicity is lattice-compatible but not causally explained.",
+    "Encoder Conv+BN pairs are constant-folded, while decoder BatchNormalization nodes remain explicit in eval mode; no static evidence proves this rewrite causes the failures.",
+    "The forward graph is not a controlled causal comparison because its checkpoint, fixture and I/O widths differ."
+  ],
+  "task": "S3-040",
+  "unknowns": [
+    "The first divergent runtime operator or mapped intermediate boundary.",
+    "Whether Conv/ConvTranspose/BatchNormalization/Tanh backend accumulation or approximation differences, export rewrites, or their interaction cause the localized one-sided failures.",
+    "Why only channel 1 crosses the frozen tolerance and why failures occupy exactly y=504/506 with the observed x periods.",
+    "Whether the exported graph is numerically equivalent to PyTorch at the failing coordinates; static structure cannot prove runtime numerical semantics.",
+    "Any root cause, weight defect, checkpoint defect, preprocessing defect, or channel permutation; none is established by this audit."
+  ],
+  "verdict": {
+    "integration_or_promotion_authorized": false,
+    "original_reverse_p0_2_verdict": "FAIL_UNCHANGED",
+    "root_cause": "UNKNOWN",
+    "static_evidence_sufficient_for_root_cause": false,
+    "static_semantic_mismatch_detected": false
+  }
+}

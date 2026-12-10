@@ -165,6 +165,8 @@ class Protocol:
             errors.append(f"direction must be one of {sorted(VALID_DIRECTIONS)}")
         if not data.get("objectives"):
             errors.append("objectives must be non-empty")
+        if self.washout_days < 21:
+            errors.append("washout_days must be >= 21")
         endpoints = data.get("endpoints") or {}
         if not endpoints.get("primary"):
             errors.append("endpoints.primary must be non-empty")
@@ -205,8 +207,6 @@ class Protocol:
             pre_reg = data.get("pre_registration") or {}
             if not pre_reg.get("id") or not pre_reg.get("url"):
                 errors.append("approved protocol requires pre_registration.id and url")
-            if self.washout_days < 21:
-                errors.append("approved protocol requires washout_days >= 21")
             signoffs = data.get("signoffs") or {}
             for key in ("protocol_owner", "human_pathologist_lead", "date_utc"):
                 if not signoffs.get(key):

@@ -103,3 +103,36 @@ def test_separation_loss_is_finite_and_differentiable():
     loss.backward()
     assert fake.grad is not None
     assert torch.isfinite(fake.grad).all()
+
+
+def test_foreground_mass_loss_one_sided_ignores_underprediction():
+    from src.models.losses import ForegroundMassLoss
+
+    fg = torch.full((1, 1, 16, 16), 0.5)
+    under = torch.zeros((1, 1, 16, 16), requires_grad=True)
+    over = torch.full((1, 1, 16, 16), 0.9, requires_grad=True)
+    symmetric = ForegroundMassLoss()
+    one_sided = ForegroundMassLoss(mode="one_sided")
+    assert float(symmetric(under, fg)) > 0.5
+    assert float(one_sided(under, fg)) == 0.0
+    assert float(one_sided(over, fg)) > 0.0
+    assert torch.isfinite(one_sided(over, fg))
+    one_sided(over, fg).backward()
+    assert over.grad is not None
+    assert torch.isfinite(over.grad).all()
+
+
+def test_foreground_mass_loss_symmetric_mode_is_default():
+    from src.models.losses import ForegroundMassLoss
+
+    fg = torch.ones((1, 1, 16, 16))
+    fake = torch.rand((1, 1, 16, 16)) * 2.0 - 1.0
+    assert float(ForegroundMassLoss()(fake, fg)) == float(
+        ForegroundMassLoss(mode="symmetric")(fake, fg)
+    )
+    try:
+        ForegroundMassLoss(mode="bogus")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("unknown mode should raise")

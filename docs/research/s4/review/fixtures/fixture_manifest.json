@@ -1,0 +1,36 @@
+{
+  "directions": {
+    "dapi2he": {
+      "case_count": 6,
+      "control_types": [
+        "blank",
+        "in_domain",
+        "invalid",
+        "ood"
+      ],
+      "manifest": "docs/research/s4/review/fixtures/manifest_dapi2he.json",
+      "manifest_sha256": "fd1b9e51394dd1ff52cf4bb429096b287d22e9f004acc9674b0bd29f570dc87a"
+    },
+    "he2dapi": {
+      "case_count": 6,
+      "control_types": [
+        "blank",
+        "in_domain",
+        "invalid",
+        "ood"
+      ],
+      "manifest": "docs/research/s4/review/fixtures/manifest_he2dapi.json",
+      "manifest_sha256": "724d820ec8aba9ee3f959183dee755b22f10091693cedfcee3724fcee3df9ae8"
+    }
+  },
+  "fixture_type": "synthetic_public_logistics_only",
+  "model_or_checkpoint_load": false,
+  "patient_cases": false,
+  "reader_contact_or_enrollment": false,
+  "rule_sha256": "41db7af8e5c41edcea62f9507f27095c647461592ae51b09a99993df92cf3c28",
+  "source_protocol": "docs/review_protocol/protocol.json",
+  "source_protocol_sha256": "d89755038035ee5f91a2e4a0865b2a2012bf1f98c938671e55b4eb7209b8bdec",
+  "source_protocol_signoffs_empty": true,
+  "source_protocol_status": "DRAFT",
+  "test945_access": false
+}

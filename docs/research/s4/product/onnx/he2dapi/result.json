@@ -1,0 +1,139 @@
+{
+  "arrays": {
+    "fixture_input_fp32": {
+      "path": "docs/research/s4/product/onnx/he2dapi/fixture_input_fp32.npy",
+      "sha256": "ec285830eb5d7402d8f281c099e4f5f5bb20765bc5ed0b4bbc743305abf5ce78"
+    },
+    "onnx_output_fp32": {
+      "path": "docs/research/s4/product/onnx/he2dapi/onnx_output_fp32.npy",
+      "sha256": "70a727a12ee3da9f4e21c6367ba53b08dabafeff8c6535c2891010a1d1740ce5"
+    },
+    "pytorch_output_fp32": {
+      "path": "docs/research/s4/product/onnx/he2dapi/pytorch_output_fp32.npy",
+      "sha256": "22ab324a5311e57ccd0d89316943a9178ee57d1dad956d2b9fc58ee5c4bd0161"
+    }
+  },
+  "direction": "he2dapi",
+  "environment": {
+    "device": "CPU",
+    "model_parameters": 6169601,
+    "numpy": "2.5.3",
+    "onnxruntime": "1.31.0",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.14.0+cpu"
+  },
+  "fixture": {
+    "file_sha256": "323efebd0a2f66dcd44f812b9d55b466ccf4caa6ce4c0b298e9183db661c7528",
+    "path": "data/examples/hemit_he_example.png",
+    "pixel_shape": [
+      512,
+      512,
+      3
+    ],
+    "pixels_sha256": "a6473cb9223701e14efc315a3e7bc169e0d1365710745f83f8379d92e9e64bf0",
+    "preprocessing": "RGB uint8 -> float32 NCHW / 127.5 - 1",
+    "tensor_dtype": "float32",
+    "tensor_sha256": "537068afb3afed4a1eaa971088a77a29116e627ba9a3574b02cec8b36b700899",
+    "tensor_shape": [
+      1,
+      3,
+      512,
+      512
+    ]
+  },
+  "latency": {
+    "onnx_fp32": {
+      "max_ms": 971.1382479872555,
+      "mean_ms": 880.1777963332521,
+      "median_ms": 843.6321660119575,
+      "min_ms": 825.7629750005435,
+      "samples_ms": [
+        971.1382479872555,
+        843.6321660119575,
+        825.7629750005435
+      ],
+      "timed_runs": 3,
+      "warmup_runs": 1
+    },
+    "pytorch_fp32": {
+      "max_ms": 1038.6593069997616,
+      "mean_ms": 1019.1254096668368,
+      "median_ms": 1018.6013329948764,
+      "min_ms": 1000.1155890058726,
+      "samples_ms": [
+        1038.6593069997616,
+        1000.1155890058726,
+        1018.6013329948764
+      ],
+      "timed_runs": 3,
+      "warmup_runs": 1
+    }
+  },
+  "network": false,
+  "onnx": {
+    "opset": 17,
+    "path": "docs/research/s4/product/onnx/he2dapi/selected_fp32.onnx",
+    "precision": "FP32",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "sha256": "2b74f1d9aa4430b9cd23f5b5dad1aafdf9203e2da29b3f5f454e19a1e3406fd2",
+    "size_bytes": 24679720,
+    "static_patch": [
+      512,
+      512
+    ]
+  },
+  "panCK_benchmarks_and_artifacts": "excluded_not_read",
+  "parity": {
+    "allclose": true,
+    "atol": 1e-06,
+    "dtype": "float32",
+    "finite": true,
+    "max_abs_diff": 5.364418029785156e-07,
+    "max_abs_limit": 1e-05,
+    "mean_abs_diff": 5.457911811390659e-08,
+    "mean_abs_limit": 1e-06,
+    "pass": true,
+    "rtol": 1e-05,
+    "shape": [
+      1,
+      1,
+      512,
+      512
+    ],
+    "uint8_diagnostic_not_a_gate": {
+      "differing_values": 7,
+      "max_abs_diff": 1
+    }
+  },
+  "promotion": false,
+  "resource": {
+    "external_time_log": "docs/research/s4/product/onnx/he2dapi/time.txt",
+    "limit_mib": 1024.0,
+    "pass": true,
+    "self_peak_rss_mib": 562.765625
+  },
+  "rule": "S3-036-P0-2-v1|forward_checkpoint_sha256=849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a|reverse_checkpoint_sha256=8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c|forward_fixture_file_sha256=323efebd0a2f66dcd44f812b9d55b466ccf4caa6ce4c0b298e9183db661c7528|reverse_fixture_file_sha256=af0feb349fb43641b35a70c8f6220cccad37e8bcd4c3a4a193d69707f6991d7f|patch=512x512_static|precision=FP32|opset=17|parity=exact_shape_dtype_finite_and_allclose_rtol_1e-5_atol_1e-6_and_maxabs<=1e-5_meanabs<=1e-6|forward_preprocessing=RGB_uint8_float32_div127.5_minus1|reverse_preprocessing=grayscale_preserved_RGB_channel2_float32_div255_mul2_minus1|warmup=1|timed_runs=3|RSS<=1024MiB|wall<=55m_per_direction_and_2h_total|sequence=forward_then_reverse_separate_processes|stop=first_complete_result_or_any_identity_parity_resource_technical_failure|panCK=excluded|test945=sealed|network=false|GPU=false|promotion=false",
+  "rule_sha256": "2da8aaab3057ec3dad0ee3edc1a7b463713a314a475fb2ebd8206b517e5932a8",
+  "schema_version": 1,
+  "script_sha256": "bb8f9d4632955cd0456a13752706ab43b85a42cc15e685c957c4fe62b2797ccb",
+  "source": {
+    "checkpoint": "resources/models/checkpoints/he2dapi/generator_last.pt",
+    "checkpoint_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+    "manifest_sha256": "3649bab71a45cfc77ff3e9a7bdd146eeeda69365c7f00620d097b6246be9727f",
+    "model_id": "he2dapi-unet-legacy512-epoch200",
+    "p0_1_code_bundle_sha256": "8445d48687578ff4382ff471986dd72de284bd45d50df649eb6303f1d2ec6e67",
+    "source_sha256": {
+      "packages/he-dapi/src/he_dapi/model.py": "05353a7753a090c8bdc02686774c810e67040df9802e4df41119551f75c506f4",
+      "packages/he-dapi/src/he_dapi/translate.py": "2d7bb614e5474b9026c2066f3adee08711e270bdd87e332fc23132edd2a7871a",
+      "packages/he-dapi/src/he_dapi_release/__init__.py": "3df585e480d27a81179562f3bbe74d6da9409128db3231c391fb35769a478128",
+      "resources/models/manifest.json": "3649bab71a45cfc77ff3e9a7bdd146eeeda69365c7f00620d097b6246be9727f"
+    }
+  },
+  "task": "S3-036 / P0-2",
+  "test945": "sealed_not_accessed",
+  "verdict": "PASS"
+}

@@ -1,0 +1,5 @@
+e08fc4695bcdb674f62423fa135a171f94135ce211a1d4621515c7a0bfe75676  docs/research/s4/reverse/r2/R2_RESULT.md
+9781dcf7b36471311d6d6f2945b752d3c6725aaa7eda755e3b5ab5e418137e64  docs/research/s4/reverse/r2/execution.json
+e2242e634d0a1ed2d588e83db679b60abcee14798a6ade33c8053f9900a1c23f  docs/research/s4/reverse/r2/fixture_manifest.json
+92d499fef780b9f3f26e27a71ca234331a3b3873520156182f2d94a18cd45174  docs/research/s4/reverse/r2/matrix.json
+017bab62736a4abd36f0742da5510eacb2c209ef9f5a5e5706140b9b4d647767  tests/test_reverse_preprocessing_parity.py

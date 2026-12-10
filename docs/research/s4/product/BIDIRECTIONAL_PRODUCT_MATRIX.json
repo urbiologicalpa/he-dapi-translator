@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "task": "S3-030",
+  "audit_utc": "2026-12-05T03:25:09Z",
+  "title": "Bidirectional product same-SHA and UAT matrix",
+  "scope": {
+    "source_changes": false,
+    "network": false,
+    "model_loads": false,
+    "gpu_or_kaggle": false,
+    "test945": false,
+    "deploy_or_git": false,
+    "writes_allowed": "docs/research/s4/product/ only",
+    "method": "Read-only source/artifact inspection, SHA-256 hashing, direct lightweight API/helper checks, and focused tests without model loads. Remote PyPI/GHCR/HF state and GitHub environment settings were not re-queried."
+  },
+  "source_snapshot": {
+    "repo_head": "cb984f3d8b2d6b840067c86edf0453ac24d42fc8",
+    "repo_head_read_from": ".git/refs/heads/main",
+    "working_tree_cleanliness": "not_checked_no_git_command",
+    "manifest": "resources/models/manifest.json",
+    "manifest_sha256": "3649bab71a45cfc77ff3e9a7bdd146eeeda69365c7f00620d097b6246be9727f",
+    "code_sha256": {
+      "src/backend/main.py": "d6f834a66c27fba18100890f3db9dcbaee0b77ec9acdb64a3aa568be7d2242a0",
+      "src/models/infer.py": "937b673602c3b061caa27ad473536194bf68b31be0eb62c305b611e802b9acb0",
+      "src/models/export_onnx.py": "2d9e737d5d6fe578580a5793248ff01287d3095d47d200ebef8c1239336e1aa7",
+      "src/frontend/src/App.jsx": "5af9e6c785ec89f29e226961317eb0fb63efc832ed93070701805ac8b4a0d9fb",
+      "src/frontend/dist/assets/index-Dr9XoD4-.js": "65dac8e1c343b9217fd83487a9a48a4c74979e3ca3da02229bc4e2b93acc5dad",
+      "src/utils/wsi_loader.py": "413ef32003bf015ddb09c3ad91467cbc7f3ebe8b83353af388cd1e045a56a0fc",
+      "src/utils/tiling.py": "1b0f4fb87198b00c10ce97ec76b190e7922217b5cb82603eacd9cc7c46967677",
+      "packages/he-dapi/src/he_dapi/model.py": "f6292cc28d1a20386bd4384283bc0d63f6af3a3794296d2ec9961a2f188079ab",
+      "packages/he-dapi/src/he_dapi/translate.py": "6c535f507868b376550db884921424deb73a11e4f0d6a4b3edc079ec06c12df7",
+      "packages/napari-he-dapi/src/napari_he_dapi/_widget.py": "2aa25cdff8d277b45a97652668c065a416a5d9f9b07f53470a9ae92821cb0e71",
+      "docker/Dockerfile": "f5899d5458366e29504c2f76138076ba66b4792e63d716fc92b13686c33bed69",
+      ".github/workflows/cd-staging.yml": "11bd1d2d44178148992a1cc3d2b2a8879f8cee4f6ff24ba6119630e72e25c9ab",
+      ".github/workflows/cd-production.yml": "5c69f74a3077a5ea92dccb1b1bd8f7fcd0a1dec0056074ef6d11e2c485cf25f1",
+      "scripts/benchmark_infer.py": "81ee9e3629a2d105fc52149859b41b66eb724c169d7b82eda2df258d6ff034d9"
+    }
+  },
+  "verdicts": {
+    "same_sha_all_surfaces": "FAIL",
+    "same_sha_definition": "Independent per-direction identity: forward surfaces must resolve the forward SHA and reverse surfaces must resolve the reverse SHA; forward and reverse are not expected to share one checkpoint.",
+    "local_api_forward_identity": "PASS",
+    "local_api_reverse_identity": "PASS",
+    "both_direction_patch_product": "PARTIAL_LOCAL_ONLY",
+    "both_direction_releasable_product": "FAIL",
+    "onnx_selected_artifact_identity": "FAIL",
+    "patch_uat": "PARTIAL",
+    "wsi_product": "NOT_IMPLEMENTED_IN_FASTAPI_501",
+    "real_svs_ome_tiff_uat": "MISSING",
+    "ood_uncertainty_abstention": "MISSING",
+    "persistent_output_watermark": "MISSING",
+    "manual_production_approval_wiring": "DECLARED_NOT_REMOTE_VERIFIED",
+    "production_deployed_by_this_audit": false,
+    "scientific_release_gate": "DO_NOT_PROMOTE_H1_H4_H5_PENDING"
+  },
+  "canonical_artifacts": {
+    "he2dapi": {
+      "model_id": "he2dapi-unet-legacy512-epoch200",
+      "selected_checkpoint": "resources/models/checkpoints/he2dapi/generator_last.pt",
+      "expected_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "observed_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "local_present": true,
+      "local_ready": true,
+      "preprocessing": "RGB uint8 / 127.5 - 1",
+      "object_eval_container": "resources/models/checkpoints/he2dapi/checkpoint_epoch200.pt",
+      "object_eval_container_sha256": "6789d7d244cc6ac93dffd98a30ed2c17498aa7ee6081560dedac5173b44042aa",
+      "container_note": "Distinct serialized containers; tensor equivalence is historical evidence in docs/MODEL_CARD_LEGACY_DRAFT.md and was not reloaded in this audit."
+    },
+    "dapi2he": {
+      "model_id": "dapi2he-unet-stage25b-epoch20",
+      "selected_checkpoint": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+      "expected_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "observed_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "local_present": true,
+      "local_ready": true,
+      "preprocessing": "DAPI mihc[...,2] uint8 / 255 * 2 - 1; grayscale preserved and RGB uses blue channel",
+      "older_nonselected_checkpoint": "resources/models/checkpoints/dapi2he_ch2_1024/generator_last.pt",
+      "older_nonselected_sha256": "1e9bbf2bb5a8bf8c224ab1eac539df13f19cfe2292dd2772423c5b6dd9689bc2",
+      "availability_note": "The real reverse artifact exists locally and is used by FastAPI/eval; it is missing from he-dapi/napari/HF resolution, not missing from the repository."
+    }
+  },
+  "matrix": [
+    {
+      "id": "router-auto",
+      "surface": "Direction router",
+      "direction": "auto",
+      "implementation": "src/models/infer.py:81-106; src/backend/main.py:171-200",
+      "loads": "No artifact until chroma heuristic chooses a direction; then resources/models/manifest.json selected entry.",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "finding": "Explicit direction passes through. Auto has no confidence/QC/abstention and a synthetic blue-pseudocolor DAPI probe routed to he2dapi.",
+      "verification": "Direct detect_direction blue-only RGB probe => he2dapi; tests/test_direction_router.py passed."
+    },
+    {
+      "id": "api-models-forward",
+      "surface": "FastAPI GET /models and /health",
+      "direction": "he2dapi",
+      "implementation": "src/backend/main.py:37-79,141-168",
+      "loads": "resources/models/checkpoints/he2dapi/generator_last.pt",
+      "expected_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "observed_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "status": "PASS",
+      "priority": null,
+      "finding": "Manifest and file SHA match; ready=true."
+    },
+    {
+      "id": "api-models-reverse",
+      "surface": "FastAPI GET /models and /health",
+      "direction": "dapi2he",
+      "implementation": "src/backend/main.py:37-79,141-168",
+      "loads": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+      "expected_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "observed_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "status": "PASS",
+      "priority": null,
+      "finding": "Manifest and file SHA match; ready=true."
+    },
+    {
+      "id": "api-translate-forward",
+      "surface": "FastAPI POST /translate",
+      "direction": "he2dapi",
+      "implementation": "src/backend/main.py:171-219; src/models/infer.py:109-174",
+      "loads": "The manifest-selected forward generator; X-Model-SHA256 reports the actual verified file SHA.",
+      "expected_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "status": "PASS_WITH_GAPS",
+      "priority": "P1",
+      "finding": "SHA verification precedes inference and missing/mismatched artifacts produce 503. Preprocessing matches the manifest. Arbitrary non-16-multiple small patches are not padded before U-Net skip concatenation; each tile reloads the checkpoint."
+    },
+    {
+      "id": "api-translate-reverse",
+      "surface": "FastAPI POST /translate",
+      "direction": "dapi2he",
+      "implementation": "src/backend/main.py:171-219; src/models/infer.py:60-78,163-174",
+      "loads": "The manifest-selected reverse generator; X-Model-SHA256 reports the actual verified file SHA.",
+      "expected_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "status": "PASS_WITH_GAPS",
+      "priority": "P1",
+      "finding": "Real selected reverse artifact exists and preprocessing uses grayscale/blue channel. No OOD/hallucination abstention; each tile reloads the checkpoint."
+    },
+    {
+      "id": "api-wsi",
+      "surface": "FastAPI POST /translate/wsi",
+      "direction": "both",
+      "implementation": "src/backend/main.py:222-228",
+      "loads": "None",
+      "status": "EXPECTED_CLOSED",
+      "priority": "P0",
+      "finding": "Direct check returned 501 with an explicit patch-only message. This is truthful fail-closed behavior, but the bidirectional WSI product requirement is unmet."
+    },
+    {
+      "id": "react-ui",
+      "surface": "React source and built dist served by FastAPI",
+      "direction": "both",
+      "implementation": "src/frontend/src/App.jsx; src/backend/main.py:231-235",
+      "loads": "Indirectly inherits whichever artifacts the backing FastAPI manifest verifies; no direct checkpoint reference.",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "finding": "Built dist contains the WSI-unavailable and SYNTHETIC strings and no .svs/500MB claims. UI displays ready/unavailable only, not model ID/SHA, and records the requested direction rather than response X-Direction/X-Model-SHA256. Raw downloads have no persistent watermark."
+    },
+    {
+      "id": "package-forward-source",
+      "surface": "packages/he-dapi source and local 0.1.2 wheel",
+      "direction": "he2dapi",
+      "implementation": "packages/he-dapi/src/he_dapi/model.py:14-27,59-113; translate.py",
+      "loads": "HF urbiologicalpa/he-dapi-translator/he2dapi_unet_epoch200.pt unless explicit local weights are supplied.",
+      "expected_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "status": "PASS_SOURCE_ONLY",
+      "priority": "P1",
+      "finding": "Default Hub artifact is SHA-pinned and preprocessing matches the forward manifest. Explicit local weights bypass SHA verification. Local wheel SHA-256 is 99f5ba85c44e6cf68848d7883083d31b1e8e89403776d5e79b948f18de303da9."
+    },
+    {
+      "id": "package-reverse-source",
+      "surface": "packages/he-dapi source and local 0.1.2 wheel",
+      "direction": "dapi2he",
+      "implementation": "packages/he-dapi/src/he_dapi/model.py:17-27,59-66; cli.py:44",
+      "loads": "None; dapi2he is absent from WEIGHT_FILES/WEIGHT_SHA256 and build_model rejects it.",
+      "expected_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "status": "FAIL",
+      "priority": "P0",
+      "finding": "CLI advertises dapi2he but no real reverse artifact can resolve. translate.py is forward-only (RGB to one output channel)."
+    },
+    {
+      "id": "pypi-published",
+      "surface": "Published PyPI state recorded in repo; local 0.1.1 wheel inspected",
+      "direction": "both",
+      "implementation": "docs/MODEL_CARD.md:36-38,85-94; packages/he-dapi/dist",
+      "loads": "Recorded PyPI 0.1.1 resolves he2dapi_unet_epoch169.pt; no usable reverse artifact.",
+      "status": "FAIL_STALE",
+      "priority": "P0",
+      "finding": "Local 0.1.1 wheel contains epoch169, not epoch200; SHA-256 edfd734ff4772d298d6179d78ff176dddb56770dd1b5da47d71719f55501a61d. Remote PyPI was not queried; the repo records 0.1.2 publish pending."
+    },
+    {
+      "id": "napari-forward",
+      "surface": "packages/napari-he-dapi",
+      "direction": "he2dapi",
+      "implementation": "packages/napari-he-dapi/src/napari_he_dapi/_widget.py; pyproject.toml:21-26",
+      "loads": "Delegates to installed he-dapi, so artifact depends on the installed he-dapi version and its HF resolution.",
+      "status": "CONDITIONAL",
+      "priority": "P1",
+      "finding": "Dependency is only he-dapi>=0.1.0, which permits stale/mismatched artifacts. No model SHA is shown in the layer/widget."
+    },
+    {
+      "id": "napari-reverse",
+      "surface": "packages/napari-he-dapi",
+      "direction": "dapi2he",
+      "implementation": "packages/napari-he-dapi/src/napari_he_dapi/_widget.py:9-23",
+      "loads": "None; widget exposes dapi2he then he-dapi rejects it.",
+      "expected_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "status": "FAIL",
+      "priority": "P0",
+      "finding": "Unusable reverse choice. README correctly says unavailable, but runtime choice remains enabled."
+    },
+    {
+      "id": "docker",
+      "surface": "Dockerfile and root docker-compose.yml",
+      "direction": "both",
+      "implementation": "docker/Dockerfile:32-40; .dockerignore:19-38; docker-compose.yml:8-12",
+      "loads": "Image contains resources/models/manifest.json; runtime bind mount supplies resources/models/checkpoints. With the current checkout mounted, both selected SHAs are the canonical local artifacts.",
+      "status": "CONDITIONAL_PASS_NOT_IMAGE_VERIFIED",
+      "priority": "P1",
+      "finding": "Weights are intentionally excluded, so image alone is degraded. Published image and container UAT were not run. docker/docker-compose.yml differs and mounts resources/models read-write."
+    },
+    {
+      "id": "hf-forward",
+      "surface": "Hugging Face model reference",
+      "direction": "he2dapi",
+      "implementation": "packages/he-dapi/src/he_dapi/model.py:14-24; docs/MODEL_CARD.md:85-94",
+      "loads": "urbiologicalpa/he-dapi-translator/he2dapi_unet_epoch200.pt",
+      "expected_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "status": "PASS_RECORDED_NOT_REMOTE_RECHECKED",
+      "priority": null,
+      "finding": "Repo records HF commit 30f820b58367a6eec1dcab1464bb106dac3dc57c and tensor equivalence; no network check in this audit."
+    },
+    {
+      "id": "hf-reverse-space",
+      "surface": "Hugging Face reverse reference and Space deployment",
+      "direction": "dapi2he",
+      "implementation": ".github/workflows/cd-staging.yml:94-105; packages/he-dapi/src/he_dapi/model.py:17-24",
+      "loads": "No reverse filename or Space implementation is wired in the repo.",
+      "expected_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "status": "FAIL_OR_UNVERIFIED",
+      "priority": "P0",
+      "finding": "HF staging step is a TODO, not an upload. Historical docs claim a static ONNX Space, but no auditable Space source/artifact pin is present here; remote content was not queried."
+    },
+    {
+      "id": "onnx-forward",
+      "surface": "Existing ONNX artifact/benchmark and CLI runtime",
+      "direction": "he2dapi",
+      "implementation": "docs/benchmark_infer.json; resources/models/checkpoints/bench; src/models/infer.py:176-184,207-275",
+      "loads": "Recorded benchmark used resources/models/checkpoints/he2dapi_dapi_1024/checkpoint_last.pt (panCK), not selected legacy generator_last.pt. Existing ONNX is not manifest-pinned.",
+      "expected_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a",
+      "observed_onnx_sha256": "9f77269f1386055adb61b089a4334a1d464245da20e2563e47b48043d7f9c5e7",
+      "observed_external_data_sha256": "4f416ad2ba311a4a69fda5e8f2f316070ffa3e1a32f6afc01b52f1c463462c2f",
+      "status": "FAIL",
+      "priority": "P0",
+      "finding": "Benchmark numbers cannot establish selected-artifact parity. run_onnx has no expected SHA/model ID check. export_onnx.py defaults to the correct forward checkpoint but emits no source SHA sidecar/manifest entry."
+    },
+    {
+      "id": "onnx-reverse",
+      "surface": "Existing ONNX artifact/benchmark and CLI runtime",
+      "direction": "dapi2he",
+      "implementation": "docs/benchmark_infer.json; resources/models/checkpoints/bench; src/models/infer.py:176-184",
+      "loads": "Recorded benchmark used resources/models/checkpoints/dapi2he_1024/checkpoint_last.pt (panCK reverse), not selected Stage2.5b epoch20.",
+      "expected_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+      "observed_onnx_sha256": "1370396f1b40043eb2363fa7763840acfee7288077aea7d05953af67ee8110f1",
+      "observed_external_data_sha256": "fb24514cd69a2c643c5dc76d70714e696e7ea3914f85ef8e7057eab6b0921327",
+      "status": "FAIL",
+      "priority": "P0",
+      "finding": "Not the selected reverse model. Generic run_onnx always applies 3-channel H&E preprocessing and has no direction argument, so it does not implement the selected reverse input contract."
+    },
+    {
+      "id": "watermark",
+      "surface": "Synthetic labeling/watermark across API/UI/packages",
+      "direction": "both",
+      "implementation": "src/backend/main.py:213-219; src/frontend/src/App.jsx:251-301; packages/he-dapi/src/he_dapi/translate.py",
+      "loads": "Not artifact-specific",
+      "status": "PARTIAL",
+      "priority": "P0",
+      "finding": "UI badge/disclaimer, synthetic filename, and API X-Warning exist. The PNG bytes/download and package/napari outputs have no persistent visible watermark or embedded provenance/model SHA."
+    },
+    {
+      "id": "ood-uncertainty-abstention",
+      "surface": "Runtime uncertainty, OOD and abstention",
+      "direction": "both",
+      "implementation": "src/models/infer.py:2,271-272; src/backend/main.py:171-219",
+      "loads": "Not implemented",
+      "status": "FAIL",
+      "priority": "P0",
+      "finding": "MC-dropout uncertainty is only a comment/placeholder. No calibrated uncertainty, OOD rejection, blank/schematic guard, abstention response, or fail-closed human-review handoff is connected to product inference."
+    },
+    {
+      "id": "resource-guards",
+      "surface": "Patch/WSI resource and deployment guards",
+      "direction": "both",
+      "implementation": "src/backend/main.py:21-24,108-138,176-204; src/utils/resource_monitor.py; src/utils/tiling.py:112-200",
+      "loads": "Not artifact-specific",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "finding": "64MB/16MP limits, RAM 429, one inference semaphore, and 512MB merge guard exist. Upload/decode concurrency is unbounded, RAM-probe errors fail open, no request timeout/disk preflight exists, model loads repeat per tile, and WSI memmaps can require 9 bytes/pixel forward or 17 bytes/pixel reverse before compression. /health returns HTTP 200 even degraded, so curl --fail healthchecks do not prove readiness."
+    },
+    {
+      "id": "patch-uat",
+      "surface": "In-domain HEMIT patch UAT",
+      "direction": "both",
+      "implementation": "docs/p0_1_in_domain_uat.json",
+      "loads": "Exact selected forward/reverse artifacts with matching recorded SHAs.",
+      "status": "PASS_LIMITED",
+      "priority": "P1",
+      "finding": "One 512x512 case per direction has input/output/model SHAs; all four input/output hashes were reverified. This is artifact-level patch evidence, not current browser/container/package UAT, representative multi-case UAT, or release-quality evidence. Historical quick UI UAT used external/schematic OOD inputs."
+    },
+    {
+      "id": "wsi-cli",
+      "surface": "CLI tiled/streaming WSI path",
+      "direction": "both",
+      "implementation": "src/models/infer.py:277-313; src/utils/wsi_loader.py; src/utils/tiling.py",
+      "loads": "Caller-provided checkpoint, not automatically the manifest-selected artifact; reloads it per tile.",
+      "status": "UNVALIDATED_UNSAFE",
+      "priority": "P0",
+      "finding": "No manifest SHA enforcement, pyramidal OME-TIFF/DZI output, real-slide UAT, or bounded disk contract. Loader failures can fall back to full-frame reads or return zero tiles, risking silent synthetic-looking output."
+    },
+    {
+      "id": "wsi-uat-svs",
+      "surface": "Real SVS UAT",
+      "direction": "both",
+      "implementation": "data/raw/wsi/CMU-1.svs; docs/ARCHITECTURE_REVIEW.md:142-145",
+      "loads": "A real 177552579-byte SVS exists, SHA-256 00a3d54482cd707abf254fe69dccc8d06b8ff757a1663f1290c23418c480eb30.",
+      "status": "MISSING",
+      "priority": "P0",
+      "finding": "No hashed real-SVS result with coverage/seam/RSS/disk/latency/failure evidence was found in docs or logs. Input existence is not UAT."
+    },
+    {
+      "id": "wsi-uat-ome-tiff",
+      "surface": "Real OME-TIFF UAT",
+      "direction": "both",
+      "implementation": "docs/ARCHITECTURE_REVIEW.md:142-145",
+      "loads": "No real OME-TIFF UAT input/output artifact identified; only synthetic 2048 PNG WSI fixtures were found under data/raw/wsi.",
+      "status": "MISSING",
+      "priority": "P0",
+      "finding": "No real OME-TIFF bidirectional UAT, pyramidal output verification, or resource result."
+    },
+    {
+      "id": "manual-production",
+      "surface": "Manual production approval and rollback",
+      "direction": "both",
+      "implementation": ".github/workflows/cd-production.yml:10-68; AGENTS.md:3-10",
+      "loads": "Promotes a GHCR image; model artifacts remain runtime mounts.",
+      "status": "DECLARED_WITH_SAME_SHA_DEFECT",
+      "priority": "P0",
+      "finding": "production environment/reviewer gate is declared and repo policy forbids auto-approval. Remote required-reviewer configuration was not checked. The workflow falls back from the tag SHA image to mutable :staging and selects by grep, so it does not guarantee the claimed same-SHA promotion; post-deploy health is a placeholder."
+    },
+    {
+      "id": "staging-uat",
+      "surface": "Staging UAT and HF sync automation",
+      "direction": "both",
+      "implementation": ".github/workflows/cd-staging.yml:64-105",
+      "loads": "No real model inference in the smoke step.",
+      "status": "PLACEHOLDER",
+      "priority": "P0",
+      "finding": "The step named 'Smoke /health + /models + dummy /translate' only calls /health and /models. Both can return 200 while models are unavailable. UAT is echo text and HF sync is TODO, not executed acceptance evidence."
+    }
+  ],
+  "uat_evidence": {
+    "patch": {
+      "artifact": "docs/p0_1_in_domain_uat.json",
+      "artifact_sha256": "8ff8371291c99a6566474342630f0f335417a6c2faad3961c31f6b26690198d7",
+      "cases": 2,
+      "forward": {
+        "input_sha256_verified": "323efebd0a2f66dcd44f812b9d55b466ccf4caa6ce4c0b298e9183db661c7528",
+        "output_sha256_verified": "d2a449345dad13ebdd34c5a6ea92e7dee96feaeb65792d17890f760c0303cf5a",
+        "model_sha256": "849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a"
+      },
+      "reverse": {
+        "input_sha256_verified": "af0feb349fb43641b35a70c8f6220cccad37e8bcd4c3a4a193d69707f6991d7f",
+        "output_sha256_verified": "d56a645ddc8b5fb64aea25009a2db5b2fbe04327d3bd3e7c7c3eee5af256a42c",
+        "model_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c"
+      },
+      "limitations": [
+        "One patch per direction",
+        "Not a current React/browser/container/PyPI acceptance run",
+        "No multi-source failure set or signed human UAT",
+        "No watermark persistence or abstention cases",
+        "No test945 and no release-quality claim"
+      ]
+    },
+    "wsi": {
+      "real_svs_input": "data/raw/wsi/CMU-1.svs",
+      "real_svs_input_sha256": "00a3d54482cd707abf254fe69dccc8d06b8ff757a1663f1290c23418c480eb30",
+      "real_svs_result": null,
+      "real_ome_tiff_input": null,
+      "real_ome_tiff_result": null,
+      "api_status": 501,
+      "required_future_evidence": [
+        "Exact model manifest/checkpoint SHAs per direction",
+        "Real SVS and real OME-TIFF input SHAs and dimensions/pyramids",
+        "Complete coverage and no-seam checks at native and overview levels",
+        "Pyramidal OME-TIFF/DZI output and viewer tile checks",
+        "Peak RSS, temporary/final disk, latency, timeout and failure-injection results",
+        "Synthetic/provenance labels persisted in output",
+        "Separately resourced worker; not this 3.7GB host"
+      ]
+    }
+  },
+  "focused_verification": {
+    "memory": {
+      "initial_mem_available_mb": 1248,
+      "final_mem_available_mb": 1083,
+      "initial_swap_free_mb": 1904,
+      "final_swap_free_mb": 1899,
+      "focused_checks_permitted": true
+    },
+    "tests": {
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:packages/he-dapi/src:packages/napari-he-dapi/src TMPDIR=docs/research/s4/product/tmp .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_direction_router.py tests/test_infer_direction.py packages/he-dapi/tests/test_he_dapi.py packages/napari-he-dapi/tests/test_manifest.py -k 'not real_manifest_artifacts and not reverse_infer_uses_unet_checkpoint and not unified_checkpoint_routes_both_directions and not build_model_forward and not translate_synthetic and not widget_importable'",
+      "result": "15 passed, 7 deselected, 4 warnings in 6.11s",
+      "model_loads": false,
+      "test_sha256": {
+        "tests/test_direction_router.py": "d07f4c0faa3b35301383441898647a38e2d7adddf362fe6e256a039df867bf83",
+        "tests/test_infer_direction.py": "3c947a25f554270bfc47327b6b40f89a76abe19f22f05da1fbd7e51239410b74",
+        "packages/he-dapi/tests/test_he_dapi.py": "3db0481b5bd530bc0244eb3ef7020d2dc0be6574d8f36705518ff7735ae83c9f",
+        "packages/napari-he-dapi/tests/test_manifest.py": "57a5b9b979801acdcde1bdc71b450cbe234d15d401b253cdfd558c3fcd1860b8"
+      }
+    },
+    "direct_checks": {
+      "health": "status=ok ready=true; both actual SHAs equal manifest SHAs",
+      "translate_wsi": "HTTPException 501; no model load",
+      "blue_pseudocolor_router": "he2dapi (misroute probe)",
+      "built_frontend": "WSI-unavailable and SYNTHETIC present; model_id/sha256/X-Model-SHA256 and WSI-viewer strings absent",
+      "local_wheels": "0.1.1 contains epoch169; 0.1.2 contains epoch200; napari widget retains dapi2he choice"
+    },
+    "not_run": [
+      "Full test suite",
+      "Real or synthetic model/checkpoint/ONNX loads and inference",
+      "Browser or container build/run",
+      "Real SVS/OME-TIFF inference",
+      "Network queries for HF/PyPI/GHCR/GitHub environments",
+      "GPU/Kaggle/test945/deploy/git commands"
+    ]
+  },
+  "gaps_and_minimal_tasks": [
+    {
+      "id": "P0-1",
+      "priority": "P0",
+      "gap": "Per-direction same-SHA closure fails outside local FastAPI/eval: reverse package/HF path is absent, napari exposes a broken reverse choice, and recorded PyPI 0.1.1 is epoch169.",
+      "minimal_implementation_task": "Create one versioned release-manifest resolver shared by backend and packages; add the selected reverse HF filename plus 8d275c83 SHA, direction-specific preprocessing, independent evidence/gate status, and fail-closed local override semantics. Build new packages and hide napari reverse until resolution succeeds. Publish only with owner H5 approval.",
+      "verification_commands": [
+        "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:packages/he-dapi/src:packages/napari-he-dapi/src .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_release_manifest.py packages/he-dapi/tests packages/napari-he-dapi/tests -k 'not widget_importable'",
+        "PYTHONPATH=packages/he-dapi/src python -c \"from he_dapi import WEIGHT_FILES,WEIGHT_SHA256; assert WEIGHT_SHA256['he2dapi']=='849697d73e9315a558d5963d1fa256e79fdaeefd1eb541017a1f196596f8891a'; assert WEIGHT_SHA256['dapi2he']=='8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c'\""
+      ],
+      "human_gate": "Implementation/tests are eligible after S3-033 selection; HF/PyPI publish remains H5/owner approval."
+    },
+    {
+      "id": "P0-2",
+      "priority": "P0",
+      "gap": "Existing ONNX files/benchmarks are panCK artifacts, not the selected DAPI models; runtime has no SHA/direction contract and reverse preprocessing is wrong.",
+      "minimal_implementation_task": "Export FP32 ONNX separately from both exact manifest checkpoints; store source checkpoint SHA, model ID, direction, preprocessing and ONNX SHA in the manifest; implement direction-aware runtime and PyTorch/ONNX numerical parity on fixed inputs. Do not attach old bench artifacts to a release.",
+      "verification_commands": [
+        "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_onnx_artifact_identity.py",
+        "PYTHONPATH=. .venv/bin/python scripts/benchmark_infer.py --direction he2dapi --checkpoint resources/models/checkpoints/he2dapi/generator_last.pt --size 512 --runs 5 --out docs/research/s4/product/onnx_he2dapi_benchmark.json",
+        "PYTHONPATH=. .venv/bin/python scripts/benchmark_infer.py --direction dapi2he --checkpoint resources/models/checkpoints/dapi2he/generator_epoch20.pt --size 512 --runs 5 --out docs/research/s4/product/onnx_dapi2he_benchmark.json"
+      ],
+      "human_gate": "No model load was performed in this audit; future real parity/benchmark runs require host resource clearance."
+    },
+    {
+      "id": "P0-3",
+      "priority": "P0",
+      "gap": "No validated WSI product or real SVS/OME-TIFF UAT. FastAPI is correctly closed, but CLI WSI is unmanifested and can silently degrade/fill zeros with unbounded temporary disk.",
+      "minimal_implementation_task": "Keep web WSI disabled until a separately resourced worker implements manifest verification, bounded queue/timeouts/disk, robust SVS/OME-TIFF reads with errors (never zero-fill on failure), coverage/seam tests, pyramidal OME-TIFF/DZI output and viewer. Until then make experimental CLI WSI explicitly non-production and fail closed on loader errors.",
+      "verification_commands": [
+        "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_wsi_contract.py tests/test_resource_guards.py -k 'wsi or tiling_ragged_and_small_images'",
+        "/usr/bin/time -v env PYTHONPATH=. python scripts/uat_wsi.py --svs data/raw/wsi/CMU-1.svs --svs-sha256 00a3d54482cd707abf254fe69dccc8d06b8ff757a1663f1290c23418c480eb30 --ome-tiff <REAL_OME_TIFF> --direction both --out docs/research/s4/product/wsi_uat.json"
+      ],
+      "human_gate": "Real WSI UAT requires a separately resourced worker and owner-selected execution; do not run full CMU-1 on this host."
+    },
+    {
+      "id": "P0-4a",
+      "priority": "P0",
+      "gap": "Synthetic labeling and artifact provenance are not persistent in downloaded/package pixels or metadata.",
+      "minimal_implementation_task": "Add visible synthetic/H&E-like labeling plus embedded model ID/SHA/direction/preprocessing metadata to API, download, package and napari outputs; test the output bytes rather than only response headers or UI badges.",
+      "verification_commands": [
+        "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_output_provenance.py"
+      ],
+      "human_gate": null
+    },
+    {
+      "id": "P0-4b",
+      "priority": "P0",
+      "gap": "No runtime uncertainty/OOD/abstention/human-review route exists; MC-dropout uncertainty is only a placeholder comment.",
+      "minimal_implementation_task": "Define and pre-register direction-specific QC/OOD/abstention behavior using existing validation/OOD fixtures; return a typed abstention without generated pixels and route to human review. Do not label placeholder comments as confidence.",
+      "verification_commands": [
+        "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_input_qc.py",
+        "PYTHONPATH=. python scripts/uat_patch.py --direction both --cases <REGISTERED_UAT_CASES> --include-ood-abstention --out docs/research/s4/product/patch_uat.json"
+      ],
+      "human_gate": "Calibration thresholds and any claim change require S3-032/S3-033 protocol selection; human review remains H1."
+    },
+    {
+      "id": "P0-5",
+      "priority": "P0",
+      "gap": "Staging does not execute translation/UAT, and production can fall back to mutable :staging instead of the tag-SHA image; health checks accept degraded HTTP 200.",
+      "minimal_implementation_task": "Require the exact immutable GHCR tag-SHA digest with no staging fallback, make readiness fail HTTP when either model is unavailable, execute both-direction real artifact staging smoke with SHA/provenance assertions, and retain the production required-reviewer environment. Implement actual hosted health/rollback checks before any release.",
+      "verification_commands": [
+        "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_deploy_workflow.py tests/test_readiness.py",
+        "docker run --rm -v \"$PWD/resources/models/checkpoints:/app/resources/models/checkpoints:ro\" <EXACT_GHCR_SHA_IMAGE> python -m pytest -q /app/tests/test_container_uat.py"
+      ],
+      "human_gate": "No deploy/promote is authorized. Actual production approval remains a manual human environment approval and H5 decision."
+    },
+    {
+      "id": "P1-1",
+      "priority": "P1",
+      "gap": "Auto routing misroutes blue-pseudocolor DAPI and has no blank/OOD confidence behavior; API patch shape handling and model caching differ from package inference.",
+      "minimal_implementation_task": "Default to explicit direction, treat auto as advisory with QC/abstention, unify padding/tiling/preprocessing across API/package, cache verified loaded models with bounded memory, and test ragged/non-16-multiple patches in both directions.",
+      "verification_commands": [
+        "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_direction_router.py tests/test_api_patch_shapes.py tests/test_inference_cache.py"
+      ],
+      "human_gate": null
+    },
+    {
+      "id": "P1-2",
+      "priority": "P1",
+      "gap": "Resource controls are partial: upload/decode concurrency, timeouts, disk budgets, health readiness and failure injection are not covered.",
+      "minimal_implementation_task": "Bound total request/decode memory and concurrency, add deadlines and temp/final disk checks, fail closed on resource-probe errors in production, and test 429/413/503/timeout/disk-full paths without real model loads.",
+      "verification_commands": [
+        "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_resource_guards.py tests/test_api_failure_injection.py"
+      ],
+      "human_gate": null
+    },
+    {
+      "id": "P1-3",
+      "priority": "P1",
+      "gap": "UI/package acceptance evidence is shallow; UI hides artifact identity and current UAT is one artifact-level patch per direction.",
+      "minimal_implementation_task": "Display response model ID/SHA/direction and quality/abstention status, use response headers rather than requested state, and run a frozen multi-case API/browser/package matrix including ragged inputs, wrong artifacts, OOD and provenance downloads.",
+      "verification_commands": [
+        "npm --prefix src/frontend run build",
+        "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_ui_api_contract.py",
+        "PYTHONPATH=. python scripts/uat_patch.py --surface api,ui,package,napari --direction both --out docs/research/s4/product/patch_surface_uat.json"
+      ],
+      "human_gate": "Human-scored UAT remains a human action; automated UI checks do not replace H1/pathologist review."
+    },
+    {
+      "id": "P2-1",
+      "priority": "P2",
+      "gap": "Documentation/configuration drift: frontend README advertises removed SVS/500MB/viewer features, WsiViewer remains dead code, compose files differ, and docs/BENCHMARK.md says ship ONNX FP32 despite wrong-artifact evidence.",
+      "minimal_implementation_task": "After behavior is fixed, align frontend/README/model card/benchmark/compose files and remove or isolate dead WSI UI. Label historical panCK benchmarks invalid for selected-artifact release decisions.",
+      "verification_commands": [
+        "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_product_docs_contract.py",
+        "docker compose config --quiet"
+      ],
+      "human_gate": null
+    }
+  ],
+  "next_eligibility": {
+    "S3-032": "Eligible only when S3-029, S3-030 and S3-031 are all recorded done; consume this matrix without changing science gates.",
+    "S3-033": "After S3-028..032, select minimal product correctness/security/UAT jobs P0-1, P0-2 and P0-5 first; P0-4b protocol/QC design and P0-3 worker contract can proceed without WSI execution.",
+    "not_currently_eligible": [
+      "Real WSI UAT on the 3.7GB host",
+      "HF/PyPI publish, production deploy/promote, or auto-approval",
+      "test945, H1 signatures/enrollment, H4, H5",
+      "GPU/Kaggle runs or new model arms based on this product audit"
+    ]
+  }
+}

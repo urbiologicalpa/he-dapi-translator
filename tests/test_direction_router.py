@@ -1,7 +1,9 @@
-"""Auto direction routing: grayscale DAPI -> dapi2he, stained H&E -> he2dapi."""
+"""Conservative auto routing: exact grayscale only; chromatic needs explicit."""
 import numpy as np
+import pytest
 
-from src.models.infer import detect_direction, resolve_direction
+from src.backend.direction import DirectionAmbiguityError, resolve_direction
+from src.models.infer import detect_direction
 
 
 def test_grayscale_routes_to_dapi2he():
@@ -23,3 +25,19 @@ def test_resolve_passthrough_and_auto():
     assert resolve_direction("he2dapi", gray) == "he2dapi"
     assert resolve_direction("dapi2he", gray) == "dapi2he"
     assert resolve_direction("auto", gray) == "dapi2he"
+
+
+def test_auto_chromatic_inputs_require_explicit_direction():
+    blue = np.zeros((32, 32, 3), dtype=np.uint8)
+    blue[8:24, 8:24, 2] = 255
+    assert detect_direction(blue) == "he2dapi"  # legacy heuristic demonstration
+    with pytest.raises(DirectionAmbiguityError, match="explicit direction"):
+        resolve_direction("auto", blue)
+    he = np.zeros((32, 32, 3), dtype=np.uint8)
+    he[..., 0] = 210
+    he[..., 1] = 120
+    he[..., 2] = 170
+    with pytest.raises(DirectionAmbiguityError, match="explicit direction"):
+        resolve_direction("auto", he)
+    assert resolve_direction("dapi2he", blue) == "dapi2he"
+    assert resolve_direction("he2dapi", he) == "he2dapi"

@@ -10,6 +10,463 @@
 
 ---
 
+## 2026-12-10 05:09 UTC — RECOVERY / HANDOFF TRACE; no active job; git sync
+
+- **No active heavy job.** Last scientific exits: R1-B COMPLETE (FID 177.873841,
+  LPIPS 0.458424, identity EQUAL, all 649 checksums verified) and R3A cached
+  audit COMPLETE (`CACHE_INCOMPLETE`/`DO_NOT_PROMOTE`). `pgrep` shows no
+  `s4_*`/training process; preflight SAFE 05:06Z (C: 14591MB, SwapFree 1016MB,
+  MemAvailable 2524MB; known corrupt ch2 checkpoint warning only).
+- **Trace of prior agent work since last commit (`cb984f3`, 2026-11-21):**
+  Sprint 02 diagnostics S3-014..S3-021; Sprint 03 D-A/D-C/R1 (S3-023/024/038);
+  Sprint 04 bidirectional S3-028..S3-048: R1-B perf provenance, reverse ONNX
+  forward PASS/reverse FAIL (no tolerance change), D-A-R INCONCLUSIVE, R1-B
+  COMPLETE, R3A cached audit, R4 fail-closed remediation, P0-4a provenance,
+  P0-4b structural QC, P0-3 WSI worker, reverse quality/QC gate proposal.
+  All of this was left **uncommitted** (34 modified tracked files + 76 untracked
+  entries) with **2 local commits ahead of `origin/main`**.
+- **Open tasks:** S3-049 (P0-4c deterministic output-QC) in_progress/ml-engineer;
+  S3-050 (R3B paired counterfactual prep) in_progress/eval-auditor (prep only,
+  execution needs a new owner inference window); S2-006 todo/review-coordinator
+  blocked on H1. Four tasks blocked (S3-007 push, S3-012, S3-022, S3-036).
+- **Agent bandwidth:** 9 role agents; only 2 active + 1 todo, 4 blocked. The
+  bottleneck is human gates (H1/H4/H5) and the 9 T4h cap (4.36 used), not agent
+  headcount. **No new agents, MCP servers, or tools recruited this session.**
+- **Git sync:** `~/.github_pat` API 200; local `main` ahead 2, behind 0. This
+  session extends `.gitignore` to stop `*.npy/*.npz/*.onnx/*.tmp`,
+  `row_results_*`, `predictions_*`, `features_*`, and `data/test/` from being
+  committed, then commits code/docs/tests only (no data/logs/checkpoints) and
+  pushes non-force. Production deploy approval is **not** auto-approved.
+- **Verification:** fast suite **241 passed, 1 skipped, 4 deselected** (17.30s)
+  with `HE_DAPI_TEST_MEM_MB=3000 bash scripts/run_tests.sh -q`.
+
+## 2026-12-08 08:33 UTC — R1-B COMPLETE; S3-042 R3A cached audit launch
+
+- **R1-B final:** COMPLETE, n=630, identity EQUAL, FID **177.873841**, LPIPS
+  **0.458424**. Result `docs/research/s4/reverse/r1b/r1b_20261207.json`
+  SHA-256 `71451147b9e66e90e7a4149987dac3121955a70e9994c14b33f583f808eefaf8`;
+  all 649 checksum entries verified. Peak LPIPS RSS 838.52 MiB <1 GiB.
+  Measurement only; no quality threshold, promotion, or checkpoint selection.
+- **R4:** S3-043 dry run found fail-closed gaps; S3-044 remediation complete.
+  Independent focused 44/44 and full suite 176 passed. Protocol remains DRAFT;
+  H1/readers/real unblinding unchanged.
+- **R3A authorization:** fixed cached-only analysis, no model/image inference.
+  No heavy job active. Preflight SAFE 08:32:48Z: SwapFree 1227 MB,
+  MemAvailable 1609 MB, C: 16035 MB.
+- **Frozen contract:** `docs/research/s4/reverse/r3a/PREP.md` SHA-256
+  `25b8baa7d46f3d27a308e89fb462e86c367277d83553e11e2de759a1ab2485a7`;
+  runner `scripts/research/s4_r3a.py` SHA-256
+  `0739f8dcb5e1dacdaa3d0d7f76667fc5c4ed762035029a6a91c12315cb45d457`;
+  launcher SHA-256 `34b3fc815d962a39737d199c6628fd188092376487bb73735f9edeea0d3f24e5`;
+  rule `e45139930b4e70efe2d775a0c5ebccdf0a7556ae1a80c5075cbed5f7be5e5a68`.
+- **Exact command:** `bash scripts/research/s4_r3a.sh --execute`
+- **Bound result:** raw selected-generator val1024/63 cache is 0/63, so output
+  must be `CACHE_INCOMPLETE` / `DO_NOT_PROMOTE`, limited to reproducible P0.5
+  metrics/bootstrap and four P0.6 localization records. Human/image-only fields
+  remain null; zero flags are not zero hallucination. No new inference.
+- **Outputs:** `r3a_20261208.json`, per-image JSONL, run manifest, SHA256SUMS,
+  execution log and supervisor time under `docs/research/s4/reverse/r3a/`.
+  <=512 MiB, <=30 min, one fixed result; no resume/overwrite/altered retry.
+
+## 2026-12-07 17:31 UTC — S3-039 reverse R1-B frozen CPU execution launch
+
+- **Prior exits:** R1 INCONCLUSIVE (identity EQUAL; missing work directory);
+  S3-041 ONNX operator diagnostic INCONCLUSIVE before ORT provenance; original
+  reverse ONNX FAIL unchanged. No heavy job is active. Preflight SAFE 17:30:21Z:
+  SwapFree 1561 MB, MemAvailable 1298 MB, C: 21039 MB.
+- **Owner authorization:** fresh explicit approval for one R1-B <=12 h CPU run,
+  sequential after S3-041. This is a distinct directory-initialization-only
+  contract, not an R1 resume. No GPU/Kaggle/network/test945/publish/deploy.
+- **Frozen contract:** `docs/research/s4/reverse/r1b/PREP.md` SHA-256
+  `960f4646d5d71d62c5ff6a2f1f942fc737589c43d663c2057d4f122aa2566c16`;
+  supervisor `scripts/research/s4_r1b.py` SHA-256
+  `1eeea8a122abaead76adf861aed7ebab63aa5dbe48d085a1d08943d10e6f7f9b`;
+  launcher `scripts/research/s4_r1b.sh` SHA-256
+  `23b1ab7d9539f134cef128a048963d3630e400fdcf5e07ffa19e729da6fb4bfa`;
+  implementation rule `1f90cd30d1a3c5c7c47807f3ebcedc86f4bb0d0e385e4c1468227140d568fafd`;
+  frozen scientific runner and all inputs/metrics unchanged.
+- **Exact command:** `bash scripts/research/s4_r1b.sh --execute`
+- **Sole change:** create/validate `work_20261207` before identity/predict/FID/
+  LPIPS workers. Four separate process groups, <=1 GiB RSS, <=12 h. Complete
+  n=630 finite FID/LPIPS required or INCONCLUSIVE; no quality threshold.
+- **Outputs:** separate `docs/research/s4/reverse/r1b/r1b_20261207*`, identity,
+  predictions/features/per-image records, work records, phase logs/times,
+  manifest and checksums in PREP. Nohup operational log
+  `/tmp/opencode/s4_r1b_nohup.log`. No original R1 output is read or modified.
+- **Stop/resume:** first fixed result or any implementation/hash/directory/row/
+  metric/resource/worker/timeout failure. No resume, overwrite, altered retry,
+  second R1-B run, threshold tuning, or checkpoint shopping.
+- **PID/monitor:** launcher PID **140760**, supervisor PID 140806, Python parent
+  PID 140808; started 17:30:47Z. Monitor `ps -p 140760 -o pid,etime,rss,cmd`
+  and `pgrep -af s4_r1b`; nohup log `/tmp/opencode/s4_r1b_nohup.log`. After exit,
+  verify result/hashes and update ledger/TRACKER. No automatic next run.
+
+## 2026-12-07 14:22 UTC — S3-041 instrumented reverse ONNX operator diagnostic launch
+
+- **Prior exits:** R1 closed INCONCLUSIVE (identity EQUAL; missing work
+  directory); R1-B is owner-approved but queued. No heavy process is active.
+  Preflight SAFE 14:21:20Z: SwapFree 1233 MB, MemAvailable 1297 MB, C: 13201 MB.
+- **Owner authorization:** one instrumented same-checkpoint/fixture diagnostic,
+  executing before R1-B. Original reverse ONNX FAIL is unchanged; this is not a
+  parity retry, tolerance study, export fix, or model-quality test.
+- **Frozen contract:** `docs/research/s4/product/onnx/operator/PREP.md` SHA-256
+  `a623c834c71368bc4a5d674378325d6b81ec64bc85bb1dc3b157775e1355b6fd`;
+  runner `scripts/research/s4_s041_onnx_operator.py` SHA-256
+  `af467ffd5037478392db6f1fd8a0ec9c7686f24758faddb6b3623992f546e463`;
+  rule `cb5e6189f75714571fca982f34a9f19b9e4ed5ba547cf5ce67d9ae43cd89fba9`.
+- **Exact command:**
+  `/usr/bin/time -v -o docs/research/s4/product/onnx/operator/time.txt timeout --signal=TERM --kill-after=30s 55m env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=.:packages/he-dapi/src CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/research/s4_s041_onnx_operator.py --execute > docs/research/s4/product/onnx/operator/execution.log 2>&1`
+- **Protocol:** one explicit PyTorch capture, one instrumented export, one ORT
+  run; nodes 0–21,23,25 compared in topological order with unchanged shape/
+  FP32/finite/allclose/max/mean gates; original final outputs must reproduce
+  bitwise. <=1 GiB RSS, <=55 min, ~430 MiB outputs. No second run.
+- **Outputs:** `docs/research/s4/product/onnx/operator/result.json`, diagnostic
+  ONNX, per-node arrays, execution log and time. `DIVERGENCE_LOCALIZED` only if
+  all provenance/reproduction checks pass; otherwise INCONCLUSIVE.
+- **Next:** verify operator finding, then launch owner-approved R1-B
+  `bash scripts/research/s4_r1b.sh --execute` after its own entry/preflight.
+
+## 2026-12-07 13:42 UTC — S3-038 reverse R1 frozen CPU execution launch
+
+- **Prior exits:** P0-2 forward PASS/reverse FAIL; D-A-R closed INCONCLUSIVE
+  after 9/63 rows. No heavy process is active. Preflight SAFE 13:41:45Z:
+  SwapFree 1073 MB, MemAvailable 1618 MB, C: 12638 MB. No GPU/Kaggle/network/
+  test945/publish/deploy.
+- **Owner authorization:** one <=12 h R1 CPU/model-load window, sequential after
+  D-A-R. Execution is via `nohup` so an interactive delegation cannot cancel it.
+- **Frozen contract:** `docs/research/s4/reverse/r1/PREP.md` SHA-256
+  `cc40c25341acddddcbca2d126f18e09f2e24867a681854190474ce3e7a47acc1`;
+  runner `scripts/research/s4_r1.py` SHA-256
+  `aeef02febaa93a8bdd53e4ad270878eb2c011a7f24c71bdc520f17d16c033715`;
+  launcher `scripts/research/s4_r1.sh` SHA-256
+  `7c12f6c4dc20e2114c0a6a9b3ce99f89e9075ea2e56cd39308728c5aac10d9cb`;
+  science rule `4c4505fbe7c3f2039bb5eb0547fc7f14d1399b3bfb898879ef4d2d32c423033c`.
+- **Exact command:** `bash scripts/research/s4_r1.sh --execute`
+- **Protocol:** identity -> selected-generator predict all 630 rows -> FID ->
+  LPIPS, four separate reaped process groups; metric weights local/offline;
+  <=1 GiB job-tree RSS and <=12 h. Expected predictions ~1.85 GiB on disk;
+  C: headroom remains above the 8192 MB gate.
+- **Outputs:** `docs/research/s4/reverse/r1/r1_20261207.json`, identity JSON,
+  predictions/features/per-image records, phase logs/times, run manifest and
+  checksums listed in PREP. Nohup operational log `/tmp/opencode/s4_r1_nohup.log`.
+- **Stop/resume:** first fixed result or any hash/row/metric/resource/worker/
+  timeout failure; INCONCLUSIVE on technical stop. No resume, overwrite, altered
+  retry, second run, threshold tuning, or checkpoint shopping.
+- **PID/monitor:** launcher PID **133490**, supervisor PID 133530, Python parent
+  PID 133532; started 13:42:14Z. Nohup log `/tmp/opencode/s4_r1_nohup.log`;
+  phase logs under `docs/research/s4/reverse/r1/`. Monitor with
+  `ps -p 133490 -o pid,etime,rss,cmd` and `pgrep -af s4_r1`. Next action after
+  exit: verify result/hashes and update ledger/TRACKER; no automatic next run.
+
+## 2026-12-07 13:25 UTC — S3-037 D-A-R closed INCONCLUSIVE; S3-038 R1 preparation
+
+- **D-A-R final:** INCONCLUSIVE — interrupted technical stop, cause UNKNOWN.
+  9/63 rows completed; row-90 detector cache is audit-only; aggregate control/
+  oracle readouts N/A. No resume, altered retry, or partial extrapolation.
+  Result `docs/research/s4/forward/dar/oracle_decode_20261205.json` SHA-256
+  `004da7c1b06459e61d15020544e971071c2792116256036b349da0f11b3191d4`;
+  report `DAR_RESULT.md` SHA-256
+  `4805a5c02265345e220c2da117a43fff79796a4812e452c3b0a30a7eea36d509`.
+  Peak job-tree RSS 978.10 MiB (<1 GiB). H-A remains unresolved.
+- **P0-2:** forward ONNX PASS; reverse FAIL mandatory `np.allclose`; S3-036
+  remains blocked for separate diagnosis. No reverse ONNX integration.
+- **Now:** S3-038 reverse R1 selected-generator identity + direct full-val630
+  perceptual provenance is in preparation. Owner already approved <=12 h CPU;
+  execution still needs exact LIVE_STATE command and fresh SAFE preflight.
+  No heavy job is active. GPU remains 4.36/9 T4h; H1 owner outreach remains a
+  human action with protocol DRAFT and no candidate/signature.
+
+## 2026-12-07 12:30 UTC — S3-037 D-A-R frozen CPU diagnostic launch
+
+- **Recovered state:** P0-2 executed once on 2026-12-05: forward ONNX PASS;
+  reverse FAIL (mandatory `np.allclose`), no retry; S3-036 remains blocked for a
+  separate diagnosis. No P0-2/D-A-R/heavy process is active. D-A-R is independent
+  and is the next owner-approved CPU job.
+- **Authorization/host:** owner approved one <=12 h D-A-R window. host-safety-qa
+  returned **GO** at 12:29Z; fresh preflight SAFE (MemAvailable ~1073 MB,
+  SwapFree ~1642 MB, C: ~16.1 GB). No GPU/Kaggle/network/test945/promotion/git.
+- **Frozen contract:** `docs/research/s4/forward/dar/PREP.md` SHA-256
+  `56b7fcb08b49b7c44b8f1d9ef0e22f03329e968ab2f5b74bb73e96c8ac0c076c`;
+  `scripts/research/s4_dar.py` SHA-256
+  `9254f84b7e60874a02d6d1c8c23bdef311aa5d88c8f8f3e88358a18d4173b8d5`;
+  `scripts/research/s4_dar.sh` SHA-256
+  `f6b4a52335b018dc2f6e0b3f2950009f800e51c98e836d0d3fb3d25326fe17d1`;
+  implementation rule `759b9daaa024c3d6a576e07dd382f63ce288fbd9f44bfb6e3bb268b9b8bc4d51`;
+  original science rule `88805b0e…ba2b6` unchanged.
+- **Exact command:** `bash scripts/research/s4_dar.sh --execute`.
+  Generator, detector, and decode run in separate reaped processes; <=1 GiB
+  job-tree RSS, <=20 min/row, <=12 h total. Only original row-0 cache
+  `29309a2e…dcff` may be reused. Old stopped artifacts remain read-only.
+- **Outputs:** new dated `oracle_decode_20261205.json`, per-image/GT JSONL,
+  `.SHA256SUMS`, run manifest, execution JSONL, caches/generated/row-results/
+  processes and supervisor time files under `docs/research/s4/forward/dar/`.
+  All were absent before launch.
+- **Stop/resume:** stop after the first fixed 63-row result or any hash/cache/
+  control/parity/resource/worker/timeout failure. Technical stop = INCONCLUSIVE.
+  **No resume, no overwrite, no altered retry, no second scientific run.**
+- **Next:** verify result/hashes and update ledger. Reverse R1 (S3-038) may start
+  only after D-A-R exits, a fresh host review, and its own exact LIVE_STATE entry.
+
+## 2026-12-05 12:17 UTC — S3-036 P0-2 ONNX execution launch
+
+- **Authorization:** owner approved sequential CPU jobs; P0-2 executes first.
+  No other heavy job is active. Preflight SAFE 12:16:53Z: SwapFree 1704 MB,
+  MemAvailable 1220 MB, C: 17105 MB. No GPU/Kaggle/network/publish/deploy/test945.
+- **Frozen contract:** `docs/research/s4/product/onnx/PREP.md` SHA-256
+  `ff6e5ea92b27b3e283579e826212be56db2a97e5f1571564ff3c7afdf57af6d7`;
+  runner `scripts/research/s4_p02_onnx.py` SHA-256
+  `bb8f9d4632955cd0456a13752706ab43b85a42cc15e685c957c4fe62b2797ccb`;
+  rule SHA-256 `2da8aaab3057ec3dad0ee3edc1a7b463713a314a475fb2ebd8206b517e5932a8`.
+  Forward SHA `849697d7…f8891a`; reverse SHA `8d275c83…f802c`; FP32 opset17,
+  static 512px, max abs diff <=1e-5, mean abs <=1e-6, <=1024 MiB, <=55 min per
+  direction and <=2 h total. Reverse starts only after forward PASS.
+- **Forward exact command:**
+  `/usr/bin/time -v -o docs/research/s4/product/onnx/he2dapi/time.txt timeout --signal=TERM --kill-after=30s 55m env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=.:packages/he-dapi/src CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/research/s4_p02_onnx.py --direction he2dapi --execute > docs/research/s4/product/onnx/he2dapi/execution.log 2>&1`
+- **Reverse exact command (only after forward PASS):**
+  `/usr/bin/time -v -o docs/research/s4/product/onnx/dapi2he/time.txt timeout --signal=TERM --kill-after=30s 55m env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=.:packages/he-dapi/src CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/research/s4_p02_onnx.py --direction dapi2he --execute > docs/research/s4/product/onnx/dapi2he/execution.log 2>&1`
+- **Outputs:** per-direction `selected_fp32.onnx`, `result.json`, fixture/input
+  and raw output NPYs, `execution.log`, `time.txt` under
+  `docs/research/s4/product/onnx/`. Stop after first complete result per
+  direction or any failure; no altered retry/resume. Forward failure blocks
+  reverse. Partial/unbound ONNX is audit-only.
+- **Next after completion:** record verdicts/hashes; if P0-2 closes, execute the
+  already prepared D-A-R `bash scripts/research/s4_dar.sh --execute` only after
+  a new LIVE_STATE entry and fresh SAFE preflight.
+
+## 2026-12-05 10:59 UTC — Sprint 04 owner resource decisions; P0-2/D-A-R preparation
+
+- **Owner decisions:** approve sequential P0-2 ONNX, D-A-R <=12 h, and reverse
+  R1 <=12 h CPU jobs; retain GPU cap **9 T4h** (4.36 used); owner will lead
+  pathologist outreach using `docs/review_protocol/H1_PATHOLOGIST_RECRUITMENT_PACK.md`.
+  No GPU run, publication, production, H1 signature, or test945 is approved.
+- **Completed:** S3-028 recruitment pack; S3-029 reverse baseline audit
+  (Stage2.5b e20, DO_NOT_PROMOTE); S3-030 product audit; S3-031 budget scenarios;
+  S3-032 integrated plan; S3-033 execution decision; S3-034 local bidirectional
+  package/same-SHA repair (0.1.3 builds unpublished); S3-035 R2 parity PASS.
+  Independent full suite **176 passed, 1 skipped, 4 deselected**.
+- **Now preparing:** S3-036 exact selected-artifact ONNX export/parity and
+  S3-037 separate-process D-A-R. Execution order is **P0-2 -> D-A-R -> R1**,
+  one heavy job at a time, <=1 GiB job-tree RSS. Exact commands must be entered
+  in LIVE_STATE before each execution. S3-038 R1 remains queued.
+- **Preflight:** SAFE 10:59:30Z; SwapFree 1806 MB, MemAvailable 1146 MB,
+  C: 17249 MB. Known corrupt ch2 checkpoint warning only.
+- **H1:** owner accepted human outreach responsibility R0=2026-12-05. No
+  candidate/contact/selection/signature exists; protocol remains DRAFT.
+  Realistic H1 window 4–6 weeks, not an agent deliverable.
+
+## 2026-12-05 03:20 UTC — Sprint 04 bidirectional product sprint launched
+
+- Owner directed expanded scope: both forward and reverse product tracks,
+  production hardening, research/production budget planning, and pathologist
+  recruitment/H1 logistics. Plan: `docs/program/SPRINT-04_PLAN.md` SHA-256
+  `0b2cd90719bf14570f0d0dea8411557731fadcea73f844f247256625584dd2b4`.
+- **Preflight SAFE:** SwapFree 1904 MB, MemAvailable 1228 MB, C: 19071 MB free;
+  no active training/GPU jobs. Known 0-byte ch2 checkpoint warning remains.
+- Launched 0-GPU S3-028 (pathologist/H1 readiness), S3-029 (reverse evidence),
+  S3-030 (bidirectional product/same-SHA/UAT), and S3-031 (budget scenarios).
+  S3-032 integrated research plan and S3-033 PM execution gate follow.
+- **No human approval is simulated:** protocol signature, pathologist selection/
+  enrollment, test945, promotion, production deploy, and GPU spend remain gated.
+  No external recruiter/reader contact or Kaggle push/pull is authorized by this
+  launch. Current Stage 3 use remains 4.36/9 T4h.
+
+## 2026-11-30 07:57 UTC — D-A INCONCLUSIVE; D-C repaired; legacy baseline complete
+
+- **No active run/process.** S3-010, S3-023, S3-024, and S3-027 are done. GPU remains
+  **4.36/9 T4h**; no Kaggle/GPU/test945/promotion/commit/push occurred. The only
+  ready task is S2-006, which remains blocked on human H1 protocol approval.
+- **D-A (S3-023): INCONCLUSIVE — technical/resource stop.** The single frozen
+  run stopped after 1/63 rows at peak RSS 1285.9 MiB (>1 GiB). Row-0 parity
+  passed; aggregate control/oracle readouts were not reached. Report:
+  `docs/research/s2_diag/eval/da/ORACLE_DECODE_RESULT.md` SHA-256 `c40cf24e28…f789a7`.
+  Do not extrapolate row 0 or rerun with altered code/science. The non-oracle
+  decoder branch is not open.
+- **D-C (S3-024): correctness repair complete.** `src/models/train_paired.py`
+  now routes the existing `separation` target; no loss formula/config changed.
+  Focused 16 passed; full fast suite **156 passed, 1 skipped, 4 deselected**.
+  This is not model-efficacy evidence or authorization to retrain.
+- **S3-027 baseline complete:** `docs/research/LEGACY_BASELINE_TECHNICAL_REPORT.md`
+  SHA-256 `fd0cc639d7…050ce6f` and `docs/MODEL_CARD_LEGACY_ADDENDUM.md`
+  SHA-256 `679e226654…879f1`. Legacy e200 remains control/default,
+  non-promoted, non-clinical; H1/H4/H5 pending.
+- **Adjudication:** `docs/research/S3_DA_ADJUDICATION.md` SHA-256
+  `116212413c…ddf54`. S3-022 stays blocked: no full-gate directional prediction
+  and no H8. Next model work requires a new evidence-backed pre-registration;
+  current program branch is stop-and-report, not another arm.
+
+## 2026-11-30 07:03 UTC — S3-023 D-A frozen CPU diagnostic launch
+
+- **Task:** S3-023, one fixed 0-GPU pre-NMS oracle decode; owner eval-auditor.
+  S3-009/S3-021 are done; S3-024 D-C wiring repair is done (16 focused tests
+  passed). No GPU/Kaggle/test945/promotion is authorized.
+- **Preflight:** SAFE at 07:03:33Z; SwapFree 1873 MB, MemAvailable 1397 MB,
+  C: 17390 MB free. Known 0-byte ch2 checkpoint warning only; no active jobs.
+- **Frozen rule:** `docs/research/s2_diag/research/HYPOTHESIS_MATRIX.md` §5,
+  rule SHA-256 `88805b0e692092b25dc1d0ce2406b35a1b111450a61ad5c66d6f2abaf85ba2b6`.
+  M2-CAL e5 checkpoint SHA-256
+  `0d0d5e81bb712bf3d9d07e9325a0680789916f6b5b75520e461bf3f63af4a82b`;
+  registered val1024 rows 0,10,...,620; generated p=0.5/NMS=0.3; frozen GT;
+  identical raw candidates; no sweep or second scientific run.
+- **Script:** `scripts/research/s2_oracle_decode.py` SHA-256
+  `d39b71fd5bc70c9c4170c9d34bef4b234f81ec5a52abaf76aa8fe46d9d46bed3`.
+  Preparation: `docs/research/s2_diag/eval/da/PREP.md` SHA-256
+  `f31fa5ac9cfb3b9cc91673ba5bbcf5ff55518317f3d3b29e4e90115bb30d22b6`.
+- **Exact command:**
+  `PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1 /usr/bin/time -v /home/bikash/.venvs/he-dapi-eval/bin/python scripts/research/s2_oracle_decode.py --execute`
+- **Outputs:** `docs/research/s2_diag/eval/da/oracle_decode_20261130.json`,
+  `_per_image.jsonl`, `_gt_objects.jsonl`, `.SHA256SUMS`, and atomic row caches
+  under `docs/research/s2_diag/eval/da/cache/`. Cache was empty; regeneration
+  from the pinned inputs is required. Runtime/peak RSS UNKNOWN; target <=768
+  MiB, hard stop 1 GiB.
+- **Resume:** after a technical/resource stop only, rerun the identical command;
+  validated atomic row caches may be reused. Hash/protocol/cache mismatch,
+  control non-parity, RSS >1 GiB, or incomplete 63 rows = stop/INCONCLUSIVE.
+  No altered-parameter retry. Stop after the first complete result.
+
+## 2026-11-30 06:33 UTC — Sprint 02 diagnostics complete; host resource stop (S3-021)
+
+- **No active training, Kaggle job, detector eval, or output pull.** Stage GPU
+  remains **4.36/9 T4h**. No test945, promotion, claim upgrade, commit, or push.
+- Completed and verified S3-014/015/016/017/019/020. Key findings: separation
+  targets are dropped before the loss (H-C correctness defect); training target
+  centres are **1.8366x** eval GT (H-B mismatch); M2-CAL-e5/p0.5 passes
+  count/density/split/merge but fails F1, so the fixed **D-A oracle decode** is
+  the next diagnostic. No arm predicts every gate-v2 item; **S3-022/H8 not
+  justified**.
+- Decision: `docs/research/S2_DECISION.md` SHA-256 `07575581c8…83140d`.
+  Full-gate mechanism **INCONCLUSIVE**; legacy e200 remains control/default,
+  not a release-approved model. Next sprint: `docs/program/SPRINT-03_PLAN.md`
+  SHA-256 `59f9587098…22ffeb`.
+- **Host stop:** preflight 2026-11-30T06:32Z **BLOCKED**, SwapFree **0 MB**,
+  MemAvailable 1347 MB, C: 17645 MB free. Owner approved **R1 2 GiB swapfile**,
+  but sudo requires interactive authentication; no host mutation was applied.
+  Owner must run:
+  `sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile`
+  then `bash scripts/crash_guard.sh --preflight`. Do not run D-A/model loads or
+  further tests until SwapFree recovers and the host envelope passes.
+- S3-009 and S3-021 remain `blocked` only for this host closure. After SAFE
+  preflight: close S3-009/S3-021, then execute frozen D-A once and the D-C
+  wiring correctness probe under `docs/program/SPRINT-03_PLAN.md`.
+
+## 2026-11-26 04:20 UTC — M2c-COUNT COMPLETE: DO_NOT_PROMOTE (S3-013)
+
+- Kernel `bikasash/he-dapi-m2c-count-512` v1 **COMPLETE** 2026-11-25 14:54:29Z,
+  4/4 epochs, **1934 s = 0.54 T4h**. Parent e6 + G/D/4ch aux/optimizers
+  verified, `start_epoch 0`. Pulled to
+  `/home/bikash/kaggle_m2c_output/checkpoints/he2dapi_m2c_count_512/`.
+- Full-field 1024 prior object eval (63 patches, StarDist, bootstrap 2000):
+  - e1 F1 .3493, count .3960, density .9154, split .0702, merge .0669, p99 41.08
+  - e2 F1 .3442, count .4098, density .9195, split .0709, merge .0664, p99 44.41
+  - e3 F1 .3428, count .3955, density .9225, split .0709, merge .0669, p99 42.65
+  - e4 F1 .3494, count .4192, density .9184, split .0724, merge .0658, p99 42.76
+- **Verdict: DO_NOT_PROMOTE.** Every epoch fails count/split/merge; p99 and
+  blank pass; density passes. F1 now clears the gate but count error worsened
+  vs e6 (.3277 → .3955–.4192) and absolute merges rose (4157 → 4368–4402;
+  pred_count 58990 → 61856–62966), so this is not a denominator artifact.
+  One-sided loss is not the count lever at fixed capacity/weight.
+- Result: `docs/research/M2C_RESULT.md` SHA-256 `64084ba4…09f057`; JSONs
+  e1 `a1cb0323`, e2 `ba4d1de2`, e3 `c9907012`, e4 `afa7485a`.
+- Budget **4.36/9 T4h** (4.64 left). No extension, no test945, no promotion.
+  Next is a human decision (H5 / stop-and-report) or a new pre-registration;
+  do not auto-launch another mechanism.
+
+## 2026-11-25 14:27 UTC — M2c-COUNT 0-GPU SCREEN FAILED; T4 ARM LAUNCHED (S3-013)
+
+- **Human gate H7 approved 2026-11-23** by owner: one targeted M2c GPU arm,
+  ≤2.0 T4h, gate v2 unchanged, no test945, no promotion. Pre-registration:
+  `docs/M2C_LAUNCH.md` (SHA-256 computed below).
+- **0-GPU screen (pre-registered, same val63 protocol):** control (raw M2b e6)
+  reproduced the stored metrics exactly (0 delta on F1/count/density/split/
+  merge/p99/blank); primary `alpha=0.5` e2+e6 blend = F1 **0.3353**, count
+  **0.3472 (fail)**, density 0.9259, split **0.0699 (fail)**, merge
+  **0.0647 (fail)**, p99 50.78, blank 0 → **SCREEN_FAIL** (descriptive blends
+  also fail). `docs/research/M2C_SCREEN.md`,
+  `docs/research/m2c/screen_result.json` `c294106d…dcf683`.
+- **One change vs M2b:** symmetric `ForegroundMassLoss` → one-sided
+  overprediction hinge (`count_loss_mode: one_sided`, same weight 2.0);
+  everything else fixed; 4-epoch continuation from M2b e6 at lr 2e-6 cosine.
+- **Implementation:** `src/models/losses.py` + `train_paired.py` (default
+  remains `symmetric`, so M2b/M2 reproduce); `configs/hemit_dapi_m2c_count_512.yaml`
+  SHA `19ad137b…`; runner `scripts/kaggle/train_m2c_count_512.py` SHA
+  `db96eb5c…`; code bundle `.tmp_kaggle_code_m2c/code_bundle.zip` SHA
+  `0bdf0d53…` (68 entries). Parent `bikasash/he-dapi-m2b-e6-seed`
+  `checkpoint_epoch6.pt` SHA `27a7bb5e…`; runner verifies G+D+4ch aux_head+
+  optimizers before training.
+- **Verification:** focused 8 passed; full fast suite **148 passed, 1 skipped,
+  4 deselected** (`HE_DAPI_TEST_MEM_MB=3200`); CPU smoke 4 steps loaded the e6
+  parent (`start_epoch 0`), finite `instance`/`count` losses, val L1 0.0159 /
+  SSIM 0.8490 (evidence only).
+- **Preflight:** SAFE 2026-11-25 14:21Z (C: 16324 MB, SwapFree 622 MB,
+  MemAvailable 1747 MB; known corrupt ch2 checkpoint warning only).
+- **Launch:** kernel `bikasash/he-dapi-m2c-count-512` **v1 RUNNING** 14:22Z.
+  Early log confirms parent verified, `[RESUME] ... start_epoch 0`, 4ch input,
+  4-channel separation head, 63 val crops. T4, internet off, private.
+- **Budget:** before run **3.82/9 T4h** used; planned ~0.5, hard stop 1.5, H7
+  ceiling 2.0. Monitor PID `32748`, `logs/kaggle_m2c_monitor.log`; output pull
+  target `/home/bikash/kaggle_m2c_output`.
+- **Resume:** rerun the same kernel; reattach the e6 parent dataset and the
+  code dataset version. **Stop:** 4 epochs or 1.5 T4h; NaN/blank/regression;
+  count not improving by e2/e3; split/merge gate regression.
+- **Gate v2 (unchanged):** F1 ≥0.3256, count ≤0.30, density ≥0.90, split
+  ≤0.0640, merge ≤0.0627, p99 ≤80, blank 0; all 4 checkpoints reported; no
+  threshold tuning, seed shopping, or extension. No test945, no promotion.
+
+## 2026-11-23 07:07 UTC — M4 DATA AUDIT COMPLETE (S3-011); RELAUNCH AFTER REBOOT
+
+- **Recovery check.** Boot changed `646fb3bb -> 2d982e2a` at 2026-11-23 05:57Z
+  (clean reboot, not an OOM crash; report
+  `logs/crash_reports/crash_20261123T055746Z.md`). `train_procs=0`; no Kaggle
+  kernel was quota-killed — `he-dapi-m2b-sep-512` and `he-dapi-m2cal-512` both
+  report `COMPLETE`. GPU budget unchanged **3.82/9 T4h**.
+- **Interrupted task identified:** S3-011 (M4 data audit, 0 GPU) was
+  `in_progress` with no artifacts; relaunched. Preflight at 06:01Z **SAFE**
+  (C: 23573 MB, SwapFree 1024 MB, MemAvailable 2502 MB; one known corrupt
+  ch2 checkpoint warning).
+- **M4 audit executed CPU-only** (`scripts/research/audit_m4_data.py`,
+  `run_m4_audit.sh`); `data/` read-only; no test945; no network; StarDist
+  270 runs cached.
+- **Registration provenance: PASS** (0 mismatches). Train 3717→3591 (126
+  dropped, 2 groups), val 630/630; all source/out H5 SHA-256 match manifests;
+  shifts JSONL 1:1 and contiguous; eval63 prior matches rows `0,10,…,620`.
+  Val shift median 7.61 px, p90 12.89 px, 95.1% >2 px.
+- **Label/detector noise: modest.** StarDist on GT DAPI deterministic 63/63;
+  blur×gamma CV mean 3.31% (median 2.56%), i.e. ~9.4% of the 0.30 count gate.
+  GT-DAPI vs H&E prior Dice 0.658, count ratio 0.60 (prior undercounts; the
+  prior is a mask, not instance truth).
+- **Errors are diffuse, not one corrupt source.** e2/e6 top-2 source groups
+  contribute only 29.8%/29.5% of errors. Worst F1 groups
+  `[12146,53552]` 0.230/0.228 and `[17118,50662]` 0.270/0.269.
+- **Correlations.** e2 F1 vs `ncc_chosen` ρ=0.764 (p=0.0005); vs raw shift
+  ρ=0.114 (p=0.370). Legacy count_error vs shift ρ=0.378 (p=0.0045). Raw
+  registration is a secondary modifier; NCC is a tissue/stain proxy.
+- **Verdict/recommendation:** labels, registration, and the StarDist evaluator
+  are clean enough; the residual gate-v2 miss is the persistent model
+  count-overprediction / split-merge trade-off. **Targeted M2c is justified
+  narrowly** (one pre-registered count-calibration + separation change, same
+  capacity, ≤2 T4h); **M3 capacity is not**. Gate v2 unchanged; no promotion.
+- **Artifacts (SHA-256):** `docs/research/M4_DATA_AUDIT.md`
+  `aa4c015f…f38bbad`; `docs/research/m4/manifest.json`
+  `f3bed3e2…d4437bfeba`; audit script `2d328cd5…a5e864`; runner
+  `0b39a8c2…7edab46`. Log `logs/research/m4_audit_20261123T0740Z.log`.
+- **Ledger:** S3-011 → done; S3-012 (M3) → blocked; S3-013 (M2c
+  pre-registration) added, **blocked on human GPU-spend approval**. GitHub PAT
+  now returns API 200; push still pending explicit owner instruction.
+
+## 2026-11-21 04:36 UTC — WORKPLAN ADDED; LOCAL COMMIT; PUSH BLOCKED
+
+- `docs/program/WORKPLAN.md` added: 2026-11-21 → 2026-12-04 plan to close ~half
+  of the remaining Stage 3 gap. New ledger tasks S3-007..S3-012 (commit/sync,
+  M2b decision memo, host QA, claims sync, conditional M4, conditional M3).
+- Local commit `cb984f3` "feat(stage3): sync M0-M2b code, docs, and launch
+  artifacts" — 253 files, no data/logs/checkpoints, secret scan clean.
+- **Push failed:** `~/.github_pat` returns GitHub API 401 Bad credentials.
+  Refresh the PAT at `~/.github_pat`, then `git push origin main`.
+- Agent bandwidth: eval-auditor busy (M2b eval pid 3648); 7 roles idle;
+  review-coordinator blocked on H1; GPU 3.82/9 T4h used.
+- LinkedIn: no product-performance claim; H5 pending. A research-tool/alpha
+  post is the only defensible option after H5, limited to C2 and the
+  synthetic/not-diagnostic disclaimer.
+
 ## 2026-11-21 04:16 UTC — M2b-SEP COMPLETE; OBJECT EVAL RUNNING
 
 - Kernel `bikasash/he-dapi-m2b-sep-512` v1 **COMPLETE** 6/6 epochs at ~04:08Z.

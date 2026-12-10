@@ -91,6 +91,7 @@ class CaseSpec:
     synth: str
     stratum: str = ""
     direction: str = ""
+    control_type: str = "in_domain"
 
 
 def _normalise_case(raw: dict, index: int) -> CaseSpec:
@@ -109,6 +110,7 @@ def _normalise_case(raw: dict, index: int) -> CaseSpec:
         synth=str(synth),
         stratum=str(raw.get("stratum", "")),
         direction=str(raw.get("direction", "")),
+        control_type=str(raw.get("control_type") or "in_domain"),
     )
 
 
@@ -201,6 +203,8 @@ def build_pack(
     washout_days: int = 21,
 ) -> dict:
     """Build a blinded pack. `copy_files=True` removes original filenames."""
+    if washout_days < 21:
+        raise PackError("washout_days must be >= 21")
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     cases = load_manifest(manifest)
@@ -241,6 +245,7 @@ def build_pack(
                 "case_id": case.case_id,
                 "group_id": case.group_id,
                 "stratum": case.stratum,
+                "control_type": case.control_type,
                 "A": "real" if real_first else "synthetic",
                 "B": "synthetic" if real_first else "real",
                 "real_path": case.real,

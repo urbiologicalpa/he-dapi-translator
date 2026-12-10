@@ -1,0 +1,19 @@
+{
+  "FID": 177.87384118350224,
+  "created_utc": "2026-12-07T17:50:06.715033+00:00",
+  "feature_dtype": "float32",
+  "feature_shape_per_image": [
+    2048
+  ],
+  "features": "docs/research/s4/reverse/r1b/features_20261207.npz",
+  "features_sha256": "667a7665365276793d7ff66d90d66ba2254074cd30a2a77b9e0ae1502e428677",
+  "implementation": "torchvision InceptionV3 IMAGENET1K_V1 pool3/fc Identity; 299x299 bilinear align_corners=False; [0,1]->[-1,1]; eval_offline scipy sqrtm formula",
+  "implementation_change": "create_and_validate_work_directory_before_workers_only",
+  "implementation_rule_sha256": "1f90cd30d1a3c5c7c47807f3ebcedc86f4bb0d0e385e4c1468227140d568fafd",
+  "inception_weights_sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef",
+  "n": 630,
+  "phase": "fid",
+  "science_rule_sha256": "4c4505fbe7c3f2039bb5eb0547fc7f14d1399b3bfb898879ef4d2d32c423033c",
+  "small_n_limitation": "630 samples for 2048-dimensional covariance; descriptive diagnostic only",
+  "status": "COMPLETE"
+}

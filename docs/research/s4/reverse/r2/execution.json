@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task": "S3-035 / R2",
+  "executed_utc": "2026-12-05T06:40:38Z",
+  "working_directory": "/home/bikash/he-dapi-translator",
+  "command": "timeout 30m /usr/bin/time -v env PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 R2_MATRIX_OUT=docs/research/s4/reverse/r2/matrix.json .venv/bin/python -m pytest -q -s tests/test_reverse_preprocessing_parity.py",
+  "exit_status": 0,
+  "pytest_result": "5 passed in 19.81s",
+  "wall_seconds": 25.65,
+  "user_seconds": 8.21,
+  "system_seconds": 14.73,
+  "maximum_rss_kib": 269344,
+  "maximum_rss_mib": 263.03125,
+  "rss_limit_mib": 512,
+  "wall_limit_minutes": 30,
+  "model_load": false,
+  "gpu_used": false,
+  "network_used": false,
+  "kaggle_used": false,
+  "test945": "sealed_not_accessed",
+  "matrix_verdict": "PASS"
+}

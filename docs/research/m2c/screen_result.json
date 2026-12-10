@@ -1,0 +1,210 @@
+{
+  "task": "S3-013",
+  "screen": "M2c 0-GPU weight-space interpolation",
+  "generated_at": "2026-11-25T14:10:12.996628+00:00",
+  "started_at": "2026-11-25T13:06:12Z",
+  "finished_at": "2026-11-25T14:10:04Z",
+  "wall_seconds": 3832.0,
+  "wall_minutes": 63.87,
+  "time_cap_minutes_control_primary": 90,
+  "gate_version": "v2",
+  "gate_sha256": "15497d67aaf61d6e96f301cb27592eaf9af519fb897cbf087fb9052662ba2702",
+  "gate": {
+    "metrics": {
+      "micro_F1": {
+        "value": 0.33525712649940437,
+        "op": ">=",
+        "threshold": 0.3256,
+        "pass": true
+      },
+      "mean_count_error": {
+        "value": 0.3471554412363206,
+        "op": "<=",
+        "threshold": 0.3,
+        "pass": false
+      },
+      "count_density_pearson": {
+        "value": 0.9259062884964419,
+        "op": ">=",
+        "threshold": 0.9,
+        "pass": true
+      },
+      "mean_split_rate": {
+        "value": 0.06988425993738825,
+        "op": "<=",
+        "threshold": 0.064,
+        "pass": false
+      },
+      "mean_merge_rate": {
+        "value": 0.06474574916996591,
+        "op": "<=",
+        "threshold": 0.0627,
+        "pass": false
+      },
+      "mean_pred_p99": {
+        "value": 50.77777777777778,
+        "op": "<=",
+        "threshold": 80.0,
+        "pass": true
+      },
+      "blank_output_rate": {
+        "value": 0.0,
+        "op": "==",
+        "threshold": 0.0,
+        "pass": true
+      }
+    },
+    "all_pass": false
+  },
+  "inputs": {
+    "e2": {
+      "path": "/home/bikash/kaggle_m2b_output/checkpoints/he2dapi_m2b_sep_512/checkpoint_epoch2.pt",
+      "sha256": "c987602fa22722c9aa1008b3d1eaca7da2117a60b59cac0326d6cde80e7d67bd"
+    },
+    "e6": {
+      "path": "/home/bikash/kaggle_m2b_output/checkpoints/he2dapi_m2b_sep_512/checkpoint_epoch6.pt",
+      "sha256": "27a7bb5ebf33c91a532c293769cb68d4d22addf0827f19e9f84b09004e6c770e"
+    }
+  },
+  "blend_rule": {
+    "primary": "G = 0.5*G_e2 + 0.5*G_e6, elementwise float64 then cast to e6 dtype; integer buffers copied from e6; bare G state dict",
+    "descriptive": "alpha=0.25/0.75 weight on e6; uniform mean of e2..e6; same dtype/buffer rule",
+    "only_G": true
+  },
+  "control_match": {
+    "pass": true,
+    "report": "/home/bikash/he-dapi-translator/docs/research/m2c/control_match.json",
+    "deltas": {
+      "micro_F1": {
+        "fresh": 0.33335506645678675,
+        "reference": 0.33335506645678675,
+        "delta": 0.0,
+        "within_1e-9": true
+      },
+      "mean_count_error": {
+        "fresh": 0.3277098212664572,
+        "reference": 0.3277098212664572,
+        "delta": 0.0,
+        "within_1e-9": true
+      },
+      "count_density_pearson": {
+        "fresh": 0.9242414853936115,
+        "reference": 0.9242414853936115,
+        "delta": 0.0,
+        "within_1e-9": true
+      },
+      "mean_split_rate": {
+        "fresh": 0.0637505431930005,
+        "reference": 0.0637505431930005,
+        "delta": 0.0,
+        "within_1e-9": true
+      },
+      "mean_merge_rate": {
+        "fresh": 0.06621814181164645,
+        "reference": 0.06621814181164645,
+        "delta": 0.0,
+        "within_1e-9": true
+      },
+      "mean_pred_p99": {
+        "fresh": 45.96825396825397,
+        "reference": 45.96825396825397,
+        "delta": 0.0,
+        "within_1e-9": true
+      },
+      "blank_output_rate": {
+        "fresh": 0.0,
+        "reference": 0.0,
+        "delta": 0.0,
+        "within_1e-9": true
+      }
+    },
+    "reference": "/home/bikash/he-dapi-translator/docs/research/m2b/m2b_e6_fullprior_val1024.json",
+    "reference_sha256": "c47611c08cf73bfde762bce04a0457f6cbb0ab03ac2c319b6354fb03a744dfc0"
+  },
+  "primary": {
+    "path": "/home/bikash/he-dapi-translator/docs/research/m2c/screen_alpha050_fullprior_val1024.json",
+    "sha256": "e149b706628ae265f0200f71e44409009165dbed4be5a734ad22bc74266bdc13",
+    "metrics": {
+      "micro_F1": 0.33525712649940437,
+      "mean_count_error": 0.3471554412363206,
+      "count_density_pearson": 0.9259062884964419,
+      "mean_split_rate": 0.06988425993738825,
+      "mean_merge_rate": 0.06474574916996591,
+      "mean_pred_p99": 50.77777777777778,
+      "blank_output_rate": 0.0
+    },
+    "detail": {
+      "total_pred_objects": 59920,
+      "mean_pred_count": 951.1111111111111,
+      "merge_pred_total": 4116.0,
+      "mean_location_F1": 0.5127868549526774,
+      "mean_merge_rate": 0.06474574916996591,
+      "mean_split_rate": 0.06988425993738825
+    }
+  },
+  "control": {
+    "path": "/home/bikash/he-dapi-translator/docs/research/m2c/screen_e6_control_fullprior_val1024.json",
+    "sha256": "c71c0bb3fe24050abd2ea4fec455fd9e14112df87ba286e712bc981636eb443d",
+    "detail": {
+      "total_pred_objects": 58990,
+      "mean_pred_count": 936.3492063492064,
+      "merge_pred_total": 4157.0,
+      "mean_location_F1": 0.5037374652778815,
+      "mean_merge_rate": 0.06621814181164645,
+      "mean_split_rate": 0.0637505431930005
+    }
+  },
+  "descriptive": [
+    {
+      "path": "/home/bikash/he-dapi-translator/docs/research/m2c/screen_a025_fullprior_val1024.json",
+      "sha256": "0d7d833a061878bc02ee31f976225f60eb63220d66a1651c7768b55c6a19fc5f",
+      "detail": {
+        "total_pred_objects": 59965,
+        "mean_pred_count": 951.8253968253969,
+        "merge_pred_total": 4050.0,
+        "mean_location_F1": 0.5170984025482059,
+        "mean_merge_rate": 0.0631662742444799,
+        "mean_split_rate": 0.07111419930993496
+      }
+    },
+    {
+      "path": "/home/bikash/he-dapi-translator/docs/research/m2c/screen_a075_fullprior_val1024.json",
+      "sha256": "e636d023614d06280ff6b12e3b489881cd180a0f58457f8487cc135e7da72c3e",
+      "detail": {
+        "total_pred_objects": 59527,
+        "mean_pred_count": 944.8730158730159,
+        "merge_pred_total": 4148.0,
+        "mean_location_F1": 0.5097399105534229,
+        "mean_merge_rate": 0.06587861454418262,
+        "mean_split_rate": 0.06639527043766158
+      }
+    },
+    {
+      "path": "/home/bikash/he-dapi-translator/docs/research/m2c/screen_uniform_fullprior_val1024.json",
+      "sha256": "58eb09c39979f591cce8c7f0fcc49f3d671fbec5dea34f21f0183f74d54485b8",
+      "detail": {
+        "total_pred_objects": 61700,
+        "mean_pred_count": 979.3650793650794,
+        "merge_pred_total": 4345.0,
+        "mean_location_F1": 0.5184917545461813,
+        "mean_merge_rate": 0.0665825044728119,
+        "mean_split_rate": 0.07171429475631873
+      }
+    }
+  ],
+  "verdict": "SCREEN_FAIL",
+  "verdict_rule": "SCREEN_PASS iff control reproduces stored e6 exactly and primary alpha=0.5 passes every gate v2 threshold; else SCREEN_FAIL",
+  "next_action": "GPU M2c is authorized by H7; do not launch it from this screen.",
+  "artifacts_sha256": {
+    "docs/research/m2c/screen_e6_control_fullprior_val1024.json": "c71c0bb3fe24050abd2ea4fec455fd9e14112df87ba286e712bc981636eb443d",
+    "docs/research/m2c/screen_alpha050_fullprior_val1024.json": "e149b706628ae265f0200f71e44409009165dbed4be5a734ad22bc74266bdc13",
+    "docs/research/m2c/control_match.json": "05db6b485dbb032889fd98cdfe213915469b9fc0d34a8a853fe3884ad3c65806",
+    "docs/research/m2c/screen_a025_fullprior_val1024.json": "0d7d833a061878bc02ee31f976225f60eb63220d66a1651c7768b55c6a19fc5f",
+    "docs/research/m2c/screen_a075_fullprior_val1024.json": "e636d023614d06280ff6b12e3b489881cd180a0f58457f8487cc135e7da72c3e",
+    "docs/research/m2c/screen_uniform_fullprior_val1024.json": "58eb09c39979f591cce8c7f0fcc49f3d671fbec5dea34f21f0183f74d54485b8",
+    "docs/research/m2c/checkpoints/g_e2_e6_uniform_mean.pt": "73df9bf93492da2dda1bd12d17419a038e755339b09cab40d358d96d84e19996",
+    "docs/research/m2c/checkpoints/g_e2e6_a025.pt": "9623767b86cd20d92b502022dc429efae69dcee61958c2f6dd9f99fee76813aa",
+    "docs/research/m2c/checkpoints/g_e2e6_a050.pt": "6fc53c33bec2c2ef52a62bc267046c8f6b065731cd2522930d93f0dcbf59131a",
+    "docs/research/m2c/checkpoints/g_e2e6_a075.pt": "17fa601224f05ca7d9efcdd37bad86aebdd681e572c43776a57598a119e00308"
+  }
+}

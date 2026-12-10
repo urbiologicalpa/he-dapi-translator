@@ -1,0 +1,771 @@
+{
+  "analysis_scope": "reproducible_P0.5_metrics_and_P0.6_atlas_only",
+  "cache_inventory": {
+    "excluded_caches": [
+      {
+        "arrays_or_headers_read": false,
+        "npy_files": 630,
+        "path": "docs/research/s4/reverse/r1b/predictions_20261207",
+        "reason": "R1-B direct val512/630 predictions; wrong H5, resolution, and sample population"
+      }
+    ],
+    "p0_5_metric_rows_available": 63,
+    "p0_5_prediction_hashes_without_arrays": 63,
+    "p0_6_rendered_atlases_available": 1,
+    "p0_6_rendered_worst_case_composites_available": 4,
+    "paired_real_he_available": 63,
+    "raw_prediction_cache_complete": false,
+    "raw_selected_generator_predictions_available": 0,
+    "raw_selected_generator_predictions_expected": 63,
+    "registration_state": "unregistered",
+    "rendered_composites_are_raw_predictions": false,
+    "selected_rows": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200,
+      210,
+      220,
+      230,
+      240,
+      250,
+      260,
+      270,
+      280,
+      290,
+      300,
+      310,
+      320,
+      330,
+      340,
+      350,
+      360,
+      370,
+      380,
+      390,
+      400,
+      410,
+      420,
+      430,
+      440,
+      450,
+      460,
+      470,
+      480,
+      490,
+      500,
+      510,
+      520,
+      530,
+      540,
+      550,
+      560,
+      570,
+      580,
+      590,
+      600,
+      610,
+      620
+    ],
+    "split": "val1024"
+  },
+  "created_utc": "2026-12-08T08:33:37.161510+00:00",
+  "gate_passed": false,
+  "gate_rule": "PROMOTE_CANDIDATE requires complete 63/63 raw cached selected-generator val1024 predictions and complete counts/rates/grouped CIs; any missed gate item is DO_NOT_PROMOTE. If 63/63 raw predictions are unavailable, emit CACHE_INCOMPLETE and limit the report to reproducible P0.5 metrics and the P0.6 atlas. Zero flags are not zero hallucination; four worst cases are localization only.",
+  "human_fields": "BLANK_NULL_UNSCORED",
+  "image_arrays_loaded": 0,
+  "image_only_readouts": {
+    "blur": {
+      "denominator": 0,
+      "population_rate": null,
+      "reason": "0/63 raw val1024 predictions; resized/overlaid P0.6 composites are not quantitative raw outputs",
+      "status": "NOT_ASSESSABLE_CACHE_INCOMPLETE",
+      "value": null
+    },
+    "color_rgb_distributions": {
+      "denominator": 0,
+      "population_rate": null,
+      "reason": "0/63 raw val1024 predictions; resized/overlaid P0.6 composites are not quantitative raw outputs",
+      "status": "NOT_ASSESSABLE_CACHE_INCOMPLETE",
+      "value": null
+    },
+    "deconvolved_hematoxylin_eosin": {
+      "denominator": 0,
+      "population_rate": null,
+      "reason": "0/63 raw val1024 predictions; resized/overlaid P0.6 composites are not quantitative raw outputs",
+      "status": "NOT_ASSESSABLE_CACHE_INCOMPLETE",
+      "value": null
+    },
+    "glands_stroma_tumor_like_structures": {
+      "denominator": 0,
+      "population_rate": null,
+      "reason": "0/63 raw val1024 predictions; resized/overlaid P0.6 composites are not quantitative raw outputs",
+      "status": "NOT_ASSESSABLE_CACHE_INCOMPLETE",
+      "value": null
+    },
+    "periodic_artifacts": {
+      "denominator": 0,
+      "population_rate": null,
+      "reason": "0/63 raw val1024 predictions; resized/overlaid P0.6 composites are not quantitative raw outputs",
+      "status": "NOT_ASSESSABLE_CACHE_INCOMPLETE",
+      "value": null
+    },
+    "texture": {
+      "denominator": 0,
+      "population_rate": null,
+      "reason": "0/63 raw val1024 predictions; resized/overlaid P0.6 composites are not quantitative raw outputs",
+      "status": "NOT_ASSESSABLE_CACHE_INCOMPLETE",
+      "value": null
+    },
+    "tile_artifacts": {
+      "denominator": 0,
+      "population_rate": null,
+      "reason": "0/63 raw val1024 predictions; resized/overlaid P0.6 composites are not quantitative raw outputs",
+      "status": "NOT_ASSESSABLE_CACHE_INCOMPLETE",
+      "value": null
+    },
+    "white_fraction": {
+      "denominator": 0,
+      "population_rate": null,
+      "reason": "0/63 raw val1024 predictions; resized/overlaid P0.6 composites are not quantitative raw outputs",
+      "status": "NOT_ASSESSABLE_CACHE_INCOMPLETE",
+      "value": null
+    }
+  },
+  "input_sha256": {
+    "data/processed/hemit_val_1024.h5": "6039e5aa6073d905e0cb7c9fe5c106fae6c2c8f44662d8495828c93bba7066f4",
+    "docs/p0_5/reverse_stage25b_e20_1024.json": "3b34f99e24adbee6d2edadd5683400f35891133c1aa9e93e1ced1053e7f1f956",
+    "docs/p0_5/reverse_stage25b_e20_1024_per_image.jsonl": "c4fb22bee2f261ed0bdd87af3e377dfca0bc5e01ef85080ea5a9361b7dcf737e",
+    "docs/p0_6/dapi2he_atlas.png": "4d94215cc5ba5b83c85fd69a9eba9e8276a4a4cebc542c96913c62027d1c8560",
+    "docs/p0_6/dapi2he_case_01.png": "a6faf493f1c310dc49c9757ae054c49947a7697f417ad985104069b84da211d1",
+    "docs/p0_6/dapi2he_case_02.png": "62036a341d1de8387e48b1c5a22637b876719123ed74829e99d76bddff44cbe8",
+    "docs/p0_6/dapi2he_case_03.png": "a7abba5aad4c5594a6e7c657523d2e9fb4b74cdc05590ab7c326355934c8d25f",
+    "docs/p0_6/dapi2he_case_04.png": "892a69ffb4c1be520ef122892d877972e9a56e59bf707fcb04ab89bcb9d4faef",
+    "docs/p0_6/dapi2he_failure_map.json": "c9169885be2f8e468df664adcd8adac3826ef473f20091ad60fc3b2a0df60219",
+    "docs/p0_6/index.json": "6e8575e9ca873012183c3270910253699cfe70f9c94e80f7aca7fc5b27136b50",
+    "docs/p0_6/manual_review_sheet.csv": "ad6e9d226925c8123f615add05e156b1289f9f83642f50db7f7b6297adaddf7a",
+    "docs/research/s4/research/BIDIRECTIONAL_RESEARCH_PLAN.md": "86708eea894f538c7da83966b503a8d3fdcc152043cfc98204c524afa28a49f2",
+    "docs/research/s4/reverse/r1b/run_manifest_20261207.json": "bcb3a4f8d2302e47701604ebd0db6e304cafaa1499ee6a799f573a8749308447"
+  },
+  "metrics": {
+    "aggregate": {
+      "blank_output_rate": 0.0,
+      "count_density_pearson_r": 0.6360726436991612,
+      "mean_black_fraction": 0.0,
+      "mean_count_error": 0.6385899087044172,
+      "mean_gt_he_location_F1": 0.5716056206400186,
+      "mean_location_F1": 0.5195650907296037,
+      "mean_location_precision": 0.9920123856381121,
+      "mean_location_recall": 0.3583673334665185,
+      "mean_median_centroid_distance_px": 1.5006936760168488,
+      "mean_p99": 233.04761904761904,
+      "mean_saturated_fraction": 0.00017301872293785136,
+      "mean_white_fraction": null,
+      "micro_count_error": 0.6535133402772214,
+      "micro_detector_omission_rate": 0.6565980290040863,
+      "micro_detector_unmatched_prediction_rate": 0.008902763325239912,
+      "micro_location_F1": 0.5100711076730833,
+      "micro_location_precision": 0.9910972366747601,
+      "micro_location_recall": 0.3434019709959138,
+      "n": 63,
+      "note": "tp/fp/fn are detector-matching proxies, not pathologist invention/omission labels; white fraction is absent from P0.5 and is not inferred from saturation.",
+      "total_input_nuclei": 49924,
+      "total_matched_tp": 17144,
+      "total_pred_he_nuclei": 17298,
+      "total_unmatched_input_fn": 32780,
+      "total_unmatched_prediction_fp": 154
+    },
+    "by_source": [
+      {
+        "blank_output_rate": 0.0,
+        "group_id": "[12146,53552]",
+        "mean_count_error": 0.6586289287185088,
+        "mean_location_F1": 0.5044696182662526,
+        "mean_saturated_fraction": 0.0007855551583426339,
+        "n": 7
+      },
+      {
+        "blank_output_rate": 0.0,
+        "group_id": "[15379,50610]",
+        "mean_count_error": 0.6012944688291061,
+        "mean_location_F1": 0.5610721482288838,
+        "mean_saturated_fraction": 0.0007207128736707899,
+        "n": 6
+      },
+      {
+        "blank_output_rate": 0.0,
+        "group_id": "[15407,49420]",
+        "mean_count_error": 0.5539563488782172,
+        "mean_location_F1": 0.6110352488461832,
+        "mean_saturated_fraction": 2.2252400716145835e-06,
+        "n": 6
+      },
+      {
+        "blank_output_rate": 0.0,
+        "group_id": "[16374,46927]",
+        "mean_count_error": 0.7662612674110484,
+        "mean_location_F1": 0.36466968214407147,
+        "mean_saturated_fraction": 2.5976271856398812e-05,
+        "n": 7
+      },
+      {
+        "blank_output_rate": 0.0,
+        "group_id": "[16589,45753]",
+        "mean_count_error": 0.6417099107220535,
+        "mean_location_F1": 0.512632087096278,
+        "mean_saturated_fraction": 5.780325995551215e-05,
+        "n": 6
+      },
+      {
+        "blank_output_rate": 0.0,
+        "group_id": "[16770,48227]",
+        "mean_count_error": 0.5842641444171397,
+        "mean_location_F1": 0.5829615815377682,
+        "mean_saturated_fraction": 4.3127271864149305e-05,
+        "n": 6
+      },
+      {
+        "blank_output_rate": 0.0,
+        "group_id": "[17118,50662]",
+        "mean_count_error": 0.6378304202509157,
+        "mean_location_F1": 0.5191337052696896,
+        "mean_saturated_fraction": 3.996349516369047e-06,
+        "n": 7
+      },
+      {
+        "blank_output_rate": 0.0,
+        "group_id": "[17177,49472]",
+        "mean_count_error": 0.5748943798391716,
+        "mean_location_F1": 0.5903794184457674,
+        "mean_saturated_fraction": 0.0,
+        "n": 6
+      },
+      {
+        "blank_output_rate": 0.0,
+        "group_id": "[17681,52463]",
+        "mean_count_error": 0.6871255722217496,
+        "mean_location_F1": 0.47226965408314653,
+        "mean_saturated_fraction": 1.0278489854600694e-05,
+        "n": 6
+      },
+      {
+        "blank_output_rate": 0.0,
+        "group_id": "[17780,53623]",
+        "mean_count_error": 0.6554418307117246,
+        "mean_location_F1": 0.5054314744627949,
+        "mean_saturated_fraction": 3.110037909613715e-05,
+        "n": 6
+      }
+    ],
+    "flags": {
+      "blank_output_numeric": {
+        "count": 0,
+        "denominator": 63,
+        "rate": 0.0
+      },
+      "nuclear_displacement_gt_5px": {
+        "count": 0,
+        "denominator": 63,
+        "rate": 0.0
+      },
+      "possible_tissue_invention_proxy": {
+        "count": 0,
+        "denominator": 63,
+        "rate": 0.0
+      },
+      "saturated_output_ge_1pct": {
+        "count": 0,
+        "denominator": 63,
+        "rate": 0.0
+      }
+    },
+    "grouped_bootstrap": {
+      "group": "source",
+      "groups": 10,
+      "metrics": {
+        "black_fraction": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "denominator": 63,
+          "mean": 0.0
+        },
+        "blank_output_numeric": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "denominator": 63,
+          "mean": 0.0
+        },
+        "count_density_pearson_r": {
+          "bootstrap_sd": 0.20790629321733697,
+          "ci95": [
+            0.19014719285044107,
+            0.9324489702160589
+          ],
+          "denominator": 1,
+          "mean": 0.6360726436991612
+        },
+        "count_error": {
+          "bootstrap_sd": 0.019585982698605387,
+          "ci95": [
+            0.6027065838895163,
+            0.6775078434016873
+          ],
+          "denominator": 63,
+          "mean": 0.6385899087044172
+        },
+        "detector_omission_rate": {
+          "bootstrap_sd": 0.019312618755754397,
+          "ci95": [
+            0.6065526180665806,
+            0.6800534883608609
+          ],
+          "denominator": 63,
+          "mean": 0.6416326665334815
+        },
+        "detector_unmatched_prediction_rate": {
+          "bootstrap_sd": 0.0015140414576330478,
+          "ci95": [
+            0.005316244801323024,
+            0.011106787041370733
+          ],
+          "denominator": 63,
+          "mean": 0.007987614361887893
+        },
+        "location_F1": {
+          "bootstrap_sd": 0.02260160632358498,
+          "ci95": [
+            0.47312547625955814,
+            0.5603364500542748
+          ],
+          "denominator": 63,
+          "mean": 0.5195650907296037
+        },
+        "location_precision": {
+          "bootstrap_sd": 0.0015140414576330543,
+          "ci95": [
+            0.9888932129586292,
+            0.9946837551986769
+          ],
+          "denominator": 63,
+          "mean": 0.9920123856381121
+        },
+        "location_recall": {
+          "bootstrap_sd": 0.019312618755754404,
+          "ci95": [
+            0.319946511639139,
+            0.3934473819334191
+          ],
+          "denominator": 63,
+          "mean": 0.3583673334665185
+        },
+        "median_centroid_distance_px": {
+          "bootstrap_sd": 0.0767145470625325,
+          "ci95": [
+            1.3665224178380058,
+            1.6614756995862214
+          ],
+          "denominator": 63,
+          "mean": 1.5006936760168488
+        },
+        "nuclear_displacement_gt_5px": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "denominator": 63,
+          "mean": 0.0
+        },
+        "p99": {
+          "bootstrap_sd": 3.0821397691264663,
+          "ci95": [
+            226.48203125,
+            238.03216205837174
+          ],
+          "denominator": 63,
+          "mean": 233.04761904761904
+        },
+        "possible_tissue_invention_proxy": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "denominator": 63,
+          "mean": 0.0
+        },
+        "saturated_fraction": {
+          "bootstrap_sd": 9.318065744933694e-05,
+          "ci95": [
+            1.6937611831559077e-05,
+            0.0003811472157637275
+          ],
+          "denominator": 63,
+          "mean": 0.00017301872293785136
+        },
+        "saturated_output_ge_1pct": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "denominator": 63,
+          "mean": 0.0
+        }
+      },
+      "resamples": 2000,
+      "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+      "seed": 20261102
+    },
+    "p0_6_strata_ci_status": "NOT_RECOMPUTED; row-level density/intensity assignments require image arrays",
+    "p0_6_stratified_descriptives": {
+      "density": {
+        "bins": {
+          "high": {
+            "gt_he_location_F1": 0.5632418664591461,
+            "location_F1": 0.44315868547049836,
+            "median_centroid_distance_px": 1.7527500296767524,
+            "n": 16,
+            "saturated_fraction": 1.4563401540120442e-05
+          },
+          "low": {
+            "gt_he_location_F1": 0.5347162478272628,
+            "location_F1": 0.5409145455704057,
+            "median_centroid_distance_px": 1.2859852136968535,
+            "n": 16,
+            "saturated_fraction": 0.0006334781646728516
+          },
+          "mid": {
+            "gt_he_location_F1": 0.5949620732818911,
+            "location_F1": 0.5479815812680826,
+            "median_centroid_distance_px": 1.4814173450027024,
+            "n": 31,
+            "saturated_fraction": 1.7145628570228496e-05
+          }
+        },
+        "quartile_25": 594.0,
+        "quartile_75": 950.5
+      },
+      "he_intensity": {
+        "bins": {
+          "high": {
+            "gt_he_location_F1": 0.5199964872642917,
+            "location_F1": 0.550361035448435,
+            "median_centroid_distance_px": 1.2946252895010033,
+            "n": 16,
+            "saturated_fraction": 0.0006366769472757975
+          },
+          "low": {
+            "gt_he_location_F1": 0.5478709557852735,
+            "location_F1": 0.4352804915698758,
+            "median_centroid_distance_px": 1.8262371233569543,
+            "n": 16,
+            "saturated_fraction": 8.443991343180338e-06
+          },
+          "mid": {
+            "gt_he_location_F1": 0.6104927423073588,
+            "location_F1": 0.5471721381829696,
+            "median_centroid_distance_px": 1.4390291284946497,
+            "n": 31,
+            "saturated_fraction": 1.865304926390289e-05
+          }
+        },
+        "quartile_25": 126.58684778213501,
+        "quartile_75": 157.60723209381104
+      },
+      "nucleus_area_proxy": {
+        "bins": {
+          "high": {
+            "gt_he_location_F1": 0.5733629626722441,
+            "location_F1": 0.5193014575225312,
+            "median_centroid_distance_px": 1.6241955452184755,
+            "n": 16,
+            "saturated_fraction": 2.9961268107096355e-05
+          },
+          "low": {
+            "gt_he_location_F1": 0.5102303772773722,
+            "location_F1": 0.5175073572142567,
+            "median_centroid_distance_px": 1.3602258073891718,
+            "n": 16,
+            "saturated_fraction": 0.0006201664606730144
+          },
+          "mid": {
+            "gt_he_location_F1": 0.6023761503589454,
+            "location_F1": 0.5207632154895621,
+            "median_centroid_distance_px": 1.5094503208819063,
+            "n": 31,
+            "saturated_fraction": 1.6068899503318214e-05
+          }
+        },
+        "quartile_25": 348.9991753665945,
+        "quartile_75": 453.8779688650882
+      },
+      "source": {
+        "[12146,53552]": {
+          "gt_he_location_F1": 0.5371557872366687,
+          "location_F1": 0.5044696182662526,
+          "median_centroid_distance_px": 1.3276055465590368,
+          "n": 7,
+          "saturated_fraction": 0.0007855551583426339
+        },
+        "[15379,50610]": {
+          "gt_he_location_F1": 0.49955827635466865,
+          "location_F1": 0.5610721482288838,
+          "median_centroid_distance_px": 1.409501678871839,
+          "n": 6,
+          "saturated_fraction": 0.0007207128736707899
+        },
+        "[15407,49420]": {
+          "gt_he_location_F1": 0.5874691438238907,
+          "location_F1": 0.6110352488461832,
+          "median_centroid_distance_px": 1.4152021345810892,
+          "n": 6,
+          "saturated_fraction": 2.2252400716145835e-06
+        },
+        "[16374,46927]": {
+          "gt_he_location_F1": 0.5663432737042792,
+          "location_F1": 0.36466968214407147,
+          "median_centroid_distance_px": 2.0261810276375662,
+          "n": 7,
+          "saturated_fraction": 2.5976271856398812e-05
+        },
+        "[16589,45753]": {
+          "gt_he_location_F1": 0.6013542893953128,
+          "location_F1": 0.512632087096278,
+          "median_centroid_distance_px": 1.4170526410762896,
+          "n": 6,
+          "saturated_fraction": 5.780325995551215e-05
+        },
+        "[16770,48227]": {
+          "gt_he_location_F1": 0.6469240323783437,
+          "location_F1": 0.5829615815377682,
+          "median_centroid_distance_px": 1.3018167316827547,
+          "n": 6,
+          "saturated_fraction": 4.3127271864149305e-05
+        },
+        "[17118,50662]": {
+          "gt_he_location_F1": 0.5943205312011743,
+          "location_F1": 0.5191337052696896,
+          "median_centroid_distance_px": 1.6354106687361383,
+          "n": 7,
+          "saturated_fraction": 3.996349516369047e-06
+        },
+        "[17177,49472]": {
+          "gt_he_location_F1": 0.610179626056467,
+          "location_F1": 0.5903794184457674,
+          "median_centroid_distance_px": 1.2617660507990076,
+          "n": 6,
+          "saturated_fraction": 0.0
+        },
+        "[17681,52463]": {
+          "gt_he_location_F1": 0.4980894076536879,
+          "location_F1": 0.47226965408314653,
+          "median_centroid_distance_px": 1.7687446899226156,
+          "n": 6,
+          "saturated_fraction": 1.0278489854600694e-05
+        },
+        "[17780,53623]": {
+          "gt_he_location_F1": 0.577494716892015,
+          "location_F1": 0.5054314744627949,
+          "median_centroid_distance_px": 1.3624695544884504,
+          "n": 6,
+          "saturated_fraction": 3.110037909613715e-05
+        }
+      }
+    }
+  },
+  "model_loads": 0,
+  "network_gpu_kaggle_test945": "NONE_OR_SEALED",
+  "new_inference": false,
+  "resource_caps": {
+    "rss_mib": 512,
+    "wall_seconds": 1800
+  },
+  "rule_sha256": "e45139930b4e70efe2d775a0c5ebccdf0a7556ae1a80c5075cbed5f7be5e5a68",
+  "status": "CACHE_INCOMPLETE",
+  "stop": "ONE_FIXED_RESULT_NO_RESUME",
+  "task": "S3-042/reverse-R3A",
+  "verdict": "DO_NOT_PROMOTE",
+  "worst_cases": [
+    {
+      "cached_composite": "docs/p0_6/dapi2he_case_01.png",
+      "cached_composite_sha256": "a6faf493f1c310dc49c9757ae054c49947a7697f417ad985104069b84da211d1",
+      "case": 1,
+      "group_id": "[16374,46927]",
+      "human_scores": {
+        "artifact_severity_1to5": null,
+        "display_issue_yes_no": null,
+        "hallucination_1to5": null,
+        "notes": null,
+        "nuclear_fidelity_1to5": null
+      },
+      "index": 200,
+      "label": "worst_location_F1",
+      "metrics": {
+        "gt_he_location_F1": 0.3846153846153845,
+        "location_F1": 0.1585518102372035,
+        "median_centroid_distance_px": 2.106441907732434,
+        "saturated_fraction": 0.0
+      },
+      "p0_5_nuclear_proxy_metrics": {
+        "black_fraction": 0.0,
+        "blank_output": false,
+        "fn": 1347,
+        "fp": 1,
+        "gt_he_location_F1": 0.3846153846153845,
+        "input_nuclei_count": 1474,
+        "location_F1": 0.1585518102372035,
+        "median_centroid_distance_px": 2.106441907732434,
+        "pred_he_nuclei_count": 128,
+        "prediction_sha256": "1056b16c8b994075a70e128ade107990c817d35c3e4b9548af5f415dbb773fd2",
+        "saturated_fraction": 0.0,
+        "tp": 127
+      },
+      "paired_real_he_metadata_available": true,
+      "raw_prediction_available": false,
+      "scope": "failure_localization_only_not_a_population_estimate",
+      "source_file": "[16374,46927]_patch_1_2.tif"
+    },
+    {
+      "cached_composite": "docs/p0_6/dapi2he_case_02.png",
+      "cached_composite_sha256": "62036a341d1de8387e48b1c5a22637b876719123ed74829e99d76bddff44cbe8",
+      "case": 2,
+      "group_id": "[16374,46927]",
+      "human_scores": {
+        "artifact_severity_1to5": null,
+        "display_issue_yes_no": null,
+        "hallucination_1to5": null,
+        "notes": null,
+        "nuclear_fidelity_1to5": null
+      },
+      "index": 190,
+      "label": "worst_centroid_distance",
+      "metrics": {
+        "gt_he_location_F1": 0.4610687022900763,
+        "location_F1": 0.2282541640962369,
+        "median_centroid_distance_px": 2.34582509914953,
+        "saturated_fraction": 0.0
+      },
+      "p0_5_nuclear_proxy_metrics": {
+        "black_fraction": 0.0,
+        "blank_output": false,
+        "fn": 1251,
+        "fp": 0,
+        "gt_he_location_F1": 0.4610687022900763,
+        "input_nuclei_count": 1436,
+        "location_F1": 0.2282541640962369,
+        "median_centroid_distance_px": 2.34582509914953,
+        "pred_he_nuclei_count": 185,
+        "prediction_sha256": "90443a30446538943b448309c36ce86fef3faea8cfa3da3068f027aedc55f967",
+        "saturated_fraction": 0.0,
+        "tp": 185
+      },
+      "paired_real_he_metadata_available": true,
+      "raw_prediction_available": false,
+      "scope": "failure_localization_only_not_a_population_estimate",
+      "source_file": "[16374,46927]_patch_0_1.tif"
+    },
+    {
+      "cached_composite": "docs/p0_6/dapi2he_case_03.png",
+      "cached_composite_sha256": "a7abba5aad4c5594a6e7c657523d2e9fb4b74cdc05590ab7c326355934c8d25f",
+      "case": 3,
+      "group_id": "[12146,53552]",
+      "human_scores": {
+        "artifact_severity_1to5": null,
+        "display_issue_yes_no": null,
+        "hallucination_1to5": null,
+        "notes": null,
+        "nuclear_fidelity_1to5": null
+      },
+      "index": 10,
+      "label": "most_saturated",
+      "metrics": {
+        "gt_he_location_F1": 0.5123152709359606,
+        "location_F1": 0.4864864864864865,
+        "median_centroid_distance_px": 1.1878324635025082,
+        "saturated_fraction": 0.0040518442789713545
+      },
+      "p0_5_nuclear_proxy_metrics": {
+        "black_fraction": 0.0,
+        "blank_output": false,
+        "fn": 209,
+        "fp": 0,
+        "gt_he_location_F1": 0.5123152709359606,
+        "input_nuclei_count": 308,
+        "location_F1": 0.4864864864864865,
+        "median_centroid_distance_px": 1.1878324635025082,
+        "pred_he_nuclei_count": 99,
+        "prediction_sha256": "76be0c53d80d8a8c93f0c038462150296e6b7c64260dabf5d3520db388d061d0",
+        "saturated_fraction": 0.0040518442789713545,
+        "tp": 99
+      },
+      "paired_real_he_metadata_available": true,
+      "raw_prediction_available": false,
+      "scope": "failure_localization_only_not_a_population_estimate",
+      "source_file": "[12146,53552]_patch_1_1.tif"
+    },
+    {
+      "cached_composite": "docs/p0_6/dapi2he_case_04.png",
+      "cached_composite_sha256": "892a69ffb4c1be520ef122892d877972e9a56e59bf707fcb04ab89bcb9d4faef",
+      "case": 4,
+      "group_id": "[15407,49420]",
+      "human_scores": {
+        "artifact_severity_1to5": null,
+        "display_issue_yes_no": null,
+        "hallucination_1to5": null,
+        "notes": null,
+        "nuclear_fidelity_1to5": null
+      },
+      "index": 180,
+      "label": "worst_GT_HE_F1",
+      "metrics": {
+        "gt_he_location_F1": 0.31316725978647686,
+        "location_F1": 0.6220204313280363,
+        "median_centroid_distance_px": 1.3154356514046541,
+        "saturated_fraction": 0.0
+      },
+      "p0_5_nuclear_proxy_metrics": {
+        "black_fraction": 0.0,
+        "blank_output": false,
+        "fn": 331,
+        "fp": 2,
+        "gt_he_location_F1": 0.31316725978647686,
+        "input_nuclei_count": 605,
+        "location_F1": 0.6220204313280363,
+        "median_centroid_distance_px": 1.3154356514046541,
+        "pred_he_nuclei_count": 276,
+        "prediction_sha256": "e6e843e927fd5bddf93ebcc520c0573063bc6f18a77328fa6d511bf63eb91cc3",
+        "saturated_fraction": 0.0,
+        "tp": 274
+      },
+      "paired_real_he_metadata_available": true,
+      "raw_prediction_available": false,
+      "scope": "failure_localization_only_not_a_population_estimate",
+      "source_file": "[15407,49420]_patch_6_0.tif"
+    }
+  ],
+  "zero_flag_interpretation": "Zero automated flags do not establish zero hallucination or absence of artifacts."
+}

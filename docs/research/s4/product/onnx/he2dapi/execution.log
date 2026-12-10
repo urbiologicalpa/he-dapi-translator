@@ -1,0 +1,3 @@
+/home/bikash/he-dapi-translator/scripts/research/s4_p02_onnx.py:288: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+{"max_abs_diff": 5.364418029785156e-07, "mean_abs_diff": 5.457911811390659e-08, "onnx_sha256": "2b74f1d9aa4430b9cd23f5b5dad1aafdf9203e2da29b3f5f454e19a1e3406fd2", "result": "docs/research/s4/product/onnx/he2dapi/result.json", "self_peak_rss_mib": 562.765625, "verdict": "PASS"}

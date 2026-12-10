@@ -1,0 +1,23 @@
+	Command being timed: "timeout --signal=TERM --kill-after=30s 12h env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=.:packages/he-dapi/src CUDA_VISIBLE_DEVICES= HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TORCH_HOME=/home/bikash/.cache/torch OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 .venv/bin/python scripts/research/s4_r1b.py --execute"
+	User time (seconds): 1587.85
+	System time (seconds): 712.26
+	Percent of CPU this job got: 5%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 12:22:26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 849764
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3040
+	Minor (reclaiming a frame) page faults: 23953683
+	Voluntary context switches: 24813
+	Involuntary context switches: 12189
+	Swaps: 0
+	File system inputs: 28284216
+	File system outputs: 3899360
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

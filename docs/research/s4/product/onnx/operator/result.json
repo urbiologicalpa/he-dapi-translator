@@ -1,0 +1,71 @@
+{
+  "direction": "dapi2he",
+  "environment": {
+    "device": "CPU",
+    "numpy": "2.5.3",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.31.0",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.14.0+cpu"
+  },
+  "error": {
+    "message": "instrumented graph/name/weight provenance mismatch; no runtime comparison eligible",
+    "type": "RuntimeError"
+  },
+  "first_divergence": null,
+  "first_divergence_criterion": "lowest-index mapped ONNX node failing shape/FP32/finite/allclose/max/mean; bitwise mismatch is secondary",
+  "graph_provenance": {
+    "exact_declared_output_name_set": false,
+    "no_external_initializers": true,
+    "opset17": true,
+    "original_output_value_info_preserved": false,
+    "same_26_node_protobuf_sequence": false,
+    "same_28_initializer_protobufs": true,
+    "same_input": true
+  },
+  "identity": {
+    "input_artifact_sha256": {
+      "data/examples/hemit_dapi_ch2_example.png": "af0feb349fb43641b35a70c8f6220cccad37e8bcd4c3a4a193d69707f6991d7f",
+      "docs/research/s4/product/onnx/dapi2he/fixture_input_fp32.npy": "633c0b1dfcb5573f8e48fb630bffee2f88a9b2551a4da6c6fe4dd6346e9a1f3e",
+      "docs/research/s4/product/onnx/dapi2he/onnx_output_fp32.npy": "812aaed6dcfa2e5bf4b7687f50565fbbbe7ea327e831bd914c14955a50d722cf",
+      "docs/research/s4/product/onnx/dapi2he/pytorch_output_fp32.npy": "9e683be5e069ec8109e3d34e1c2863744cf16bd921d01d48e6339cf956c4dbdc",
+      "docs/research/s4/product/onnx/dapi2he/result.json": "b6926d7e800228fa3221841ef5d08d7f231f4b02d6a9b4c2ce125ddeadce0556",
+      "docs/research/s4/product/onnx/dapi2he/selected_fp32.onnx": "70450e01cbf413017d2230b405af2eff54a26cf7e76d6266505a69ed9fd1396b",
+      "resources/models/checkpoints/dapi2he/generator_epoch20.pt": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c"
+    },
+    "source_sha256": {
+      "packages/he-dapi/src/he_dapi/model.py": "05353a7753a090c8bdc02686774c810e67040df9802e4df41119551f75c506f4",
+      "packages/he-dapi/src/he_dapi/translate.py": "2d7bb614e5474b9026c2066f3adee08711e270bdd87e332fc23132edd2a7871a",
+      "packages/he-dapi/src/he_dapi_release/__init__.py": "3df585e480d27a81179562f3bbe74d6da9409128db3231c391fb35769a478128",
+      "resources/models/manifest.json": "3649bab71a45cfc77ff3e9a7bdd146eeeda69365c7f00620d097b6246be9727f",
+      "scripts/research/s4_p02_onnx.py": "bb8f9d4632955cd0456a13752706ab43b85a42cc15e685c957c4fe62b2797ccb"
+    }
+  },
+  "instrumented_onnx": {
+    "node_count": 26,
+    "output_count": 24,
+    "path": "docs/research/s4/product/onnx/operator/instrumented_fp32.onnx",
+    "sha256": "0e4898c50e2d9b107b7802dbce3060ee8bfe764b94544c907211dca38b74afbf",
+    "size_bytes": 24687940
+  },
+  "network": false,
+  "original_final_reproduction": {
+    "pytorch_bitwise": true
+  },
+  "original_p0_2_verdict": "FAIL_UNCHANGED",
+  "promotion": false,
+  "resource": {
+    "limit_mib": 1024.0,
+    "pass": true,
+    "self_peak_rss_mib": 657.8828125
+  },
+  "rule": "S3-041-v1|direction=dapi2he|checkpoint_sha256=8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c|fixture_sha256=af0feb349fb43641b35a70c8f6220cccad37e8bcd4c3a4a193d69707f6991d7f|original_onnx_sha256=70450e01cbf413017d2230b405af2eff54a26cf7e76d6266505a69ed9fd1396b|preprocessing=grayscale_or_RGB_channel2_div255_mul2_minus1|patch=1x1x512x512_FP32|export=one_instrumented_opset17_dynamo_false_externaldata_false_constantfold_true_no_graph_edit|mapped_nodes=0-21,23,25|constant_nodes=22,24_static_byte_identity|comparison=SHA256_and_topological_shape_float32_finite_allclose_rtol1e-5_atol1e-6_maxabs1e-5_meanabs1e-6|first_divergence=first_mandatory_contract_failure|first_bitwise_difference=secondary_only|original_event_validity=bitwise_identical_new_and_saved_final_outputs_for_both_backends|one_export_one_pytorch_forward_one_ORT_run|no_resume_no_retry_no_fixture_or_checkpoint_shopping|RSS<=1024MiB|wall<=55m|CPU_one_thread|network=false|GPU=false|promotion=false",
+  "rule_sha256": "cb5e6189f75714571fca982f34a9f19b9e4ed5ba547cf5ce67d9ae43cd89fba9",
+  "schema_version": 1,
+  "script_sha256": "af467ffd5037478392db6f1fd8a0ec9c7686f24758faddb6b3623992f546e463",
+  "task": "S3-041",
+  "test945": "sealed_not_accessed",
+  "verdict": "INCONCLUSIVE"
+}

@@ -52,3 +52,57 @@ Format: `UTC | task | role | action | command/artifact | result | next`
 - 04:16Z eval launched pid 3648: full-field val1024/stride-10 StarDist,
   bootstrap 2000, outputs `docs/research/m2b/`, logs `logs/m2b_eval/`.
 - Budget **3.82/9 T4h**, remaining **5.18**.
+- 04:35Z Workplan `docs/program/WORKPLAN.md` added: two-week plan to close
+  ~half the remaining Stage 3 gap; next tasks S3-007..S3-012 in TASKS.json.
+- 04:34Z local commit `cb984f3` (253 files; no data/logs/checkpoints; secret
+  scan clean). Push blocked: `~/.github_pat` returns GitHub API 401; refresh
+  token then `git push origin main`.
+- Agent bandwidth: eval-auditor busy (M2b eval), 7 roles idle, review-coordinator
+  blocked on H1; GPU 3.82/9 T4h; no second GPU launch.
+
+## 2026-11-23 — M4 data audit (S3-011)
+
+- 05:57Z host reboot (`646fb3bb -> 2d982e2a`), clean shutdown; `train_procs=0`.
+  No Kaggle kernel quota-killed: m2b and m2cal both `COMPLETE`; GPU 3.82/9.
+- 06:01Z preflight SAFE (C: 23573MB, SwapFree 1024MB, MemAvailable 2502MB).
+- 06:15Z S3-011 relaunched (0 GPU, no test945, `data/` read-only); audit
+  complete 07:06Z with reproducible script + manifest.
+- Registration provenance PASS: train 3717->3591 (126 dropped, 2 groups), val
+  630/630; H5 SHA-256 match manifests; shifts 1:1.
+- Label noise: StarDist deterministic 63/63; blur×gamma count CV 3.31% mean
+  (9.4% of 0.30 count gate).
+- Source strata: e2 top-2 groups only 29.8% of errors; worst F1
+  `[12146,53552]` 0.230, `[17118,50662]` 0.270.
+- Correlations: e2 F1 vs ncc_chosen rho 0.764 (p=0.0005); raw shift rho 0.114
+  (ns); legacy count_error vs shift rho 0.378 (p=0.0045).
+- Verdict: labels/registration/evaluator clean; targeted M2c (count +
+  separation, same capacity, <=2 T4h) justified; M3 capacity not. Gate v2
+  unchanged.
+- Evidence: `docs/research/M4_DATA_AUDIT.md`; `docs/research/m4/manifest.json`;
+  script `scripts/research/audit_m4_data.py`; S3-013 added (blocked on human
+  GPU-spend approval). PAT revalidated 200; push pending owner request.
+
+## 2026-11-25/26 — M2c-COUNT (S3-013)
+
+- H7 approved by owner 2026-11-23: one targeted M2c arm, <=2 T4h, gate v2 unchanged.
+- Pre-registration `docs/M2C_LAUNCH.md`: one-sided overprediction count loss
+  (same weight 2.0), 4-epoch continuation from M2b e6 at lr 2e-6.
+- 0-GPU screen first (pre-registered): e6 control reproduced exactly; primary
+  e2+e6 blend F1 .3353, count .3472, split .0699, merge .0647 => SCREEN_FAIL.
+- Implementation: `losses.py` mode (default symmetric), config SHA 19ad137b,
+  runner db96eb5c, bundle 0bdf0d53 (68 entries), parent dataset
+  `bikasash/he-dapi-m2b-e6-seed` (e6 sha 27a7bb5e).
+- Focused 8 passed; full fast suite 148 passed 1 skipped 4 deselected; CPU
+  smoke resumed e6 start_epoch 0 with finite instance/count losses.
+- Preflight SAFE 14:21Z; kernel `bikasash/he-dapi-m2c-count-512` v1 RUNNING
+  14:22Z -> COMPLETE 14:54:29Z, ~1934s = 0.54 T4h (cap 1.5; H7 2.0).
+- Parent G+D+aux_head(4ch)+optimizers verified; pulled 4 checkpoints to
+  `/home/bikash/kaggle_m2c_output`; budget 4.36/9 T4h.
+- Object eval running: full-field val1024/stride-10 StarDist, all 4 epochs;
+  logs `logs/m2c_eval/`; verdict pending.
+- Result: **DO_NOT_PROMOTE**. e1 .3493/.3960/.0702/.0669, e2 .3442/.4098/.0709/.0664,
+  e3 .3428/.3955/.0709/.0669, e4 .3494/.4192/.0724/.0658 (F1/count/split/merge).
+  All fail count+split+merge; p99/blank/density pass. Count worsened vs e6
+  (.3277 -> .3955-.4192); absolute merges rose 4157 -> 4368-4402. Evidence:
+  `docs/research/M2C_RESULT.md` (64084ba4), eval JSONs a1cb0323/ba4d1de2/
+  c9907012/afa7485a. Budget 4.36/9 T4h. S3-013 done; no extension/promotion.

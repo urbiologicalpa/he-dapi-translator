@@ -1,0 +1,7 @@
+case_uid,A,B,stratum_code
+DAP-0001,cases/DAP-0001/A.png,cases/DAP-0001/B.png,S01
+DAP-0002,cases/DAP-0002/A.png,cases/DAP-0002/B.png,S01
+DAP-0003,cases/DAP-0003/A.png,cases/DAP-0003/B.png,S02
+DAP-0004,cases/DAP-0004/A.png,cases/DAP-0004/B.png,S02
+DAP-0005,cases/DAP-0005/A.png,cases/DAP-0005/B.png,S01
+DAP-0006,cases/DAP-0006/A.png,cases/DAP-0006/B.png,S02

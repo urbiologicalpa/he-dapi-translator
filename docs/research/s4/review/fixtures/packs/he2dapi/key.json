@@ -1,0 +1,71 @@
+{
+  "direction": "he2dapi",
+  "seed": 20261208,
+  "warning": "Sealed key. Do not open until all scoring is complete and locked.",
+  "created_utc": "2026-12-08T07:21:30Z",
+  "manifest_sha256": "724d820ec8aba9ee3f959183dee755b22f10091693cedfcee3724fcee3df9ae8",
+  "manifest_payload_sha256": "0b9303ebe2ec4ea68d2092230dda843bc1d2f5fd5a58a86143a6f780608b7857",
+  "model_identity": {},
+  "cases": [
+    {
+      "case_uid": "HE2-0001",
+      "case_id": "fixture_invalid",
+      "group_id": "group_1",
+      "stratum": "high",
+      "A": "synthetic",
+      "B": "real",
+      "real_path": "docs/research/s4/review/fixtures/sources/he2dapi/a3.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/he2dapi/b3.png"
+    },
+    {
+      "case_uid": "HE2-0002",
+      "case_id": "fixture_ood_low_signal",
+      "group_id": "group_1",
+      "stratum": "high",
+      "A": "real",
+      "B": "synthetic",
+      "real_path": "docs/research/s4/review/fixtures/sources/he2dapi/a5.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/he2dapi/b5.png"
+    },
+    {
+      "case_uid": "HE2-0003",
+      "case_id": "fixture_blank",
+      "group_id": "group_0",
+      "stratum": "low",
+      "A": "synthetic",
+      "B": "real",
+      "real_path": "docs/research/s4/review/fixtures/sources/he2dapi/a2.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/he2dapi/b2.png"
+    },
+    {
+      "case_uid": "HE2-0004",
+      "case_id": "fixture_in_domain_low",
+      "group_id": "group_0",
+      "stratum": "low",
+      "A": "synthetic",
+      "B": "real",
+      "real_path": "docs/research/s4/review/fixtures/sources/he2dapi/a0.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/he2dapi/b0.png"
+    },
+    {
+      "case_uid": "HE2-0005",
+      "case_id": "fixture_in_domain_high",
+      "group_id": "group_1",
+      "stratum": "high",
+      "A": "real",
+      "B": "synthetic",
+      "real_path": "docs/research/s4/review/fixtures/sources/he2dapi/a1.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/he2dapi/b1.png"
+    },
+    {
+      "case_uid": "HE2-0006",
+      "case_id": "fixture_ood_schematic",
+      "group_id": "group_0",
+      "stratum": "low",
+      "A": "real",
+      "B": "synthetic",
+      "real_path": "docs/research/s4/review/fixtures/sources/he2dapi/a4.png",
+      "synth_path": "docs/research/s4/review/fixtures/sources/he2dapi/b4.png"
+    }
+  ]
+}

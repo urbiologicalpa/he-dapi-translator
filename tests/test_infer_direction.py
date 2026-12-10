@@ -140,7 +140,7 @@ def test_real_manifest_artifacts_pass_both_direction_api_contract():
         assert response.headers["X-Direction"] == direction
         assert response.headers["X-Model-Id"] == spec["model_id"]
         assert response.headers["X-Model-SHA256"] == spec["sha256"]
-        assert response.headers["X-Warning"] == "SYNTHETIC - not for diagnosis"
+        assert response.headers["X-Warning"] == "SYNTHETIC - RESEARCH USE ONLY"
         with Image.open(io.BytesIO(body)) as output:
             assert output.size == (64, 64)
             assert output.mode == mode

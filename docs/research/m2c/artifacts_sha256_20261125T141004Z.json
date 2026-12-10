@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-11-25T14:14:25.360473+00:00",
+  "note": "SHA-256 of every metric artifact for S3-013 M2c 0-GPU screen; screen_result.json is immutable and was not edited.",
+  "artifacts": {
+    "docs/research/m2c/checkpoints/g_e2_e6_uniform_mean.pt": "73df9bf93492da2dda1bd12d17419a038e755339b09cab40d358d96d84e19996",
+    "docs/research/m2c/checkpoints/g_e2e6_a025.pt": "9623767b86cd20d92b502022dc429efae69dcee61958c2f6dd9f99fee76813aa",
+    "docs/research/m2c/checkpoints/g_e2e6_a050.pt": "6fc53c33bec2c2ef52a62bc267046c8f6b065731cd2522930d93f0dcbf59131a",
+    "docs/research/m2c/checkpoints/g_e2e6_a075.pt": "17fa601224f05ca7d9efcdd37bad86aebdd681e572c43776a57598a119e00308",
+    "docs/research/m2c/control_match.json": "05db6b485dbb032889fd98cdfe213915469b9fc0d34a8a853fe3884ad3c65806",
+    "docs/research/m2c/screen_a025_fullprior_val1024.json": "0d7d833a061878bc02ee31f976225f60eb63220d66a1651c7768b55c6a19fc5f",
+    "docs/research/m2c/screen_a025_fullprior_val1024_per_image.jsonl": "72afcbd1d4330faf2fa851b7bcd1ff62209139813b4abe6194d669c021f55473",
+    "docs/research/m2c/screen_a075_fullprior_val1024.json": "e636d023614d06280ff6b12e3b489881cd180a0f58457f8487cc135e7da72c3e",
+    "docs/research/m2c/screen_a075_fullprior_val1024_per_image.jsonl": "98257451396fa5441de26bd40948e7b0345ead37fec9189c151736b4dafd5621",
+    "docs/research/m2c/screen_alpha050_fullprior_val1024.json": "e149b706628ae265f0200f71e44409009165dbed4be5a734ad22bc74266bdc13",
+    "docs/research/m2c/screen_alpha050_fullprior_val1024_per_image.jsonl": "3d9d414757c4bb85986d2599540542957e1e0dc637f88eea5347484c24ead457",
+    "docs/research/m2c/screen_e6_control_fullprior_val1024.json": "c71c0bb3fe24050abd2ea4fec455fd9e14112df87ba286e712bc981636eb443d",
+    "docs/research/m2c/screen_e6_control_fullprior_val1024_per_image.jsonl": "045ebde7aa05376d7b0a1c8d05ae42dea8eafbfb6ecb8e1500e8d0dc68fdb1a5",
+    "docs/research/m2c/screen_result.json": "c294106dac142413f7ef297bbbec5dfdcacf7f5856a40797c43d1163d6dcf683",
+    "docs/research/m2c/screen_uniform_fullprior_val1024.json": "58eb09c39979f591cce8c7f0fcc49f3d671fbec5dea34f21f0183f74d54485b8",
+    "docs/research/m2c/screen_uniform_fullprior_val1024_per_image.jsonl": "d2b616f97e9fe7ccb9b796fd8935bcfa96d533c06b94aef3e65ee7847b25bdd7",
+    "scripts/research/make_m2c_screen.py": "b94897d22055e461423e5ac79fa484300e43e12ddb89d6dfac5e4bf236ba21a0",
+    "scripts/research/run_m2c_screen.sh": "912c12228115cccc61c8ec2d3208aeac73aaeab21cfc1a59d07d7f36ff52520e",
+    "logs/research/m2c_screen_20261125T130612Z.log": "9bcb78b98c9d2b70f4e77736cbed35feb0cc33825c7a50573cbbd8045bfc3a5b"
+  }
+}
