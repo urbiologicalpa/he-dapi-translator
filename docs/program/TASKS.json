@@ -2,7 +2,7 @@
   "program": "he-dapi-translator",
   "stage": "Stage 3",
   "blueprint": "docs/STAGE_3_BLUEPRINT.md",
-  "updated_utc": "2026-12-08T09:16:11Z",
+  "updated_utc": "2026-12-10T05:21:55Z",
   "gpu_budget_t4h": 9,
   "gpu_used_t4h": 4.36,
   "wip_limit_per_role": 1,
@@ -455,11 +455,13 @@
         "local commit cb984f3 (253 files, no data/logs/checkpoints; secret scan clean)",
         "push origin main FAILED on 2026-11-21: GitHub PAT 401 Bad credentials",
         "PAT revalidated 2026-11-23: GitHub API returns HTTP 200; push pending explicit owner instruction",
-        "workplan docs/program/WORKPLAN.md added"
+        "workplan docs/program/WORKPLAN.md added",
+        "local commits b5e0c63, cb984f3, 520f4c5 (code+docs+tests; 327 files / 7.5MB; data/logs/checkpoints and large npy/onnx/npz excluded via .gitignore)",
+        "2026-12-10 push attempt: 403 'Permission to urbiologicalpa/he-dapi-translator.git denied'; API /user=200, repo read=200, gh absent"
       ],
-      "blocker": "Push pending explicit owner instruction (PAT is valid again; no auto-push by policy)",
+      "blocker": "Push blocked 2026-12-10: read-only PAT returns 403 write-denied (read/clone OK). Owner must refresh ~/.github_pat with Contents: Read and write (fine-grained) or repo scope (classic), then git push origin main. Local main ahead 3.",
       "started_utc": "2026-11-21T04:33:00Z",
-      "updated_utc": "2026-11-21T04:36:00Z"
+      "updated_utc": "2026-12-10T05:21:55Z"
     },
     {
       "id": "S3-008",
@@ -1227,32 +1229,40 @@
       "title": "P0-4c deterministic output-QC and non-pixel abstention provenance across API/package/WSI; no statistical thresholds",
       "owner": "ml-engineer",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "deps": [
         "S3-046"
       ],
       "gate": "Constant/nonfinite/wrong-shape output quarantined with no pixels; typed non-pixel abstention records with identity/schema/input hash; success provenance retained",
-      "evidence": [],
+      "evidence": [
+        "docs/research/s4/product/P0_4C_OUTPUT_QC.md sha256=c0b643b2b556361c0ccab908d8e3c6080b885eb519bba2c473dd9a467794195f",
+        "focused 64 passed (output_qc 21, structural_qc 14, provenance 12, wsi 17); full fast suite 241 passed/1 skipped/4 deselected",
+        "implementation+regression tests committed locally in 520f4c5; no statistical/OOD threshold invented"
+      ],
       "blocker": null,
       "started_utc": "2026-12-08T09:15:00Z",
-      "updated_utc": "2026-12-08T09:15:00Z"
+      "updated_utc": "2026-12-10T05:21:24Z"
     },
     {
       "id": "S3-050",
       "title": "Reverse R3B paired counterfactual battery implementation preparation; execution requires fresh owner inference window",
       "owner": "eval-auditor",
       "priority": 1,
-      "status": "in_progress",
+      "status": "blocked",
       "deps": [
         "S3-039",
         "S3-042",
         "S3-048"
       ],
       "gate": "Frozen R3B rule 6c9d861e; paired blank/deletion/insertion/shuffle on identical pixels with unchanged-region controls; no execution before owner approval",
-      "evidence": [],
-      "blocker": "Preparation only; new selected-generator inference window required after owner freezes applicable execution rules",
+      "evidence": [
+        "docs/research/s4/reverse/r3b/PREP.md sha256=351cb1d5a541d8fe7da8be7d0120c7fda048dfd5c6482163b48140d35aa23cb2",
+        "scripts/research/s4_r3b.py sha256=f9a979516b0c9020373044087f06896d7547233075cc1ae91cc4db6e5227a46c",
+        "self_check_20261210.log PASS; SHA256SUMS verify OK; no model/inference/GPU/network"
+      ],
+      "blocker": "PREP delivered (R3B PREP.md+skeleton+self-check); execution NOT authorized: owner must freeze D01-D20 (esp D09 ring/insertion/masks) and issue a fresh dated inference window + SAFE preflight",
       "started_utc": "2026-12-08T09:15:00Z",
-      "updated_utc": "2026-12-08T09:15:00Z"
+      "updated_utc": "2026-12-10T05:21:24Z"
     },
     {
       "id": "S3-022",

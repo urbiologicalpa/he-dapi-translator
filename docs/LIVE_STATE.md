@@ -37,6 +37,13 @@
   `row_results_*`, `predictions_*`, `features_*`, and `data/test/` from being
   committed, then commits code/docs/tests only (no data/logs/checkpoints) and
   pushes non-force. Production deploy approval is **not** auto-approved.
+- **Git push BLOCKED:** local commit `520f4c5` created; `git push origin main`
+  returns **403 "Permission to urbiologicalpa/he-dapi-translator.git denied to
+  urbiologicalpa"**. Read/clone with the same token works; write is denied. No
+  alternate GitHub credential exists on host (`gh` absent; only `~/.github_pat`
+  mode 600). **Owner action:** refresh the PAT with Contents: Read and write
+  (fine-grained) or `repo` scope (classic), then `git push origin main`.
+  Local `main` is now 3 commits ahead of `origin/main`.
 - **Verification:** fast suite **241 passed, 1 skipped, 4 deselected** (17.30s)
   with `HE_DAPI_TEST_MEM_MB=3000 bash scripts/run_tests.sh -q`.
 

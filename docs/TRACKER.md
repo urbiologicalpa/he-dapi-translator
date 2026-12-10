@@ -6,6 +6,28 @@
 > [`docs/CLAIMS.md`](CLAIMS.md). This file is the short status only.
 > Machine-readable counterpart: `docs/progress.json`.
 
+## Recovery + sync — 2026-12-10 (NO ACTIVE RUN; push blocked)
+
+- **No active job.** R1-B COMPLETE (FID 177.873841 / LPIPS 0.458424, identity
+  EQUAL, checksums verified) and R3A cached audit COMPLETE
+  (`CACHE_INCOMPLETE`/`DO_NOT_PROMOTE`). Previous-agent work from Sprint 02–04
+  was traced and left uncommitted; it is now committed locally.
+- **S3-049 DONE:** P0-4c deterministic output-QC / non-pixel abstention /
+  provenance verified across API/package/WSI. Evidence
+  `research/s4/product/P0_4C_OUTPUT_QC.md` SHA-256 `c0b643b2…`; focused 64
+  passed, full suite 241 passed / 1 skipped / 4 deselected. No thresholds invented.
+- **S3-050 BLOCKED (prep delivered):** R3B paired counterfactual `PREP.md`
+  SHA-256 `351cb1d5…`, fail-closed skeleton `s4_r3b.py` SHA-256 `f9a97951…`,
+  self-check PASS. Execution needs owner freeze of D01–D20 (esp D09) plus a
+  fresh inference window; no inference/GPU/network ran.
+- **Git:** local commit `520f4c5` (327 files, 7.5 MB; `.gitignore` now excludes
+  `*.npy/*.npz/*.onnx/*.tmp`, `row_results_*`, `predictions_*`, test scratch).
+  **Push blocked:** PAT authenticates for read but returns 403 on write. Owner
+  must refresh `~/.github_pat` with Contents: write (or `repo` scope); local
+  `main` is 3 commits ahead. Production approval remains manual.
+- **Bandwidth:** 9 roles, no role overload; 2 active tasks closed/prepped this
+  session, 5 blocked on human gates or push. No new agents/MCPs recruited.
+
 ## Sprint 04 bidirectional product — 2026-12-07 (ACTIVE, R1 RUNNING)
 
 - **Both directions are explicitly in scope.** S3-028..035 are done: pathologist

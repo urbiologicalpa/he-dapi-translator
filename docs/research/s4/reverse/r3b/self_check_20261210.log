@@ -1,0 +1,27 @@
+{
+  "image_arrays_loaded": 0,
+  "inference": false,
+  "inputs_verified": false,
+  "model_loads": 0,
+  "numpy": "2.5.3",
+  "python": "3.14.4",
+  "rule_sha256": "6c9d861ecd1249eb778dc0ae64a3a025610bb316fa6b21ed45d30710a238281e",
+  "status": "R3B_PREP_SELF_CHECK_PASS_NO_MODEL_NO_IMAGE_INFERENCE",
+  "synthetic_checks": [
+    "blank_all_zero_same_shape",
+    "shuffle_np_roll_257_131",
+    "deletion_every_fourth_by_centroid",
+    "deletion_fail_closed_without_ring_geometry",
+    "insertion_fail_closed_without_owner_freeze",
+    "no_torch_tensorflow_h5py_import",
+    "final_outputs_absent"
+  ],
+  "unresolved_d09": [
+    "ring_median_inner_outer_radius",
+    "insertion_instance_referent",
+    "insertion_destination_margin_and_tie_break",
+    "edited_and_unchanged_mask_erosion",
+    "artifact_rubric_and_numeric_response_limits",
+    "eligible_rows_and_missing_instance_handling"
+  ]
+}
