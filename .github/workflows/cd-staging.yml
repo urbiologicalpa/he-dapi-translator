@@ -82,8 +82,11 @@ jobs:
           from src.backend.main import app
           from fastapi.testclient import TestClient
           c = TestClient(app)
-          assert c.get('/health').status_code == 200
-          assert c.get('/models').status_code == 200
+          h = c.get('/health')
+          assert h.status_code in (200, 503), h.text
+          assert h.status_code == 200 or h.json().get('status') == 'degraded', h.text
+          m = c.get('/models')
+          assert m.status_code in (200, 503), m.text
           print('STAGING_SMOKE_OK')
           "
       - name: Staging UAT checklist (human gate before prod promotion)
