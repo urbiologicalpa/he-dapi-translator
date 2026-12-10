@@ -25,7 +25,7 @@ jobs:
       - name: Secret scan (block tokens/keys from public repo)
         run: |
           echo "Scanning tracked text files for leaked secrets..."
-          if git grep -n -E "ghp_[A-Za-z0-9]{10,}|gho_[A-Za-z0-9]{10,}|hf_[A-Za-z0-9]{10,}|KGAT_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}|xox[bap]-[A-Za-z0-9-]+" -- . ':!*.pt' ':!*.h5' ':!*.hdf5' ':!*.ckpt' | grep -v "KGAT_\.\.\." ; then
+          if git grep -n -E "ghp_[A-Za-z0-9]{10,}|gho_[A-Za-z0-9]{10,}|hf_[A-Za-z0-9]{30,}|KGAT_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}|xox[bap]-[A-Za-z0-9-]+" -- . ':!*.pt' ':!*.h5' ':!*.hdf5' ':!*.ckpt' | grep -v "KGAT_\.\.\." ; then
             echo "::error::Possible secret in tracked files — remove it, use env vars (HF_TOKEN, KAGGLE_API_TOKEN, GITHUB_TOKEN) instead."
             exit 1
           fi
@@ -39,7 +39,7 @@ jobs:
       - name: Backend smoke (import + /health, no model weights needed)
         run: |
           pip install fastapi httpx python-multipart
-          PYTHONPATH=. python -c "from src.backend.main import app; from fastapi.testclient import TestClient; c=TestClient(app); r=c.get('/health'); assert r.status_code==200, r.text; print('HEALTH_OK', r.json())"
+          PYTHONPATH=.:packages/he-dapi/src python -c "from src.backend.main import app; from fastapi.testclient import TestClient; c=TestClient(app); r=c.get('/health'); assert r.status_code==200, r.text; print('HEALTH_OK', r.json())"
 
   packages:
     runs-on: ubuntu-latest

@@ -78,7 +78,7 @@ jobs:
           PYTHONPATH=. python -m pytest tests/test_resource_guards.py -q
       - name: Smoke /health + /models + dummy /translate
         run: |
-          PYTHONPATH=. python -c "
+          PYTHONPATH=.:packages/he-dapi/src python -c "
           from src.backend.main import app
           from fastapi.testclient import TestClient
           c = TestClient(app)
