@@ -2,7 +2,7 @@
   "program": "he-dapi-translator",
   "stage": "Stage 3",
   "blueprint": "docs/STAGE_3_BLUEPRINT.md",
-  "updated_utc": "2026-12-10T15:27:00Z",
+  "updated_utc": "2026-12-10T15:40:00Z",
   "gpu_budget_t4h": 9,
   "gpu_used_t4h": 4.36,
   "wip_limit_per_role": 1,
@@ -1415,13 +1415,16 @@
       "title": "Assemble H1 sign-off packet (redlines, OSF text, ethics/DUA form, reader/blinding checklist)",
       "owner": "review-coordinator",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "deps": [],
       "gate": "owner/pathologist review; agents do not sign",
-      "evidence": [],
+      "evidence": [
+        "docs/review_protocol/H1_SIGNOFF_PACKET_20261210.md sha256=cbbdd2ea49957a14ab60916f43abac9294057810cce184614611bb43db37756b",
+        "36 sign-off items S-01..S-36 all OPEN; signatures/OSF/ethics deferred; H1 remains pending"
+      ],
       "blocker": null,
       "started_utc": "2026-12-10T15:27:00Z",
-      "updated_utc": "2026-12-10T15:27:00Z"
+      "updated_utc": "2026-12-10T15:41:35Z"
     },
     {
       "id": "S6-002",
@@ -1446,41 +1449,47 @@
       "title": "Implement R3B perturbation battery and execute once on the frozen rule",
       "owner": "eval-auditor",
       "priority": 1,
-      "status": "todo",
+      "status": "in_progress",
       "deps": [
         "S6-002"
       ],
       "gate": "frozen rule + SAFE preflight + authorization; 0 T4h, <=1GiB, <=12h",
       "evidence": [],
       "blocker": null,
-      "started_utc": null,
-      "updated_utc": "2026-12-10T15:27:00Z"
+      "started_utc": "2026-12-10T15:40:00Z",
+      "updated_utc": "2026-12-10T15:40:00Z"
     },
     {
       "id": "S6-004",
       "title": "Forward D-B target-feasibility audit (0 GPU) to decide next GPU arm or stop",
       "owner": "research-lead",
       "priority": 2,
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "gate": "no GPU launch",
-      "evidence": [],
+      "evidence": [
+        "docs/program/S6-004_FORWARD_FEASIBILITY.md sha256=2e512078e05db6e4e1a91d29df79de1b81e332f840d5f7e12ca9d7bde0e9bb79",
+        "NOT ADMISSIBLE: stop-and-report; no forward GPU arm; next 0-GPU check = D-B target feasibility; 0 T4h"
+      ],
       "blocker": null,
       "started_utc": null,
-      "updated_utc": "2026-12-10T15:27:00Z"
+      "updated_utc": "2026-12-10T15:41:35Z"
     },
     {
       "id": "S6-005",
       "title": "Close remaining evidence gaps: C0/C1 support check and run-registry final pass",
       "owner": "data-engineer",
       "priority": 2,
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "gate": "read-only; hashes only",
-      "evidence": [],
+      "evidence": [
+        "docs/research/s4/docs/EVIDENCE_GAPS_20261210.md sha256=1ca15753fca3ec885f627176e69cdce6a1dba83809e42e7a7c93754a1c07f580",
+        "R-013..R-018 all present/hash-match; no PARTIAL agent-closable at 0 GPU; CLAIMS addendum pin stale (S6-008)"
+      ],
       "blocker": null,
       "started_utc": null,
-      "updated_utc": "2026-12-10T15:27:00Z"
+      "updated_utc": "2026-12-10T15:41:35Z"
     },
     {
       "id": "S6-006",
@@ -1514,6 +1523,19 @@
       "blocker": null,
       "started_utc": null,
       "updated_utc": "2026-12-10T15:27:00Z"
+    },
+    {
+      "id": "S6-008",
+      "title": "Reconcile stale cross-document hash pins (CLAIMS addendum vs MODEL_CARD addendum) without changing claims",
+      "owner": "claims-docs-officer",
+      "priority": 3,
+      "status": "todo",
+      "deps": [],
+      "gate": "pins consistent; no claim change",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-12-10T15:40:00Z"
     }
   ],
   "human_gates": [
