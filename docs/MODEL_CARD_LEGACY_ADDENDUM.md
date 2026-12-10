@@ -11,6 +11,12 @@ This dated addendum records the legacy-baseline branch outcome. It does not
 replace the draft card or any immutable result, change a gate or claim, open a
 decoder/GPU branch, or complete H5.
 
+**Historical citation note (2026-12-10 UTC):** the `[MC]`, `[CLAIMS]`, and
+`[TASKS]` SHA-256 pins in this dated 2026-11-30 addendum are historical snapshots
+of the artifacts cited at authoring time; `docs/MODEL_CARD_LEGACY_DRAFT.md` has
+since been superseded (see `docs/research/s4/docs/CLAIMS_SYNC_20261210.md`, F5).
+No result, gate, or claim level is changed.
+
 ## 1. Control/default identity and status
 
 The pinned baseline is **`he2dapi-unet-legacy512-epoch200`**, forward H&E RGB →

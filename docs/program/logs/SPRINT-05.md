@@ -1,0 +1,9 @@
+# Sprint 05 log — 2026-12-10 (0-GPU readiness)
+
+2026-12-10T05:46Z | S5-001 | host-safety-qa | re-validated host envelope, tests, secrets | docs/program/SPRINT-05_HOST_QA.md sha256=cd4ccb21 | preflight SAFE (1 warning: 0-byte epoch14 ckpt); 241 passed/1 skipped/4 deselected; tokens mode600, scan clean; no active job | GO with ckpt quarantine + thin-disk watch
+2026-12-10T05:46Z | S5-002 | kaggle-ops | read-only Kaggle audit | docs/program/SPRINT-05_KAGGLE_AUDIT.md sha256=0b857131 | budget 4.36/9 T4h (4.64 left); 4 kernels COMPLETE; spend delta 0; token mode600 | no spend, no blockers
+2026-12-10T05:46Z | S5-003 | claims-docs-officer | reconciled claims/model card/registry vs committed evidence | docs/research/s4/docs/CLAIMS_SYNC_20261210.md sha256=69d8f691 | 10 SUPPORTED/6 PARTIAL/3 NOT_ASSESSED; CLAIMS.md unchanged 0c5eec20; overclaim risk in MODEL_CARD line 25 flagged, not applied | owner/H5 if wording change
+2026-12-10T05:46Z | S5-004 | research-lead | wrote next-step decision memo | docs/program/SPRINT-05_DECISION_MEMO.md sha256=595f1a43 | recommend R3B->R5 at 0 T4h, conditional on owner freeze D01-D20/D09 + CPU windows; no GPU arm authorized | human freeze + CPU windows
+2026-12-10T05:46Z | S5-005 | program-manager | ran Sprint 05 plan/ledger/board | docs/program/SPRINT-05_PLAN.md; TASKS.json | 68 tasks VALID; no gate simulated; board synced | closeout
+2026-12-10T05:46Z | S5-006 | data-engineer | audited committed artifact integrity | docs/research/s4/data/ARTIFACT_INTEGRITY_20261210.md sha256=32ca06b7 | checksums 680/680 OK; registry missing R1-B/R3A/P0-2/P0-4 rows; 2 P0-4a pins unreconciled | S5-007
+2026-12-10T05:52Z | S5-007 | claims-docs-officer | added run-registry rows and fixed stale status strings | docs/research/s4/docs/REGISTRY_SYNC_20261210.md sha256=6bf95c6f; PLAN.md R-013..R-018 | progress.json valid, R1B token updated; model-card historical note; no claim change | remaining: R-012 in budget doc; per-run git SHAs

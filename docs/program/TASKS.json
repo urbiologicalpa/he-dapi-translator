@@ -2,7 +2,7 @@
   "program": "he-dapi-translator",
   "stage": "Stage 3",
   "blueprint": "docs/STAGE_3_BLUEPRINT.md",
-  "updated_utc": "2026-12-10T05:21:55Z",
+  "updated_utc": "2026-12-10T05:53:00Z",
   "gpu_budget_t4h": 9,
   "gpu_used_t4h": 4.36,
   "wip_limit_per_role": 1,
@@ -1278,6 +1278,118 @@
       "blocker": "D-A completed as technical INCONCLUSIVE; no full-gate directional prediction and no H8. Legacy-baseline branch S3-027 active; no GPU arm authorized",
       "started_utc": "2026-11-26T05:00:00Z",
       "updated_utc": "2026-11-30T07:50:57Z"
+    },
+    {
+      "id": "S5-001",
+      "title": "Host/QA re-validation: preflight, full fast suite, secret hygiene, disk/swap; no launch",
+      "owner": "host-safety-qa",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "SAFE preflight + tests green",
+      "evidence": [
+        "docs/program/SPRINT-05_HOST_QA.md sha256=cd4ccb21cf23360c55e087f92e61527843a93c162954ff5f2e63e4e1fa0de753",
+        "preflight SAFE (C:14416MB, SwapFree 889MB, MemAvailable 2427MB); 241 passed/1 skipped/4 deselected; secrets mode600 scan clean; no active job"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-10T05:30:53Z",
+      "updated_utc": "2026-12-10T05:47:06Z"
+    },
+    {
+      "id": "S5-002",
+      "title": "Read-only Kaggle audit: budget 4.36/9 T4h, kernel statuses, token validity; no push/pull",
+      "owner": "kaggle-ops",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "facts only; no spend",
+      "evidence": [
+        "docs/program/SPRINT-05_KAGGLE_AUDIT.md sha256=0b8571319d5f9d69cd1b0f0517f295c78960a70c309f39df397f4e6f8c24c65e",
+        "budget 4.36/9 T4h (4.64 remaining); all 4 kernels COMPLETE; spend delta 0; token mode600"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-10T05:30:53Z",
+      "updated_utc": "2026-12-10T05:47:07Z"
+    },
+    {
+      "id": "S5-003",
+      "title": "Reconcile CLAIMS/model card/registry with committed evidence (R1-B, R3A, P0-4a/b/c, reverse ONNX FAIL); no claim upgrade",
+      "owner": "claims-docs-officer",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "wording within docs/CLAIMS.md",
+      "evidence": [
+        "docs/research/s4/docs/CLAIMS_SYNC_20261210.md sha256=69d8f6918b8f71610e6d3399b4ccec3a956f0255da6779a6f4fb005d99b1d2c5",
+        "10 SUPPORTED/6 PARTIAL/3 NOT_ASSESSED; CLAIMS.md unchanged sha256=0c5eec202421606e2a18365191e1d4294b3222c58dc012f19cc1f30a6bfb0cb6; no claim upgrade"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-10T05:30:53Z",
+      "updated_utc": "2026-12-10T05:47:07Z"
+    },
+    {
+      "id": "S5-004",
+      "title": "Next-step decision memo: forward vs reverse options, pre-registration outlines, gates and budgets; no GPU launch",
+      "owner": "research-lead",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "no GPU launch",
+      "evidence": [
+        "docs/program/SPRINT-05_DECISION_MEMO.md sha256=595f1a43f47acf3268907758ef0422dbabd3d6f78ebbb31b4c2f28331c6464a3",
+        "recommend R3B->R5 0 T4h, conditional on owner freeze D01-D20/D09 + CPU windows; no GPU arm authorized"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-10T05:30:53Z",
+      "updated_utc": "2026-12-10T05:47:07Z"
+    },
+    {
+      "id": "S5-005",
+      "title": "Sprint 05 plan, ledger/board sync, and closeout log",
+      "owner": "program-manager",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "pm.py validate VALID",
+      "evidence": [
+        "docs/program/SPRINT-05_PLAN.md + docs/program/SPRINT-05_HOST_QA.md",
+        "ledger VALID with 6 S5 tasks; board synced; no gate simulated"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-10T05:30:53Z",
+      "updated_utc": "2026-12-10T05:47:07Z"
+    },
+    {
+      "id": "S5-006",
+      "title": "Integrity audit of committed R1-B/R3A/P0-4 artifacts and registry cross-check; no inference",
+      "owner": "data-engineer",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "hashes only; no inference",
+      "evidence": [
+        "docs/research/s4/data/ARTIFACT_INTEGRITY_20261210.md sha256=32ca06b7de6cbdfeaab16d58db73de6e4e554b98d4dc5b5535aed643af9817f0",
+        "checksums 680/680 OK; registry missing R1-B/R3A/P0-2/P0-4 rows -> S5-007; 2 P0-4a pins unreconciled; bytes integrity-clean"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-10T05:30:53Z",
+      "updated_utc": "2026-12-10T05:47:07Z"
+    },
+    {
+      "id": "S5-007",
+      "title": "Update PLAN \u00a75 run registry with R1-B/R3A/P0-2/P0-4a/b/c and fix stale status strings; no claim changes",
+      "owner": "claims-docs-officer",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "registry rows present; progress.json valid; pm.py validate",
+      "evidence": [
+        "docs/research/s4/docs/REGISTRY_SYNC_20261210.md sha256=6bf95c6f5eb772cd091afa22c08f41c65769e038d094e2f4557a83b115583d7e",
+        "PLAN 5.5 rows R-013..R-018 added; progress.json valid, R1B status token updated; model-card historical note added; no claim change"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-10T05:47:18Z",
+      "updated_utc": "2026-12-10T05:53:00Z"
     }
   ],
   "human_gates": [

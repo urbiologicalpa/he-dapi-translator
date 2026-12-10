@@ -20,13 +20,20 @@
   SHA-256 `351cb1d5…`, fail-closed skeleton `s4_r3b.py` SHA-256 `f9a97951…`,
   self-check PASS. Execution needs owner freeze of D01–D20 (esp D09) plus a
   fresh inference window; no inference/GPU/network ran.
-- **Git:** local commit `520f4c5` (327 files, 7.5 MB; `.gitignore` now excludes
+- **Git:** local commits `520f4c5` → `456665a` → Sprint 05 commit (327+ files,
+  7.5 MB; `.gitignore` now excludes
   `*.npy/*.npz/*.onnx/*.tmp`, `row_results_*`, `predictions_*`, test scratch).
   **Push blocked:** PAT authenticates for read but returns 403 on write. Owner
   must refresh `~/.github_pat` with Contents: write (or `repo` scope); local
   `main` is 3 commits ahead. Production approval remains manual.
 - **Bandwidth:** 9 roles, no role overload; 2 active tasks closed/prepped this
   session, 5 blocked on human gates or push. No new agents/MCPs recruited.
+- **Sprint 05 (2026-12-10) COMPLETE — 7 0-GPU tasks:** host QA **SAFE** (241
+  tests), Kaggle read-only **4.36/9 T4h / 0 spend**, claims reconciliation
+  (10 SUPPORTED / 6 PARTIAL / 3 NOT_ASSESSED, CLAIMS.md unchanged), decision
+  memo (**R3B→R5, 0 T4h**, conditional), artifact integrity **680/680 OK**,
+  registry/status sync (R-013..R-018 added). Human ask: freeze D01–D20/D09 and
+  authorize R3B ≤12 h / R5 ≤4 h CPU windows; H1/H4/H5 remain pending.
 
 ## Sprint 04 bidirectional product — 2026-12-07 (ACTIVE, R1 RUNNING)
 
