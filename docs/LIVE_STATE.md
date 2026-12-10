@@ -10,6 +10,20 @@
 
 ---
 
+## 2026-12-10 15:27 UTC — OWNER APPROVED D09 + H1 ATTESTATION; SPRINT 06 OPEN
+
+- **D09 frozen** from measured H5 evidence: `FROZEN_RULE_20261210.json`
+  sha256 `892029cd…`; authorization `AUTHORIZATION_20261210.md`; 63/63 rows
+  eligible; nucleus r p50 9.77 px; ring 2–6 px; CPU window approved (D19).
+- **H1 owner attestation** recorded: `docs/review_protocol/OWNER_APPROVAL_20261210.md`
+  sha256 `7829436d…`. Signatures/OSF/ethics deferred to pre-product-build;
+  `protocol.json` stays DRAFT; H1 not closed; no reader enrollment.
+- **S6 open:** ledger 76 tasks VALID. S6-002 done; S6-001 (H1 packet) active.
+  S6-003 = implement R3B battery then run (0 T4h, ≤1 GiB, ≤12 h) after SAFE
+  preflight. **No R3B inference has run** — skeleton still refuses `--execute`.
+- Non-waivables unchanged: no gate-v2 lowering, no test945, no promotion/publish,
+  no GPU over cap, no fabricated signatures.
+
 ## 2026-12-10 06:45 UTC — CI FIXED GREEN; R3B WINDOW APPROVED, FREEZE PENDING
 
 - **CI green on `e39bafe`.** `guards` and `cd-staging` both pass. Fixes: secret

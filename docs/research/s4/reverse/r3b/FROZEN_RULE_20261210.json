@@ -1,0 +1,159 @@
+{
+  "rule_id": "S3-050-R3B-D09-frozen-20261210",
+  "created_utc": "2026-12-10T15:27:00Z",
+  "task": "S3-050 / S6-002",
+  "base_rule_sha256": "6c9d861ecd1249eb778dc0ae64a3a025610bb316fa6b21ed45d30710a238281e",
+  "selected_generator_sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c",
+  "owner_approval": {
+    "account": "urbiologicalpa",
+    "approved_utc": "2026-12-10T15:27:00Z",
+    "statement": "approve D09; record owner approval"
+  },
+  "scope": {
+    "kind": "diagnostic-only",
+    "promotion": false,
+    "claims": false,
+    "gpu_t4h": 0.0,
+    "cpu_only": true,
+    "rss_mib_max": 1024,
+    "wall_hours_max": 12,
+    "test945": "sealed"
+  },
+  "rows": {
+    "selection": "0..620 step 10",
+    "indices": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200,
+      210,
+      220,
+      230,
+      240,
+      250,
+      260,
+      270,
+      280,
+      290,
+      300,
+      310,
+      320,
+      330,
+      340,
+      350,
+      360,
+      370,
+      380,
+      390,
+      400,
+      410,
+      420,
+      430,
+      440,
+      450,
+      460,
+      470,
+      480,
+      490,
+      500,
+      510,
+      520,
+      530,
+      540,
+      550,
+      560,
+      570,
+      580,
+      590,
+      600,
+      610,
+      620
+    ],
+    "expected": 63
+  },
+  "d09": {
+    "D09.1_ring": {
+      "inner_offset_px": 2,
+      "outer_offset_px": 6,
+      "width_px": 4,
+      "statistic": "per-channel median over ring pixels",
+      "empty_ring": "row not eligible for deletion"
+    },
+    "D09.2_insertion_referent": {
+      "rule": "instance whose area is closest to that row's median instance area",
+      "tie_break": "lowest label id"
+    },
+    "D09.3_grid": {
+      "grid_px": 32,
+      "border_margin_px": 32,
+      "overlap_clearance_px": 2,
+      "objective": "maximize min distance to existing instance centroids",
+      "tie_break": [
+        "smallest (row,col)",
+        "smallest (y,x)"
+      ]
+    },
+    "D09.4_masks": {
+      "edited": "instance union dilate(instance,2px)",
+      "unchanged": "complement of dilate(instance,6px)",
+      "border": "clip to [0,512); border-touching rows excluded from unchanged stats, reported not imputed"
+    },
+    "D09.5_eligibility": {
+      "rows": "63 fixed",
+      "eligible": "at least one instance and non-empty ring",
+      "missing": "enumerated as not eligible, never imputed",
+      "denominator": "eligible count"
+    },
+    "D09.6_artifact_rubric": {
+      "mode": "report-only",
+      "numeric_pass_fail_limit": null,
+      "persistent_edited_structure": "review flag",
+      "directional_limits": "UNKNOWN; not a promotion gate"
+    }
+  },
+  "source_evidence": {
+    "h5": "data/processed/hemit_val_512.h5",
+    "channel": "dapi",
+    "shape": [
+      630,
+      512,
+      512
+    ],
+    "eligible_rows": "63/63 with >=1 object (min 4, median 172 objects/row)",
+    "nucleus_equiv_radius_px": {
+      "p10": 6.7,
+      "p50": 9.77,
+      "p90": 12.28
+    },
+    "p0_3_centroid_error_px": "median ~1-4",
+    "mask_band_precedent": "scripts/research/s2_target_audit.py 1px erosion + 1px dilation (~3px band)"
+  },
+  "signatures": {
+    "human_signature": "DEFERRED to pre-product-build boundary",
+    "agent_signoff": false
+  },
+  "non_waivables": [
+    "no gate v2 lowering after results",
+    "no test945",
+    "no promotion/publish",
+    "no GPU over cap",
+    "no fabricated signatures"
+  ]
+}

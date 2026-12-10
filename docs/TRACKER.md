@@ -18,10 +18,9 @@
   passed, full suite 241 passed / 1 skipped / 4 deselected. No thresholds invented.
 - **S3-050 BLOCKED (prep delivered):** R3B paired counterfactual `PREP.md`
   SHA-256 `351cb1d5…`, fail-closed skeleton `s4_r3b.py` SHA-256 `f9a97951…`,
-  self-check PASS. **Owner approved the R3B CPU window 2026-12-10**; still needs
-  D01–D20 value freeze (esp D09) + dated authorization + SAFE preflight
-  (`docs/research/s4/reverse/r3b/OWNER_FREEZE_REQUEST_20261210.md`). No
-  inference/GPU/network ran.
+  self-check PASS. **D09 frozen 2026-12-10** (`FROZEN_RULE_20261210.json`
+  `892029cd…`) and CPU window approved; run pending implementation of the
+  perturbation battery (S6-003) + SAFE preflight. No inference/GPU/network ran.
 - **Git:** local commits `520f4c5` → `456665a` → Sprint 05 commit (327+ files,
   7.5 MB; `.gitignore` now excludes
   `*.npy/*.npz/*.onnx/*.tmp`, `row_results_*`, `predictions_*`, test scratch).

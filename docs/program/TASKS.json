@@ -2,7 +2,7 @@
   "program": "he-dapi-translator",
   "stage": "Stage 3",
   "blueprint": "docs/STAGE_3_BLUEPRINT.md",
-  "updated_utc": "2026-12-10T06:40:03Z",
+  "updated_utc": "2026-12-10T15:27:00Z",
   "gpu_budget_t4h": 9,
   "gpu_used_t4h": 4.36,
   "wip_limit_per_role": 1,
@@ -1263,9 +1263,9 @@
         "self_check_20261210.log PASS; SHA256SUMS verify OK; no model/inference/GPU/network",
         "docs/research/s4/reverse/r3b/OWNER_FREEZE_REQUEST_20261210.md sha256=8bf281ebf4608d3d67a57b2f2c42b3840951e067d47121285986847479e09202"
       ],
-      "blocker": "Owner approved R3B CPU window 2026-12-10 (D19 partial). Still requires D01-D20 value freeze (esp D09 six items), new frozen-rule hash, dated authorization, and SAFE preflight. See docs/research/s4/reverse/r3b/OWNER_FREEZE_REQUEST_20261210.md.",
+      "blocker": "D09 frozen 2026-12-10 (sha256 892029cd9fbe8c47079d84133ec4f8c3e224d9308eb948e7851c7843b69176e5) and CPU window approved (D19). Execution still blocked on implementation (S6-003) + SAFE preflight; s4_r3b.py refuses --execute and has no deletion/insertion implementation.",
       "started_utc": "2026-12-08T09:15:00Z",
-      "updated_utc": "2026-12-10T06:40:03Z"
+      "updated_utc": "2026-12-10T15:27:00Z"
     },
     {
       "id": "S3-022",
@@ -1409,6 +1409,111 @@
       "blocker": null,
       "started_utc": "2026-12-10T06:05:00Z",
       "updated_utc": "2026-12-10T06:13:59Z"
+    },
+    {
+      "id": "S6-001",
+      "title": "Assemble H1 sign-off packet (redlines, OSF text, ethics/DUA form, reader/blinding checklist)",
+      "owner": "review-coordinator",
+      "priority": 1,
+      "status": "in_progress",
+      "deps": [],
+      "gate": "owner/pathologist review; agents do not sign",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": "2026-12-10T15:27:00Z",
+      "updated_utc": "2026-12-10T15:27:00Z"
+    },
+    {
+      "id": "S6-002",
+      "title": "Freeze D09 from measured evidence; issue frozen rule + hash + authorization",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "done",
+      "deps": [],
+      "gate": "hash verified; no execution",
+      "evidence": [
+        "docs/research/s4/reverse/r3b/FROZEN_RULE_20261210.json sha256=892029cd9fbe8c47079d84133ec4f8c3e224d9308eb948e7851c7843b69176e5",
+        "docs/research/s4/reverse/r3b/AUTHORIZATION_20261210.md sha256=7140ed914b89ebdd2060ce8f19c906ee03de78e26a7e4ba2312e82e1bf7d4615",
+        "docs/review_protocol/OWNER_APPROVAL_20261210.md sha256=7829436d15f66537f28778cfd135410c2a06be04963d7d6b37f9032e2a153b61",
+        "evidence: 63/63 eligible; nucleus r p50 9.77px; ring 2-6px"
+      ],
+      "blocker": null,
+      "started_utc": "2026-12-10T15:27:00Z",
+      "updated_utc": "2026-12-10T15:27:00Z"
+    },
+    {
+      "id": "S6-003",
+      "title": "Implement R3B perturbation battery and execute once on the frozen rule",
+      "owner": "eval-auditor",
+      "priority": 1,
+      "status": "todo",
+      "deps": [
+        "S6-002"
+      ],
+      "gate": "frozen rule + SAFE preflight + authorization; 0 T4h, <=1GiB, <=12h",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-12-10T15:27:00Z"
+    },
+    {
+      "id": "S6-004",
+      "title": "Forward D-B target-feasibility audit (0 GPU) to decide next GPU arm or stop",
+      "owner": "research-lead",
+      "priority": 2,
+      "status": "todo",
+      "deps": [],
+      "gate": "no GPU launch",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-12-10T15:27:00Z"
+    },
+    {
+      "id": "S6-005",
+      "title": "Close remaining evidence gaps: C0/C1 support check and run-registry final pass",
+      "owner": "data-engineer",
+      "priority": 2,
+      "status": "todo",
+      "deps": [],
+      "gate": "read-only; hashes only",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-12-10T15:27:00Z"
+    },
+    {
+      "id": "S6-006",
+      "title": "R3B pre/post safety gate and weekly CI drift check",
+      "owner": "host-safety-qa",
+      "priority": 2,
+      "status": "todo",
+      "deps": [],
+      "gate": "SAFE preflight",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-12-10T15:27:00Z"
+    },
+    {
+      "id": "S6-007",
+      "title": "Sprint 06 ledger/board sync and closeout",
+      "owner": "program-manager",
+      "priority": 3,
+      "status": "todo",
+      "deps": [
+        "S6-001",
+        "S6-002",
+        "S6-003",
+        "S6-004",
+        "S6-005",
+        "S6-006"
+      ],
+      "gate": "pm.py validate",
+      "evidence": [],
+      "blocker": null,
+      "started_utc": null,
+      "updated_utc": "2026-12-10T15:27:00Z"
     }
   ],
   "human_gates": [
@@ -1416,7 +1521,7 @@
       "id": "H1",
       "title": "Approve review protocol v1 (user + human pathologist lead)",
       "status": "pending",
-      "note": "Protocol stays DRAFT. Recruitment pack S3-028 completed 2026-12-05; owner accepted responsibility to lead human pathologist outreach (R0=2026-12-05). No candidate/contact/selection/signature yet; realistic H1 4-6 weeks."
+      "note": "Owner approved protocol v1 content + intermediate stages 2026-12-10 (docs/review_protocol/OWNER_APPROVAL_20261210.md sha256=7829436d15f66537f28778cfd135410c2a06be04963d7d6b37f9032e2a153b61). Named signatures, OSF id, ethics/DUA deferred to pre-product-build; protocol.json stays DRAFT; H1 NOT closed; no reader enrollment until signed."
     },
     {
       "id": "H2",

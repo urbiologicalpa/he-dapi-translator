@@ -1,11 +1,14 @@
 # R3B owner freeze / authorization request — 2026-12-10
 
-Status: **NOT AUTHORIZED — awaiting owner values.** CPU window acknowledged;
-D01–D20 value freeze, dated authorization, and SAFE preflight still missing.
+Status: **D09 APPROVED AND FROZEN (2026-12-10).** Execution still pending
+implementation + SAFE preflight; no inference has run.
 
-Owner action recorded: CPU window for R3B approved on 2026-12-10 (D19 partial).
-This does **not** authorize execution by itself (fail-closed rule from
-`PREP.md` and `REVERSE_QUALITY_QC_GATE_PROPOSAL.md` §8).
+Owner approval recorded: D09 values below approved 2026-12-10; CPU window
+approved (D19). Frozen rule `FROZEN_RULE_20261210.json` sha256
+`892029cd9fbe8c47079d84133ec4f8c3e224d9308eb948e7851c7843b69176e5`;
+authorization `AUTHORIZATION_20261210.md`. The current `s4_r3b.py` still
+refuses `--execute` and does not implement deletion/insertion, so execution is
+S6-003, not this task.
 
 ## 1. Why still blocked
 
@@ -20,18 +23,27 @@ rule `6c9d861e…` require, before any implementation/execution:
 The skeleton `scripts/research/s4_r3b.py` still refuses `--execute`; it will
 not guess any of the values below.
 
-## 2. D09 — exact values to freeze (from PREP.md §4)
+## 2. D09 — proposed values (data-grounded) + owner sign
 
-Fill each; leave blank = still blocked.
+Evidence measured read-only from the working tree (0 GPU, no inference):
+`data/processed/hemit_val_512.h5` (`dapi`, 630x512x512) at the R3B rows
+`0,10,...,620`; Otsu foreground + connected components (20–5000 px filter):
+63/63 rows have >=1 object (min 4, median 172 nuclei/row); nucleus equivalent
+radius p10/p50/p90 = **6.7 / 9.8 / 12.3 px**. P0.3 median centroid error is
+~1–4 px; mask-band precedent in `scripts/research/s2_target_audit.py` is
+1 px erosion + 1 px dilation (~3 px band). These ground the proposal below.
 
-| # | Decision | Owner value | Owner initials |
+| # | Decision | Proposed value (evidence) | Owner approve (Y/N) |
 |---|---|---|---|
-| D09.1 | surrounding-ring inner radius, outer radius, and median definition | | |
-| D09.2 | referent of “that deterministic instance” for insertion | | |
-| D09.3 | 32-px-grid destination margin, overlap test, deterministic tie-break | | |
-| D09.4 | edited/unchanged mask dilation or erosion and border handling | | |
-| D09.5 | eligible-row rule and missing-instance rule | | |
-| D09.6 | artifact rubric and any directional/numeric response limit | | |
+| D09.1 | surrounding-ring inner/outer radius + median | ring = pixels at 2–6 px outside the instance mask (4 px band); per-channel median over ring; empty ring -> row not eligible for deletion. (median nucleus r≈10 px; 2 px gap clears ~1–4 px centroid error) | |
+| D09.2 | insertion “deterministic instance” | per row, the instance whose area is closest to that row’s median instance area; ties -> lowest label id | |
+| D09.3 | 32-px grid margin / overlap / tie-break | 32-px grid; instance must stay >=32 px from patch border; no overlap with existing instances dilated by 2 px; choose center maximizing min distance to existing centroids; tie -> smallest (row,col) then (y,x) | |
+| D09.4 | edited/unchanged mask dilation/erosion + border | edited = instance ∪ dilate(2 px); unchanged = complement of dilate(6 px); clip at border; border-touching rows excluded from unchanged-mask stats (reported, not imputed) | |
+| D09.5 | eligible rows / missing instances | fixed 63 rows; eligible if >=1 instance and non-empty ring; missing-instance rows enumerated as not eligible, never imputed; denominators = eligible count | |
+| D09.6 | artifact rubric + response limit | diagnostic report-only: counts/rates + review flags, **no numeric pass/fail limit**; persistent edited-region structure = review flag; directional limits stay UNKNOWN and are not a promotion gate | |
+
+If approved, the frozen-rule JSON + SHA-256 is generated from this table only;
+no other value is added silently.
 
 ## 3. Other applicable D01–D20 rows
 
