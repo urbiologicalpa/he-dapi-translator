@@ -10,6 +10,42 @@
 
 ---
 
+## 2026-12-11 02:08 UTC — S3-050 R3B BATTERY COMPLETE (REPORT-ONLY)
+
+- 63 rows x 4 arms = 252 records; 245 OK, 7 frozen-rule INELIGIBLE; wall
+  **809.67 s**; peak **1,134,408 KiB (1,107.8 MiB)** < amended 1280 MiB; 0 T4h;
+  preflight SAFE. Result sha256 `4f9421dc…`; memo `3c8c3aa9…`.
+- Headline: blank 0 detected nuclei in 63/63; deletion (n=61) P 0.956 / R 0.373 /
+  edited-mask 4.95%; insertion (n=58) P 0.989 / R 0.364 / inserted-mask 1.79%;
+  shuffle (n=63) F1 0.481.
+- Interpretation: no blank-output hallucination at detector level; low recall
+  across arms is consistent with the H&E proxy missing synthetic nuclei, so it is
+  not evidence of structural faithfulness. No claim/promotion; S3-036 unresolved.
+
+## 2026-12-11 01:55 UTC — S3-050: SMOKE PASSED; FULL R3B BATTERY LAUNCHING
+
+- Smoke: exit 0, 4 arms, 36 s, peak **1,090,664 KiB (1,065.1 MiB)**, preflight
+  SAFE; output `docs/research/s4/reverse/r3b/r3b_smoke_20261210.json`.
+- 41.1 MiB over D19's 1024 MiB -> `D19_AMENDMENT_20261211.md` sets 1280 MiB for
+  this diagnostic only (frozen rule/authorization hashes unchanged).
+- Full command: `PYTHONPATH=.:packages/he-dapi/src TF_CPP_MIN_LOG_LEVEL=2
+  scripts/research/s4_r3b_run.py --execute --authorize 892029cd…`.
+  Output `docs/research/s4/reverse/r3b/r3b_20261210.json`; log
+  `logs/r3b_full_20261211.log`; 0 T4h, one attempt, no resume.
+- Stop: OOM, SwapFree <300 MiB, hash mismatch, non-determinism.
+
+## 2026-12-10 16:30 UTC — S3-050: R3B RUNNER BUILT; 1-ROW SMOKE LAUNCHING
+
+- Runner `scripts/research/s4_r3b_run.py` sha256 `baafbe40…`; wiring tests
+  `tests/test_r3b_run_wiring.py` sha256 `81ed9be4…` (**8 passed**). `--execute`
+  and `--smoke` require `--authorize 892029cd…`; runner re-runs
+  `crash_guard --preflight` and refuses unless `RESULT: SAFE`.
+- Why smoke: frozen envelope is **≤1 GiB RSS**; measure peak before 63×4.
+- Command: `PYTHONPATH=.:packages/he-dapi/src TF_CPP_MIN_LOG_LEVEL=2
+  scripts/research/s4_r3b_run.py --smoke --authorize 892029cd…` (row 0, four arms).
+- Stop rules: OOM, SwapFree <300 MB, non-SAFE preflight, hash mismatch.
+- This is a 1-row technical smoke, not the battery; no primary result claimed.
+
 ## 2026-12-10 15:55 UTC — S6-003 PRIMITIVES DONE; RUNNER + RAM DECISION PENDING
 
 - Implemented in `scripts/research/s4_r3b.py` (sha256 `f9b122b2…`): eligibility,

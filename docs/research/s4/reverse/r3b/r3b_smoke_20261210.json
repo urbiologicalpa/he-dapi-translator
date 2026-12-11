@@ -1,0 +1,1238 @@
+{
+  "arms": [
+    "blank",
+    "deletion",
+    "insertion",
+    "shuffle"
+  ],
+  "array_hash_method": "s4_r3b.sha256_array (shape+dtype+contiguous bytes)",
+  "assumptions": [
+    "DAPI reference labels come from the frozen StarDist fluo settings on the original row DAPI; blank uses empty labels and shuffle uses the frozen np.roll of those labels.",
+    "Deletion/insertion reference labels are the primitive edited label maps.",
+    "H&E output is clipped and cast to uint8 before hashing/detection, matching the repo prediction convention; _translate_raw itself returns float32 in [0,255].",
+    "P0.3 does not list H&E n_tiles/thresholds; StarDist defaults are used for prob/NMS, and RGB H&E uses n_tiles=(1,1,1) with per-channel 1-99.8 normalization.",
+    "A std<1 process-abort guard returns empty labels for degenerate inputs; this is not a detector threshold."
+  ],
+  "authorization": {
+    "path": "docs/research/s4/reverse/r3b/AUTHORIZATION_20261210.md",
+    "sha256": "7140ed914b89ebdd2060ce8f19c906ee03de78e26a7e4ba2312e82e1bf7d4615"
+  },
+  "checkpoint": {
+    "path": "resources/models/checkpoints/dapi2he/generator_epoch20.pt",
+    "sha256": "8d275c83bef894f431ade2c149dc43473c6dd9d2548c2eb4b1268a7f7dff802c"
+  },
+  "code_bundle": {
+    "runner": {
+      "path": "scripts/research/s4_r3b_run.py",
+      "sha256": "ec829cd489b2aae89fbfe62830f0cda0d98045e89c7d1200c173a37074c498be"
+    },
+    "s4_r3b": {
+      "path": "scripts/research/s4_r3b.py",
+      "sha256": "f9b122b2df0db82e603640156a6908ca21afe500b87d14fd70472bff6d1a90fc"
+    }
+  },
+  "detector_settings": {
+    "he": {
+      "kind": "he",
+      "model": "2D_versatile_he",
+      "n_tiles": [
+        1,
+        1,
+        1
+      ],
+      "nms_thresh": null,
+      "norm_axis": [
+        0,
+        1
+      ],
+      "normalization": "csbdeep normalize(..., 1, 99.8) per RGB channel",
+      "pmax": 99.8,
+      "pmin": 1.0,
+      "prob_thresh": null
+    },
+    "input": {
+      "kind": "dapi",
+      "model": "2D_versatile_fluo",
+      "n_tiles": [
+        1,
+        1
+      ],
+      "nms_thresh": null,
+      "norm_axis": null,
+      "normalization": "csbdeep normalize(..., 1, 99.8)",
+      "pmax": 99.8,
+      "pmin": 1.0,
+      "prob_thresh": null
+    },
+    "sha256": "bd5a7d44784d22f915846276405fdfaa32312151cdd6dbc78432d2e2b00c1aa8",
+    "source": "docs/p0_3_stardist_dapi2he_val63.json"
+  },
+  "env": {
+    "csbdeep": "0.8.2",
+    "h5py": "3.16.0",
+    "numpy": "1.26.4",
+    "python": "3.11.16",
+    "stardist": "0.9.2",
+    "tensorflow": "not-installed",
+    "tensorflow-cpu": "2.18.1",
+    "torch": "2.15.0+cpu"
+  },
+  "frozen_rule_sha256": "892029cd9fbe8c47079d84133ec4f8c3e224d9308eb948e7851c7843b69176e5",
+  "git_revision": "abe760f45b48d2f440d566625284cbd62bc7b343",
+  "grouped_bootstrap_by_arm": {
+    "blank": {
+      "group": "group_id",
+      "groups": 1,
+      "metrics": {
+        "blank_output": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "denominator": 1,
+          "mean": 0.0
+        },
+        "count_error": {
+          "bootstrap_sd": null,
+          "ci95": null,
+          "denominator": 0,
+          "mean": null
+        },
+        "location_F1": {
+          "bootstrap_sd": null,
+          "ci95": null,
+          "denominator": 0,
+          "mean": null
+        },
+        "location_precision": {
+          "bootstrap_sd": null,
+          "ci95": null,
+          "denominator": 0,
+          "mean": null
+        },
+        "location_recall": {
+          "bootstrap_sd": null,
+          "ci95": null,
+          "denominator": 0,
+          "mean": null
+        },
+        "p99": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            251.0,
+            251.0
+          ],
+          "denominator": 1,
+          "mean": 251.0
+        }
+      },
+      "resamples": 2000,
+      "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+      "seed": 20261102
+    },
+    "deletion": {
+      "group": "group_id",
+      "groups": 1,
+      "metrics": {
+        "blank_output": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "denominator": 1,
+          "mean": 0.0
+        },
+        "count_error": {
+          "bootstrap_sd": 1.1105006845081086e-16,
+          "ci95": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "denominator": 1,
+          "mean": 0.6666666666666666
+        },
+        "location_F1": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "denominator": 1,
+          "mean": 0.5
+        },
+        "location_precision": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "denominator": 1,
+          "mean": 1.0
+        },
+        "location_recall": {
+          "bootstrap_sd": 5.552503422540543e-17,
+          "ci95": [
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "denominator": 1,
+          "mean": 0.3333333333333333
+        },
+        "p99": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            234.0,
+            234.0
+          ],
+          "denominator": 1,
+          "mean": 234.0
+        }
+      },
+      "resamples": 2000,
+      "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+      "seed": 20261102
+    },
+    "insertion": {
+      "group": "group_id",
+      "groups": 1,
+      "metrics": {
+        "blank_output": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "denominator": 1,
+          "mean": 0.0
+        },
+        "count_error": {
+          "bootstrap_sd": 2.221001369016217e-16,
+          "ci95": [
+            0.7068965517241379,
+            0.7068965517241379
+          ],
+          "denominator": 1,
+          "mean": 0.7068965517241379
+        },
+        "location_F1": {
+          "bootstrap_sd": 1.1105006845081086e-16,
+          "ci95": [
+            0.4533333333333333,
+            0.4533333333333333
+          ],
+          "denominator": 1,
+          "mean": 0.4533333333333333
+        },
+        "location_precision": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "denominator": 1,
+          "mean": 1.0
+        },
+        "location_recall": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.29310344827586204,
+            0.29310344827586204
+          ],
+          "denominator": 1,
+          "mean": 0.29310344827586204
+        },
+        "p99": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            234.0,
+            234.0
+          ],
+          "denominator": 1,
+          "mean": 234.0
+        }
+      },
+      "resamples": 2000,
+      "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+      "seed": 20261102
+    },
+    "shuffle": {
+      "group": "group_id",
+      "groups": 1,
+      "metrics": {
+        "blank_output": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "denominator": 1,
+          "mean": 0.0
+        },
+        "count_error": {
+          "bootstrap_sd": 1.1105006845081086e-16,
+          "ci95": [
+            0.7391304347826086,
+            0.7391304347826086
+          ],
+          "denominator": 1,
+          "mean": 0.7391304347826086
+        },
+        "location_F1": {
+          "bootstrap_sd": 5.552503422540543e-17,
+          "ci95": [
+            0.4,
+            0.4
+          ],
+          "denominator": 1,
+          "mean": 0.4
+        },
+        "location_precision": {
+          "bootstrap_sd": 1.1105006845081086e-16,
+          "ci95": [
+            0.9666666666666667,
+            0.9666666666666667
+          ],
+          "denominator": 1,
+          "mean": 0.9666666666666667
+        },
+        "location_recall": {
+          "bootstrap_sd": 5.552503422540543e-17,
+          "ci95": [
+            0.25217391304347825,
+            0.25217391304347825
+          ],
+          "denominator": 1,
+          "mean": 0.25217391304347825
+        },
+        "p99": {
+          "bootstrap_sd": 0.0,
+          "ci95": [
+            233.0,
+            233.0
+          ],
+          "denominator": 1,
+          "mean": 233.0
+        }
+      },
+      "resamples": 2000,
+      "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+      "seed": 20261102
+    }
+  },
+  "h5": {
+    "path": "data/processed/hemit_val_512.h5",
+    "sha256": "b2b7a382890a66c5e85f5a012d50b02850af14e6ea77c21346e697259ba8d201"
+  },
+  "mode": "smoke",
+  "p0_3": {
+    "path": "docs/p0_3_stardist_dapi2he_val63.json",
+    "sha256": "bd5a7d44784d22f915846276405fdfaa32312151cdd6dbc78432d2e2b00c1aa8"
+  },
+  "preflight": {
+    "command": [
+      "bash",
+      "scripts/crash_guard.sh",
+      "--preflight"
+    ],
+    "result": "SAFE",
+    "returncode": 0,
+    "safe": true,
+    "stderr": "",
+    "stdout": "=== crash_guard preflight 2026-12-11T01:50:59Z ===\nOK    C: free (real cap) 13126MB >= 8192MB\nOK    WSL root (virtual) 843617MB >= 4096MB\nOK    SwapFree           641MB >= 300MB\nOK    MemAvailable       2376MB >= 800MB\nOK    /tmp free          1883MB\nINFO  ext4.vhdx          155GB (C: free is the real ceiling)\nWARN  checkpoint audit   corrupt/truncated artifacts exist\n        /home/bikash/kaggle_ch2_output/checkpoints/dapi_pretrain/checkpoint_epoch14.pt\nRESULT: SAFE (1 warning(s))\n"
+  },
+  "records": [
+    {
+      "arm": "blank",
+      "count_metrics": {
+        "count_error": null,
+        "count_ratio": null,
+        "signed_count_delta": 0
+      },
+      "counts": {
+        "fn": 0,
+        "fp": 0,
+        "input": 0,
+        "predicted": 0,
+        "tp": 0
+      },
+      "eligible": true,
+      "group_id": "[12146,53552]",
+      "input_dapi_sha256": "7094c6e11209c0f7fe9f8b538baab7d0c1c04c70c550e3aae6dc773706c179ca",
+      "intensity": {
+        "black_fraction": 0.0,
+        "blank_output": false,
+        "mean": 238.22136433919272,
+        "p99": 251.0,
+        "saturated_fraction": 0.0,
+        "value_max": 255.0,
+        "value_min": 0.0
+      },
+      "location": {
+        "fn": 0,
+        "fp": 0,
+        "input_count": 0,
+        "location_F1": null,
+        "location_precision": null,
+        "location_recall": null,
+        "match_radius_px": 20.0,
+        "matched_distances_px": [],
+        "median_centroid_distance_px": null,
+        "predicted_count": 0,
+        "tp": 0
+      },
+      "mask_metrics": {
+        "edited_mask_pixels": null,
+        "edited_predicted_count": null,
+        "edited_predicted_rate": null,
+        "predicted_instances": 0,
+        "unchanged_mask_pixels": null,
+        "unchanged_predicted_count": null,
+        "unchanged_predicted_rate": null
+      },
+      "output_he_sha256": "a242416607877d9d5e62a550708a9aa4aa2fc5edec3d3620a3b4460ad1bf0a12",
+      "perturb": {
+        "all_zero": true,
+        "dapi_sha256": "7094c6e11209c0f7fe9f8b538baab7d0c1c04c70c550e3aae6dc773706c179ca"
+      },
+      "reason": null,
+      "row": 0,
+      "ru_maxrss_kib": 1042724,
+      "status": "OK",
+      "wall_seconds": 3.739388735993998
+    },
+    {
+      "arm": "deletion",
+      "count_metrics": {
+        "count_error": 0.6666666666666666,
+        "count_ratio": 0.3333333333333333,
+        "signed_count_delta": -58
+      },
+      "counts": {
+        "fn": 58,
+        "fp": 0,
+        "input": 87,
+        "predicted": 29,
+        "tp": 29
+      },
+      "eligible": true,
+      "group_id": "[12146,53552]",
+      "input_dapi_sha256": "ac89c4178e2eb9ea685b60d6e1a653f3e1c74f863a87abd725303dc2dfe53b60",
+      "intensity": {
+        "black_fraction": 0.0,
+        "blank_output": false,
+        "mean": 182.52337265014648,
+        "p99": 234.0,
+        "saturated_fraction": 0.0,
+        "value_max": 255.0,
+        "value_min": 0.0
+      },
+      "location": {
+        "fn": 58,
+        "fp": 0,
+        "input_count": 87,
+        "location_F1": 0.5,
+        "location_precision": 1.0,
+        "location_recall": 0.3333333333333333,
+        "match_radius_px": 20.0,
+        "matched_distances_px": [
+          1.773487211525416,
+          0.9778188416160061,
+          3.598439588398716,
+          1.1578717798075626,
+          1.514942666491845,
+          1.4986796457517033,
+          1.1942914107197322,
+          3.5355986206210783,
+          1.6580962613170158,
+          1.097406444835963,
+          0.9908019654088395,
+          5.248245839522289,
+          1.9510684939842442,
+          12.988566737307778,
+          11.547681706560004,
+          0.9215882251445868,
+          0.6808517679827206,
+          1.365208144081961,
+          1.5416940463752358,
+          0.3669422238944659,
+          2.2473504188362403,
+          0.7169817111327925,
+          3.6098616632436347,
+          2.7324131012993886,
+          1.2693719709311664,
+          0.5692104904807316,
+          4.521619371022005,
+          0.43575846979701127,
+          14.54642369482707
+        ],
+        "median_centroid_distance_px": 1.514942666491845,
+        "predicted_count": 29,
+        "tp": 29
+      },
+      "mask_metrics": {
+        "edited_mask_pixels": 15745,
+        "edited_predicted_count": 1,
+        "edited_predicted_rate": 0.034482758620689655,
+        "predicted_instances": 29,
+        "unchanged_mask_pixels": 237267,
+        "unchanged_predicted_count": 27,
+        "unchanged_predicted_rate": 0.9310344827586207
+      },
+      "output_he_sha256": "f8fbe02f66f48181870d174b8edfb4dd67a8d457f61a793dc4eeca08d8727517",
+      "perturb": {
+        "border_touching": true,
+        "dapi_sha256": "ac89c4178e2eb9ea685b60d6e1a653f3e1c74f863a87abd725303dc2dfe53b60",
+        "mask_sha256": "8cf79e5692b0487a03119716105fed5b9af64d8a4dce31c8bc777830a7cfa97b",
+        "removed": {
+          "5": {
+            "area_px": 817,
+            "fill_median": 9.0,
+            "ring_pixels": 500
+          },
+          "6": {
+            "area_px": 663,
+            "fill_median": 4.0,
+            "ring_pixels": 416
+          },
+          "13": {
+            "area_px": 628,
+            "fill_median": 7.0,
+            "ring_pixels": 432
+          },
+          "21": {
+            "area_px": 1104,
+            "fill_median": 10.0,
+            "ring_pixels": 520
+          },
+          "23": {
+            "area_px": 942,
+            "fill_median": 8.0,
+            "ring_pixels": 416
+          },
+          "27": {
+            "area_px": 381,
+            "fill_median": 9.0,
+            "ring_pixels": 324
+          },
+          "34": {
+            "area_px": 334,
+            "fill_median": 10.0,
+            "ring_pixels": 308
+          },
+          "42": {
+            "area_px": 564,
+            "fill_median": 4.0,
+            "ring_pixels": 376
+          },
+          "46": {
+            "area_px": 308,
+            "fill_median": 9.0,
+            "ring_pixels": 342
+          },
+          "48": {
+            "area_px": 175,
+            "fill_median": 10.0,
+            "ring_pixels": 296
+          },
+          "50": {
+            "area_px": 621,
+            "fill_median": 12.0,
+            "ring_pixels": 428
+          },
+          "56": {
+            "area_px": 292,
+            "fill_median": 4.0,
+            "ring_pixels": 316
+          },
+          "61": {
+            "area_px": 308,
+            "fill_median": 4.0,
+            "ring_pixels": 292
+          },
+          "65": {
+            "area_px": 126,
+            "fill_median": 10.0,
+            "ring_pixels": 208
+          },
+          "72": {
+            "area_px": 165,
+            "fill_median": 4.0,
+            "ring_pixels": 148
+          },
+          "78": {
+            "area_px": 257,
+            "fill_median": 8.0,
+            "ring_pixels": 284
+          },
+          "79": {
+            "area_px": 340,
+            "fill_median": 7.0,
+            "ring_pixels": 332
+          },
+          "82": {
+            "area_px": 143,
+            "fill_median": 8.0,
+            "ring_pixels": 228
+          },
+          "83": {
+            "area_px": 123,
+            "fill_median": 10.0,
+            "ring_pixels": 232
+          },
+          "85": {
+            "area_px": 457,
+            "fill_median": 18.5,
+            "ring_pixels": 352
+          },
+          "87": {
+            "area_px": 149,
+            "fill_median": 19.0,
+            "ring_pixels": 252
+          },
+          "93": {
+            "area_px": 222,
+            "fill_median": 15.0,
+            "ring_pixels": 320
+          },
+          "100": {
+            "area_px": 136,
+            "fill_median": 12.0,
+            "ring_pixels": 240
+          },
+          "103": {
+            "area_px": 383,
+            "fill_median": 6.0,
+            "ring_pixels": 352
+          },
+          "104": {
+            "area_px": 577,
+            "fill_median": 7.0,
+            "ring_pixels": 436
+          },
+          "105": {
+            "area_px": 341,
+            "fill_median": 8.0,
+            "ring_pixels": 316
+          },
+          "108": {
+            "area_px": 326,
+            "fill_median": 7.0,
+            "ring_pixels": 368
+          },
+          "109": {
+            "area_px": 765,
+            "fill_median": 4.0,
+            "ring_pixels": 552
+          }
+        },
+        "selected_labels": [
+          105,
+          50,
+          109,
+          42,
+          85,
+          5,
+          103,
+          34,
+          108,
+          72,
+          56,
+          100,
+          27,
+          83,
+          65,
+          79,
+          104,
+          6,
+          78,
+          61,
+          82,
+          93,
+          87,
+          13,
+          21,
+          48,
+          46,
+          23
+        ],
+        "unchanged_usable": false
+      },
+      "reason": null,
+      "row": 0,
+      "ru_maxrss_kib": 1066904,
+      "status": "OK",
+      "wall_seconds": 2.3936165749983047
+    },
+    {
+      "arm": "insertion",
+      "count_metrics": {
+        "count_error": 0.7068965517241379,
+        "count_ratio": 0.29310344827586204,
+        "signed_count_delta": -82
+      },
+      "counts": {
+        "fn": 82,
+        "fp": 0,
+        "input": 116,
+        "predicted": 34,
+        "tp": 34
+      },
+      "eligible": true,
+      "group_id": "[12146,53552]",
+      "input_dapi_sha256": "bc31fdbe66760556df5ca5ccf9e85c5e40993170bdaded0847bc284321b0890b",
+      "intensity": {
+        "black_fraction": 0.0,
+        "blank_output": false,
+        "mean": 181.42792765299478,
+        "p99": 234.0,
+        "saturated_fraction": 0.0,
+        "value_max": 255.0,
+        "value_min": 0.0
+      },
+      "location": {
+        "fn": 82,
+        "fp": 0,
+        "input_count": 116,
+        "location_F1": 0.4533333333333333,
+        "location_precision": 1.0,
+        "location_recall": 0.29310344827586204,
+        "match_radius_px": 20.0,
+        "matched_distances_px": [
+          1.740533607405764,
+          1.3210303276280067,
+          0.3722455760537221,
+          1.261398820536643,
+          0.9961774054622158,
+          2.6252092531682427,
+          2.8486224724895948,
+          1.5472264249385836,
+          0.8583807160188105,
+          3.676845933327028,
+          4.5482778141129945,
+          4.637877694264229,
+          1.3178017953437429,
+          1.101525046746472,
+          0.9910615926307134,
+          1.552411605265453,
+          12.988566737307778,
+          0.5805000681977579,
+          10.994252527516998,
+          1.0099448471262957,
+          0.4649655102880667,
+          1.1974529890136332,
+          0.9118601245415263,
+          0.3669422238944659,
+          1.2795400190133972,
+          5.360853216560139,
+          2.2473504188362403,
+          0.7617243952757043,
+          4.229388341751405,
+          1.312530513078086,
+          0.5560878633742141,
+          3.4953102271812098,
+          0.3486289741358457,
+          0.8693385828180824
+        ],
+        "median_centroid_distance_px": 1.2960352660457417,
+        "predicted_count": 34,
+        "tp": 34
+      },
+      "mask_metrics": {
+        "edited_mask_pixels": 523,
+        "edited_predicted_count": 1,
+        "edited_predicted_rate": 0.029411764705882353,
+        "predicted_instances": 34,
+        "unchanged_mask_pixels": 261293,
+        "unchanged_predicted_count": 33,
+        "unchanged_predicted_rate": 0.9705882352941176
+      },
+      "output_he_sha256": "4e8694c5841ab12112f0c178f4a14161c34f40dcc9f6e697b3ae206229950830",
+      "perturb": {
+        "border_touching": false,
+        "dapi_sha256": "bc31fdbe66760556df5ca5ccf9e85c5e40993170bdaded0847bc284321b0890b",
+        "destination": [
+          320,
+          64
+        ],
+        "inserted_centroid": [
+          332.79895561357705,
+          73.69190600522194
+        ],
+        "inserted_label": 116,
+        "mask_sha256": "6fdb82dd409bb74d8bc1ed048396afae288760efbf58fc1a14105ef2e833d41d",
+        "referent_label": 77,
+        "unchanged_usable": true
+      },
+      "reason": null,
+      "row": 0,
+      "ru_maxrss_kib": 1079244,
+      "status": "OK",
+      "wall_seconds": 2.2335764359959285
+    },
+    {
+      "arm": "shuffle",
+      "count_metrics": {
+        "count_error": 0.7391304347826086,
+        "count_ratio": 0.2608695652173913,
+        "signed_count_delta": -85
+      },
+      "counts": {
+        "fn": 86,
+        "fp": 1,
+        "input": 115,
+        "predicted": 30,
+        "tp": 29
+      },
+      "eligible": true,
+      "group_id": "[12146,53552]",
+      "input_dapi_sha256": "b5dd69e95f18db8b230f86546314439c3e9d224b0643c744c2906b95ff4c3c29",
+      "intensity": {
+        "black_fraction": 0.0,
+        "blank_output": false,
+        "mean": 181.20172373453775,
+        "p99": 233.0,
+        "saturated_fraction": 0.0,
+        "value_max": 255.0,
+        "value_min": 0.0
+      },
+      "location": {
+        "fn": 86,
+        "fp": 1,
+        "input_count": 115,
+        "location_F1": 0.4,
+        "location_precision": 0.9666666666666667,
+        "location_recall": 0.25217391304347825,
+        "match_radius_px": 20.0,
+        "matched_distances_px": [
+          1.7405072906601888,
+          1.1186852983625837,
+          0.8105764822150875,
+          4.665678718340242,
+          1.060858499760927,
+          0.52139446348897,
+          1.9142987490278232,
+          5.3022214504918965,
+          1.8079894422487335,
+          1.0221035429106244,
+          2.967278771549366,
+          7.609985438469751,
+          3.180044687748842,
+          2.2507957788372592,
+          2.44924240436359,
+          2.0584089324121604,
+          2.1839139970447534,
+          2.134296031162283,
+          0.7707769907003136,
+          0.18995022697523473,
+          1.0220704670801184,
+          2.0174284974132983,
+          4.157677331869708,
+          2.417149567971309,
+          0.8666845107006561,
+          1.6928985322897545,
+          1.5287096492853585,
+          1.4587305689110739,
+          0.23252838588113384
+        ],
+        "median_centroid_distance_px": 1.8079894422487335,
+        "predicted_count": 30,
+        "tp": 29
+      },
+      "mask_metrics": {
+        "edited_mask_pixels": null,
+        "edited_predicted_count": null,
+        "edited_predicted_rate": null,
+        "predicted_instances": 30,
+        "unchanged_mask_pixels": null,
+        "unchanged_predicted_count": null,
+        "unchanged_predicted_rate": null
+      },
+      "output_he_sha256": "7543b091c4efb7fbf40b6217f9d24b311db05c699cfa4326f08bfffa2047cf6c",
+      "perturb": {
+        "dapi_sha256": "b5dd69e95f18db8b230f86546314439c3e9d224b0643c744c2906b95ff4c3c29",
+        "shift": [
+          257,
+          131
+        ],
+        "spatial_axes": [
+          0,
+          1
+        ]
+      },
+      "reason": null,
+      "row": 0,
+      "ru_maxrss_kib": 1090664,
+      "status": "OK",
+      "wall_seconds": 2.125833738995425
+    }
+  ],
+  "resources": {
+    "ru_maxrss_kib": 1090664,
+    "wall_seconds": 15.922616476003896
+  },
+  "rows": [
+    0
+  ],
+  "schema_version": "r3b-run-v1",
+  "summary_by_arm": {
+    "blank": {
+      "blank_output_rate": 0.0,
+      "by_source": [
+        {
+          "blank_output_rate": 0.0,
+          "group_id": "[12146,53552]",
+          "mean_count_error": null,
+          "mean_location_F1": null,
+          "mean_p99": 251.0,
+          "n": 1
+        }
+      ],
+      "count_density_pearson_r": null,
+      "directional_limits": "UNKNOWN_NOT_A_PROMOTION_GATE",
+      "grouped_bootstrap": {
+        "group": "group_id",
+        "groups": 1,
+        "metrics": {
+          "blank_output": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 1,
+            "mean": 0.0
+          },
+          "count_error": {
+            "bootstrap_sd": null,
+            "ci95": null,
+            "denominator": 0,
+            "mean": null
+          },
+          "location_F1": {
+            "bootstrap_sd": null,
+            "ci95": null,
+            "denominator": 0,
+            "mean": null
+          },
+          "location_precision": {
+            "bootstrap_sd": null,
+            "ci95": null,
+            "denominator": 0,
+            "mean": null
+          },
+          "location_recall": {
+            "bootstrap_sd": null,
+            "ci95": null,
+            "denominator": 0,
+            "mean": null
+          },
+          "p99": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              251.0,
+              251.0
+            ],
+            "denominator": 1,
+            "mean": 251.0
+          }
+        },
+        "resamples": 2000,
+        "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+        "seed": 20261102
+      },
+      "mean_count_error": null,
+      "mean_location_F1": null,
+      "mean_p99": 251.0,
+      "merge": "NOT_ASSESSABLE",
+      "micro_location_F1": null,
+      "micro_location_precision": null,
+      "micro_location_recall": null,
+      "mode": "report_only",
+      "n": 1,
+      "numeric_pass_fail_limit": null,
+      "split": "NOT_ASSESSABLE",
+      "total_fn": 0,
+      "total_fp": 0,
+      "total_tp": 0
+    },
+    "deletion": {
+      "blank_output_rate": 0.0,
+      "by_source": [
+        {
+          "blank_output_rate": 0.0,
+          "group_id": "[12146,53552]",
+          "mean_count_error": 0.6666666666666666,
+          "mean_location_F1": 0.5,
+          "mean_p99": 234.0,
+          "n": 1
+        }
+      ],
+      "count_density_pearson_r": null,
+      "directional_limits": "UNKNOWN_NOT_A_PROMOTION_GATE",
+      "grouped_bootstrap": {
+        "group": "group_id",
+        "groups": 1,
+        "metrics": {
+          "blank_output": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 1,
+            "mean": 0.0
+          },
+          "count_error": {
+            "bootstrap_sd": 1.1105006845081086e-16,
+            "ci95": [
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            "denominator": 1,
+            "mean": 0.6666666666666666
+          },
+          "location_F1": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "denominator": 1,
+            "mean": 0.5
+          },
+          "location_precision": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "denominator": 1,
+            "mean": 1.0
+          },
+          "location_recall": {
+            "bootstrap_sd": 5.552503422540543e-17,
+            "ci95": [
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            "denominator": 1,
+            "mean": 0.3333333333333333
+          },
+          "p99": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              234.0,
+              234.0
+            ],
+            "denominator": 1,
+            "mean": 234.0
+          }
+        },
+        "resamples": 2000,
+        "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+        "seed": 20261102
+      },
+      "mean_count_error": 0.6666666666666666,
+      "mean_location_F1": 0.5,
+      "mean_p99": 234.0,
+      "merge": "NOT_ASSESSABLE",
+      "micro_location_F1": 0.5,
+      "micro_location_precision": 1.0,
+      "micro_location_recall": 0.3333333333333333,
+      "mode": "report_only",
+      "n": 1,
+      "numeric_pass_fail_limit": null,
+      "split": "NOT_ASSESSABLE",
+      "total_fn": 58,
+      "total_fp": 0,
+      "total_tp": 29
+    },
+    "insertion": {
+      "blank_output_rate": 0.0,
+      "by_source": [
+        {
+          "blank_output_rate": 0.0,
+          "group_id": "[12146,53552]",
+          "mean_count_error": 0.7068965517241379,
+          "mean_location_F1": 0.4533333333333333,
+          "mean_p99": 234.0,
+          "n": 1
+        }
+      ],
+      "count_density_pearson_r": null,
+      "directional_limits": "UNKNOWN_NOT_A_PROMOTION_GATE",
+      "grouped_bootstrap": {
+        "group": "group_id",
+        "groups": 1,
+        "metrics": {
+          "blank_output": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 1,
+            "mean": 0.0
+          },
+          "count_error": {
+            "bootstrap_sd": 2.221001369016217e-16,
+            "ci95": [
+              0.7068965517241379,
+              0.7068965517241379
+            ],
+            "denominator": 1,
+            "mean": 0.7068965517241379
+          },
+          "location_F1": {
+            "bootstrap_sd": 1.1105006845081086e-16,
+            "ci95": [
+              0.4533333333333333,
+              0.4533333333333333
+            ],
+            "denominator": 1,
+            "mean": 0.4533333333333333
+          },
+          "location_precision": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "denominator": 1,
+            "mean": 1.0
+          },
+          "location_recall": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              0.29310344827586204,
+              0.29310344827586204
+            ],
+            "denominator": 1,
+            "mean": 0.29310344827586204
+          },
+          "p99": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              234.0,
+              234.0
+            ],
+            "denominator": 1,
+            "mean": 234.0
+          }
+        },
+        "resamples": 2000,
+        "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+        "seed": 20261102
+      },
+      "mean_count_error": 0.7068965517241379,
+      "mean_location_F1": 0.4533333333333333,
+      "mean_p99": 234.0,
+      "merge": "NOT_ASSESSABLE",
+      "micro_location_F1": 0.4533333333333333,
+      "micro_location_precision": 1.0,
+      "micro_location_recall": 0.29310344827586204,
+      "mode": "report_only",
+      "n": 1,
+      "numeric_pass_fail_limit": null,
+      "split": "NOT_ASSESSABLE",
+      "total_fn": 82,
+      "total_fp": 0,
+      "total_tp": 34
+    },
+    "shuffle": {
+      "blank_output_rate": 0.0,
+      "by_source": [
+        {
+          "blank_output_rate": 0.0,
+          "group_id": "[12146,53552]",
+          "mean_count_error": 0.7391304347826086,
+          "mean_location_F1": 0.4,
+          "mean_p99": 233.0,
+          "n": 1
+        }
+      ],
+      "count_density_pearson_r": null,
+      "directional_limits": "UNKNOWN_NOT_A_PROMOTION_GATE",
+      "grouped_bootstrap": {
+        "group": "group_id",
+        "groups": 1,
+        "metrics": {
+          "blank_output": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 1,
+            "mean": 0.0
+          },
+          "count_error": {
+            "bootstrap_sd": 1.1105006845081086e-16,
+            "ci95": [
+              0.7391304347826086,
+              0.7391304347826086
+            ],
+            "denominator": 1,
+            "mean": 0.7391304347826086
+          },
+          "location_F1": {
+            "bootstrap_sd": 5.552503422540543e-17,
+            "ci95": [
+              0.4,
+              0.4
+            ],
+            "denominator": 1,
+            "mean": 0.4
+          },
+          "location_precision": {
+            "bootstrap_sd": 1.1105006845081086e-16,
+            "ci95": [
+              0.9666666666666667,
+              0.9666666666666667
+            ],
+            "denominator": 1,
+            "mean": 0.9666666666666667
+          },
+          "location_recall": {
+            "bootstrap_sd": 5.552503422540543e-17,
+            "ci95": [
+              0.25217391304347825,
+              0.25217391304347825
+            ],
+            "denominator": 1,
+            "mean": 0.25217391304347825
+          },
+          "p99": {
+            "bootstrap_sd": 0.0,
+            "ci95": [
+              233.0,
+              233.0
+            ],
+            "denominator": 1,
+            "mean": 233.0
+          }
+        },
+        "resamples": 2000,
+        "scope": "source-prefix cluster bootstrap; prefixes are not verified patient IDs",
+        "seed": 20261102
+      },
+      "mean_count_error": 0.7391304347826086,
+      "mean_location_F1": 0.4,
+      "mean_p99": 233.0,
+      "merge": "NOT_ASSESSABLE",
+      "micro_location_F1": 0.4,
+      "micro_location_precision": 0.9666666666666667,
+      "micro_location_recall": 0.25217391304347825,
+      "mode": "report_only",
+      "n": 1,
+      "numeric_pass_fail_limit": null,
+      "split": "NOT_ASSESSABLE",
+      "total_fn": 86,
+      "total_fp": 1,
+      "total_tp": 29
+    }
+  },
+  "timestamp_utc": "2026-12-11T01:51:33.419499+00:00"
+}

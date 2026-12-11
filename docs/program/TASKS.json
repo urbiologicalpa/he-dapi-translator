@@ -2,7 +2,7 @@
   "program": "he-dapi-translator",
   "stage": "Stage 3",
   "blueprint": "docs/STAGE_3_BLUEPRINT.md",
-  "updated_utc": "2026-12-10T15:56:18Z",
+  "updated_utc": "2026-12-11T02:08:24Z",
   "gpu_budget_t4h": 9,
   "gpu_used_t4h": 4.36,
   "wip_limit_per_role": 1,
@@ -1250,7 +1250,7 @@
       "title": "Reverse R3B paired counterfactual battery implementation preparation; execution requires fresh owner inference window",
       "owner": "eval-auditor",
       "priority": 1,
-      "status": "blocked",
+      "status": "done",
       "deps": [
         "S3-039",
         "S3-042",
@@ -1261,11 +1261,16 @@
         "docs/research/s4/reverse/r3b/PREP.md sha256=351cb1d5a541d8fe7da8be7d0120c7fda048dfd5c6482163b48140d35aa23cb2",
         "scripts/research/s4_r3b.py sha256=f9a979516b0c9020373044087f06896d7547233075cc1ae91cc4db6e5227a46c",
         "self_check_20261210.log PASS; SHA256SUMS verify OK; no model/inference/GPU/network",
-        "docs/research/s4/reverse/r3b/OWNER_FREEZE_REQUEST_20261210.md sha256=8bf281ebf4608d3d67a57b2f2c42b3840951e067d47121285986847479e09202"
+        "docs/research/s4/reverse/r3b/OWNER_FREEZE_REQUEST_20261210.md sha256=8bf281ebf4608d3d67a57b2f2c42b3840951e067d47121285986847479e09202",
+        "docs/research/s4/reverse/r3b/r3b_20261210.json sha256=4f9421dc",
+        "docs/research/s4/reverse/r3b/RESULT_20261211.md sha256=3c8c3aa9",
+        "docs/research/s4/reverse/r3b/D19_AMENDMENT_20261211.md sha256=b6d58bfa",
+        "docs/research/s4/reverse/r3b/SHA256SUMS_20261211",
+        "252 records; 809.67s; peak 1107.8MiB; preflight SAFE; 0 T4h"
       ],
       "blocker": "D09 frozen 2026-12-10 (sha256 892029cd9fbe8c47079d84133ec4f8c3e224d9308eb948e7851c7843b69176e5) and CPU window approved (D19). Execution still blocked on implementation (S6-003) + SAFE preflight; s4_r3b.py refuses --execute and has no deletion/insertion implementation.",
       "started_utc": "2026-12-08T09:15:00Z",
-      "updated_utc": "2026-12-10T15:27:00Z"
+      "updated_utc": "2026-12-11T02:08:24Z"
     },
     {
       "id": "S3-022",
@@ -1449,7 +1454,7 @@
       "title": "Implement R3B perturbation battery and execute once on the frozen rule",
       "owner": "eval-auditor",
       "priority": 1,
-      "status": "blocked",
+      "status": "done",
       "deps": [
         "S6-002"
       ],
@@ -1458,11 +1463,17 @@
         "scripts/research/s4_r3b.py sha256=f9b122b2df0db82e603640156a6908ca21afe500b87d14fd70472bff6d1a90fc",
         "tests/test_r3b_perturbations.py sha256=2841707929431f5e9e6593d3877d43300993c57dee17c7cb1abd4906045b8ff2",
         "docs/research/s4/reverse/r3b/IMPLEMENTATION_20261210.md sha256=0450de531452f5529b5c41a91919c8883d930c6ce3e061d00a39f9414fb6fabc",
-        "self-check PASS; pytest 9 passed; preflight SAFE (SwapFree 659MB)"
+        "self-check PASS; pytest 9 passed; preflight SAFE (SwapFree 659MB)",
+        "scripts/research/s4_r3b.py sha256=f9b122b2",
+        "tests/test_r3b_perturbations.py sha256=28417079",
+        "scripts/research/s4_r3b_run.py sha256=ec829cd4",
+        "tests/test_r3b_run_wiring.py sha256=81ed9be4",
+        "docs/research/s4/reverse/r3b/r3b_smoke_20261210.json sha256=9283bf61",
+        "docs/research/s4/reverse/r3b/r3b_20261210.json sha256=4f9421dc"
       ],
       "blocker": "Perturbation primitives + report-only metrics implemented and self-tested (18 checks; 9 tests pass), but no end-to-end runner: s4_r3b.py contains no model/H5 load and --execute always raises EXECUTION_NOT_AUTHORIZED. Remaining: build generator+StarDist runner, verify 1 GiB RSS feasibility with a 1-row smoke (TF/torch CPU likely exceeds it), then SAFE preflight + dated window.",
       "started_utc": "2026-12-10T15:40:00Z",
-      "updated_utc": "2026-12-10T15:56:18Z"
+      "updated_utc": "2026-12-11T02:08:24Z"
     },
     {
       "id": "S6-004",
